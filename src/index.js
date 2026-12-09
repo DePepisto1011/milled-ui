@@ -11,6 +11,7 @@
 import { dropdown, contextMenu, command } from './components/dropdown.js';
 import { slider, otp, combobox } from './components/forms.js';
 import { copy } from './components/code.js';
+import { overlay, tabs, accordion, popover } from './components/layout.js';
 import { calendar, datePicker, timePicker, editor, fileUpload } from './components/pro-inputs.js';
 
 export default function milled(Alpine) {
@@ -27,6 +28,12 @@ export default function milled(Alpine) {
     Alpine.data('milledCombobox', combobox);
 
     Alpine.data('milledCopy', copy);
+
+    // M5: Layout & Navigation
+    Alpine.data('milledOverlay', overlay);
+    Alpine.data('milledTabs', tabs);
+    Alpine.data('milledAccordion', accordion);
+    Alpine.data('milledPopover', popover);
 
     // M4: Pro-Inputs
     Alpine.data('milledCalendar', calendar);

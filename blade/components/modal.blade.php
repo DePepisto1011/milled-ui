@@ -1,0 +1,57 @@
+{{--
+    Milled – Modal (Dialogfenster)
+
+    Öffnen:    <button x-data x-on:click="$dispatch('milled-modal-open', 'name')">
+    Schließen: $dispatch('milled-modal-close', 'name')  oder Esc / Klick auf den Hintergrund / Schließen-Knopf
+
+    Props:
+      name         eindeutiger Name (wird zum Öffnen gebraucht)
+      title        Überschrift
+      description  Untertitel
+      size         sm | md | lg (Standard: md)
+      closeable    false = nicht per Klick auf den Hintergrund/Esc schließbar (z. B. Pflicht-Dialog)
+    Slots: Standard = Inhalt, "footer" = Aktionen unten.
+--}}
+@props(['name', 'title' => null, 'description' => null, 'size' => 'md', 'closeable' => true])
+
+@php
+    $size = in_array($size, ['sm', 'md', 'lg'], true) ? $size : 'md';
+    $titleId = 'milled-modal-'.$name.'-title';
+@endphp
+
+<div
+    x-data="milledOverlay({ name: @js($name) })"
+    x-on:milled-modal-open.window="onOpen($event)"
+    x-on:milled-modal-close.window="onClose($event)"
+    @if ($closeable) x-on:keydown.escape.window="open && hide()" @endif
+>
+    <div x-show="open" x-cloak x-transition.opacity.duration.150ms class="milled-overlay" @if ($closeable) x-on:click.self="hide()" @endif>
+        <div
+            x-ref="dialog"
+            role="dialog"
+            aria-modal="true"
+            @if ($title) aria-labelledby="{{ $titleId }}" @endif
+            tabindex="-1"
+            x-on:keydown="trap($event)"
+            {{ $attributes->class(['milled-dialog', "milled-dialog--{$size}"]) }}
+        >
+            @if ($title || $description || $closeable)
+                <div class="milled-dialog__header">
+                    <div>
+                        @if ($title)<h2 id="{{ $titleId }}" class="milled-dialog__title">{{ $title }}</h2>@endif
+                        @if ($description)<p class="milled-dialog__description">{{ $description }}</p>@endif
+                    </div>
+                    @if ($closeable)
+                        <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm milled-btn--icon" aria-label="Schließen" x-on:click="hide()">
+                            <x-milled::icon name="x-mark" class="size-4" />
+                        </button>
+                    @endif
+                </div>
+            @endif
+            <div class="milled-dialog__body">{{ $slot }}</div>
+            @isset($footer)
+                <div class="milled-dialog__footer">{{ $footer }}</div>
+            @endisset
+        </div>
+    </div>
+</div>

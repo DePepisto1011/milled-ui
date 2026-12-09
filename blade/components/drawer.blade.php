@@ -1,0 +1,61 @@
+{{--
+    Milled – Drawer (Slide-over, fährt vom Rand herein)
+
+    Öffnen/Schließen wie beim Modal (Ereignisse "milled-modal-open"/"milled-modal-close" mit dem Namen).
+
+    Props:
+      name         eindeutiger Name
+      title        Überschrift
+      description  Untertitel
+      side         right | left (Standard: right)
+      width        Breite als CSS-Wert (Standard: 26rem)
+    Slots: Standard = Inhalt, "footer" = Aktionen unten.
+--}}
+@props(['name', 'title' => null, 'description' => null, 'side' => 'right', 'width' => '26rem'])
+
+@php
+    $side = $side === 'left' ? 'left' : 'right';
+    $titleId = 'milled-drawer-'.$name.'-title';
+    $translate = $side === 'left' ? '-translate-x-full' : 'translate-x-full';
+@endphp
+
+<div
+    x-data="milledOverlay({ name: @js($name) })"
+    x-on:milled-modal-open.window="onOpen($event)"
+    x-on:milled-modal-close.window="onClose($event)"
+    x-on:keydown.escape.window="open && hide()"
+>
+    <div x-show="open" x-cloak x-transition.opacity.duration.150ms class="milled-overlay milled-overlay--drawer-{{ $side }}" x-on:click.self="hide()">
+        <div
+            x-ref="dialog"
+            role="dialog"
+            aria-modal="true"
+            @if ($title) aria-labelledby="{{ $titleId }}" @endif
+            tabindex="-1"
+            style="max-width: {{ $width }}"
+            x-on:keydown="trap($event)"
+            x-show="open"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="{{ $translate }}"
+            x-transition:enter-end="translate-x-0"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="translate-x-0"
+            x-transition:leave-end="{{ $translate }}"
+            {{ $attributes->class('milled-dialog milled-dialog--drawer') }}
+        >
+            <div class="milled-dialog__header">
+                <div>
+                    @if ($title)<h2 id="{{ $titleId }}" class="milled-dialog__title">{{ $title }}</h2>@endif
+                    @if ($description)<p class="milled-dialog__description">{{ $description }}</p>@endif
+                </div>
+                <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm milled-btn--icon" aria-label="Schließen" x-on:click="hide()">
+                    <x-milled::icon name="x-mark" class="size-4" />
+                </button>
+            </div>
+            <div class="milled-dialog__body">{{ $slot }}</div>
+            @isset($footer)
+                <div class="milled-dialog__footer">{{ $footer }}</div>
+            @endisset
+        </div>
+    </div>
+</div>
