@@ -6,6 +6,11 @@
 Wiederverwendbares NPM-Paket **Milled** (`@local/milled`) für den TALL-Stack (Tailwind v4, Alpine.js, Laravel, Livewire, Flux UI).
 Es soll den kompletten Umfang von **Flux UI (Free) + Flux UI Pro** im Design des Mullion-Kits (Quelle: `https://www.dixi.agency/kit`, Entwürfe in `doc/entwuerfe/`) bereitstellen.
 
+### Richtungsentscheidung (vom Nutzer)
+- Das Design von dixi.agency/kit ist **nur Orientierung**, keine 1:1-Kopie. Milled bekommt eine **eigene, abgewandelte Gestaltung** (eigene Tokens, eigene Formen).
+- Zusätzlich zu den Flux-Overrides sollen **eigene Inhaltselemente** auf Basis von Flux UI entstehen (welche genau: offen, siehe Abschnitt 8, Frage 9).
+- Damit ist die Lizenzfrage (Frage 1) entschärft: keine Übernahme von Mullion-Assets oder -Code, nur Inspiration.
+
 ## 2. Arbeitsregeln (Kurzfassung)
 - Nichts raten: Bei Unklarheit stoppen und fragen.
 - Jeden Zwischenstand testen und mit **deutscher** Commit-Message committen.
@@ -100,7 +105,8 @@ Nach jedem Meilenstein: Test in Playground → Commit → Kontext-Reset vorschla
 - [x] `MEMORY.md` angelegt
 
 ## 8. Offene Fragen
-1. **Lizenz/Verwendungszweck:** Mullion ist kommerziell (Weitergabe als UI-Kit/Theme untersagt). Nur privat/eigene Projekte, oder Weitergabe? Lizenz vorhanden?
+9. **Eigene Inhaltselemente:** Welche Bausteine genau (z. B. Hero, Feature-Grid, Pricing, Stat-Card, FAQ, CTA, Testimonial, Dashboard-Shell)? Als Blade-Komponenten (`<x-milled::...>`)? Welche Abweichung vom Vorbild ist gewünscht (Farbe, Schrift, Formen)?
+1. ~~Lizenz~~ (entschärft, siehe Richtungsentscheidung). Ursprünglich: Mullion ist kommerziell (Weitergabe als UI-Kit/Theme untersagt). Nur privat/eigene Projekte, oder Weitergabe? Lizenz vorhanden?
 2. **Akzentfarbe:** Welcher exakte Hex für Limette (Light + Dark)? Marketingseite nutzt Blau `#3D55F0`, Entwürfe zeigen Limette.
 3. **Schriftart:** Welche Sans-Schrift und welche Mono-Schrift exakt? (Entwürfe ≠ Geist)
 4. **Dark-Mode „Graphite“:** Es gibt keinen Entwurf dazu – Screenshots nötig.
