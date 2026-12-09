@@ -1,0 +1,39 @@
+{{--
+    Milled – Preisplan
+
+    Props:
+      name          Name des Plans
+      price         Preis pro Monat (Zahl oder Text wie "Kostenlos")
+      yearly-price  Preis pro Monat bei jährlicher Zahlung (nur mit <x-milled::pricing :toggle="true">)
+      currency      Währungszeichen (Standard: €)
+      period        Zusatz hinter dem Preis (Standard: "/ Monat")
+      description   Kurzbeschreibung
+      features      Liste von Leistungen (Texte)
+      featured      true = hervorgehoben mit Badge
+      badge         Text des Badges (Standard: "Beliebt")
+    Slot "action" = Button am Ende der Karte.
+--}}
+@props(['name', 'price', 'yearlyPrice' => null, 'currency' => '€', 'period' => '/ Monat', 'description' => null, 'features' => [], 'featured' => false, 'badge' => 'Beliebt'])
+
+<div {{ $attributes->class(['milled-plan', 'milled-plan--featured' => $featured]) }}>
+    @if ($featured)<x-milled::badge variant="accent" :solid="true" class="milled-plan__badge">{{ $badge }}</x-milled::badge>@endif
+    <div>
+        <h3 class="milled-plan__name">{{ $name }}</h3>
+        @if ($description)<p class="milled-plan__description">{{ $description }}</p>@endif
+    </div>
+    <div class="milled-plan__price">
+        @if (is_numeric($price))<span class="milled-plan__period">{{ $currency }}</span>@endif
+        @if ($yearlyPrice !== null)
+            <span class="milled-plan__amount" x-text="yearly ? @js((string) $yearlyPrice) : @js((string) $price)">{{ $price }}</span>
+        @else
+            <span class="milled-plan__amount">{{ $price }}</span>
+        @endif
+        @if (is_numeric($price))<span class="milled-plan__period">{{ $period }}</span>@endif
+    </div>
+    <ul class="milled-plan__features">
+        @foreach ($features as $feature)
+            <li><x-milled::icon name="check" class="milled-plan__check" />{{ $feature }}</li>
+        @endforeach
+    </ul>
+    @isset($action){{ $action }}@endisset
+</div>
