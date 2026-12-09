@@ -14,6 +14,12 @@ Es soll den kompletten Umfang von **Flux UI (Free) + Flux UI Pro** im Design des
 - **Eigenständig, ohne Flux:** Milled hat **keine Abhängigkeit** zu Flux UI oder Flux UI Pro. Keine `<flux:...>`-Komponenten, keine `[data-flux-*]`-Overrides, keine Stub-Kopien. Alle Komponenten (Button, Input, Modal, Datepicker, Chart …) werden **selbst** gebaut (Tailwind v4 + Alpine.js, optional Blade). Der Flux-Umfang dient nur als **Checkliste**, welche Komponenten es geben soll. Der installierte Flux-Code im Host-Projekt wird nur zum Nachschlagen von Lösungsansätzen gelesen, **nie kopiert** (Flux Pro ist lizenziert).
 - Konsequenz: Abschnitt 4c (Flux-Strategie) und Frage 8 sind **hinfällig**; die Ordnerstruktur und der Meilensteinplan werden angepasst (kein `[data-flux-*]`-CSS, stattdessen eigene `.milled-*`-Klassen bzw. Blade-Komponenten).
 
+### Dokumentationsseite (Wunsch des Nutzers)
+- Es soll eine **Dokumentationsseite** geben, auf der **alle Elemente mit allen Variationen** zu sehen sind. Sie darf im **Dashboard** des Host-Projekts liegen.
+- Host-Projekt: Laravel-Starterkit mit Livewire, Route `dashboard` (`resources/views/dashboard.blade.php`, Layouts in `resources/views/layouts/app/`). Das Host-Projekt nutzt selbst Flux; das ist unabhängig vom Paket.
+- Geplante Umsetzung (wartet auf Freigabe): Route `/dashboard/docs` hinter Login, Link in der Dashboard-Navigation, Seite zeigt je Komponente Live-Beispiele (alle Varianten, Größen, Zustände, Light/Dark) mit kopierbarem Code. Das Paket wird im Host per `npm install ./milled` (lokale Verknüpfung) eingebunden. Das ändert `package.json` des Host-Projekts → vorher Freigabe einholen.
+- Jede neue Komponente wird ab M2 **gleichzeitig** in der Doku-Seite mit allen Variationen angelegt (ersetzt den separaten Playground als Haupt-Testseite; der Playground bleibt als Notlösung ohne Laravel).
+
 ## 2. Arbeitsregeln (Kurzfassung)
 - Nichts raten: Bei Unklarheit stoppen und fragen.
 - Jeden Zwischenstand testen und mit **deutscher** Commit-Message committen.
