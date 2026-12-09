@@ -13,6 +13,7 @@ import { slider, otp, combobox } from './components/forms.js';
 import { copy } from './components/code.js';
 import { overlay, tabs, accordion, popover } from './components/layout.js';
 import { toastStore, table } from './components/feedback.js';
+import { kanban } from './components/kanban.js';
 import { calendar, datePicker, timePicker, editor, fileUpload } from './components/pro-inputs.js';
 
 export default function milled(Alpine) {
@@ -29,6 +30,9 @@ export default function milled(Alpine) {
     Alpine.data('milledCombobox', combobox);
 
     Alpine.data('milledCopy', copy);
+
+    // M7: Kanban und Sortierliste
+    Alpine.data('milledKanban', kanban);
 
     // M6: Feedback & Daten
     Alpine.store('milledToast', toastStore());

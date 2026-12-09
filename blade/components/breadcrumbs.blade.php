@@ -9,7 +9,7 @@
 <nav aria-label="Brotkrumen" {{ $attributes->class('milled-breadcrumbs') }}>
     <ol>
         @foreach ($items as $item)
-            @php($isLast = $loop->last)
+            @php $isLast = $loop->last @endphp
             <li>
                 @if (! $isLast && ! empty($item['href']))
                     <a href="{{ $item['href'] }}">{{ $item['label'] }}</a>
