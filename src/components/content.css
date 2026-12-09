@@ -525,6 +525,13 @@
     border-bottom: 0;
 }
 
+/* inline-block: Tailwinds Grundstil macht SVGs zu Blöcken, dann würde text-align: center nicht mehr zentrieren */
+.milled-compare__yes,
+.milled-compare__no {
+    display: inline-block;
+    vertical-align: middle;
+}
+
 .milled-compare__yes {
     width: 1.125rem;
     height: 1.125rem;
