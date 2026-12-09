@@ -97,21 +97,6 @@
     outline-color: var(--color-milled-danger);
 }
 
-/* Text: wie ein Link in Akzentfarbe, ohne Fläche und Rahmen. Beim Hover wird unterstrichen. */
-.milled-btn--text {
-    --milled-btn-bg: transparent;
-    --milled-btn-fg: var(--color-milled-accent);
-    --milled-btn-border: transparent;
-    --milled-btn-bg-hover: transparent;
-    padding-inline: 0.25rem;
-}
-
-.milled-btn--text:hover {
-    color: var(--color-milled-accent-hover);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
 .milled-btn--ghost {
     --milled-btn-bg: transparent;
     --milled-btn-fg: var(--color-milled-ink);

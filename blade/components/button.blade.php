@@ -6,7 +6,7 @@
            Unbekannte Werte fallen auf den Standard zurück, damit nie kaputte Klassen entstehen.
 
     Props:
-      variant  primary | secondary | outline | outline-danger | ghost | text | danger   (Standard: primary)
+      variant  primary | secondary | outline | outline-danger | ghost | danger   (Standard: primary)
       size     sm | md | lg                            (Standard: md)
       icon     true = quadratischer Icon-Button (Inhalt ist z. B. ein SVG)
       loading  true = zeigt Ladering, blockiert Klicks
@@ -23,7 +23,7 @@
 ])
 
 @php
-    $variant = in_array($variant, ['primary', 'secondary', 'outline', 'outline-danger', 'ghost', 'text', 'danger'], true) ? $variant : 'primary';
+    $variant = in_array($variant, ['primary', 'secondary', 'outline', 'outline-danger', 'ghost', 'danger'], true) ? $variant : 'primary';
     $size = in_array($size, ['sm', 'md', 'lg'], true) ? $size : 'md';
     $disabled = $attributes->has('disabled') && $attributes->get('disabled') !== false;
 
