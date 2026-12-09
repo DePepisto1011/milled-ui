@@ -179,3 +179,8 @@ Kontext-Reset ist jetzt sinnvoll (Meilenstein abgeschlossen).
 - Neu: Toggle, Item (+Gruppe), Carousel (+Folie, Steuerung), Phone, Color Picker (src/components/extras.*, lib/color.js, lib/phone.js).
 - Navbar erweitert: aktuelle Seite automatisch, Icons, Badges (Farbe/Variante), Dropdown-Auslöser, collapsible, sticky, flat, align, vertical; Sidebar-Gruppe expandable.
 - Hinweis: Vorschau-Skripte nutzen public/hot (Vite); ohne hot wird der Build aus public/build verwendet.
+
+## M10 (Teil 1 und 2 erledigt)
+- Host-Layout (Sidebar, Mobil-Drawer, Benutzermenü, Logo) und alle Auth-Seiten/-Layouts laufen auf Milled (host: components/text-field, partials/app-nav, app-links).
+- Neu: Flag (flag-icons, src/flags.css via tools/build-flags.mjs), Link, Select-Platzhalter/Variante; Docs-Block mit mehreren Code-Beispielen (Trennzeile ---).
+- OFFEN (Teil 3): Einstellungsseiten (profile, security, appearance, delete-user-*, two-factor-*, passkey-registration) nutzen noch Flux (Toasts über Flux::toast, Modals über flux:modal). Dafür Modal mit wire:model (x-modelable) und Toast per dispatch('milled-toast') nötig. Danach Flux-Pakete nur mit ausdrücklicher Freigabe entfernen.
