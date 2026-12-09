@@ -29,6 +29,12 @@
     --color-milled-danger-hover: #b91c1c;
     --color-milled-danger-contrast: #ffffff;
 
+    /* Erfolg und Warnung: für Badges, Alerts, Toasts. (Info nutzt die Akzentfarbe.) */
+    --color-milled-success: #16a34a;
+    --color-milled-success-contrast: #ffffff;
+    --color-milled-warning: #d97706;
+    --color-milled-warning-contrast: #ffffff;
+
     /* ---------- Formen ---------- */
     --radius-milled-pill: 999px; /* Buttons, Badges, Tabs: voll rund */
     --radius-milled-card: 20px; /* Karten, Modals */
