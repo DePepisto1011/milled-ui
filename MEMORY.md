@@ -136,6 +136,12 @@ Nach jedem Meilenstein: Test in Playground → Commit → Kontext-Reset vorschla
   - **Bekannter Darstellungsfehler (nur Preview-Screenshot):** Elemente mit `box-shadow` werden im Herd-Preview falsch gezeichnet (Schatten „innerhalb“ der Karte, weißes Kästchen). Tritt auch mit Tailwinds eingebautem `shadow-md` auf → Renderer-Eigenheit, kein Token-Fehler. Im normalen Browser prüfen.
   - Dark-Mode (Graphite `#0E1116`) und Schriftdateien folgen später.
 
+- [~] **M2 Actions (in Arbeit):** Button + Button-Gruppe fertig (`src/components/button.css`, `blade/components/button*.blade.php`, Blade-Namespace `<x-milled::...>` über `Blade::anonymousComponentPath` im Host-`AppServiceProvider`, neues Token `danger`), Docs-Abschnitt „Actions & Menüs“, Tests `MilledButtonTest` (6) + `MilledDocsTest` grün. **Offen in M2:** Dropdown, Context-Menu, Command-Palette (Alpine). Phasenplan liegt in `doc/phasenplan.md`.
+  - Hinweis: Der Preview-Screenshot schlägt auf der Docs-Seite mit `IndexSizeError: setEnd` fehl (Werkzeugfehler, Seite selbst rendert laut Text-Abruf vollständig). Visuelle Prüfung der Buttons daher offen → im normalen Browser prüfen.
+
+## Neue Anforderung (Nutzer)
+- **M10:** Am Ende soll das komplette Layout und alle Menüs des Host-Projekts von Flux auf Milled umgestellt sein (siehe `doc/phasenplan.md`, M10). Flux-Entfernung nur nach ausdrücklicher Freigabe.
+
 ## 8. Offene Fragen
 9. **Eigene Inhaltselemente:** Welche Bausteine genau (z. B. Hero, Feature-Grid, Pricing, Stat-Card, FAQ, CTA, Testimonial, Dashboard-Shell)? Als Blade-Komponenten (`<x-milled::...>`)? Welche Abweichung vom Vorbild ist gewünscht (Farbe, Schrift, Formen)?
 1. ~~Lizenz~~ (entschärft, siehe Richtungsentscheidung). Ursprünglich: Mullion ist kommerziell (Weitergabe als UI-Kit/Theme untersagt). Nur privat/eigene Projekte, oder Weitergabe? Lizenz vorhanden?

@@ -1,0 +1,50 @@
+{{--
+    Milled – Button (Blade-Komponente)
+
+    Was: Dünne Hülle um die CSS-Klassen .milled-btn.
+    Warum: Man schreibt <x-milled::button variant="danger"> statt Klassen von Hand zu setzen.
+           Unbekannte Werte fallen auf den Standard zurück, damit nie kaputte Klassen entstehen.
+
+    Props:
+      variant  primary | secondary | ghost | danger   (Standard: primary)
+      size     sm | md | lg                            (Standard: md)
+      icon     true = quadratischer Icon-Button (Inhalt ist z. B. ein SVG)
+      loading  true = zeigt Ladering, blockiert Klicks
+      href     wenn gesetzt, wird ein <a> statt <button> erzeugt
+      type     button | submit | reset (nur für <button>)
+--}}
+@props([
+    'variant' => 'primary',
+    'size' => 'md',
+    'icon' => false,
+    'loading' => false,
+    'href' => null,
+    'type' => 'button',
+])
+
+@php
+    $variant = in_array($variant, ['primary', 'secondary', 'ghost', 'danger'], true) ? $variant : 'primary';
+    $size = in_array($size, ['sm', 'md', 'lg'], true) ? $size : 'md';
+    $disabled = $attributes->has('disabled') && $attributes->get('disabled') !== false;
+
+    $classes = \Illuminate\Support\Arr::toCssClasses([
+        'milled-btn',
+        "milled-btn--{$variant}",
+        "milled-btn--{$size}",
+        'milled-btn--icon' => (bool) $icon,
+        'milled-btn--loading' => (bool) $loading,
+    ]);
+@endphp
+
+@if ($href)
+    <a
+        href="{{ $href }}"
+        {{ $attributes->class($classes)->merge(['aria-busy' => $loading ? 'true' : null, 'aria-disabled' => $disabled ? 'true' : null]) }}
+    >{{ $slot }}</a>
+@else
+    <button
+        type="{{ $type }}"
+        {{ $attributes->class($classes)->merge(['aria-busy' => $loading ? 'true' : null]) }}
+        @disabled($disabled || $loading)
+    >{{ $slot }}</button>
+@endif

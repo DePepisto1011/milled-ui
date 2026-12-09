@@ -1,0 +1,201 @@
+/*
+ * Milled – Button
+ *
+ * Was: Stile für .milled-btn (Varianten, Größen, Zustände) und .milled-btn-group.
+ * Warum: Reines CSS mit den Theme-Variablen. So funktioniert der Button in jedem Projekt,
+ *        auch ohne Blade (einfach die Klassen auf <button> oder <a> setzen).
+ *
+ * Aufbau: Jede Variante setzt nur vier "lokale" Variablen (--milled-btn-*).
+ *         Die eigentlichen Regeln lesen diese Variablen. So muss man pro Variante
+ *         nur Farben angeben und nie die ganze Regel wiederholen.
+ */
+
+.milled-btn {
+    /* Standardwerte (werden von den Varianten unten überschrieben) */
+    --milled-btn-bg: var(--color-milled-surface);
+    --milled-btn-fg: var(--color-milled-ink);
+    --milled-btn-border: var(--color-milled-line);
+    --milled-btn-bg-hover: var(--color-milled-sunken);
+    --milled-btn-height: 2.5rem;
+    --milled-btn-padding: 1.125rem;
+    --milled-btn-font-size: 0.875rem;
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: var(--milled-btn-height);
+    padding: 0 var(--milled-btn-padding);
+    font-family: var(--font-milled-sans);
+    font-size: var(--milled-btn-font-size);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--milled-btn-fg);
+    background-color: var(--milled-btn-bg);
+    border: 1px solid var(--milled-btn-border);
+    border-radius: var(--radius-milled-pill);
+    cursor: pointer;
+    user-select: none;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease,
+        transform 0.15s ease;
+}
+
+.milled-btn:hover {
+    background-color: var(--milled-btn-bg-hover);
+}
+
+/* Beim Drücken leicht einsinken: gibt ein haptisches Gefühl. */
+.milled-btn:active {
+    transform: translateY(1px);
+}
+
+/* Sichtbarer Fokus nur bei Tastaturbedienung (nicht bei Mausklick). */
+.milled-btn:focus-visible {
+    outline: 2px solid var(--color-milled-accent);
+    outline-offset: 2px;
+}
+
+/* ---------- Varianten ---------- */
+.milled-btn--primary {
+    --milled-btn-bg: var(--color-milled-accent);
+    --milled-btn-fg: var(--color-milled-accent-contrast);
+    --milled-btn-border: transparent;
+    --milled-btn-bg-hover: var(--color-milled-accent-hover);
+}
+
+.milled-btn--secondary {
+    /* entspricht den Standardwerten oben, steht hier nur der Klarheit halber */
+    --milled-btn-bg: var(--color-milled-surface);
+    --milled-btn-fg: var(--color-milled-ink);
+    --milled-btn-border: var(--color-milled-line);
+    --milled-btn-bg-hover: var(--color-milled-sunken);
+}
+
+.milled-btn--ghost {
+    --milled-btn-bg: transparent;
+    --milled-btn-fg: var(--color-milled-ink);
+    --milled-btn-border: transparent;
+    --milled-btn-bg-hover: var(--color-milled-sunken);
+}
+
+.milled-btn--danger {
+    --milled-btn-bg: var(--color-milled-danger);
+    --milled-btn-fg: var(--color-milled-danger-contrast);
+    --milled-btn-border: transparent;
+    --milled-btn-bg-hover: var(--color-milled-danger-hover);
+}
+
+.milled-btn--danger:focus-visible {
+    outline-color: var(--color-milled-danger);
+}
+
+/* ---------- Größen ---------- */
+.milled-btn--sm {
+    --milled-btn-height: 2rem;
+    --milled-btn-padding: 0.875rem;
+    --milled-btn-font-size: 0.8125rem;
+}
+
+.milled-btn--md {
+    --milled-btn-height: 2.5rem;
+    --milled-btn-padding: 1.125rem;
+    --milled-btn-font-size: 0.875rem;
+}
+
+.milled-btn--lg {
+    --milled-btn-height: 3rem;
+    --milled-btn-padding: 1.5rem;
+    --milled-btn-font-size: 1rem;
+}
+
+/* Icon-Button: quadratisch (Breite = Höhe), ohne seitlichen Innenabstand. */
+.milled-btn--icon {
+    width: var(--milled-btn-height);
+    padding: 0;
+}
+
+/* ---------- Zustände ---------- */
+.milled-btn:disabled,
+.milled-btn[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Laden: Text wird unsichtbar (Breite bleibt gleich), stattdessen dreht sich ein Ring. */
+.milled-btn--loading {
+    color: transparent;
+    pointer-events: none;
+}
+
+.milled-btn--loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1em;
+    height: 1em;
+    margin: -0.5em 0 0 -0.5em;
+    border: 2px solid var(--milled-btn-fg);
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: milled-spin 0.7s linear infinite;
+}
+
+@keyframes milled-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Wer Bewegung reduziert haben möchte, bekommt keine Animation und keinen Einsink-Effekt. */
+@media (prefers-reduced-motion: reduce) {
+    .milled-btn {
+        transition: none;
+    }
+
+    .milled-btn:active {
+        transform: none;
+    }
+
+    .milled-btn--loading::after {
+        animation: none;
+    }
+}
+
+/* ---------- Button-Gruppe ---------- */
+/* Verbindet mehrere Buttons zu einer Einheit: nur die äußeren Ecken bleiben rund. */
+.milled-btn-group {
+    display: inline-flex;
+}
+
+.milled-btn-group > .milled-btn {
+    border-radius: 0;
+}
+
+.milled-btn-group > .milled-btn:first-child {
+    border-top-left-radius: var(--radius-milled-pill);
+    border-bottom-left-radius: var(--radius-milled-pill);
+}
+
+.milled-btn-group > .milled-btn:last-child {
+    border-top-right-radius: var(--radius-milled-pill);
+    border-bottom-right-radius: var(--radius-milled-pill);
+}
+
+/* Rahmen überlappen, damit zwischen den Buttons keine doppelte Linie entsteht. */
+.milled-btn-group > .milled-btn + .milled-btn {
+    margin-left: -1px;
+}
+
+/* Gehoverter/fokussierter Button liegt oben, damit sein Rahmen nicht verdeckt wird. */
+.milled-btn-group > .milled-btn:hover,
+.milled-btn-group > .milled-btn:focus-visible {
+    z-index: 1;
+}

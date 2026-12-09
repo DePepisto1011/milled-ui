@@ -24,6 +24,11 @@
     --color-milled-accent-hover: #2563eb;
     --color-milled-accent-contrast: #ffffff; /* Textfarbe auf dem Akzent */
 
+    /* Gefahr: für destruktive Aktionen (Löschen, Fehler). Eigener Wert, damit er nicht vom Akzent abhängt. */
+    --color-milled-danger: #dc2626;
+    --color-milled-danger-hover: #b91c1c;
+    --color-milled-danger-contrast: #ffffff;
+
     /* ---------- Formen ---------- */
     --radius-milled-pill: 999px; /* Buttons, Badges, Tabs: voll rund */
     --radius-milled-card: 20px; /* Karten, Modals */
