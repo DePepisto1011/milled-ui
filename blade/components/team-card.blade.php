@@ -1,6 +1,12 @@
 {{--
     Milled – Team-Karte
-    Props: name, role, avatar (Bild, optional). Slot = Links/Buttons unter dem Namen (z. B. Icon-Buttons).
+
+    Props:
+      name  Name der Person
+      role  Rolle oder Position
+      avatar  Bild-Adresse (sonst Initialen)
+    Slots:
+      default  Links oder Icon-Buttons unter dem Namen
 --}}
 @props(['name', 'role' => null, 'avatar' => null])
 

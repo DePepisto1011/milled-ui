@@ -1,6 +1,14 @@
 {{--
     Milled – Medien-Karte (Bild oben, Text darunter)
-    Props: src (Bild), alt, title, description, href (optional, macht die Karte klickbar). Slot = Zusatzinhalt (z. B. Buttons).
+
+    Props:
+      src  Bild-Adresse
+      alt  Alternativtext des Bildes
+      title  Überschrift
+      description  Beschreibung
+      href  Ziel; macht die Karte klickbar
+    Slots:
+      default  Zusatzinhalt, z. B. Buttons
 --}}
 @props(['src' => null, 'alt' => '', 'title', 'description' => null, 'href' => null])
 

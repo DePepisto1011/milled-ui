@@ -11,8 +11,9 @@
       last       letzte Seite
       url        Anfang der Adresse; die Seitenzahl wird angehängt (Standard: "?page=")
       window     Anzahl Seiten links/rechts neben der aktuellen (Standard: 1)
+      label      Zugänglicher Name der Navigation (Standard: Seitennavigation); bei mehreren Paginierungen auf einer Seite eindeutig wählen
 --}}
-@props(['paginator' => null, 'current' => 1, 'last' => 1, 'url' => '?page=', 'window' => 1])
+@props(['paginator' => null, 'current' => 1, 'last' => 1, 'url' => '?page=', 'window' => 1, 'label' => 'Seitennavigation'])
 
 @php
     $current = (int) ($paginator?->currentPage() ?? $current);
@@ -37,13 +38,13 @@
 @endphp
 
 @if ($last > 1)
-    <nav aria-label="Seitennavigation" {{ $attributes->class('milled-pagination') }}>
+    <nav aria-label="{{ $label }}" {{ $attributes->class('milled-pagination') }}>
         <ul>
             <li>
                 @if ($current > 1)
                     <a class="milled-page" href="{{ $link($current - 1) }}" rel="prev" aria-label="Vorherige Seite"><x-milled::icon name="chevron-left" class="size-4" /></a>
                 @else
-                    <span class="milled-page" aria-disabled="true" aria-label="Vorherige Seite"><x-milled::icon name="chevron-left" class="size-4" /></span>
+                    <span class="milled-page" role="link" aria-disabled="true" aria-label="Vorherige Seite"><x-milled::icon name="chevron-left" class="size-4" /></span>
                 @endif
             </li>
             @foreach ($items as $item)
@@ -61,7 +62,7 @@
                 @if ($current < $last)
                     <a class="milled-page" href="{{ $link($current + 1) }}" rel="next" aria-label="Nächste Seite"><x-milled::icon name="chevron-right" class="size-4" /></a>
                 @else
-                    <span class="milled-page" aria-disabled="true" aria-label="Nächste Seite"><x-milled::icon name="chevron-right" class="size-4" /></span>
+                    <span class="milled-page" role="link" aria-disabled="true" aria-label="Nächste Seite"><x-milled::icon name="chevron-right" class="size-4" /></span>
                 @endif
             </li>
         </ul>

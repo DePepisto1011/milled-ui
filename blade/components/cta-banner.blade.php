@@ -1,6 +1,13 @@
 {{--
     Milled – CTA-Banner (Handlungsaufforderung)
-    Props: title, description. Slot "actions" = Buttons (auf dem Akzent-Hintergrund passt Variante "secondary" gut).
+
+    Auf dem Akzent-Hintergrund passt die Button-Variante secondary gut.
+
+    Props:
+      title  Überschrift
+      description  Text darunter
+    Slots:
+      actions  Buttons rechts
 --}}
 @props(['title', 'description' => null])
 

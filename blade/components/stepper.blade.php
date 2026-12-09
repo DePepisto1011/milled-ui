@@ -1,6 +1,9 @@
 {{--
-    Milled – Stepper (Fortschritt in einem mehrstufigen Ablauf / Wizard)
-    Props: steps – Liste der Schrittnamen; current – aktueller Schritt (zählt ab 1).
+    Milled – Stepper (Fortschritt in einem mehrstufigen Ablauf)
+
+    Props:
+      steps  Liste der Schrittnamen
+      current  Aktueller Schritt, zählt ab 1
 --}}
 @props(['steps' => [], 'current' => 1])
 

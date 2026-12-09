@@ -2,11 +2,12 @@
     Milled – Breadcrumbs (Brotkrumen-Navigation)
 
     Props:
+      label  Zugänglicher Name der Navigation (Standard: Brotkrumen)
       items  Liste aus ['label' => 'Text', 'href' => '/url']. Der letzte Eintrag ist die aktuelle Seite (href kann fehlen).
 --}}
-@props(['items' => []])
+@props(['items' => [], 'label' => 'Brotkrumen'])
 
-<nav aria-label="Brotkrumen" {{ $attributes->class('milled-breadcrumbs') }}>
+<nav aria-label="{{ $label }}" {{ $attributes->class('milled-breadcrumbs') }}>
     <ol>
         @foreach ($items as $item)
             @php $isLast = $loop->last @endphp

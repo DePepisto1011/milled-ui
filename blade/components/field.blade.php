@@ -1,19 +1,36 @@
 {{--
     Milled – Feld-Hülle (Label + Eingabe + Beschreibung + Fehler)
 
-    Was: Gruppiert ein Eingabeelement mit seiner Beschriftung, einem Hilfetext und einer Fehlermeldung.
-    Warum: Einheitlicher Abstand und Barrierefreiheit. Das Label zeigt per "for" auf die ID der Eingabe.
+    Gruppiert ein Eingabeelement mit seiner Beschriftung, einem Hilfetext und einer Fehlermeldung.
+    Das Label zeigt per "for" auf die ID der Eingabe. Beschreibung und Fehler werden dem Eingabeelement per
+    aria-describedby zugeordnet, bei einem Fehler wird es zusätzlich als ungültig (aria-invalid) markiert.
 
     Props:
       label        Beschriftung
-      for          ID des Eingabeelements (für das Label)
+      for          ID des Eingabeelements (für Label, aria-describedby und aria-invalid)
       description  Hilfetext unter dem Label
       error        Fehlermeldung (zeigt rote Meldung)
-      required     true = zeigt ein Sternchen am Label
+      required     true = Sternchen am Label und aria-required am Eingabeelement
 --}}
 @props(['label' => null, 'for' => null, 'description' => null, 'error' => null, 'required' => false])
 
-<div {{ $attributes->class('milled-field') }}>
+@php
+    $ids = collect([$description ? $for.'-description' : null, $error ? $for.'-error' : null])->filter()->implode(' ');
+@endphp
+
+<div
+    @if ($for)
+        x-data
+        x-init="(() => {
+            const el = document.getElementById(@js($for));
+            if (!el) { return; }
+            @if ($ids !== '') el.setAttribute('aria-describedby', @js($ids)); @endif
+            @if ($error) el.setAttribute('aria-invalid', 'true'); @endif
+            @if ($required) el.setAttribute('aria-required', 'true'); @endif
+        })()"
+    @endif
+    {{ $attributes->class('milled-field') }}
+>
     @if ($label)
         <label @if ($for) for="{{ $for }}" @endif class="milled-label">{{ $label }}@if ($required)<span class="milled-label__required" aria-hidden="true">*</span>@endif</label>
     @endif

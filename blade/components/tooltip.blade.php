@@ -13,7 +13,7 @@
     $id = 'milled-tip-'.substr(md5($text.$placement.random_int(0, PHP_INT_MAX)), 0, 8);
 @endphp
 
-<span {{ $attributes->class(['milled-tooltip', 'milled-tooltip--bottom' => $placement === 'bottom']) }} aria-describedby="{{ $id }}">
+<span x-data x-init="($el.querySelector('button, a[href], input, select, textarea, [tabindex]') ?? $el).setAttribute('aria-describedby', '{{ $id }}')" {{ $attributes->class(['milled-tooltip', 'milled-tooltip--bottom' => $placement === 'bottom']) }}>
     {{ $slot }}
     <span id="{{ $id }}" role="tooltip" class="milled-tooltip__bubble">{{ $text }}</span>
 </span>

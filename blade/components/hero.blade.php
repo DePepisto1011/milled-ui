@@ -7,6 +7,10 @@
       description  Text darunter
       align        center | left (Standard: center)
     Slots: "actions" (Buttons), "media" (Bild/Vorschau; macht das Hero zweispaltig)
+
+    Slots:
+      actions  Buttons unter dem Text
+      media  Bild oder Vorschau; macht das Hero zweispaltig
 --}}
 @props(['eyebrow' => null, 'title', 'description' => null, 'align' => 'center'])
 

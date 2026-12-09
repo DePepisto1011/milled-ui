@@ -42,7 +42,7 @@
             @endif
         </button>
     </h3>
-    <div class="milled-accordion__panel" id="milled-acc-panel-{{ $id }}" role="region" aria-labelledby="milled-acc-{{ $id }}" x-bind:inert="!isOpen(@js($id))">
+    <div class="milled-accordion__panel" id="milled-acc-panel-{{ $id }}" x-bind:inert="!isOpen(@js($id))">
         <div class="milled-accordion__inner">
             <div class="milled-accordion__content">{{ $slot }}</div>
         </div>

@@ -1,4 +1,11 @@
-{{-- Milled – Reiter (Button in der Reiterleiste). Prop: name (muss zum tab-panel passen). --}}
+{{--
+    Milled – Reiter in der Reiterleiste
+
+    Props:
+      name  Eindeutiger Name; muss zum tab-panel passen
+    Slots:
+      default  Beschriftung
+--}}
 @props(['name'])
 
 <button

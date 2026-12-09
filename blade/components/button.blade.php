@@ -12,6 +12,7 @@
       loading  true = zeigt Ladering, blockiert Klicks
       href     wenn gesetzt, wird ein <a> statt <button> erzeugt
       type     button | submit | reset (nur für <button>)
+      label    Zugänglicher Name (aria-label); Pflicht bei Icon-Buttons ohne sichtbaren Text
 --}}
 @props([
     'variant' => 'primary',
@@ -20,6 +21,7 @@
     'loading' => false,
     'href' => null,
     'type' => 'button',
+    'label' => null,
 ])
 
 @php
@@ -39,12 +41,12 @@
 @if ($href)
     <a
         href="{{ $href }}"
-        {{ $attributes->class($classes)->merge(['aria-busy' => $loading ? 'true' : null, 'aria-disabled' => $disabled ? 'true' : null]) }}
+        {{ $attributes->class($classes)->merge(['aria-label' => $label, 'aria-busy' => $loading ? 'true' : null, 'aria-disabled' => $disabled ? 'true' : null]) }}
     >{{ $slot }}</a>
 @else
     <button
         type="{{ $type }}"
-        {{ $attributes->class($classes)->merge(['aria-busy' => $loading ? 'true' : null]) }}
+        {{ $attributes->class($classes)->merge(['aria-label' => $label, 'aria-busy' => $loading ? 'true' : null]) }}
         @disabled($disabled || $loading)
     >{{ $slot }}</button>
 @endif

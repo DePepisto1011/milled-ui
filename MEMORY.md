@@ -170,3 +170,12 @@ Nach jedem Meilenstein: Test in Playground → Commit → Kontext-Reset vorschla
 
 M1 ist fertig. Nächster Schritt: **M2 Actions** (Buttons in allen Varianten/Größen/Zuständen, Button-Group, Dropdown, Context-Menu, Command-Palette) – jeweils zugleich in der Docs-Seite. Zuvor die Button-Varianten (primary, secondary, ghost, danger, icon) kurz mit dem Nutzer abstimmen.
 Kontext-Reset ist jetzt sinnvoll (Meilenstein abgeschlossen).
+
+
+## Nachtrag: Beschreibungsliste, Barrierefreiheit, neue Komponenten
+- Description List, Eigenschaften-/Slots-Tabellen aus den Komponenten-Kommentaren (app/Support/ComponentApi.php).
+- Barrierefreiheits-Durchgang (axe-core hell/dunkel ohne Verstöße); Akzent #2563eb, Erfolg #15803d, Warnung #b45309 für AA-Kontrast.
+- Timepicker als Liste (step, min, max, mode=columns), Code-Block copyable, Input variant/readonly.
+- Neu: Toggle, Item (+Gruppe), Carousel (+Folie, Steuerung), Phone, Color Picker (src/components/extras.*, lib/color.js, lib/phone.js).
+- Navbar erweitert: aktuelle Seite automatisch, Icons, Badges (Farbe/Variante), Dropdown-Auslöser, collapsible, sticky, flat, align, vertical; Sidebar-Gruppe expandable.
+- Hinweis: Vorschau-Skripte nutzen public/hot (Vite); ohne hot wird der Build aus public/build verwendet.

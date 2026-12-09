@@ -8,8 +8,9 @@
       size           md | lg
       indeterminate  true = unbestimmt (läuft hin und her)
       label          true = zeigt die Prozentzahl rechts neben dem Balken
+      name           Zugänglicher Name des Balkens für Screenreader (Standard: Fortschritt)
 --}}
-@props(['value' => 0, 'max' => 100, 'variant' => 'accent', 'size' => 'md', 'indeterminate' => false, 'label' => false])
+@props(['value' => 0, 'max' => 100, 'variant' => 'accent', 'size' => 'md', 'indeterminate' => false, 'label' => false, 'name' => 'Fortschritt'])
 
 @php
     $variant = in_array($variant, ['accent', 'success', 'warning', 'danger'], true) ? $variant : 'accent';
@@ -20,6 +21,7 @@
 <div @class(['milled-progress-row' => $label])>
     <div
         role="progressbar"
+        aria-label="{{ $name }}"
         aria-valuemin="0"
         aria-valuemax="{{ $max }}"
         @unless ($indeterminate) aria-valuenow="{{ $value }}" @endunless

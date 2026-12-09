@@ -4,13 +4,18 @@
  * Was: Zustand und Tastatursteuerung für die drei Menü-Arten.
  * Warum: Das Aussehen steckt im CSS, das Verhalten (öffnen, schließen, Fokus) hier.
  */
-import { menuKeyboard, menuItems } from '../lib/menu.js';
+import { menuKeyboard, menuItems, linkTrigger } from '../lib/menu.js';
 
 /** Dropdown: öffnet beim Klick auf den Auslöser (Slot "trigger"). */
 export function dropdown() {
     return {
         open: false,
         ...menuKeyboard,
+        init() {
+            // aria-haspopup/aria-expanded gehören auf den Button, nicht auf den Container.
+            const trigger = linkTrigger(this.$refs.trigger, this.$refs.menu, 'menu');
+            this.$watch('open', (value) => trigger?.setAttribute('aria-expanded', String(value)));
+        },
         toggle() {
             this.open ? this.close() : this.show();
         },
@@ -64,7 +69,9 @@ export function command() {
         query: '',
         active: 0,
         empty: false,
+        previous: null,
         show() {
+            this.previous = document.activeElement;
             this.open = true;
             this.query = '';
             this.filter();
@@ -72,6 +79,8 @@ export function command() {
         },
         close() {
             this.open = false;
+            // Fokus zurück zu dem Element, das die Palette geöffnet hat.
+            this.previous?.focus?.();
         },
         items() {
             return Array.from(this.$refs.list?.querySelectorAll('[data-milled-command-item]') ?? []);
@@ -95,11 +104,18 @@ export function command() {
         },
         mark() {
             const visible = this.visibleItems();
-            this.items().forEach((el) => el.removeAttribute('aria-selected'));
+            // Jeder Eintrag braucht eine ID, damit das Suchfeld per aria-activedescendant auf ihn zeigen kann.
+            this.items().forEach((el, i) => {
+                el.id ||= `milled-command-item-${i}`;
+                el.removeAttribute('aria-selected');
+            });
             const current = visible[this.active];
             if (current) {
                 current.setAttribute('aria-selected', 'true');
                 current.scrollIntoView({ block: 'nearest' });
+                this.$refs.input?.setAttribute('aria-activedescendant', current.id);
+            } else {
+                this.$refs.input?.removeAttribute('aria-activedescendant');
             }
         },
         move(delta) {

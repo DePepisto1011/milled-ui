@@ -1,6 +1,12 @@
 {{--
     Milled – Logo-Leiste ("Vertrauen uns")
-    Props: title. Inhalt: Firmennamen oder <img>/<svg>-Logos (werden gedämpft dargestellt).
+
+    Inhalt sind Firmennamen oder img/svg-Logos; sie werden gedämpft dargestellt.
+
+    Props:
+      title  Kleine Überschrift über den Logos
+    Slots:
+      default  Die Logos oder Namen
 --}}
 @props(['title' => null])
 

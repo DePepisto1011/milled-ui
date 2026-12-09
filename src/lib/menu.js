@@ -11,6 +11,30 @@ export const MENU_ITEM_SELECTOR =
     '[role="menuitem"]:not([disabled]):not([aria-disabled="true"])';
 
 /**
+ * Verbindet einen Auslöser (Button/Link) mit dem Fenster, das er öffnet – für Screenreader.
+ * Setzt aria-haspopup, hält aria-expanded aktuell und benennt das Fenster nach dem Auslöser.
+ * Das gehört auf den Button selbst und nicht auf den umgebenden Container.
+ *
+ * @param {HTMLElement|null} wrapper  Element, das den Auslöser enthält
+ * @param {HTMLElement|null} popup    Das geöffnete Fenster (Menü/Dialog)
+ * @param {string} kind               "menu" oder "dialog"
+ * @returns {HTMLElement|null} Der gefundene Auslöser
+ */
+export function linkTrigger(wrapper, popup, kind) {
+    const trigger = wrapper?.querySelector('button, a[href], [tabindex]') ?? null;
+    if (!trigger) {
+        return null;
+    }
+    if (!trigger.id) {
+        trigger.id = `milled-trigger-${Math.random().toString(36).slice(2, 8)}`;
+    }
+    trigger.setAttribute('aria-haspopup', kind);
+    trigger.setAttribute('aria-expanded', 'false');
+    popup?.setAttribute('aria-labelledby', trigger.id);
+    return trigger;
+}
+
+/**
  * Liefert alle bedienbaren Einträge innerhalb eines Elements.
  * @param {HTMLElement} root
  * @returns {HTMLElement[]}

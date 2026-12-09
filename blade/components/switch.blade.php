@@ -1,8 +1,13 @@
 {{--
     Milled – Switch (Umschalter)
 
-    Was: Eine Checkbox mit role="switch". Für Ein/Aus-Einstellungen, die sofort wirken.
-    Props: label, description.
+    Eine Checkbox mit role="switch" für Ein/Aus-Einstellungen, die sofort wirken. Weitere Attribute landen auf dem input.
+
+    Props:
+      label  Beschriftung (alternativ der Slot)
+      description  Kleiner Hilfetext unter dem Label
+    Slots:
+      default  Beschriftung statt label
 --}}
 @props(['label' => null, 'description' => null])
 

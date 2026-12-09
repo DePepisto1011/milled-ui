@@ -1,6 +1,12 @@
 {{--
     Milled – Testimonial (Kundenstimme)
-    Props: name, role (z. B. "CTO, Beispiel GmbH"), avatar (Bild-Adresse, optional). Der Zitat-Text ist der Inhalt.
+
+    Props:
+      name  Name der Person
+      role  Rolle, z. B. "CTO, Beispiel GmbH"
+      avatar  Bild-Adresse (sonst Initialen)
+    Slots:
+      default  Das Zitat
 --}}
 @props(['name', 'role' => null, 'avatar' => null])
 

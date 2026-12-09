@@ -1,6 +1,16 @@
 {{--
     Milled – Artikel-Karte (Blog)
-    Props: title, excerpt, image (Bild-Adresse), category, date, author, href (macht die ganze Karte klickbar).
+
+    Mit href wird die ganze Karte zum Link, sonst ein article-Element.
+
+    Props:
+      title  Überschrift
+      excerpt  Kurzer Auszug
+      image  Bild-Adresse (optional)
+      category  Kategorie, wird als Badge gezeigt
+      date  Datum als Text
+      author  Name des Autors (zeigt einen kleinen Avatar)
+      href  Ziel; macht die Karte klickbar
 --}}
 @props(['title', 'excerpt' => null, 'image' => null, 'category' => null, 'date' => null, 'author' => null, 'href' => null])
 

@@ -1,6 +1,8 @@
 {{--
     Milled – Statistik-Leiste
-    Props: items – Liste aus ['value' => '99,9 %', 'label' => 'Verfügbarkeit']
+
+    Props:
+      items  Liste aus ['value' => Zahl, 'label' => Beschriftung]
 --}}
 @props(['items' => []])
 

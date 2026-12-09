@@ -1,6 +1,12 @@
 {{--
-    Milled – Seitenkopf (Titel, Beschreibung und Aktionen einer Seite)
-    Props: title, description, eyebrow (kleine Zeile darüber, z. B. Breadcrumb-Text). Slot "actions" = Buttons rechts.
+    Milled – Seitenkopf (Titel, Beschreibung und Aktionen)
+
+    Props:
+      title  Überschrift der Seite
+      description  Text darunter
+      eyebrow  Kleine Zeile darüber, z. B. ein Pfad
+    Slots:
+      actions  Buttons rechts
 --}}
 @props(['title', 'description' => null, 'eyebrow' => null])
 

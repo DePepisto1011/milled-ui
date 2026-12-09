@@ -1,6 +1,14 @@
 {{--
-    Milled – Einstellungs-Sektion (links Titel und Erklärung, rechts die Felder in einer Karte)
-    Props: title, description. Slot = Felder. Slot "actions" = Knöpfe unten rechts (z. B. Speichern).
+    Milled – Einstellungs-Sektion
+
+    Links Titel und Erklärung, rechts die Felder in einer Karte.
+
+    Props:
+      title  Titel der Sektion
+      description  Erklärung unter dem Titel
+    Slots:
+      default  Die Felder
+      actions  Knöpfe unten rechts, z. B. Speichern
 --}}
 @props(['title', 'description' => null])
 

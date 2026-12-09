@@ -1,9 +1,35 @@
-{{-- Milled – Gruppe in der Sidebar mit kleiner Überschrift. Prop: label. --}}
-@props(['label' => null])
+{{--
+    Milled – Gruppe in der Sidebar
 
-<div class="milled-sidebar__group" {{ $attributes }}>
-    @if ($label)
-        <div class="milled-sidebar__group-label">{{ $label }}</div>
-    @endif
-    {{ $slot }}
-</div>
+    Mit expandable lässt sich die Gruppe über ihre Überschrift ein- und ausklappen.
+
+    Props:
+      label       Kleine Überschrift der Gruppe
+      expandable  true = Gruppe ist ein- und ausklappbar (braucht label)
+      expanded    true = bei expandable beim Laden geöffnet (Standard: true)
+    Slots:
+      default  Einträge (nav-item)
+--}}
+@props(['label' => null, 'expandable' => false, 'expanded' => true])
+
+@if ($expandable && $label)
+    @php
+        $bodyId = 'milled-group-'.substr(md5(uniqid('', true)), 0, 8);
+    @endphp
+    <div class="milled-sidebar__group" x-data="{ open: @js((bool) $expanded) }" {{ $attributes }}>
+        <button type="button" class="milled-sidebar__group-toggle" aria-controls="{{ $bodyId }}" aria-expanded="{{ $expanded ? 'true' : 'false' }}" x-bind:aria-expanded="open ? 'true' : 'false'" x-on:click="open = !open">
+            <span>{{ $label }}</span>
+            <x-milled::icon name="chevron-down" class="milled-sidebar__group-caret" x-bind:data-open="open ? 'true' : 'false'" />
+        </button>
+        <div id="{{ $bodyId }}" class="milled-sidebar__group-body" x-show="open" @unless ($expanded) x-cloak @endunless>
+            {{ $slot }}
+        </div>
+    </div>
+@else
+    <div class="milled-sidebar__group" {{ $attributes }}>
+        @if ($label)
+            <div class="milled-sidebar__group-label">{{ $label }}</div>
+        @endif
+        {{ $slot }}
+    </div>
+@endif

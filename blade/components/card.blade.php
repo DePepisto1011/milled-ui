@@ -6,6 +6,11 @@
       description  Untertitel
       flush        true = kein Innenabstand im Inhalt (z. B. für Tabellen/Bilder)
     Slots: Standard = Inhalt, "footer" = Fußzeile mit Aktionen, "header" = eigener Kopf statt title/description.
+
+    Slots:
+      default  Inhalt
+      header  Eigener Kopf statt title/description
+      footer  Fußzeile mit Aktionen
 --}}
 @props(['title' => null, 'description' => null, 'flush' => false])
 

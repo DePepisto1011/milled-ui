@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
     toISODate, parseISODate, buildMonth, isOutOfRange, addDays, shiftMonth,
-    weekdayLabels, formatDate, minuteOptions, formatTime, parseTime, formatFileSize, validateFiles,
+    weekdayLabels, formatDate, minuteOptions, timeSlots, formatTime, parseTime, formatFileSize, validateFiles,
 } from '../src/lib/calendar.js';
 
 test('toISODate / parseISODate: Hin- und Rückweg', () => {
@@ -70,6 +70,18 @@ test('Zeit: minuteOptions, formatTime, parseTime', () => {
     assert.deepEqual(parseTime('23:59'), { hour: 23, minute: 59 });
     assert.equal(parseTime('24:00'), null);
     assert.equal(parseTime('9:00'), null);
+});
+
+test('timeSlots: Intervall und Zeitraum', () => {
+    assert.deepEqual(timeSlots('08:00', '09:00', 30), ['08:00', '08:30', '09:00']);
+    assert.deepEqual(timeSlots('08:00', '08:50', 20), ['08:00', '08:20', '08:40']);
+    assert.equal(timeSlots('00:00', '23:59', 60).length, 24);
+});
+
+test('timeSlots: über Mitternacht und Rückfall bei ungültigen Werten', () => {
+    assert.deepEqual(timeSlots('22:00', '01:00', 60), ['22:00', '23:00', '00:00', '01:00']);
+    assert.equal(timeSlots('kaputt', 'auch', 60).length, 24);
+    assert.ok(timeSlots('00:00', '23:59', 0).length > 1);
 });
 
 test('formatFileSize: Einheiten', () => {

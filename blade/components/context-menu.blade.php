@@ -3,10 +3,17 @@
 
     Was: Ein Rechtsklick (oder langes Drücken per Kontext-Taste) auf den Inhalt öffnet ein Menü an der Mausposition.
     Warum: Das Menü wird mit "fixed" positioniert und bleibt dadurch auch in scrollenden Containern an der richtigen Stelle.
+
+    Slots:
+      default  Der Bereich, in dem der Rechtsklick wirkt
+      menu  Menüeinträge
 --}}
 <div
     x-data="milledContextMenu"
     x-on:contextmenu.prevent="show($event)"
+    x-on:keydown.shift.f10.prevent="show({ clientX: $el.getBoundingClientRect().left + 16, clientY: $el.getBoundingClientRect().top + 16 })"
+    tabindex="0"
+    aria-haspopup="menu"
     x-on:keydown.escape.window="open && close()"
     x-on:click.outside="open && close()"
     x-on:scroll.window.passive="open && close()"

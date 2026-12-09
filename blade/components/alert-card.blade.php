@@ -1,6 +1,12 @@
 {{--
     Milled – Alert-Card (Hinweis als Karte mit Aktion)
-    Props: variant (danger | warning | info | success, Standard: danger), title. Text = Inhalt. Slot "actions" = Buttons.
+
+    Props:
+      variant  danger | warning | info | success (Standard: danger)
+      title  Überschrift
+    Slots:
+      default  Beschreibungstext
+      actions  Knöpfe unter dem Text
 --}}
 @props(['variant' => 'danger', 'title'])
 

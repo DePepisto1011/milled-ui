@@ -5,8 +5,8 @@
       value      ausgewähltes Datum (JJJJ-MM-TT)
       min, max   frühestes/spätestes wählbares Datum
       locale     Sprache für Monats-/Wochentagsnamen (Standard: de-DE)
-      week-start 0 = Sonntag, 1 = Montag (Standard)
-      standalone true = mit eigenem Rahmen und Schatten (Standard). Im Datepicker auf false setzen.
+      week-start  0 = Sonntag, 1 = Montag (Standard)
+      standalone  true = mit eigenem Rahmen und Schatten (Standard). Im Datepicker auf false setzen.
     Der gewählte Wert steht in einem versteckten Feld (name, wire:model … gehören dorthin).
     Löst bei Auswahl das Ereignis "milled-calendar-select" aus.
 --}}

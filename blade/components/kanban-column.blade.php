@@ -1,4 +1,12 @@
-{{-- Milled – Spalte im Kanban-Board. Props: id (eindeutig), title. --}}
+{{--
+    Milled – Spalte im Kanban-Board
+
+    Props:
+      id  Eindeutige Kennung der Spalte
+      title  Überschrift der Spalte
+    Slots:
+      default  Karten (kanban-card)
+--}}
 @props(['id', 'title'])
 
 <section class="milled-column" data-milled-column data-id="{{ $id }}" aria-label="{{ $title }}" {{ $attributes }}>

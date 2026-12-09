@@ -5,6 +5,9 @@
       columns    Link-Spalten: [['title' => 'Produkt', 'links' => [['label' => 'Preise', 'href' => '/preise']]]]
       copyright  Text ganz unten (z. B. "© 2026 Firma")
     Slot: Standard = Marke/Beschreibung links.
+
+    Slots:
+      default  Marke und Kurzbeschreibung links
 --}}
 @props(['columns' => [], 'copyright' => null])
 

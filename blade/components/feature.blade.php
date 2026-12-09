@@ -1,4 +1,12 @@
-{{-- Milled – Einzelnes Feature im Feature-Grid. Props: icon (Icon-Name), title. Der Text ist der Inhalt. --}}
+{{--
+    Milled – Einzelnes Feature im Feature-Grid
+
+    Props:
+      icon  Name eines Icons (optional)
+      title  Überschrift
+    Slots:
+      default  Der Beschreibungstext
+--}}
 @props(['icon' => null, 'title'])
 
 <div {{ $attributes->class('milled-feature') }}>

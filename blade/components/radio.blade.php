@@ -1,4 +1,14 @@
-{{-- Milled – Radio-Button. Props: label, description. Gleicher "name" = eine Gruppe. --}}
+{{--
+    Milled – Radio-Button
+
+    Radios mit gleichem name bilden eine Gruppe. Weitere Attribute (name, value, checked, wire:model) landen auf dem input.
+
+    Props:
+      label  Beschriftung (alternativ der Slot)
+      description  Kleiner Hilfetext unter dem Label
+    Slots:
+      default  Beschriftung statt label
+--}}
 @props(['label' => null, 'description' => null])
 
 <label class="milled-check">

@@ -15,26 +15,35 @@
     </button>
 </div>
 
-<div class="milled-calendar__grid" role="grid">
-    <template x-for="name in weekdays()" x-bind:key="name">
-        <div class="milled-calendar__weekday" role="columnheader" x-text="name"></div>
-    </template>
-    <template x-for="day in weeks().flat()" x-bind:key="day.iso">
-        <button
-            type="button"
-            role="gridcell"
-            class="milled-calendar__day"
-            x-bind:data-iso="day.iso"
-            x-bind:class="{
-                'milled-calendar__day--outside': !day.inMonth,
-                'milled-calendar__day--today': day.iso === today,
-                'milled-calendar__day--selected': day.iso === value,
-            }"
-            x-bind:disabled="isDisabled(day.iso)"
-            x-bind:aria-selected="day.iso === value"
-            x-bind:tabindex="day.iso === focused ? 0 : -1"
-            x-text="day.day"
-            x-on:click="pick(day.iso)"
-        ></button>
+{{-- Raster: eine Kopfzeile mit Wochentagen, dann je Woche eine Zeile (role="row"). Jeder Tag trägt seinen vollen Namen als aria-label. --}}
+<div class="milled-calendar__grid" role="grid" x-bind:aria-label="title()">
+    <div class="milled-calendar__row" role="row">
+        <template x-for="name in weekdays()" x-bind:key="name">
+            <div class="milled-calendar__weekday" role="columnheader" x-text="name"></div>
+        </template>
+    </div>
+    <template x-for="(week, weekIndex) in weeks()" x-bind:key="weekIndex">
+        <div class="milled-calendar__row" role="row">
+            <template x-for="day in week" x-bind:key="day.iso">
+                <button
+                    type="button"
+                    role="gridcell"
+                    class="milled-calendar__day"
+                    x-bind:data-iso="day.iso"
+                    x-bind:class="{
+                        'milled-calendar__day--outside': !day.inMonth,
+                        'milled-calendar__day--today': day.iso === today,
+                        'milled-calendar__day--selected': day.iso === value,
+                    }"
+                    x-bind:disabled="isDisabled(day.iso)"
+                    x-bind:aria-selected="day.iso === value"
+                    x-bind:aria-current="day.iso === today ? 'date' : null"
+                    x-bind:aria-label="label(day.iso)"
+                    x-bind:tabindex="day.iso === focused ? 0 : -1"
+                    x-text="day.day"
+                    x-on:click="pick(day.iso)"
+                ></button>
+            </template>
+        </div>
     </template>
 </div>

@@ -1,6 +1,13 @@
 {{--
     Milled – Kontaktformular
-    Props: action, method (POST), submit (Knopftext), messages (Array feldname => Meldung, z. B. $errors->toArray()). Der Name ist absichtlich nicht "errors", weil Laravel diese Variable in jeder View selbst belegt.
+
+    Enthält das CSRF-Token. Der Prop heißt messages und nicht errors, weil Laravel die Variable $errors in jeder View selbst belegt.
+
+    Props:
+      action  Ziel des Formulars
+      method  POST (Standard)
+      submit  Beschriftung des Knopfes
+      messages  Fehlermeldungen als Array Feldname => Meldung (z. B. $errors->toArray())
 --}}
 @props(['action' => '#', 'method' => 'POST', 'submit' => 'Nachricht senden', 'messages' => []])
 

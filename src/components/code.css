@@ -19,7 +19,7 @@
     font-family: var(--font-milled-mono);
     font-size: 0.9375rem;
     line-height: 1.9;
-    color: #3b9ef5;
+    color: var(--color-milled-code-text);
     white-space: pre;
     tab-size: 4;
 }
@@ -37,11 +37,11 @@
 /* Farben der Einfärbung */
 .milled-code__string,
 .milled-code__rule {
-    color: #14b8a6;
+    color: var(--color-milled-code-string);
 }
 
 .milled-code__comment {
-    color: #94a3b8;
+    color: var(--color-milled-code-comment);
     font-style: italic;
 }
 

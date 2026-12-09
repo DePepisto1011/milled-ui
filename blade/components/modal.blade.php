@@ -11,6 +11,10 @@
       size         sm | md | lg (Standard: md)
       closeable    false = nicht per Klick auf den Hintergrund/Esc schließbar (z. B. Pflicht-Dialog)
     Slots: Standard = Inhalt, "footer" = Aktionen unten.
+
+    Slots:
+      default  Inhalt des Dialogs
+      footer  Aktionen unten
 --}}
 @props(['name', 'title' => null, 'description' => null, 'size' => 'md', 'closeable' => true])
 
@@ -31,6 +35,7 @@
             role="dialog"
             aria-modal="true"
             @if ($title) aria-labelledby="{{ $titleId }}" @endif
+            @if ($description) aria-describedby="{{ $titleId }}-desc" @endif
             tabindex="-1"
             x-on:keydown="trap($event)"
             {{ $attributes->class(['milled-dialog', "milled-dialog--{$size}"]) }}
@@ -39,7 +44,7 @@
                 <div class="milled-dialog__header">
                     <div>
                         @if ($title)<h2 id="{{ $titleId }}" class="milled-dialog__title">{{ $title }}</h2>@endif
-                        @if ($description)<p class="milled-dialog__description">{{ $description }}</p>@endif
+                        @if ($description)<p id="{{ $titleId }}-desc" class="milled-dialog__description">{{ $description }}</p>@endif
                     </div>
                     @if ($closeable)
                         <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm milled-btn--icon" aria-label="Schließen" x-on:click="hide()">

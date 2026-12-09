@@ -6,6 +6,10 @@
 
     Props:
       placement  bottom-start | bottom-end | top-start | top-end (Standard: bottom-start)
+
+    Slots:
+      trigger  Auslöser, z. B. ein Button
+      default  Menüeinträge (menu-item, menu-label, menu-separator)
 --}}
 @props(['placement' => 'bottom-start'])
 
@@ -19,7 +23,7 @@
     x-on:click.outside="open && close(false)"
     {{ $attributes->class('milled-dropdown') }}
 >
-    <div x-ref="trigger" x-on:click="toggle()" aria-haspopup="menu" x-bind:aria-expanded="open">{{ $trigger }}</div>
+    <div x-ref="trigger" x-on:click="toggle()">{{ $trigger }}</div>
 
     <div
         x-ref="menu"

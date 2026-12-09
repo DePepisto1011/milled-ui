@@ -1,6 +1,10 @@
 {{--
     Milled – Tabellenzelle
-    Prop: sort  Wert, nach dem sortiert wird (z. B. 2025-03-14 statt "14. März"). Ohne Angabe zählt der sichtbare Text.
+
+    Props:
+      sort  Wert, nach dem sortiert wird (z. B. 2025-03-14 statt "14. März"); ohne Angabe zählt der Text
+    Slots:
+      default  Inhalt der Zelle
 --}}
 @props(['sort' => null])
 

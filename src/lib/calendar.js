@@ -117,6 +117,32 @@ export function parseTime(text) {
     return hour < 24 && minute < 60 ? { hour, minute } : null;
 }
 
+/**
+ * Alle wählbaren Uhrzeiten von "min" bis "max" im Abstand von "step" Minuten.
+ * Liegt max vor min, läuft der Zeitraum über Mitternacht (z. B. 22:00 bis 02:00).
+ * Ungültige Angaben fallen auf 00:00 bis 23:59 zurück.
+ *
+ * @param {string} min   "HH:MM" (Standard 00:00)
+ * @param {string} max   "HH:MM" (Standard 23:59)
+ * @param {number} step  Minuten zwischen zwei Einträgen (1 bis 720)
+ * @returns {string[]} z. B. ["08:00", "08:30", …]
+ */
+export function timeSlots(min = '00:00', max = '23:59', step = 30) {
+    const from = parseTime(min) ?? { hour: 0, minute: 0 };
+    const to = parseTime(max) ?? { hour: 23, minute: 59 };
+    const size = Math.max(1, Math.min(720, Math.floor(Number(step)) || 30));
+    const start = from.hour * 60 + from.minute;
+    let end = to.hour * 60 + to.minute;
+    if (end < start) {
+        end += 1440;
+    }
+    const slots = [];
+    for (let t = start; t <= end && slots.length < 1440; t += size) {
+        slots.push(formatTime(Math.floor(t / 60) % 24, t % 60));
+    }
+    return slots;
+}
+
 /** Dateigröße lesbar machen: 1536 => "1,5 KB". */
 export function formatFileSize(bytes, locale = 'de-DE') {
     if (!Number.isFinite(bytes) || bytes < 0) {

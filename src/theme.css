@@ -18,12 +18,15 @@
     --color-milled-line: #dde3ea; /* Rahmen und Trennlinien */
     --color-milled-line-strong: #b6c0cc; /* kräftigere Linien: Rahmen von Checkbox/Radio, Dropzone, Switch (aus) */
     --color-milled-code-bg: #fafafa; /* Hintergrund von Code-Blöcken */
+    --color-milled-code-text: #1d4ed8; /* normaler Code */
+    --color-milled-code-string: #0f766e; /* Strings und @-Regeln */
+    --color-milled-code-comment: #64748b; /* Kommentare */
     --color-milled-ink: #101827; /* Haupttext */
     --color-milled-muted: #5b6676; /* Nebentext, Beschriftungen */
 
     /* Akzent: Eisblau. Zentral austauschbar, alles andere leitet sich davon ab. */
-    --color-milled-accent: #3b82f6;
-    --color-milled-accent-hover: #2563eb;
+    --color-milled-accent: #2563eb;
+    --color-milled-accent-hover: #1d4ed8;
     --color-milled-accent-contrast: #ffffff; /* Textfarbe auf dem Akzent */
 
     /* Gefahr: für destruktive Aktionen (Löschen, Fehler). Eigener Wert, damit er nicht vom Akzent abhängt. */
@@ -31,10 +34,16 @@
     --color-milled-danger-hover: #b91c1c;
     --color-milled-danger-contrast: #ffffff;
 
+    /* Text-Farben mit ausreichendem Kontrast (mind. 4,5 : 1 auf hellem Grund). Die Grundfarben oben sind für Flächen,
+       Rahmen und Symbole gedacht; für Text auf hellem Hintergrund nimmt man diese dunkleren Varianten. */
+    --color-milled-danger-text: #b91c1c;
+    --color-milled-success-text: #166534;
+    --color-milled-warning-text: #92400e;
+
     /* Erfolg und Warnung: für Badges, Alerts, Toasts. (Info nutzt die Akzentfarbe.) */
-    --color-milled-success: #16a34a;
+    --color-milled-success: #15803d;
     --color-milled-success-contrast: #ffffff;
-    --color-milled-warning: #d97706;
+    --color-milled-warning: #b45309;
     --color-milled-warning-contrast: #ffffff;
 
     /* ---------- Formen ---------- */
@@ -77,18 +86,24 @@
     --color-milled-line: #dde3ea;
     --color-milled-line-strong: #b6c0cc;
     --color-milled-code-bg: #fafafa;
+    --color-milled-code-text: #1d4ed8;
+    --color-milled-code-string: #0f766e;
+    --color-milled-code-comment: #64748b;
     --color-milled-ink: #101827;
     --color-milled-muted: #5b6676;
-    --color-milled-accent: #3b82f6;
-    --color-milled-accent-hover: #2563eb;
+    --color-milled-accent: #2563eb;
+    --color-milled-accent-hover: #1d4ed8;
     --color-milled-accent-contrast: #ffffff;
     --color-milled-danger: #dc2626;
     --color-milled-danger-hover: #b91c1c;
     --color-milled-danger-contrast: #ffffff;
-    --color-milled-success: #16a34a;
+    --color-milled-success: #15803d;
     --color-milled-success-contrast: #ffffff;
-    --color-milled-warning: #d97706;
+    --color-milled-warning: #b45309;
     --color-milled-warning-contrast: #ffffff;
+        --color-milled-danger-text: #b91c1c;
+    --color-milled-success-text: #166534;
+    --color-milled-warning-text: #92400e;
     --shadow-milled-soft: 0 1px 2px rgb(16 24 39 / 0.05), 0 4px 14px rgb(59 130 246 / 0.08);
     --shadow-milled-raised: 0 1px 2px rgb(16 24 39 / 0.06), 0 10px 28px rgb(16 24 39 / 0.14);
 }
@@ -103,6 +118,9 @@
     --color-milled-line: #2a303b;
     --color-milled-line-strong: #3a4350;
     --color-milled-code-bg: #12161c;
+    --color-milled-code-text: #7db0ff;
+    --color-milled-code-string: #2dd4bf;
+    --color-milled-code-comment: #8b97a8;
     --color-milled-ink: #e8ecf2;
     --color-milled-muted: #98a2b3;
     --color-milled-accent: #5b9bff;
@@ -115,6 +133,9 @@
     --color-milled-success-contrast: #08140c;
     --color-milled-warning: #f0a030;
     --color-milled-warning-contrast: #1a1204;
+        --color-milled-danger-text: #f48280;
+    --color-milled-success-text: #5fd68a;
+    --color-milled-warning-text: #f5b454;
     --shadow-milled-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.25);
     --shadow-milled-raised: 0 1px 2px rgb(0 0 0 / 0.5), 0 10px 28px rgb(0 0 0 / 0.5);
 }

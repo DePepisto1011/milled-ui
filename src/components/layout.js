@@ -4,6 +4,7 @@
  * Was: Zustand und Tastatursteuerung. Das Aussehen steckt in layout.css.
  */
 import { focusables, nextFocusIndex } from '../lib/focus.js';
+import { linkTrigger } from '../lib/menu.js';
 
 /**
  * Overlay (Modal und Drawer): öffnet per Ereignis, hält den Fokus im Dialog, schließt mit Esc.
@@ -106,6 +107,10 @@ export function accordion({ multiple = false, open = [] } = {}) {
 export function popover() {
     return {
         open: false,
+        init() {
+            const trigger = linkTrigger(this.$refs.trigger, this.$refs.panel, 'dialog');
+            this.$watch('open', (value) => trigger?.setAttribute('aria-expanded', String(value)));
+        },
         toggle() {
             this.open = !this.open;
         },

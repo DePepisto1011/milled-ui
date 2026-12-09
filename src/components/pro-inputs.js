@@ -9,7 +9,7 @@
  */
 import {
     addDays, buildMonth, formatDate, formatFileSize, formatTime, isOutOfRange, minuteOptions,
-    monthLabel, parseISODate, parseTime, shiftMonth, toISODate, validateFiles, weekdayLabels,
+    monthLabel, parseISODate, parseTime, shiftMonth, timeSlots, toISODate, validateFiles, weekdayLabels,
 } from '../lib/calendar.js';
 import { publish } from '../lib/publish.js';
 
@@ -37,6 +37,13 @@ export function calendar({ value = '', min = '', max = '', locale = 'de-DE', wee
         },
         isDisabled(iso) {
             return isOutOfRange(iso, this.min, this.max);
+        },
+        // Vollständiger Name des Tages für Screenreader, z. B. "Freitag, 14. März 2025"
+        label(iso) {
+            const date = parseISODate(iso);
+            return date
+                ? new Intl.DateTimeFormat(this.locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(date)
+                : iso;
         },
         prevMonth() {
             Object.assign(this, shiftMonth(this.year, this.month, -1));
@@ -116,13 +123,34 @@ export function datePicker(options = {}) {
     };
 }
 
-/** Timepicker: Stunden- und Minutenspalte in einem aufklappenden Feld. */
-export function timePicker({ value = '', step = 5 } = {}) {
+/**
+ * Timepicker: wählbare Zeiten von "min" bis "max" im Abstand "step" (Minuten).
+ * mode "list"    = eine einzige Liste aller Zeiten (Standard, wie ein normales Dropdown)
+ * mode "columns" = Stunden- und Minutenspalte nebeneinander
+ */
+export function timePicker({ value = '', step = 30, min = '00:00', max = '23:59', mode = 'list' } = {}) {
+    const slots = timeSlots(min, max, step);
     return {
         value,
         open: false,
-        hours: Array.from({ length: 24 }, (_, i) => i),
-        minutes: minuteOptions(step),
+        mode,
+        slots,
+        init() {
+            // Beim Öffnen die gewählte Zeit in die Mitte der Liste scrollen und fokussieren.
+            this.$watch('open', (isOpen) => {
+                if (!isOpen) {
+                    return;
+                }
+                this.$nextTick(() => {
+                    const selected = this.$root.querySelectorAll('.milled-time__option--selected');
+                    selected.forEach((option) => {
+                        const column = option.parentElement;
+                        column.scrollTop = option.offsetTop - column.clientHeight / 2 + option.offsetHeight / 2;
+                    });
+                    (selected[0] ?? this.$root.querySelector('.milled-time__option'))?.focus({ preventScroll: true });
+                });
+            });
+        },
         hour() {
             return parseTime(this.value)?.hour ?? null;
         },
@@ -135,22 +163,47 @@ export function timePicker({ value = '', step = 5 } = {}) {
         label(n) {
             return String(n).padStart(2, '0');
         },
+        // Spalten-Modus: nur Stunden/Minuten anbieten, die in den Zeiten vorkommen
+        hours() {
+            return [...new Set(this.slots.map((s) => parseTime(s).hour))];
+        },
+        minutes() {
+            const hour = this.hour() ?? parseTime(this.slots[0]).hour;
+            return this.slots.filter((s) => parseTime(s).hour === hour).map((s) => parseTime(s).minute);
+        },
+        pick(time) {
+            this.value = time;
+            publish(this.$refs.hidden, time);
+            if (this.mode === 'list') {
+                this.open = false;
+                this.$refs.field?.focus();
+            }
+        },
         setHour(h) {
-            this.value = formatTime(h, this.minute() ?? 0);
-            publish(this.$refs.hidden, this.value);
+            const wanted = this.minute() ?? 0;
+            const options = this.slots.filter((s) => parseTime(s).hour === h);
+            // Passt die bisherige Minute nicht, nimmt die Auswahl die erste erlaubte
+            this.pick(options.includes(formatTime(h, wanted)) ? formatTime(h, wanted) : options[0]);
         },
         setMinute(m) {
-            this.value = formatTime(this.hour() ?? 0, m);
-            publish(this.$refs.hidden, this.value);
+            this.pick(formatTime(this.hour() ?? parseTime(this.slots[0]).hour, m));
+        },
+        // Pfeiltasten springen zwischen den Einträgen der Liste (Home/Ende an den Rand)
+        moveFocus(delta, event) {
+            const list = event.target.closest('.milled-time__column');
+            const options = Array.from(list?.querySelectorAll('.milled-time__option') ?? []);
+            const index = options.indexOf(event.target);
+            const next = delta === 'first' ? 0 : delta === 'last' ? options.length - 1 : Math.max(0, Math.min(options.length - 1, index + delta));
+            options[next]?.focus();
         },
         clear() {
             this.value = '';
             publish(this.$refs.hidden, '');
             this.open = false;
+            this.$refs.field?.focus();
         },
     };
 }
-
 /**
  * Rich-Text-Editor auf Basis von contenteditable.
  * Achtung: Der erzeugte HTML-Text ist NICHT bereinigt. Vor dem Speichern/Anzeigen serverseitig säubern.

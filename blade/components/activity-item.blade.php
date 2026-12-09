@@ -1,6 +1,11 @@
 {{--
     Milled – Eintrag im Aktivitäts-Feed
-    Props: icon (Icon-Name, Standard: bell), time (z. B. "vor 5 Min."). Der Text ist der Inhalt.
+
+    Props:
+      icon  Name eines Icons (Standard: bell)
+      time  Zeitangabe, z. B. "vor 5 Min."
+    Slots:
+      default  Der Text des Ereignisses
 --}}
 @props(['icon' => 'bell', 'time' => null])
 

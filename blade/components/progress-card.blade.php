@@ -1,6 +1,12 @@
 {{--
     Milled – Fortschritts-Karte
-    Props: title, value, max (Standard 100), hint (z. B. "3 von 5 Aufgaben"), variant (wie bei progress)
+
+    Props:
+      title  Titel
+      value  Aktueller Wert
+      max  Höchstwert (Standard: 100)
+      hint  Hinweistext darunter
+      variant  accent | success | warning | danger
 --}}
 @props(['title', 'value' => 0, 'max' => 100, 'hint' => null, 'variant' => 'accent'])
 

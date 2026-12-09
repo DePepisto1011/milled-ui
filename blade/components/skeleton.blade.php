@@ -2,9 +2,10 @@
     Milled – Skeleton (Platzhalter beim Laden)
 
     Props:
-      lines   Anzahl Textzeilen (die letzte ist kürzer). Ohne Angabe: ein einzelner Block.
+      lines  Anzahl Textzeilen; die letzte ist kürzer. 0 = ein einzelner Block
       circle  true = Kreis (z. B. für Avatare)
-      width / height  CSS-Werte, z. B. "8rem"
+      width  Breite als CSS-Wert, z. B. "8rem"
+      height  Höhe als CSS-Wert
 --}}
 @props(['lines' => 0, 'circle' => false, 'width' => null, 'height' => null])
 

@@ -11,8 +11,8 @@
     @if ($toggle)
         <div class="milled-pricing__toggle">
             <div class="milled-tablist milled-tablist--pills" role="group" aria-label="Abrechnungszeitraum">
-                <button type="button" class="milled-tab" x-bind:aria-selected="!yearly" x-on:click="yearly = false">Monatlich</button>
-                <button type="button" class="milled-tab" x-bind:aria-selected="yearly" x-on:click="yearly = true">Jährlich <span class="font-milled-mono text-xs text-milled-success">−20 %</span></button>
+                <button type="button" class="milled-tab" x-bind:aria-pressed="!yearly" x-on:click="yearly = false">Monatlich</button>
+                <button type="button" class="milled-tab" x-bind:aria-pressed="yearly" x-on:click="yearly = true">Jährlich <span class="font-milled-mono text-xs text-milled-success-text">−20 %</span></button>
             </div>
         </div>
     @endif

@@ -13,6 +13,10 @@
       side         right | left (Standard: right)
       width        Breite als CSS-Wert (Standard: 26rem)
     Slots: Standard = Inhalt, "footer" = Bereich unten (z. B. Einstellungen oder Aktionen).
+
+    Slots:
+      default  Inhalt
+      footer  Bereich unten
 --}}
 @props(['name', 'title' => null, 'description' => null, 'icon' => null, 'side' => 'right', 'width' => '26rem'])
 
@@ -34,6 +38,7 @@
             role="dialog"
             aria-modal="true"
             @if ($title) aria-labelledby="{{ $titleId }}" @endif
+            @if ($description) aria-describedby="{{ $titleId }}-desc" @endif
             tabindex="-1"
             style="max-width: {{ $width }}"
             x-on:keydown="trap($event)"
@@ -51,7 +56,7 @@
                     @if ($icon)<span class="milled-dialog__mark"><x-milled::icon :name="$icon" class="size-4" /></span>@endif
                     <div>
                         @if ($title)<h2 id="{{ $titleId }}" class="milled-dialog__title">{{ $title }}</h2>@endif
-                        @if ($description)<p class="milled-dialog__description">{{ $description }}</p>@endif
+                        @if ($description)<p id="{{ $titleId }}-desc" class="milled-dialog__description">{{ $description }}</p>@endif
                     </div>
                 </div>
                 <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm milled-btn--icon" aria-label="Schließen" x-on:click="hide()">

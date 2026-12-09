@@ -12,6 +12,9 @@
       featured      true = hervorgehoben mit Badge
       badge         Text des Badges (Standard: "Beliebt")
     Slot "action" = Button am Ende der Karte.
+
+    Slots:
+      action  Button am Ende der Karte
 --}}
 @props(['name', 'price', 'yearlyPrice' => null, 'currency' => '€', 'period' => '/ Monat', 'description' => null, 'features' => [], 'featured' => false, 'badge' => 'Beliebt'])
 

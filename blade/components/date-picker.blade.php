@@ -6,9 +6,13 @@
       value, min, max, locale, week-start  wie beim Kalender
       placeholder                          Platzhalter im Feld
       invalid                              true = roter Rahmen
+      id                                   ID des sichtbaren Eingabefelds (damit ein Label per for darauf zeigen kann)
       clearable                            true = zeigt "Löschen" im Kalender
 --}}
-@props(['value' => '', 'min' => '', 'max' => '', 'locale' => 'de-DE', 'weekStart' => 1, 'placeholder' => 'Datum wählen', 'invalid' => false, 'clearable' => true])
+@php
+    $panelId = 'milled-picker-'.substr(md5(uniqid('', true)), 0, 8);
+@endphp
+@props(['value' => '', 'min' => '', 'max' => '', 'locale' => 'de-DE', 'weekStart' => 1, 'placeholder' => 'Datum wählen', 'invalid' => false, 'id' => null, 'clearable' => true])
 
 <div
     class="milled-picker"
@@ -19,9 +23,12 @@
     <input
         type="text"
         readonly
+        @if ($id) id="{{ $id }}" @endif
         class="milled-input"
         placeholder="{{ $placeholder }}"
+        role="combobox"
         aria-haspopup="dialog"
+        aria-controls="{{ $panelId }}"
         x-bind:aria-expanded="open"
         @if ($invalid) aria-invalid="true" @endif
         x-bind:value="display()"
@@ -32,7 +39,7 @@
     <svg class="milled-picker__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="2.5" /><path d="M3 8.5h14M7 3v3M13 3v3" /></svg>
     <input type="hidden" x-ref="hidden" {{ $attributes }} value="{{ $value }}" />
 
-    <div x-show="open" x-cloak role="dialog" aria-label="Datum wählen" class="milled-picker__panel milled-calendar" x-on:keydown="onKey($event)">
+    <div x-show="open" x-cloak id="{{ $panelId }}" role="dialog" aria-label="Datum wählen" class="milled-picker__panel milled-calendar" x-on:keydown="onKey($event)">
         <x-milled::calendar-body />
         @if ($clearable)
             <div class="milled-calendar__footer">

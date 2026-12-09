@@ -41,7 +41,7 @@
         <p class="milled-error mt-2" role="alert" x-text="error"></p>
     </template>
 
-    <ul class="milled-filelist" x-show="files.length > 0" x-cloak>
+    <ul class="milled-filelist" aria-label="Ausgewählte Dateien" aria-live="polite" x-show="files.length > 0" x-cloak>
         <template x-for="(file, index) in files" x-bind:key="file.name + index">
             <li class="milled-filelist__item">
                 <span class="milled-filelist__name" x-text="file.name"></span>

@@ -11,6 +11,10 @@
 --}}
 @props(['placeholder' => 'Befehl suchen …', 'shortcut' => 'k'])
 
+@php
+    $listId = 'milled-command-list-'.substr(md5(uniqid('', true)), 0, 8);
+@endphp
+
 <div
     x-data="milledCommand"
     x-on:keydown.window="($event.ctrlKey || $event.metaKey) && $event.key.toLowerCase() === '{{ $shortcut }}' && ($event.preventDefault(), show())"
@@ -34,11 +38,13 @@
                 type="text"
                 role="combobox"
                 aria-expanded="true"
+                aria-controls="{{ $listId }}"
+                aria-autocomplete="list"
                 autocomplete="off"
                 class="milled-command__input"
                 placeholder="{{ $placeholder }}"
             />
-            <div x-ref="list" class="milled-command__list" role="listbox">{{ $slot }}</div>
+            <div x-ref="list" id="{{ $listId }}" class="milled-command__list" role="listbox" aria-label="Befehle">{{ $slot }}</div>
             <p x-show="empty" x-cloak class="milled-command__empty">Keine Treffer.</p>
         </div>
     </div>

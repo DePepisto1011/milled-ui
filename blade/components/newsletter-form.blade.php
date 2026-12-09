@@ -1,6 +1,15 @@
 {{--
-    Milled – Newsletter-Formular (E-Mail-Feld mit Knopf in einer Zeile)
-    Props: action, method (POST), placeholder, button, hint (kleiner Text darunter), error (Fehlermeldung).
+    Milled – Newsletter-Formular
+
+    E-Mail-Feld mit Knopf in einer Zeile, enthält das CSRF-Token.
+
+    Props:
+      action  Ziel des Formulars
+      method  POST (Standard)
+      placeholder  Platzhalter im Feld
+      button  Beschriftung des Knopfes
+      hint  Kleiner Hinweistext darunter
+      error  Fehlermeldung; ersetzt den Hinweis und markiert das Feld
 --}}
 @props(['action' => '#', 'method' => 'POST', 'placeholder' => 'deine@mail.de', 'button' => 'Anmelden', 'hint' => 'Kein Spam. Abmeldung jederzeit möglich.', 'error' => null])
 

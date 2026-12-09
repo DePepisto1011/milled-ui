@@ -12,6 +12,9 @@
       remember  true = Checkbox "Angemeldet bleiben" (Standard)
     Slot "footer" = Links darunter (z. B. "Passwort vergessen?").
     Das Formular enthält automatisch das CSRF-Token.
+
+    Slots:
+      footer  Links unter dem Formular
 --}}
 @props(['action' => '#', 'method' => 'POST', 'title' => 'Willkommen zurück', 'description' => 'Melde dich mit deinem Konto an.', 'submit' => 'Anmelden', 'messages' => [], 'email' => '', 'remember' => true])
 

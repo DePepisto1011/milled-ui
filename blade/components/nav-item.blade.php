@@ -1,16 +1,52 @@
 {{--
     Milled – Navigationseintrag (für Sidebar und Navbar)
 
-    Props:
-      href    Ziel
-      icon    Icon-Name (optional)
-      active  true = aktuelle Seite (weiße Pille, aria-current)
-      badge   kleine Zahl/Text rechts (optional)
---}}
-@props(['href' => '#', 'icon' => null, 'active' => false, 'badge' => null])
+    Ohne href wird der Eintrag ein Button, z. B. als Auslöser eines Dropdowns in der Navbar.
+    Der aktuelle Eintrag wird automatisch erkannt, wenn href zur aufgerufenen Adresse passt; mit current lässt sich das
+    festlegen (true/false) oder aus eigener Logik steuern, z. B. :current="request()->is('konto*')".
 
-<a href="{{ $href }}" {{ $attributes->class('milled-nav-item')->merge(['aria-current' => $active ? 'page' : null]) }}>
+    Props:
+      href           Ziel (ohne href: Button)
+      icon           Icon-Name am Anfang (optional)
+      icon-trailing  Icon-Name am Ende (optional), z. B. chevron-down bei Dropdown-Auslösern
+      current        true = aktuelle Seite (weiße Pille, aria-current); weglassen = automatisch erkennen
+      active         Alte Schreibweise von current (gleiche Wirkung)
+      badge          kleine Zahl oder Text rechts (optional)
+      badge-color    accent | neutral | success | warning | danger (Standard: accent)
+      badge-variant  solid (getönte Fläche) | outline (nur Rahmen) (Standard: solid)
+      disabled       true = nicht bedienbar
+    Slots:
+      default  Beschriftung
+--}}
+@props(['href' => null, 'icon' => null, 'iconTrailing' => null, 'current' => null, 'active' => null, 'badge' => null, 'badgeColor' => 'accent', 'badgeVariant' => 'solid', 'disabled' => false])
+
+@php
+    $badgeColor = in_array($badgeColor, ['accent', 'neutral', 'success', 'warning', 'danger'], true) ? $badgeColor : 'accent';
+    $badgeVariant = $badgeVariant === 'outline' ? 'outline' : 'solid';
+
+    // Aktuell: ausdrücklich gesetzt (current/active) oder die Adresse des Eintrags entspricht der aufgerufenen Seite
+    $isCurrent = $current ?? $active;
+    if ($isCurrent === null && $href && ! str_starts_with($href, '#') && ! str_starts_with($href, 'javascript:')) {
+        $isCurrent = rtrim(request()->url(), '/') === rtrim(url($href), '/');
+    }
+    $isCurrent = (bool) $isCurrent;
+
+    $classes = \Illuminate\Support\Arr::toCssClasses(['milled-nav-item', 'milled-nav-item--disabled' => $disabled]);
+@endphp
+
+@if ($href)
+    <a href="{{ $disabled ? '#' : $href }}" {{ $attributes->class($classes)->merge(['aria-current' => $isCurrent ? 'page' : null, 'aria-disabled' => $disabled ? 'true' : null, 'tabindex' => $disabled ? '-1' : null]) }}>
+@else
+    <button type="button" @disabled($disabled) {{ $attributes->class($classes)->merge(['aria-current' => $isCurrent ? 'page' : null]) }}>
+@endif
     @if ($icon)<x-milled::icon :name="$icon" class="milled-nav-item__icon" />@endif
-    <span>{{ $slot }}</span>
-    @if ($badge !== null)<span class="milled-nav-item__badge">{{ $badge }}</span>@endif
-</a>
+    <span class="milled-nav-item__label">{{ $slot }}</span>
+    @if ($badge !== null && $badge !== false)
+        <span class="milled-nav-item__badge milled-nav-item__badge--{{ $badgeColor }} milled-nav-item__badge--{{ $badgeVariant }}">{{ $badge === true ? '' : $badge }}</span>
+    @endif
+    @if ($iconTrailing)<x-milled::icon :name="$iconTrailing" class="milled-nav-item__icon milled-nav-item__icon--trailing" />@endif
+@if ($href)
+    </a>
+@else
+    </button>
+@endif

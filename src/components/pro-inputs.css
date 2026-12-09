@@ -67,10 +67,18 @@
 }
 
 .milled-calendar__grid {
+    text-align: center;
+}
+
+/* Jede Woche ist eine Zeile mit sieben gleich breiten Spalten */
+.milled-calendar__row {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 0.125rem;
-    text-align: center;
+}
+
+.milled-calendar__row + .milled-calendar__row {
+    margin-top: 0.125rem;
 }
 
 .milled-calendar__weekday {
@@ -106,7 +114,6 @@
 /* Tage aus dem Vor-/Folgemonat */
 .milled-calendar__day--outside {
     color: var(--color-milled-muted);
-    opacity: 0.55;
 }
 
 /* Heute: dünner Akzent-Ring */
@@ -118,7 +125,6 @@
 .milled-calendar__day--selected:hover {
     color: var(--color-milled-accent-contrast);
     background: var(--color-milled-accent);
-    opacity: 1;
 }
 
 .milled-calendar__day:disabled {
@@ -134,10 +140,22 @@
 }
 
 /* ---------- Timepicker ---------- */
+/* Zwei gleich breite Spalten (Stunde, Minute) mit eigener Scroll-Leiste, darunter eine Fußzeile mit Aktionen. */
+.milled-time-panel {
+    overflow: hidden;
+}
+
+.milled-time-panel--list {
+    min-width: 100%;
+}
+
+.milled-time-panel--columns {
+    width: 14rem;
+}
+
 .milled-time {
-    display: flex;
-    gap: 0.25rem;
-    padding: 0.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     font-family: var(--font-milled-sans);
 }
 
@@ -145,20 +163,40 @@
     display: flex;
     flex-direction: column;
     gap: 0.125rem;
-    width: 3.5rem;
-    max-height: 13rem;
+    height: 14rem;
+    padding: 0.5rem;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    /* Kein sichtbarer Scrollbalken: gescrollt wird per Mausrad, Touch und Pfeiltasten */
+    scrollbar-width: none;
+}
+
+.milled-time__column::-webkit-scrollbar {
+    display: none;
+}
+
+/* Einzelne Liste: etwa sieben Zeilen hoch; oben und unten blendet ein Verlauf aus, damit man erkennt, dass es weitergeht */
+.milled-time__column--single {
+    height: auto;
+    max-height: 16.5rem;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 0.75rem, #000 calc(100% - 0.75rem), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 0.75rem, #000 calc(100% - 0.75rem), transparent 100%);
+}
+
+.milled-time__column + .milled-time__column {
+    border-left: 1px solid var(--color-milled-line);
 }
 
 .milled-time__option {
-    padding: 0.4rem 0;
-    font: inherit;
+    flex: none;
+    height: 2.25rem;
+    padding: 0;
     font-family: var(--font-milled-mono);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     color: var(--color-milled-ink);
     background: transparent;
     border: 0;
-    border-radius: var(--radius-milled-pill);
+    border-radius: var(--radius-milled-input);
     cursor: pointer;
 }
 
@@ -168,10 +206,17 @@
 
 .milled-time__option--selected,
 .milled-time__option--selected:hover {
+    font-weight: 600;
     color: var(--color-milled-accent-contrast);
     background: var(--color-milled-accent);
 }
 
+.milled-time__footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem;
+    border-top: 1px solid var(--color-milled-line);
+}
 /* ---------- Rich-Text-Editor ---------- */
 .milled-editor {
     font-family: var(--font-milled-sans);
@@ -270,7 +315,7 @@
 }
 
 .milled-editor__content a {
-    color: var(--color-milled-accent);
+    color: var(--color-milled-accent-hover);
     text-decoration: underline;
 }
 

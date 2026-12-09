@@ -6,6 +6,10 @@
       title        Überschrift
       dismissible  true = mit Schließen-Knopf
     Der Inhalt (Slot) ist der Text. Optional: Slot "actions" für Knöpfe unter dem Text.
+
+    Slots:
+      default  Der Text
+      actions  Knöpfe unter dem Text
 --}}
 @props(['variant' => 'info', 'title' => null, 'dismissible' => false])
 

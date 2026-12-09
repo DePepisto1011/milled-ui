@@ -16,8 +16,13 @@
       searchable   true = Suchfeld über der Tabelle
       placeholder  Platzhalter des Suchfelds
       empty        Text, wenn keine Zeile zum Suchbegriff passt
+      caption      Beschriftung der Tabelle für Screenreader (nicht sichtbar)
+
+    Slots:
+      head  Kopfzeile (tr mit th)
+      default  Zeilen (tr)
 --}}
-@props(['searchable' => false, 'placeholder' => 'Suchen …', 'empty' => 'Keine Einträge gefunden.'])
+@props(['searchable' => false, 'placeholder' => 'Suchen …', 'empty' => 'Keine Einträge gefunden.', 'caption' => null])
 
 <div x-data="milledTable" class="milled-table-wrap">
     @if ($searchable)
@@ -29,6 +34,7 @@
         </div>
     @endif
     <table {{ $attributes->class('milled-table') }}>
+        @if ($caption)<caption class="milled-sr-only">{{ $caption }}</caption>@endif
         <thead>{{ $head }}</thead>
         <tbody x-ref="body">{{ $slot }}</tbody>
     </table>

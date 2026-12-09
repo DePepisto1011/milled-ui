@@ -1,6 +1,12 @@
 {{--
     Milled – Empty State (leerer Zustand)
-    Props: icon (Standard: folder), title, description. Slot = Buttons darunter.
+
+    Props:
+      icon  Name eines Icons (Standard: folder)
+      title  Überschrift
+      description  Erklärung
+    Slots:
+      default  Buttons darunter
 --}}
 @props(['icon' => 'folder', 'title', 'description' => null])
 

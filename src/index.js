@@ -14,6 +14,7 @@ import { copy } from './components/code.js';
 import { overlay, tabs, accordion, popover } from './components/layout.js';
 import { toastStore, table } from './components/feedback.js';
 import { kanban } from './components/kanban.js';
+import { toggle, carousel, carouselControls, phone, colorPicker } from './components/extras.js';
 import { calendar, datePicker, timePicker, editor, fileUpload } from './components/pro-inputs.js';
 
 export default function milled(Alpine) {
@@ -52,4 +53,11 @@ export default function milled(Alpine) {
     Alpine.data('milledTimePicker', timePicker);
     Alpine.data('milledEditor', editor);
     Alpine.data('milledFileUpload', fileUpload);
+
+    // M11: Toggle, Carousel, Phone, Color Picker
+    Alpine.data('milledToggle', toggle);
+    Alpine.data('milledCarousel', carousel);
+    Alpine.data('milledCarouselControls', carouselControls);
+    Alpine.data('milledPhone', phone);
+    Alpine.data('milledColorPicker', colorPicker);
 }

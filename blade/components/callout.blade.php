@@ -1,6 +1,11 @@
 {{--
     Milled – Callout (Hinweisbox in Texten und Dokumentation)
-    Props: variant (note | tip | warning | danger, Standard: note), title (optional). Text = Inhalt.
+
+    Props:
+      variant  note | tip | warning | danger (Standard: note)
+      title  Überschrift (optional)
+    Slots:
+      default  Der Text
 --}}
 @props(['variant' => 'note', 'title' => null])
 
