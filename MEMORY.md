@@ -128,6 +128,14 @@ Nach jedem Meilenstein: Test in Playground → Commit → Kontext-Reset vorschla
   - Hinweis: Der Preview zeigt wegen Login nur die Anmeldeseite; die Seite selbst ist per Feature-Test geprüft.
   - Hinweis: Die Docs-Seite sitzt im Flux-Layout des Hosts. Milled-Komponenten dort dürfen keine Flux-Klassen/Variablen voraussetzen (Isolation beachten, z. B. eigene Variablen-Präfixe `--milled-*`).
 
+- [x] **M1 Theme & Tokens** (Nutzer: „genauso umsetzen, Änderungswünsche später“): `src/theme.css` mit `@theme static`, Präfix `milled`:
+  - Farben: bg `#F4F6F9`, surface `#FFFFFF`, sunken `#EAEEF3`, line `#DDE3EA`, ink `#101827`, muted `#5B6676`, accent `#3B82F6`, accent-hover `#2563EB`, accent-contrast `#FFFFFF`.
+  - Radien: pill 999px, card 20px, input 12px. Schatten: soft, raised (ohne negativen Spread). Schriften: Inter / JetBrains Mono (nicht mitgeliefert, mit System-Rückfall).
+  - Utilities daraus: `bg-milled-*`, `text-milled-*`, `rounded-milled-*`, `shadow-milled-*`, `font-milled-*`.
+  - Docs-Abschnitt „Theme & Tokens“ zeigt Farben, Radien, Schatten und Schriften. Test grün, Build enthält alle Utilities.
+  - **Bekannter Darstellungsfehler (nur Preview-Screenshot):** Elemente mit `box-shadow` werden im Herd-Preview falsch gezeichnet (Schatten „innerhalb“ der Karte, weißes Kästchen). Tritt auch mit Tailwinds eingebautem `shadow-md` auf → Renderer-Eigenheit, kein Token-Fehler. Im normalen Browser prüfen.
+  - Dark-Mode (Graphite `#0E1116`) und Schriftdateien folgen später.
+
 ## 8. Offene Fragen
 9. **Eigene Inhaltselemente:** Welche Bausteine genau (z. B. Hero, Feature-Grid, Pricing, Stat-Card, FAQ, CTA, Testimonial, Dashboard-Shell)? Als Blade-Komponenten (`<x-milled::...>`)? Welche Abweichung vom Vorbild ist gewünscht (Farbe, Schrift, Formen)?
 1. ~~Lizenz~~ (entschärft, siehe Richtungsentscheidung). Ursprünglich: Mullion ist kommerziell (Weitergabe als UI-Kit/Theme untersagt). Nur privat/eigene Projekte, oder Weitergabe? Lizenz vorhanden?
@@ -143,5 +151,5 @@ Nach jedem Meilenstein: Test in Playground → Commit → Kontext-Reset vorschla
 ## 9. Nächster geplanter Schritt
 **Richtung vom Nutzer:** Gestaltung **hell und kühler** (Standard = hell). Docs-Einbindung im Host **freigegeben**. Liste der Inhaltselemente (Abschnitt 5b) wartet noch auf Bestätigung/Streichungen.
 
-M1 (Theme & Tokens): Token-Vorschlag (Akzent, Schriften, Radien, Schatten, Light + Dark) ausarbeiten und dem Nutzer **zur Freigabe** vorlegen, bevor Code entsteht. Offen dafür: Frage 9 (Liste der Inhaltselemente) und Gestaltungsrichtung.
-Danach Kontext-Reset vorschlagen.
+M1 ist fertig. Nächster Schritt: **M2 Actions** (Buttons in allen Varianten/Größen/Zuständen, Button-Group, Dropdown, Context-Menu, Command-Palette) – jeweils zugleich in der Docs-Seite. Zuvor die Button-Varianten (primary, secondary, ghost, danger, icon) kurz mit dem Nutzer abstimmen.
+Kontext-Reset ist jetzt sinnvoll (Meilenstein abgeschlossen).

@@ -1,12 +1,42 @@
 /*
- * Milled – Theme (Platzhalter)
+ * Milled – Theme (Meilenstein M1, Stand: hell und kühl)
  *
- * Was: Hier kommen später alle Design-Tokens hin (Farben, Schriften, Radien, Schatten).
- * Warum: Alle Werte liegen zentral an einer Stelle, damit man z. B. die Akzentfarbe
- *        mit einer einzigen Änderung austauschen kann.
+ * Was: Zentrale Design-Tokens als Tailwind-v4-Variablen. Aus jedem Token entsteht
+ *      automatisch eine Utility-Klasse, z. B. --color-milled-accent => bg-milled-accent.
+ * Warum: Alle Werte stehen an einer einzigen Stelle. Wer die Optik ändern will,
+ *        ändert hier einen Wert und das ganze Kit zieht mit.
+ *        Der Präfix "milled" verhindert Kollisionen mit anderen Bibliotheken im selben Projekt.
  *
- * Status: Meilenstein M1. Die Werte werden erst nach deiner Freigabe eingetragen.
+ * "static" sorgt dafür, dass ALLE Variablen immer im CSS landen, auch wenn noch keine
+ * Klasse dazu benutzt wird. So kann man sie überall mit var(--color-milled-...) lesen.
  */
-@theme {
-    /* bewusst leer – wird in M1 gefüllt */
+@theme static {
+    /* ---------- Farben (kühle, helle Palette) ---------- */
+    --color-milled-bg: #f4f6f9; /* Seitenhintergrund */
+    --color-milled-surface: #ffffff; /* Karten, Panels, Modals */
+    --color-milled-sunken: #eaeef3; /* eingelassene Flächen (Inputs, Segmented Control) */
+    --color-milled-line: #dde3ea; /* Rahmen und Trennlinien */
+    --color-milled-ink: #101827; /* Haupttext */
+    --color-milled-muted: #5b6676; /* Nebentext, Beschriftungen */
+
+    /* Akzent: Eisblau. Zentral austauschbar, alles andere leitet sich davon ab. */
+    --color-milled-accent: #3b82f6;
+    --color-milled-accent-hover: #2563eb;
+    --color-milled-accent-contrast: #ffffff; /* Textfarbe auf dem Akzent */
+
+    /* ---------- Formen ---------- */
+    --radius-milled-pill: 999px; /* Buttons, Badges, Tabs: voll rund */
+    --radius-milled-card: 20px; /* Karten, Modals */
+    --radius-milled-input: 12px; /* Eingabefelder, Selects */
+
+    /* ---------- Schatten (weich, leicht bläulich) ---------- */
+    /* Bewusst ohne negativen Spread-Wert: manche Renderer zeichnen die Karte damit fehlerhaft. */
+    --shadow-milled-soft: 0 1px 2px rgb(16 24 39 / 0.05), 0 4px 14px rgb(59 130 246 / 0.08);
+    --shadow-milled-raised: 0 1px 2px rgb(16 24 39 / 0.06), 0 10px 28px rgb(16 24 39 / 0.14);
+
+    /* ---------- Schriften ----------
+     * Inter und JetBrains Mono werden NICHT mitgeliefert (keine Drittanbieter-Dateien im Paket).
+     * Das Projekt bindet sie selbst ein; fehlen sie, greifen die System-Schriften als Rückfall. */
+    --font-milled-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-milled-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 }
