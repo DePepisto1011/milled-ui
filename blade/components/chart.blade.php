@@ -61,7 +61,7 @@
     @endphp
 
     <figure {{ $attributes->class(['milled-chart', "milled-chart--{$type}"]) }}>
-        <svg viewBox="0 0 {{ $width }} {{ $height }}" role="img" aria-label="{{ $label }}" preserveAspectRatio="xMidYMid meet">
+        <svg viewBox="0 0 {{ $width }} {{ $height }}" role="img" aria-label="{{ $label }}" preserveAspectRatio="{{ $compact ? 'none' : 'xMidYMid meet' }}" @if ($compact) style="height: {{ $height }}px" @endif>
             @if ($type === 'area')
                 <defs>
                     @foreach ($names as $s => $name)
@@ -136,7 +136,8 @@
                     <path class="milled-chart__line milled-chart__s{{ ($s % 5) + 1 }}" d="{{ $line }}" fill="none" />
                     @if ($compact)
                         @php $lastIndex = count($values) - 1 @endphp
-                        <circle class="milled-chart__point milled-chart__s{{ ($s % 5) + 1 }}" cx="{{ round($x($lastIndex), 2) }}" cy="{{ round($y($values[$lastIndex]), 2) }}" r="3.5" />
+                        {{-- Der letzte Punkt ist ein Strich der Länge null mit runden Enden, damit er bei jeder Breite ein Kreis bleibt (die Zeichenfläche wird gestreckt) --}}
+                <path class="milled-chart__tip milled-chart__s{{ ($s % 5) + 1 }}" d="M{{ round($x($lastIndex), 2) }},{{ round($y($values[$lastIndex]), 2) }}h0" />
                     @else
                         @foreach ($values as $i => $value)
                             <circle class="milled-chart__point milled-chart__s{{ ($s % 5) + 1 }}" cx="{{ round($x($i), 2) }}" cy="{{ round($y($value), 2) }}" r="3.5">

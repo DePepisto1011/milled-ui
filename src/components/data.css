@@ -12,6 +12,7 @@
     overflow: hidden;
     white-space: nowrap;
     clip: rect(0 0 0 0);
+    clip-path: inset(50%);
     border: 0;
 }
 
@@ -127,6 +128,18 @@
 .milled-chart--sparkline {
     display: inline-block;
     width: 7rem;
+}
+
+/* Die Zeichenfläche passt sich der Breite an, die Höhe bleibt fest: Strichstärke und Punkt dürfen nicht mitgestreckt werden */
+.milled-chart--sparkline .milled-chart__line {
+    vector-effect: non-scaling-stroke;
+}
+
+.milled-chart__tip {
+    fill: none;
+    stroke-width: 8;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
 }
 
 /* ---------- Kanban ---------- */
