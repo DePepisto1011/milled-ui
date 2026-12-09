@@ -1,0 +1,33 @@
+{
+    "name": "@local/milled",
+    "version": "0.0.1",
+    "description": "Milled: eigenständiges UI-Kit für Tailwind CSS v4, Alpine.js und Laravel/Livewire.",
+    "type": "module",
+    "license": "UNLICENSED",
+    "private": true,
+    "exports": {
+        "./css": "./src/index.css",
+        "./theme.css": "./src/theme.css",
+        "./js": "./src/index.js",
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "src",
+        "blade",
+        "README.md"
+    ],
+    "scripts": {
+        "build:playground": "tailwindcss -i playground/playground.css -o playground/dist/playground.css",
+        "serve:playground": "node playground/serve.mjs",
+        "dev:playground": "tailwindcss -i playground/playground.css -o playground/dist/playground.css --watch"
+    },
+    "peerDependencies": {
+        "alpinejs": "^3.14.0",
+        "tailwindcss": "^4.0.0"
+    },
+    "devDependencies": {
+        "@tailwindcss/cli": "^4.0.0",
+        "alpinejs": "^3.14.0",
+        "tailwindcss": "^4.0.0"
+    }
+}

@@ -1,0 +1,12 @@
+/*
+ * Playground-CSS
+ *
+ * Was: Lädt Tailwind und Milled, damit die Testseite alles anzeigen kann.
+ * Warum: So prüfen wir jede Komponente visuell, bevor wir committen.
+ *        @source sagt Tailwind, in welchen Dateien es nach Klassen suchen soll.
+ */
+@import "tailwindcss";
+@import "../src/index.css";
+
+@source "./index.html";
+@source "../src";

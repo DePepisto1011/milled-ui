@@ -106,6 +106,9 @@ Nach jedem Meilenstein: Test in Playground → Commit → Kontext-Reset vorschla
 - [x] `milled/` angelegt, eigenes Git-Repo, `origin` = `milled-ui`
 - [x] Entwürfe nach `milled/doc/entwuerfe/` verschoben und ausgewertet
 - [x] `MEMORY.md` angelegt
+- [x] **M0 Fundament:** `package.json` (@local/milled, Exports css/js/theme.css, Peer tailwindcss ^4 + alpinejs ^3), `src/theme.css` (leer, bis M1), `src/index.css`, `src/index.js` (Alpine-Plugin), `playground/` (index.html, playground.css, serve.mjs), `README.md`.
+  - Getestet: `npm run build:playground` läuft fehlerfrei (Tailwind 4.3.5); alle Playground-Dateien werden vom Server mit 200 ausgeliefert.
+  - Einschränkung: Der Herd-Preview kann Seiten auf `localhost:4173` nicht auslesen (Cross-Origin). Visuelle Tests im Playground daher im eigenen Browser unter http://localhost:4173 (nach `npm run serve:playground`) oder später über eine Host-Seite.
 
 ## 8. Offene Fragen
 9. **Eigene Inhaltselemente:** Welche Bausteine genau (z. B. Hero, Feature-Grid, Pricing, Stat-Card, FAQ, CTA, Testimonial, Dashboard-Shell)? Als Blade-Komponenten (`<x-milled::...>`)? Welche Abweichung vom Vorbild ist gewünscht (Farbe, Schrift, Formen)?
@@ -120,4 +123,5 @@ Nach jedem Meilenstein: Test in Playground → Commit → Kontext-Reset vorschla
 7. Meilenstein-Plan (Abschnitt 6) bestätigen/anpassen.
 
 ## 9. Nächster geplanter Schritt
-Fragen aus Abschnitt 8 klären, Meilensteine freigeben, danach **M0** starten.
+M1 (Theme & Tokens): Token-Vorschlag (Akzent, Schriften, Radien, Schatten, Light + Dark) ausarbeiten und dem Nutzer **zur Freigabe** vorlegen, bevor Code entsteht. Offen dafür: Frage 9 (Liste der Inhaltselemente) und Gestaltungsrichtung.
+Danach Kontext-Reset vorschlagen.

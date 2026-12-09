@@ -1,0 +1,12 @@
+/*
+ * Milled – Theme (Platzhalter)
+ *
+ * Was: Hier kommen später alle Design-Tokens hin (Farben, Schriften, Radien, Schatten).
+ * Warum: Alle Werte liegen zentral an einer Stelle, damit man z. B. die Akzentfarbe
+ *        mit einer einzigen Änderung austauschen kann.
+ *
+ * Status: Meilenstein M1. Die Werte werden erst nach deiner Freigabe eingetragen.
+ */
+@theme {
+    /* bewusst leer – wird in M1 gefüllt */
+}

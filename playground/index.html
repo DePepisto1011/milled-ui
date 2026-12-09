@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Playground: lokale Testseite für alle Milled-Komponenten.
+     Was: lädt das gebaute CSS und Alpine.js mit dem Milled-Plugin.
+     Warum: So sieht man jede Komponente im Browser, ohne ein Laravel-Projekt zu brauchen. -->
+<html lang="de">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Milled Playground</title>
+        <link rel="stylesheet" href="./dist/playground.css" />
+    </head>
+    <body class="min-h-screen bg-white p-8 text-neutral-900">
+        <h1 class="text-2xl font-semibold">Milled Playground</h1>
+        <p class="mt-2 text-neutral-600">Meilenstein M0: Das Fundament steht. Komponenten folgen ab M1.</p>
+        <p class="mt-4 text-sm" x-data x-text="'Milled-Version: ' + $store.milled.version"></p>
+
+        <script type="module">
+            import Alpine from '../node_modules/alpinejs/dist/module.esm.js';
+            import milled from '../src/index.js';
+
+            Alpine.plugin(milled);
+            window.Alpine = Alpine;
+            Alpine.start();
+        </script>
+    </body>
+</html>

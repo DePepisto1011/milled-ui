@@ -1,0 +1,8 @@
+/*
+ * Milled – Einstiegspunkt für das CSS
+ *
+ * Was: Bündelt Theme und (später) alle Komponenten-Dateien in einer Datei.
+ * Warum: Der Nutzer braucht in seiner app.css nur eine Zeile:
+ *        @import "@local/milled/css";
+ */
+@import "./theme.css";
