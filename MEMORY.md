@@ -124,6 +124,10 @@ Nach jedem Meilenstein: Test in Playground → Commit → Kontext-Reset vorschla
   - Getestet: `npm run build:playground` läuft fehlerfrei (Tailwind 4.3.5); alle Playground-Dateien werden vom Server mit 200 ausgeliefert.
   - Einschränkung: Der Herd-Preview kann Seiten auf `localhost:4173` nicht auslesen (Cross-Origin). Visuelle Tests im Playground daher im eigenen Browser unter http://localhost:4173 (nach `npm run serve:playground`) oder später über eine Host-Seite.
 
+- [x] **Docs-Gerüst im Host** (Nutzer hat freigegeben): `npm install ./milled` (Junction `node_modules/@local/milled`, Eintrag `"@local/milled": "file:milled"` in Host-`package.json`), `@import '@local/milled/css'` + `@source '../../milled/src'` in `resources/css/app.css`, Route `dashboard/docs` (Name `docs`, hinter `auth`+`verified`), View `resources/views/docs.blade.php` mit Platzhalter-Abschnitten, Sidebar-Link „Milled Docs“, Test `tests/Feature/MilledDocsTest.php` (grün), `npm run build` fehlerfrei.
+  - Hinweis: Der Preview zeigt wegen Login nur die Anmeldeseite; die Seite selbst ist per Feature-Test geprüft.
+  - Hinweis: Die Docs-Seite sitzt im Flux-Layout des Hosts. Milled-Komponenten dort dürfen keine Flux-Klassen/Variablen voraussetzen (Isolation beachten, z. B. eigene Variablen-Präfixe `--milled-*`).
+
 ## 8. Offene Fragen
 9. **Eigene Inhaltselemente:** Welche Bausteine genau (z. B. Hero, Feature-Grid, Pricing, Stat-Card, FAQ, CTA, Testimonial, Dashboard-Shell)? Als Blade-Komponenten (`<x-milled::...>`)? Welche Abweichung vom Vorbild ist gewünscht (Farbe, Schrift, Formen)?
 1. ~~Lizenz~~ (entschärft, siehe Richtungsentscheidung). Ursprünglich: Mullion ist kommerziell (Weitergabe als UI-Kit/Theme untersagt). Nur privat/eigene Projekte, oder Weitergabe? Lizenz vorhanden?
@@ -137,5 +141,7 @@ Nach jedem Meilenstein: Test in Playground → Commit → Kontext-Reset vorschla
 7. Meilenstein-Plan (Abschnitt 6) bestätigen/anpassen.
 
 ## 9. Nächster geplanter Schritt
+**Richtung vom Nutzer:** Gestaltung **hell und kühler** (Standard = hell). Docs-Einbindung im Host **freigegeben**. Liste der Inhaltselemente (Abschnitt 5b) wartet noch auf Bestätigung/Streichungen.
+
 M1 (Theme & Tokens): Token-Vorschlag (Akzent, Schriften, Radien, Schatten, Light + Dark) ausarbeiten und dem Nutzer **zur Freigabe** vorlegen, bevor Code entsteht. Offen dafür: Frage 9 (Liste der Inhaltselemente) und Gestaltungsrichtung.
 Danach Kontext-Reset vorschlagen.
