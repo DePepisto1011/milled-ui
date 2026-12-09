@@ -27,3 +27,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+
+## flag-icons (Länderflaggen)
+
+Quelle: https://github.com/lipis/flag-icons (Version 7.8.0), erzeugt in src/flags.css mit 	ools/build-flags.mjs.
+Lizenz: MIT, Copyright (c) 2013 Panayiotis Lipiridis. Die Flaggen von Spanien, Mexiko, Kroatien und Serbien sind ohne Wappen vereinfacht.

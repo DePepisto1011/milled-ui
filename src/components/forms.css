@@ -161,7 +161,26 @@
     background-repeat: no-repeat;
     background-position: right 0.75rem center;
     background-size: 1.125rem;
+    /* Text senkrecht mittig: ein Select zentriert seinen Text nicht von selbst, daher entspricht die Zeilenhöhe der Innenhöhe */
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: calc(2.5rem - 2px);
 }
+
+.milled-select--sm { line-height: calc(2rem - 2px); }
+.milled-select--lg { line-height: calc(3rem - 2px); }
+
+/* Variante outline wie beim Input */
+.milled-select--outline {
+    background-color: var(--color-milled-surface);
+    border-color: var(--color-milled-line-strong);
+}
+
+.milled-select--outline:hover { border-color: var(--color-milled-muted); }
+
+/* Platzhalter-Option: gedämpft, solange sie gewählt ist */
+.milled-select:has(option[value=""]:checked) { color: var(--color-milled-muted); }
+.milled-select option { color: var(--color-milled-ink); background: var(--color-milled-surface); }
 
 /* ---------- Checkbox & Radio ---------- */
 .milled-checkbox,

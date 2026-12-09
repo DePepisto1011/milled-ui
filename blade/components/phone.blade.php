@@ -49,7 +49,7 @@
             @disabled($locked)
             x-on:click="toggle()"
         >
-            <span class="milled-phone__flag" aria-hidden="true" x-text="selected() ? selected().flag : '🌐'">🌐</span>
+            <span class="milled-flag milled-flag--xs" aria-hidden="true" x-bind:class="selected() ? 'milled-flag--' + country.toLowerCase() : ''"><x-milled::icon name="globe-alt" class="milled-flag__globe" x-show="!selected()" /></span>
             <span class="milled-phone__dial" x-show="selected()" x-text="selected() ? '+' + selected().dial : ''" x-cloak></span>
             <x-milled::icon name="chevron-down" class="milled-phone__caret" />
         </button>
@@ -75,7 +75,7 @@
         <ul x-ref="list" id="{{ $listId }}" role="listbox" aria-label="Länder" class="milled-phone__list">
             <template x-for="(item, i) in filtered()" x-bind:key="item.code">
                 <li role="option" x-bind:id="'{{ $listId }}-' + item.code" class="milled-phone__option" x-bind:data-active="i === active" x-bind:aria-selected="item.code === country" x-on:click="choose(item.code)" x-on:mousemove="active = i">
-                    <span aria-hidden="true" x-text="item.flag"></span>
+                    <span class="milled-flag milled-flag--xs" aria-hidden="true" x-bind:class="'milled-flag--' + item.code.toLowerCase()"></span>
                     <span class="milled-phone__name" x-text="item.name"></span>
                     <span class="milled-phone__code" x-text="'+' + item.dial"></span>
                 </li>
