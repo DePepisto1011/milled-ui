@@ -46,17 +46,17 @@
     >
         @if ($offIconName || $onIconName)
             @if ($offIconName)
-                <x-milled::icon :name="$offIconName" class="milled-toggle__icon" x-show="!on" />
+                <x-milled::icon :name="$offIconName" class="milled-toggle__icon" x-show="!on" :x-cloak="$checked ? true : null" />
             @endif
             @if ($onIconName)
-                <x-milled::icon :name="$onIconName" class="milled-toggle__icon milled-toggle__icon--on" x-show="on" x-cloak />
+                <x-milled::icon :name="$onIconName" class="milled-toggle__icon milled-toggle__icon--on" x-show="on" :x-cloak="$checked ? null : true" />
             @endif
         @endif
         @if ($hasText)
             <span class="milled-toggle__text">
                 @if ($onLabel !== null || $offLabel !== null)
-                    <span x-show="!on">{{ $offLabel ?? $text }}</span>
-                    <span x-show="on" x-cloak>{{ $onLabel ?? $text }}</span>
+                    <span x-show="!on" @if ($checked) x-cloak @endif>{{ $offLabel ?? $text }}</span>
+                    <span x-show="on" @unless ($checked) x-cloak @endunless>{{ $onLabel ?? $text }}</span>
                 @else
                     {{ $text }}
                 @endif
