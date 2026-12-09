@@ -92,6 +92,14 @@ milled/
 └─ playground/             (lokale Testseite)
 ```
 
+## 5b. Vorschlag: Eigene Inhaltselemente (wartet auf Freigabe)
+Aufbauend auf den Basis-Komponenten (M2–M7). Jedes Element mit Varianten (Größe, Zustand, Light/Dark).
+- **Seitenaufbau:** Hero (zentriert / geteilt / mit Bild), Feature-Grid, Feature-Liste mit Icons, Logo-Leiste, Statistik-Leiste, CTA-Banner, Footer, Navbar-Header.
+- **Überzeugen:** Pricing-Tabelle (2–4 Pläne, Monat/Jahr-Umschalter), Testimonial (einzeln / Karussell), FAQ (Accordion), Vergleichstabelle, Team-Karten.
+- **Dashboard:** Stat-Card (mit Trend), Aktivitäts-Feed, Status-Liste mit Pills, Timeline, Fortschritts-Karte, Empty State, Alert-Karte mit Aktion.
+- **Formular-Muster:** Login/Registrierung-Karte, Newsletter-Formular, Kontaktformular, Einstellungs-Sektion, Wizard/Stepper.
+- **Inhalt:** Blog-/Artikel-Karte, Medien-Karte, Code-Block mit Kopieren-Button, Callout/Hinweisbox, Breadcrumb-Kopfbereich (Titel + Aktionen).
+
 ## 6. Meilensteine (Vorschlag – wartet auf Freigabe)
 | # | Meilenstein | Inhalt |
 |---|---|---|
