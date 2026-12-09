@@ -4,6 +4,9 @@
     Öffnen:    <button x-data x-on:click="$dispatch('milled-modal-open', 'name')">
     Schließen: $dispatch('milled-modal-close', 'name')  oder Esc / Klick auf den Hintergrund / Schließen-Knopf
 
+    Zustand binden: wire:model="zeigeModal" oder x-model="offen" am Modal; beim Schließen wird das Ereignis "close" ausgelöst.
+    Attribute für Alpine/Livewire (wire:*, x-*, @*) landen am äußeren Element, alle anderen am Dialog.
+
     Props:
       name         eindeutiger Name (wird zum Öffnen gebraucht)
       title        Überschrift
@@ -23,8 +26,16 @@
     $titleId = 'milled-modal-'.$name.'-title';
 @endphp
 
+@php
+    // Attribute für Alpine und Livewire (x-model, wire:model, x-on:close …) gehören an das äußere Element, alles andere an den Dialog
+    $outer = $attributes->filter(fn ($value, $key) => preg_match('/^(wire:|x-|@|:)/', $key));
+    $inner = $attributes->filter(fn ($value, $key) => ! preg_match('/^(wire:|x-|@|:)/', $key));
+@endphp
+
 <div
     x-data="milledOverlay({ name: @js($name) })"
+    x-modelable="open"
+    {{ $outer }}
     x-on:milled-modal-open.window="onOpen($event)"
     x-on:milled-modal-close.window="onClose($event)"
     @if ($closeable) x-on:keydown.escape.window="open && hide()" @endif
@@ -38,7 +49,7 @@
             @if ($description) aria-describedby="{{ $titleId }}-desc" @endif
             tabindex="-1"
             x-on:keydown="trap($event)"
-            {{ $attributes->class(['milled-dialog', "milled-dialog--{$size}"]) }}
+            {{ $inner->class(['milled-dialog', "milled-dialog--{$size}"]) }}
         >
             @if ($title || $description || $closeable)
                 <div class="milled-dialog__header">

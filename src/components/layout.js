@@ -16,25 +16,30 @@ export function overlay({ name = '' } = {}) {
         name,
         open: false,
         previous: null,
+        init() {
+            // Der Zustand "open" darf auch von außen gesetzt werden (x-model / wire:model); Sperre, Fokus und Rückgabe hängen daran.
+            this.$watch('open', (isOpen) => {
+                if (isOpen) {
+                    document.documentElement.classList.add('milled-scroll-lock');
+                    this.$nextTick(() => {
+                        const dialog = this.$refs.dialog;
+                        (dialog.querySelector('[autofocus]') ?? focusables(dialog)[0] ?? dialog).focus();
+                    });
+                } else {
+                    document.documentElement.classList.remove('milled-scroll-lock');
+                    // Fokus zurück auf das Element, das den Dialog geöffnet hat; außerdem das Ereignis "close" melden
+                    this.previous?.focus?.();
+                    this.$root.dispatchEvent(new CustomEvent('close'));
+                }
+            });
+        },
         show() {
             this.previous = document.activeElement;
             this.open = true;
-            document.documentElement.classList.add('milled-scroll-lock');
-            this.$nextTick(() => {
-                const dialog = this.$refs.dialog;
-                (dialog.querySelector('[autofocus]') ?? focusables(dialog)[0] ?? dialog).focus();
-            });
         },
         hide() {
-            if (!this.open) {
-                return;
-            }
             this.open = false;
-            document.documentElement.classList.remove('milled-scroll-lock');
-            // Fokus zurück auf das Element, das den Dialog geöffnet hat.
-            this.previous?.focus?.();
-        },
-        onOpen(event) {
+        },        onOpen(event) {
             if (event.detail === this.name) {
                 this.show();
             }

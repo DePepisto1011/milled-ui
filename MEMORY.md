@@ -184,3 +184,7 @@ Kontext-Reset ist jetzt sinnvoll (Meilenstein abgeschlossen).
 - Host-Layout (Sidebar, Mobil-Drawer, Benutzermenü, Logo) und alle Auth-Seiten/-Layouts laufen auf Milled (host: components/text-field, partials/app-nav, app-links).
 - Neu: Flag (flag-icons, src/flags.css via tools/build-flags.mjs), Link, Select-Platzhalter/Variante; Docs-Block mit mehreren Code-Beispielen (Trennzeile ---).
 - OFFEN (Teil 3): Einstellungsseiten (profile, security, appearance, delete-user-*, two-factor-*, passkey-registration) nutzen noch Flux (Toasts über Flux::toast, Modals über flux:modal). Dafür Modal mit wire:model (x-modelable) und Toast per dispatch('milled-toast') nötig. Danach Flux-Pakete nur mit ausdrücklicher Freigabe entfernen.
+
+## M10 Teil 3 erledigt
+- Einstellungsseiten (profile, security, appearance, delete-user, 2FA, Recovery-Codes, Passkeys) und alle Layouts laufen ohne Flux-Komponenten. Toasts per dispatch('milled-toast'), Modals per wire:model/x-model, Hell/Dunkel per partials/appearance (localStorage 'appearance').
+- Flux-Pakete sind noch installiert (Entfernen nur nach ausdrücklicher Freigabe); host resources/views/flux/* sind jetzt ungenutzt.
