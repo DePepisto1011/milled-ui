@@ -251,6 +251,39 @@ html.milled-scroll-lock {
     transform: rotate(180deg);
 }
 
+/* Der Titel nimmt den restlichen Platz ein, Symbole stehen links (Icon) bzw. rechts (Pfeil/Plus) */
+.milled-accordion__title {
+    flex: 1;
+}
+
+.milled-accordion__lead {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--color-milled-muted);
+}
+
+.milled-accordion__trigger {
+    justify-content: flex-start;
+}
+
+.milled-accordion__plusminus {
+    display: grid;
+    flex: none;
+    place-items: center;
+    color: var(--color-milled-muted);
+}
+
+/* Geschlossen: Plus sichtbar. Geöffnet: Minus sichtbar (der Zustand kommt von der Klasse am Eintrag). */
+.milled-accordion__minus,
+.milled-accordion__item--open .milled-accordion__plus {
+    display: none;
+}
+
+.milled-accordion__item--open .milled-accordion__minus {
+    display: block;
+}
+
 /* Auf-/Zuklappen ohne feste Höhe: Zeilenhöhe wechselt zwischen 0fr und 1fr */
 .milled-accordion__panel {
     display: grid;
