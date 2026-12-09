@@ -55,6 +55,14 @@ Die Entwürfe zeigen das eigentliche Kit („Frost · light“) und weichen von 
 | Radien | Cards ~24px, Buttons/Pills voll rund, Rail ~32px | zu prüfen |
 | Besonderheiten | Dot-/Balken-Charts, gestrichelte Platzhalter-Karten, kleine Mono-Großbuchstaben-Labels | |
 
+## 4c. Erkenntnisse aus Flux (installiert im Host-Projekt)
+- Installiert: `livewire/flux` 2.22.0, `livewire/flux-pro` 2.22.0, Livewire 4.4.12, Blaze 1.0.21.
+- Quellen zum Nachschlagen (nur lesen, nicht kopieren): `vendor/livewire/flux/stubs/resources/views/flux/` (Free) und `vendor/livewire/flux-pro/stubs/resources/views/flux/` (Pro).
+- **Free:** avatar, badge, breadcrumbs, button, callout, card, checkbox, icon, input, item, menu, modal, navbar, navlist, navmenu, otp, radio, select, sidebar, skeleton, table, toast, tooltip.
+- **Pro:** accordion, autocomplete, calendar, carousel, chart, color-picker, command, composer, date-picker, datetime-picker, editor, file-item, file-upload, kanban, phone, pillbox, popover, select, slider, tab, time-picker, timeline.
+- Flux-Theme-Variablen in `vendor/livewire/flux/dist/flux.css` (`@theme`): `--color-accent`, `--color-accent-content`, `--color-accent-foreground`, `--flux-card-radius`, `--flux-card-inset-radius`. Diese sind unser Einstiegspunkt.
+- **Wichtig:** Flux-Komponenten stylen sich über **Tailwind-Utility-Klassen direkt im Blade-Stub** (z. B. Button), nicht über eigene CSS-Klassen. Reine Variablen reichen daher nicht für die Milled-Optik (Pillen, Verlauf-Borders, Glas). Overrides müssen über `[data-flux-*]`-Selektoren (ungeschichtetes CSS schlägt Tailwind-Layer) oder über veröffentlichte Stubs erfolgen. → Entscheidung offen (siehe Frage 8).
+
 ## 5. Geplante Ordnerstruktur
 ```
 milled/
@@ -96,7 +104,8 @@ Nach jedem Meilenstein: Test in Playground → Commit → Kontext-Reset vorschla
 2. **Akzentfarbe:** Welcher exakte Hex für Limette (Light + Dark)? Marketingseite nutzt Blau `#3D55F0`, Entwürfe zeigen Limette.
 3. **Schriftart:** Welche Sans-Schrift und welche Mono-Schrift exakt? (Entwürfe ≠ Geist)
 4. **Dark-Mode „Graphite“:** Es gibt keinen Entwurf dazu – Screenshots nötig.
-5. **Flux Pro:** Ist `livewire/flux-pro` lizenziert/installiert? Stubs werden eigenständig gebaut.
+5. ~~Flux Pro~~ → erledigt: Flux + Flux Pro 2.22.0 sind im Host-Projekt installiert und dienen als Referenz.
+8. **Strategie:** Nur CSS-Overrides über `[data-flux-*]` (bleibt update-sicher, aber begrenzt) oder zusätzlich eigene Blade-Stubs/Komponenten? Empfehlung: CSS-Overrides als Standard, eigene Stubs nur dort, wo CSS nicht reicht (z. B. Glas-/Beam-Button).
 6. **Komponenten ohne Vorlage** (Modal, Toast, Datepicker, Editor, Tooltip usw.): Screenshots aus dem Live-Preview nötig, sonst entscheide ich nicht selbst.
 7. Meilenstein-Plan (Abschnitt 6) bestätigen/anpassen.
 
