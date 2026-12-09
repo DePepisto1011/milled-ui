@@ -7,7 +7,7 @@
  */
 .milled-code {
     position: relative;
-    background: #fafafa;
+    background: var(--color-milled-code-bg);
     border: 1px solid var(--color-milled-line);
     border-radius: var(--radius-milled-card);
 }
@@ -55,7 +55,7 @@
     width: 2.5rem;
     height: 2.5rem;
     padding: 0;
-    color: #6b7686;
+    color: var(--color-milled-muted);
     background: var(--color-milled-surface);
     border: 1px solid var(--color-milled-line);
     border-radius: 0.75rem;
@@ -68,7 +68,7 @@
 
 .milled-code__copy:hover {
     color: var(--color-milled-ink);
-    border-color: #c3ccd7;
+    border-color: var(--color-milled-line-strong);
 }
 
 .milled-code__copy:focus-visible {

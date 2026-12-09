@@ -16,6 +16,8 @@
     --color-milled-surface: #ffffff; /* Karten, Panels, Modals */
     --color-milled-sunken: #eaeef3; /* eingelassene Flächen (Inputs, Segmented Control) */
     --color-milled-line: #dde3ea; /* Rahmen und Trennlinien */
+    --color-milled-line-strong: #b6c0cc; /* kräftigere Linien: Rahmen von Checkbox/Radio, Dropzone, Switch (aus) */
+    --color-milled-code-bg: #fafafa; /* Hintergrund von Code-Blöcken */
     --color-milled-ink: #101827; /* Haupttext */
     --color-milled-muted: #5b6676; /* Nebentext, Beschriftungen */
 
@@ -50,4 +52,76 @@
      * Das Projekt bindet sie selbst ein; fehlen sie, greifen die System-Schriften als Rückfall. */
     --font-milled-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
     --font-milled-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+/*
+ * ---------- Themes: Hell erzwingen / Dunkel (Graphite) ----------
+ *
+ * Was: Überschreibt die Farb-Variablen oben. Alle Komponenten lesen nur diese Variablen
+ *      und ziehen deshalb automatisch mit.
+ * Wann dunkel? Sobald ein Elternelement eine dieser Markierungen trägt:
+ *      class="dark"  (Standard bei Tailwind/Laravel-Starterkits, z. B. am <html>)
+ *      class="milled-dark"  oder  data-milled-theme="dark"  (nur für einen Bereich)
+ * Hell erzwingen: class="milled-light" oder data-milled-theme="light" (z. B. eine helle Vorschau auf einer dunklen Seite).
+ *
+ * Hinweis: Die Werte im Hell-Block müssen mit @theme oben übereinstimmen (gleiche Quelle der Wahrheit: hier ändern, dort ändern).
+ * Hinweis: Die Utility-Klassen shadow-milled-* haben ihre Werte fest eingebaut. Die Komponenten nutzen deshalb
+ *          direkt die Variablen (var(--shadow-milled-soft)), damit auch die Schatten im Dunkelmodus passen.
+ */
+.milled-light,
+[data-milled-theme='light'] {
+    color-scheme: light;
+    --color-milled-bg: #f4f6f9;
+    --color-milled-surface: #ffffff;
+    --color-milled-sunken: #eaeef3;
+    --color-milled-line: #dde3ea;
+    --color-milled-line-strong: #b6c0cc;
+    --color-milled-code-bg: #fafafa;
+    --color-milled-ink: #101827;
+    --color-milled-muted: #5b6676;
+    --color-milled-accent: #3b82f6;
+    --color-milled-accent-hover: #2563eb;
+    --color-milled-accent-contrast: #ffffff;
+    --color-milled-danger: #dc2626;
+    --color-milled-danger-hover: #b91c1c;
+    --color-milled-danger-contrast: #ffffff;
+    --color-milled-success: #16a34a;
+    --color-milled-success-contrast: #ffffff;
+    --color-milled-warning: #d97706;
+    --color-milled-warning-contrast: #ffffff;
+    --shadow-milled-soft: 0 1px 2px rgb(16 24 39 / 0.05), 0 4px 14px rgb(59 130 246 / 0.08);
+    --shadow-milled-raised: 0 1px 2px rgb(16 24 39 / 0.06), 0 10px 28px rgb(16 24 39 / 0.14);
+}
+
+.dark,
+.milled-dark,
+[data-milled-theme='dark'] {
+    color-scheme: dark;
+    --color-milled-bg: #0e1116; /* Graphite */
+    --color-milled-surface: #161a21;
+    --color-milled-sunken: #1d222b;
+    --color-milled-line: #2a303b;
+    --color-milled-line-strong: #3a4350;
+    --color-milled-code-bg: #12161c;
+    --color-milled-ink: #e8ecf2;
+    --color-milled-muted: #98a2b3;
+    --color-milled-accent: #5b9bff;
+    --color-milled-accent-hover: #7db0ff;
+    --color-milled-accent-contrast: #0b1220;
+    --color-milled-danger: #f0625f;
+    --color-milled-danger-hover: #f48280;
+    --color-milled-danger-contrast: #1a0b0b;
+    --color-milled-success: #3dbe6b;
+    --color-milled-success-contrast: #08140c;
+    --color-milled-warning: #f0a030;
+    --color-milled-warning-contrast: #1a1204;
+    --shadow-milled-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.25);
+    --shadow-milled-raised: 0 1px 2px rgb(0 0 0 / 0.5), 0 10px 28px rgb(0 0 0 / 0.5);
+}
+
+/* Weißer Text auf Farbflächen (Badges, Alert-Icons …) bleibt im Dunkelmodus lesbar */
+.dark .milled-avatar[style],
+.milled-dark .milled-avatar[style],
+[data-milled-theme='dark'] .milled-avatar[style] {
+    filter: brightness(0.82);
 }

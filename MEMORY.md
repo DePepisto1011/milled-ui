@@ -2,6 +2,17 @@
 
 > Zentrale Status-Datei. Wird nach **jedem** Arbeitsschritt aktualisiert, damit ein neues Kontextfenster nahtlos weiterarbeiten kann.
 
+## 0. AKTUELLER STAND (zuerst lesen)
+**M0–M9 sind fertig (Version 0.1.0), M10 (Host-Layout von Flux auf Milled) ist offen und wartet auf Freigabe.**
+- Paket: `milled/` (eigenes Git-Repo, `origin` = milled-ui, **nichts gepusht**). Host: Laravel-Starterkit im Ordner darüber (eigenes Repo, ignoriert `/milled/`).
+- Umfang: ~95 Blade-Komponenten (`milled/blade/components/`), CSS je Bereich (`src/components/*.css`), Alpine-Logik (`src/components/*.js`), reine Hilfsfunktionen mit Tests (`src/lib`, `test/`), 68 Heroicons-Komponenten (`blade/components/icon/`).
+- Docs: `/dashboard/docs` (Route `docs`, Verzeichnis `config/milled-docs.php`, Seiten `resources/views/docs/pages/{name}.blade.php`, Rahmen `resources/views/docs.blade.php`). Eine Seite je Komponente; Eigenschaften werden automatisch aus dem Kommentar der Komponente gelesen. Vorschau-Schalter Automatisch/Hell/Dunkel.
+- Themes: Hell (Eisblau) und Dunkel (Graphite) in `src/theme.css`; dunkel bei `.dark`, `.milled-dark`, `data-milled-theme="dark"`; hell erzwingen mit `.milled-light`.
+- Tests: Host `php artisan test` (139 grün; 2 als „risky“ markiert, nicht untersucht), Paket `npm test` in `milled/` (41 grün). Pint ist sauber.
+- Eigenheiten: Prop-Name `errors` ist in Blade belegt → Komponenten nutzen `messages`. `@php(...)`-Kurzform in Komponenten vermeiden (Blaze/Compile-Fehler), stattdessen `@php … @endphp`. In Docs-Codebeispielen `<`, `>`, `"` als Entities und `:attr` als `&#58;attr` schreiben.
+- Prüfen ohne Herd-Preview: Chrome headless über ein Hilfsskript (lag nur im Temp-Ordner, nicht im Repo).
+- Offen: M10 starten, Schriftdateien einbinden, Feinschliff im Browser.
+
 ## 1. Projektziel
 Wiederverwendbares NPM-Paket **Milled** (`@local/milled`) für den TALL-Stack (Tailwind v4, Alpine.js, Laravel, Livewire, Flux UI).
 Es soll den kompletten Umfang von **Flux UI (Free) + Flux UI Pro** im Design des Mullion-Kits (Quelle: `https://www.dixi.agency/kit`, Entwürfe in `doc/entwuerfe/`) bereitstellen.

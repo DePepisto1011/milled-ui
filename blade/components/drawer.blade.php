@@ -1,17 +1,20 @@
 {{--
     Milled – Drawer (Slide-over, fährt vom Rand herein)
 
+    Sieht aus wie die Sidebar: getönter Hintergrund, Einträge als Pillen, Gruppen mit kleiner Überschrift,
+    Fußbereich unten. Darin passen <x-milled::sidebar-group> und <x-milled::nav-item> genauso wie Formulare.
     Öffnen/Schließen wie beim Modal (Ereignisse "milled-modal-open"/"milled-modal-close" mit dem Namen).
 
     Props:
       name         eindeutiger Name
       title        Überschrift
       description  Untertitel
+      icon         Icon-Name, wird als kleine Marke vor dem Titel gezeigt (optional)
       side         right | left (Standard: right)
       width        Breite als CSS-Wert (Standard: 26rem)
-    Slots: Standard = Inhalt, "footer" = Aktionen unten.
+    Slots: Standard = Inhalt, "footer" = Bereich unten (z. B. Einstellungen oder Aktionen).
 --}}
-@props(['name', 'title' => null, 'description' => null, 'side' => 'right', 'width' => '26rem'])
+@props(['name', 'title' => null, 'description' => null, 'icon' => null, 'side' => 'right', 'width' => '26rem'])
 
 @php
     $side = $side === 'left' ? 'left' : 'right';
@@ -44,9 +47,12 @@
             {{ $attributes->class('milled-dialog milled-dialog--drawer') }}
         >
             <div class="milled-dialog__header">
-                <div>
-                    @if ($title)<h2 id="{{ $titleId }}" class="milled-dialog__title">{{ $title }}</h2>@endif
-                    @if ($description)<p class="milled-dialog__description">{{ $description }}</p>@endif
+                <div class="milled-dialog__heading">
+                    @if ($icon)<span class="milled-dialog__mark"><x-milled::icon :name="$icon" class="size-4" /></span>@endif
+                    <div>
+                        @if ($title)<h2 id="{{ $titleId }}" class="milled-dialog__title">{{ $title }}</h2>@endif
+                        @if ($description)<p class="milled-dialog__description">{{ $description }}</p>@endif
+                    </div>
                 </div>
                 <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm milled-btn--icon" aria-label="Schließen" x-on:click="hide()">
                     <x-milled::icon name="x-mark" class="size-4" />

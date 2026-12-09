@@ -1,29 +1,54 @@
 # Milled
 
-Eigenständiges UI-Kit für **Tailwind CSS v4**, **Alpine.js** und Laravel/Livewire.
-Milled hat keine Abhängigkeit zu Flux UI. Alle Komponenten sind selbst gebaut.
+Eigenständiges UI-Kit für **Tailwind CSS v4**, **Alpine.js** und **Laravel/Livewire**.
+Milled hat keine Abhängigkeit zu Flux UI oder anderen Komponentenbibliotheken. Alles ist selbst gebaut:
+CSS, kleine Alpine-Komponenten und Blade-Komponenten.
 
-> **Status:** Meilenstein M0 (Fundament). Komponenten folgen ab M1. Den aktuellen Stand und die Planung findest du in [`MEMORY.md`](./MEMORY.md).
+- Hell (Frost) und Dunkel (Graphite) mit einer einzigen Variablen-Quelle
+- 100 % deutsche Kommentare im Code
+- Tastatursteuerung und ARIA-Rollen in allen interaktiven Komponenten
+- Funktioniert mit Livewire (`wire:model`, Ereignisse) und ohne
+- Über 90 Komponenten: Buttons, Menüs, Formulare, Kalender, Editor, Modals, Tabellen, Charts, Kanban und fertige Seitenbausteine
+
+Die Dokumentation mit allen Variationen läuft im Host-Projekt unter `/dashboard/docs` (eine Seite je Komponente).
+Planung und Stand: [`doc/phasenplan.md`](./doc/phasenplan.md) und [`MEMORY.md`](./MEMORY.md).
 
 ## Voraussetzungen
 
 - Node.js 20 oder neuer
-- `tailwindcss` ^4 und `alpinejs` ^3 (werden als Peer-Dependencies erwartet)
+- Laravel 11 oder neuer (für die Blade-Komponenten)
+- `tailwindcss` ^4 und `alpinejs` ^3 (Livewire 3/4 bringt Alpine bereits mit)
 
 ## Installation in einem Laravel-Projekt
 
+**1. Paket einbinden** (lokal, per Ordner-Verknüpfung):
+
 ```bash
-npm install ../pfad/zu/milled
+npm install ./milled
 ```
 
-Danach in `resources/css/app.css`:
+**2. CSS** in `resources/css/app.css`:
 
 ```css
-@import "tailwindcss";
-@import "@local/milled/css";
+@import 'tailwindcss';
+@import '@local/milled/css';
+
+/* Nur nötig, wenn du Tailwind-Klassen (z. B. bg-milled-surface) in deinen Views benutzt:
+   Tailwind muss wissen, wo es danach suchen soll. */
+@source '../views';
 ```
 
-Und in `resources/js/app.js`:
+**3. JavaScript** in `resources/js/app.js` (Livewire startet Alpine selbst, wir hängen uns vorher ein):
+
+```js
+import milled from '@local/milled/js';
+
+document.addEventListener('alpine:init', () => {
+    window.Alpine.plugin(milled);
+});
+```
+
+Ohne Livewire startest du Alpine selbst:
 
 ```js
 import Alpine from 'alpinejs';
@@ -34,25 +59,107 @@ window.Alpine = Alpine;
 Alpine.start();
 ```
 
-> Hinweis: Wenn Livewire 3/4 eingebunden ist, bringt es Alpine selbst mit. Dann nur `Alpine.plugin(milled)` im `alpine:init`-Event aufrufen. Die Details ergänzen wir, sobald die ersten Komponenten fertig sind.
+**4. Blade-Komponenten** registrieren (z. B. in `AppServiceProvider::boot()`):
 
-## Playground (lokale Testseite)
+```php
+use Illuminate\Support\Facades\Blade;
+
+Blade::anonymousComponentPath(base_path('milled/blade/components'), 'milled');
+```
+
+Danach stehen alle Komponenten als `<x-milled::name>` bereit:
+
+```blade
+<x-milled::button variant="primary">Speichern</x-milled::button>
+<x-milled::field label="E-Mail" for="mail">
+    <x-milled::input id="mail" type="email" wire:model="email" />
+</x-milled::field>
+```
+
+Für Meldungen einmal im Layout einbauen: `<x-milled::toast-container />`.
+
+> Die Komponenten funktionieren auch ohne Blade: Die CSS-Klassen (`milled-btn`, `milled-input` …) lassen sich direkt auf HTML-Elemente setzen.
+
+## Design anpassen
+
+Alle Werte stehen zentral in [`src/theme.css`](./src/theme.css) (Farben, Radien, Schatten, Schriften).
+Zum Beispiel eine andere Akzentfarbe in deiner `app.css`, nach dem Import von Milled:
+
+```css
+@theme {
+    --color-milled-accent: #16a34a;
+    --color-milled-accent-hover: #15803d;
+}
+```
+
+**Dunkelmodus:** Er greift automatisch, sobald ein Elternelement die Klasse `dark` trägt (wie bei Tailwind üblich).
+Für einen einzelnen Bereich: `class="milled-dark"` oder `data-milled-theme="dark"`. Hell erzwingen: `milled-light` / `data-milled-theme="light"`.
+
+**Schriften:** Inter und JetBrains Mono werden nicht mitgeliefert (System-Schriften als Rückfall). Binde sie in deinem Projekt ein, wenn du sie nutzen willst.
+
+## Komponenten (Auswahl)
+
+| Bereich | Komponenten |
+|---|---|
+| Actions & Menüs | Button, Button-Gruppe, Dropdown, Context-Menu, Command-Palette |
+| Formulare | Field, Input, Textarea, Select, Combobox, Checkbox, Radio, Switch, Slider, OTP |
+| Pro-Inputs | Calendar, Date Picker, Time Picker, Editor, File Upload |
+| Layout & Navigation | Card, Modal, Drawer, Tabs, Accordion, Breadcrumbs, Sidebar, Navbar, Pagination, Popover, Separator |
+| Feedback & Daten | Badge, Alert, Toast, Tooltip, Avatar, Table, Skeleton, Progress |
+| Charts & Kanban | Chart (Linie, Fläche, Balken, Sparkline, Halftone), Kanban, Sortable |
+| Seitenbausteine | Hero, Feature Grid, Logo Bar, Stats Bar, CTA Banner, Site Header, Footer, Pricing, Testimonial, FAQ, Comparison Table, Team Card |
+| Dashboard & Muster | Stat Card, Activity Feed, Status List, Timeline, Progress Card, Empty State, Alert Card, Login Card, Newsletter, Contact Form, Settings Section, Stepper |
+| Inhalt | Article Card, Media Card, Code Block, Callout, Page Header |
+| Grundlagen | Icons (Heroicons), Theme & Tokens |
+
+Jede Komponente hat am Anfang ihrer Datei (`blade/components/<name>.blade.php`) einen Kommentar mit allen Eigenschaften (Props).
+Dieser Kommentar wird in der Doku automatisch unter „Eigenschaften“ angezeigt.
+
+## Wichtige Hinweise
+
+- **Editor:** Der erzeugte HTML-Text ist nicht bereinigt. Bereinige ihn serverseitig, bevor du ihn speicherst oder anzeigst.
+- **Tabelle:** Sortieren und Suchen passieren im Browser. Für große Datenmengen serverseitig lösen (z. B. mit Livewire).
+- **File Upload:** Die Prüfung im Browser ist nur Komfort. Prüfe Dateien immer auch auf dem Server.
+- **Livewire:** Felder mit mehreren Elementen (Combobox, Date Picker, OTP, Editor …) schreiben ihren Wert in ein verstecktes Feld und lösen dort `input`/`change` aus. Dadurch funktioniert `wire:model` darauf.
+
+## Ereignisse
+
+| Ereignis | Wann | Daten |
+|---|---|---|
+| `milled-modal-open` / `milled-modal-close` | Modal oder Drawer öffnen/schließen | Name des Dialogs |
+| `milled-command-open` | Command-Palette öffnen | – |
+| `milled-toast` | Toast anzeigen | `{ title, message, variant, timeout }` |
+| `milled-kanban-move` | Karte/Eintrag verschoben | `{ id, from, to, index }` |
+| `milled-otp-complete` | OTP vollständig | `{ code }` |
+| `milled-calendar-select` | Tag gewählt | `{ value }` |
+
+## Entwicklung
 
 ```bash
 npm install
-npm run build:playground   # baut das CSS einmalig
-npm run serve:playground   # startet http://localhost:4173
+npm test                    # JavaScript-Tests (eingebauter Node-Test-Runner)
+npm run build:icons         # Icon-Komponenten aus Heroicons neu erzeugen
+npm run build:playground    # Playground-CSS bauen
+npm run serve:playground    # http://localhost:4173
 ```
 
-Zum Entwickeln mit automatischem Neubau: `npm run dev:playground` in einem zweiten Terminal.
+Die PHP-Tests der Blade-Komponenten liegen im Host-Projekt unter `tests/Feature/Milled*Test.php`.
 
 ## Ordnerstruktur
 
 | Pfad | Inhalt |
 |---|---|
-| `src/theme.css` | Design-Tokens (Farben, Schriften, Radien) |
-| `src/index.css` | CSS-Einstiegspunkt |
-| `src/index.js` | Alpine-Plugin |
-| `playground/` | Testseite |
-| `doc/entwuerfe/` | Design-Entwürfe (nur Orientierung) |
-| `MEMORY.md` | Status und Planung |
+| `src/theme.css` | Design-Tokens, Hell-/Dunkel-Theme |
+| `src/components/*.css` | Stile je Bereich |
+| `src/components/*.js` | Alpine-Komponenten |
+| `src/lib/*.js` | Reine Hilfsfunktionen (mit Tests in `test/`) |
+| `src/index.css`, `src/index.js` | Einstiegspunkte (CSS und Alpine-Plugin) |
+| `blade/components/` | Blade-Komponenten (`<x-milled::…>`), Icons unter `icon/` |
+| `tools/build-icons.mjs` | Erzeugt die Icon-Komponenten |
+| `playground/` | Einfache Testseite ohne Laravel |
+| `doc/` | Entwürfe und Phasenplan |
+
+## Lizenzen
+
+Die Icons stammen aus [Heroicons](https://heroicons.com) (MIT, © Tailwind Labs). Der Lizenztext liegt in
+[`THIRD-PARTY-LICENSES.md`](./THIRD-PARTY-LICENSES.md).

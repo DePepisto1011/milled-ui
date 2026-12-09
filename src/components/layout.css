@@ -131,6 +131,59 @@ html.milled-scroll-lock {
 .milled-overlay--drawer-right .milled-dialog--drawer { border-radius: var(--radius-milled-card) 0 0 var(--radius-milled-card); }
 .milled-overlay--drawer-left .milled-dialog--drawer { border-radius: 0 var(--radius-milled-card) var(--radius-milled-card) 0; }
 
+/*
+ * Drawer im Stil der Sidebar: getönter Hintergrund, kompakte Abstände, Einträge als Pillen,
+ * kleine Gruppen-Überschriften und ein abgesetzter Fußbereich. So wirkt ein Drawer wie ein eingeschobenes Menü.
+ */
+.milled-dialog--drawer {
+    background: var(--color-milled-bg);
+    box-shadow: var(--shadow-milled-raised);
+}
+
+.milled-dialog--drawer .milled-dialog__header {
+    align-items: center;
+    padding: 1rem 1rem 0.5rem 1.25rem;
+}
+
+.milled-dialog--drawer .milled-dialog__heading {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+/* Kleines Symbol vor dem Titel (wie die Marke in der Sidebar) */
+.milled-dialog__mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    color: var(--color-milled-accent-contrast);
+    background: var(--color-milled-accent);
+    border-radius: var(--radius-milled-input);
+}
+
+.milled-dialog--drawer .milled-dialog__title {
+    font-size: 1rem;
+}
+
+.milled-dialog--drawer .milled-dialog__description {
+    margin-top: 0.125rem;
+    font-size: 0.8125rem;
+}
+
+.milled-dialog--drawer .milled-dialog__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0.5rem 1rem 1rem;
+}
+
+.milled-dialog--drawer .milled-dialog__footer {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--color-milled-line);
+}
+
 /* ---------- Tabs ---------- */
 .milled-tablist {
     display: flex;
@@ -352,7 +405,7 @@ html.milled-scroll-lock {
 .milled-breadcrumbs__sep {
     width: 0.875rem;
     height: 0.875rem;
-    color: #b6c0cc;
+    color: var(--color-milled-line-strong);
 }
 
 /* ---------- Sidebar ---------- */

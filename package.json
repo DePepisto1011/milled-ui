@@ -1,6 +1,6 @@
 {
     "name": "@local/milled",
-    "version": "0.0.1",
+    "version": "0.1.0",
     "description": "Milled: eigenständiges UI-Kit für Tailwind CSS v4, Alpine.js und Laravel/Livewire.",
     "type": "module",
     "license": "UNLICENSED",

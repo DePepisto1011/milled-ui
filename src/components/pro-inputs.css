@@ -285,7 +285,7 @@
     text-align: center;
     color: var(--color-milled-muted);
     background: var(--color-milled-sunken);
-    border: 1.5px dashed #b6c0cc;
+    border: 1.5px dashed var(--color-milled-line-strong);
     border-radius: var(--radius-milled-card);
     cursor: pointer;
     transition:
