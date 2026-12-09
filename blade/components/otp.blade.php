@@ -1,0 +1,36 @@
+{{--
+    Milled – OTP-/PIN-Eingabe
+
+    Was: Mehrere Einzelzellen für Codes. Springt automatisch weiter und nimmt eingefügte Codes entgegen.
+    Props:
+      length   Anzahl der Zellen (Standard: 6)
+      numeric  true = nur Ziffern (Standard)
+      value    Startwert
+    Der Gesamtwert steht in einem versteckten Feld (Attribute wie name oder wire:model gehören dorthin).
+    Bei vollständiger Eingabe wird das Ereignis "milled-otp-complete" ausgelöst.
+--}}
+@props(['length' => 6, 'numeric' => true, 'value' => ''])
+
+<div
+    class="milled-otp"
+    role="group"
+    aria-label="Code"
+    x-data="milledOtp({ length: {{ (int) $length }}, numeric: @js((bool) $numeric), value: @js((string) $value) })"
+>
+    @for ($i = 0; $i < (int) $length; $i++)
+        <input
+            type="text"
+            inputmode="{{ $numeric ? 'numeric' : 'text' }}"
+            autocomplete="one-time-code"
+            maxlength="2"
+            class="milled-otp__cell"
+            aria-label="Zeichen {{ $i + 1 }}"
+            x-bind:value="digits[{{ $i }}]"
+            x-on:input="onInput($event, {{ $i }})"
+            x-on:keydown="onKeydown($event, {{ $i }})"
+            x-on:paste="onPaste($event, {{ $i }})"
+            x-on:focus="$event.target.select()"
+        />
+    @endfor
+    <input type="hidden" x-ref="hidden" {{ $attributes }} value="{{ $value }}" />
+</div>

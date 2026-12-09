@@ -1,0 +1,51 @@
+/**
+ * Milled – reine Hilfsfunktionen für Formular-Komponenten (ohne Alpine, daher leicht testbar)
+ */
+
+/**
+ * Füllt die Ziffern eines OTP-Feldes ab einer Position mit eingegebenem/eingefügtem Text.
+ * @param {string[]} digits  Aktuelle Zeichen (leerer String = leere Zelle)
+ * @param {number} index     Startposition
+ * @param {string} text      Eingegebener oder eingefügter Text
+ * @param {boolean} numeric  true = nur Ziffern erlauben
+ * @returns {{digits: string[], next: number}} Neue Zeichen und die Zelle, die als nächstes den Fokus bekommt
+ */
+export function fillDigits(digits, index, text, numeric = true) {
+    const clean = Array.from(numeric ? text.replace(/\D/g, '') : text.replace(/\s/g, ''));
+    const result = [...digits];
+    let position = index;
+    for (const char of clean) {
+        if (position >= result.length) {
+            break;
+        }
+        result[position] = char;
+        position += 1;
+    }
+    return { digits: result, next: Math.min(position, result.length - 1) };
+}
+
+/**
+ * Filtert Optionen nach einem Suchbegriff (Groß-/Kleinschreibung egal, auch Teilwörter).
+ * @param {{value: string, label: string}[]} options
+ * @param {string} query
+ * @returns {{value: string, label: string}[]}
+ */
+export function filterOptions(options, query) {
+    const term = query.trim().toLowerCase();
+    if (term === '') {
+        return options;
+    }
+    return options.filter((option) => option.label.toLowerCase().includes(term));
+}
+
+/**
+ * Berechnet die Füllung eines Sliders in Prozent (für die farbige Spur).
+ * @returns {number} 0 bis 100
+ */
+export function sliderPercent(value, min, max) {
+    if (max <= min) {
+        return 0;
+    }
+    const percent = ((value - min) / (max - min)) * 100;
+    return Math.max(0, Math.min(100, percent));
+}

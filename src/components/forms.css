@@ -1,0 +1,413 @@
+/*
+ * Milled – Formulare
+ *
+ * Was: Eingabefelder, Auswahl, Checkbox, Radio, Switch, Slider, OTP, Combobox und Feld-Hüllen.
+ * Warum: Alle Felder teilen sich Höhe, Radius und Fokus-Stil. Dadurch sehen Formulare einheitlich aus.
+ *
+ * Design: "Eingelassene" Felder (leicht graue Fläche, kein sichtbarer Rahmen). Beim Fokus wird die
+ *         Fläche weiß und ein Akzent-Ring erscheint.
+ */
+
+/* ---------- Feld-Hülle: Label, Beschreibung, Fehler ---------- */
+.milled-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    font-family: var(--font-milled-sans);
+}
+
+.milled-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-milled-ink);
+}
+
+.milled-label__required {
+    margin-left: 0.125rem;
+    color: var(--color-milled-danger);
+}
+
+.milled-description {
+    font-size: 0.8125rem;
+    color: var(--color-milled-muted);
+}
+
+.milled-error {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-milled-danger);
+}
+
+/* ---------- Text-Felder (Input, Textarea, Select) ---------- */
+.milled-input,
+.milled-textarea,
+.milled-select {
+    width: 100%;
+    height: 2.5rem;
+    padding: 0 0.875rem;
+    font-family: var(--font-milled-sans);
+    font-size: 0.875rem;
+    color: var(--color-milled-ink);
+    background-color: var(--color-milled-sunken);
+    border: 1px solid transparent;
+    border-radius: var(--radius-milled-input);
+    outline: none;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.milled-textarea {
+    height: auto;
+    min-height: 6rem;
+    padding: 0.625rem 0.875rem;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.milled-input::placeholder,
+.milled-textarea::placeholder {
+    color: var(--color-milled-muted);
+    opacity: 0.8;
+}
+
+.milled-input:hover,
+.milled-textarea:hover,
+.milled-select:hover {
+    border-color: var(--color-milled-line);
+}
+
+.milled-input:focus,
+.milled-textarea:focus,
+.milled-select:focus {
+    background-color: var(--color-milled-surface);
+    border-color: var(--color-milled-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-milled-accent) 20%, transparent);
+}
+
+/* Ungültig: roter Rahmen (gesetzt über aria-invalid="true") */
+.milled-input[aria-invalid='true'],
+.milled-textarea[aria-invalid='true'],
+.milled-select[aria-invalid='true'] {
+    border-color: var(--color-milled-danger);
+}
+
+.milled-input[aria-invalid='true']:focus,
+.milled-textarea[aria-invalid='true']:focus,
+.milled-select[aria-invalid='true']:focus {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-milled-danger) 20%, transparent);
+}
+
+.milled-input:disabled,
+.milled-textarea:disabled,
+.milled-select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Größen */
+.milled-input--sm,
+.milled-select--sm {
+    height: 2rem;
+    font-size: 0.8125rem;
+}
+
+.milled-input--lg,
+.milled-select--lg {
+    height: 3rem;
+    font-size: 1rem;
+}
+
+/* Select: natives Element, eigener Pfeil (Standard-Pfeil des Browsers wird ausgeblendet) */
+.milled-select {
+    padding-right: 2.25rem;
+    appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%235b6676' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1.125rem;
+}
+
+/* ---------- Checkbox & Radio ---------- */
+.milled-checkbox,
+.milled-radio {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0;
+    background-color: var(--color-milled-surface);
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 1.5px solid #b6c0cc;
+    appearance: none;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.milled-checkbox {
+    border-radius: 0.3125rem;
+}
+
+.milled-radio {
+    border-radius: 50%;
+}
+
+.milled-checkbox:checked {
+    background-color: var(--color-milled-accent);
+    border-color: var(--color-milled-accent);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5'/%3E%3C/svg%3E");
+    background-size: 0.75rem;
+}
+
+/* "Teilweise ausgewählt" (per JS: el.indeterminate = true) */
+.milled-checkbox:indeterminate {
+    background-color: var(--color-milled-accent);
+    border-color: var(--color-milled-accent);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 8h8'/%3E%3C/svg%3E");
+    background-size: 0.75rem;
+}
+
+.milled-radio:checked {
+    border-color: var(--color-milled-accent);
+    background-image: radial-gradient(circle, var(--color-milled-accent) 0 38%, transparent 42%);
+}
+
+.milled-checkbox:focus-visible,
+.milled-radio:focus-visible,
+.milled-switch:focus-visible {
+    outline: 2px solid var(--color-milled-accent);
+    outline-offset: 2px;
+}
+
+.milled-checkbox:disabled,
+.milled-radio:disabled,
+.milled-switch:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Zeile aus Auswahlelement und Beschriftung */
+.milled-check {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    font-family: var(--font-milled-sans);
+    font-size: 0.875rem;
+    color: var(--color-milled-ink);
+    cursor: pointer;
+}
+
+.milled-check > input {
+    margin-top: 0.125rem;
+}
+
+.milled-check__text {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- Switch ---------- */
+.milled-switch {
+    position: relative;
+    flex: none;
+    width: 2.5rem;
+    height: 1.5rem;
+    margin: 0;
+    background-color: #c3ccd7;
+    border-radius: var(--radius-milled-pill);
+    appearance: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Der "Knopf", der beim Einschalten nach rechts wandert */
+.milled-switch::after {
+    content: '';
+    position: absolute;
+    top: 0.1875rem;
+    left: 0.1875rem;
+    width: 1.125rem;
+    height: 1.125rem;
+    background: var(--color-milled-surface);
+    border-radius: 50%;
+    box-shadow: 0 1px 2px rgb(16 24 39 / 0.25);
+    transition: transform 0.2s ease;
+}
+
+.milled-switch:checked {
+    background-color: var(--color-milled-accent);
+}
+
+.milled-switch:checked::after {
+    transform: translateX(1rem);
+}
+
+/* ---------- Slider ---------- */
+/* --milled-fill (in Prozent) wird per Alpine gesetzt und färbt den Teil links vom Regler. */
+.milled-slider {
+    --milled-fill: 50%;
+    width: 100%;
+    height: 1.5rem;
+    margin: 0;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+}
+
+.milled-slider::-webkit-slider-runnable-track {
+    height: 0.375rem;
+    border-radius: var(--radius-milled-pill);
+    background: linear-gradient(
+        to right,
+        var(--color-milled-accent) var(--milled-fill),
+        var(--color-milled-line) var(--milled-fill)
+    );
+}
+
+.milled-slider::-moz-range-track {
+    height: 0.375rem;
+    border-radius: var(--radius-milled-pill);
+    background: linear-gradient(
+        to right,
+        var(--color-milled-accent) var(--milled-fill),
+        var(--color-milled-line) var(--milled-fill)
+    );
+}
+
+.milled-slider::-webkit-slider-thumb {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: -0.4375rem;
+    background: var(--color-milled-surface);
+    border: 2px solid var(--color-milled-accent);
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgb(16 24 39 / 0.25);
+    appearance: none;
+}
+
+.milled-slider::-moz-range-thumb {
+    width: 1.25rem;
+    height: 1.25rem;
+    background: var(--color-milled-surface);
+    border: 2px solid var(--color-milled-accent);
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgb(16 24 39 / 0.25);
+}
+
+.milled-slider:focus-visible {
+    outline: 2px solid var(--color-milled-accent);
+    outline-offset: 4px;
+    border-radius: var(--radius-milled-pill);
+}
+
+.milled-slider:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.milled-slider-row {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+}
+
+.milled-slider-value {
+    min-width: 2.5rem;
+    font-family: var(--font-milled-mono);
+    font-size: 0.8125rem;
+    text-align: right;
+    color: var(--color-milled-muted);
+}
+
+/* ---------- OTP / PIN ---------- */
+.milled-otp {
+    display: inline-flex;
+    gap: 0.5rem;
+}
+
+.milled-otp__cell {
+    width: 2.75rem;
+    height: 3.25rem;
+    padding: 0;
+    font-family: var(--font-milled-mono);
+    font-size: 1.25rem;
+    font-weight: 500;
+    text-align: center;
+    color: var(--color-milled-ink);
+    background-color: var(--color-milled-sunken);
+    border: 1px solid transparent;
+    border-radius: var(--radius-milled-input);
+    outline: none;
+    caret-color: var(--color-milled-accent);
+}
+
+.milled-otp__cell:focus {
+    background-color: var(--color-milled-surface);
+    border-color: var(--color-milled-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-milled-accent) 20%, transparent);
+}
+
+/* ---------- Combobox ---------- */
+.milled-combobox {
+    position: relative;
+}
+
+.milled-combobox .milled-input {
+    padding-right: 2.25rem;
+}
+
+.milled-combobox__chevron {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--color-milled-muted);
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.milled-listbox {
+    position: absolute;
+    z-index: 50;
+    top: calc(100% + 0.375rem);
+    left: 0;
+    right: 0;
+    max-height: 14rem;
+    padding: 0.375rem;
+    margin: 0;
+    overflow-y: auto;
+    list-style: none;
+    font-family: var(--font-milled-sans);
+    font-size: 0.875rem;
+    color: var(--color-milled-ink);
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-input);
+    box-shadow: var(--shadow-milled-raised);
+}
+
+.milled-listbox__option {
+    padding: 0.5rem 0.625rem;
+    border-radius: calc(var(--radius-milled-input) - 4px);
+    cursor: pointer;
+}
+
+.milled-listbox__option[aria-selected='true'] {
+    font-weight: 600;
+    color: var(--color-milled-accent-hover);
+}
+
+.milled-listbox__option--active {
+    background: var(--color-milled-sunken);
+}
+
+.milled-listbox__empty {
+    padding: 0.75rem;
+    text-align: center;
+    color: var(--color-milled-muted);
+}
