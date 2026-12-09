@@ -6,16 +6,7 @@
  *        Dadurch funktionieren normale Formulare und Livewire (wire:model) ohne Sonderbehandlung.
  */
 import { fillDigits, filterOptions, sliderPercent } from '../lib/forms.js';
-
-/** Meldet einen neuen Wert an das versteckte Eingabefeld (damit Formulare/Livewire ihn sehen). */
-function publish(input, value) {
-    if (!input) {
-        return;
-    }
-    input.value = value;
-    input.dispatchEvent(new Event('input', { bubbles: true }));
-    input.dispatchEvent(new Event('change', { bubbles: true }));
-}
+import { publish } from '../lib/publish.js';
 
 /** Slider: setzt die Variable --milled-fill für die farbige Spur und zeigt den Wert an. */
 export function slider({ value = 0, min = 0, max = 100 } = {}) {

@@ -19,6 +19,7 @@
     "scripts": {
         "build:playground": "tailwindcss -i playground/playground.css -o playground/dist/playground.css",
         "test": "node --test test/",
+        "build:icons": "node tools/build-icons.mjs",
         "serve:playground": "node playground/serve.mjs",
         "dev:playground": "tailwindcss -i playground/playground.css -o playground/dist/playground.css --watch"
     },
@@ -29,6 +30,7 @@
     "devDependencies": {
         "@tailwindcss/cli": "^4.0.0",
         "alpinejs": "^3.14.0",
+        "heroicons": "^2.2.0",
         "tailwindcss": "^4.0.0"
     }
 }

@@ -10,6 +10,8 @@
  */
 import { dropdown, contextMenu, command } from './components/dropdown.js';
 import { slider, otp, combobox } from './components/forms.js';
+import { copy } from './components/code.js';
+import { calendar, datePicker, timePicker, editor, fileUpload } from './components/pro-inputs.js';
 
 export default function milled(Alpine) {
     Alpine.store('milled', { version: '0.1.0' });
@@ -23,4 +25,13 @@ export default function milled(Alpine) {
     Alpine.data('milledSlider', slider);
     Alpine.data('milledOtp', otp);
     Alpine.data('milledCombobox', combobox);
+
+    Alpine.data('milledCopy', copy);
+
+    // M4: Pro-Inputs
+    Alpine.data('milledCalendar', calendar);
+    Alpine.data('milledDatePicker', datePicker);
+    Alpine.data('milledTimePicker', timePicker);
+    Alpine.data('milledEditor', editor);
+    Alpine.data('milledFileUpload', fileUpload);
 }

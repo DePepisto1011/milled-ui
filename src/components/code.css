@@ -1,0 +1,77 @@
+/*
+ * Milled – Code-Block
+ *
+ * Was: Heller Codekasten mit großer Mono-Schrift und Kopieren-Knopf oben rechts.
+ * Vorlage: doc/entwuerfe/Codepreview.png (sehr helle Fläche, dünner Rahmen, großer Radius,
+ *          türkise Strings, blauer Code, weißer Kopieren-Knopf).
+ */
+.milled-code {
+    position: relative;
+    background: #fafafa;
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-card);
+}
+
+.milled-code__pre {
+    margin: 0;
+    padding: 1.75rem 4rem 1.75rem 2rem;
+    overflow-x: auto;
+    font-family: var(--font-milled-mono);
+    font-size: 0.9375rem;
+    line-height: 1.9;
+    color: #3b9ef5;
+    white-space: pre;
+    tab-size: 4;
+}
+
+.milled-code__pre:focus-visible {
+    outline: 2px solid var(--color-milled-accent);
+    outline-offset: -2px;
+    border-radius: var(--radius-milled-card);
+}
+
+.milled-code__pre code {
+    font: inherit;
+}
+
+/* Farben der Einfärbung */
+.milled-code__string,
+.milled-code__rule {
+    color: #14b8a6;
+}
+
+.milled-code__comment {
+    color: #94a3b8;
+    font-style: italic;
+}
+
+/* Kopieren-Knopf: weißes Quadrat mit Rahmen, wie in der Vorlage */
+.milled-code__copy {
+    position: absolute;
+    top: 0.875rem;
+    right: 0.875rem;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    color: #6b7686;
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 2px rgb(16 24 39 / 0.06);
+    cursor: pointer;
+    transition:
+        color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.milled-code__copy:hover {
+    color: var(--color-milled-ink);
+    border-color: #c3ccd7;
+}
+
+.milled-code__copy:focus-visible {
+    outline: 2px solid var(--color-milled-accent);
+    outline-offset: 2px;
+}

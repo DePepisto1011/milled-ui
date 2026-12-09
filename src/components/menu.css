@@ -52,6 +52,7 @@
     color: inherit;
     text-align: left;
     text-decoration: none;
+    white-space: nowrap;
     background: transparent;
     border: 0;
     border-radius: calc(var(--radius-milled-input) - 4px);
@@ -77,6 +78,31 @@
 .milled-menu-item--danger:hover,
 .milled-menu-item--danger:focus-visible {
     background: color-mix(in srgb, var(--color-milled-danger) 10%, transparent);
+}
+
+/* Icon vor dem Text eines Eintrags: gedämpft, wird beim Hover kräftiger */
+.milled-icon {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.milled-menu-item__icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--color-milled-muted);
+    transition: color 0.15s ease;
+}
+
+.milled-menu-item:hover .milled-menu-item__icon,
+.milled-menu-item:focus-visible .milled-menu-item__icon {
+    color: var(--color-milled-ink);
+}
+
+/* Beim gefährlichen Eintrag erbt das Icon die rote Farbe */
+.milled-menu-item--danger .milled-menu-item__icon,
+.milled-menu-item--danger:hover .milled-menu-item__icon {
+    color: inherit;
 }
 
 /* Kurzbefehl rechts im Eintrag (z. B. ⌘K) */
