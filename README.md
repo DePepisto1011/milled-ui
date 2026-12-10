@@ -106,6 +106,21 @@ nehmen ohne `locale`-Prop ebenfalls die Sprache der App. Andere Sprachen fallen 
 Eigene Texte: in der App `lang/vendor/milled/de/milled.php` (bzw. `en/`) anlegen und nur die geänderten Schlüssel
 eintragen; die Schlüssel stehen in [`lang/de/milled.php`](./lang/de/milled.php).
 
+## Icons
+
+`<milled:icon name="trash" />` zeigt ein Icon; Größe und Farbe kommen über Klassen (`class="size-5 text-milled-muted"`).
+Mitgeliefert sind alle Heroicons (324 Motive) in vier Varianten (`variant="outline|solid|mini|micro"`) sowie von
+Tabler (MIT) und Lucide (ISC) die Gegenstücke zu allen Heroicons-Namen.
+
+- **Icon-Set im Preset:** Die Preset-Option „Icons“ (Code-Anhang `i1` = Tabler, `i2` = Lucide) stellt alle Icons der
+  App um, auch die in Komponenten. Dazu der App sagen, woher der Preset-Code kommt (z. B. in `AppServiceProvider::boot`):
+  `\Milled\Icons::presetUsing(fn () => request()->cookie('milled_preset'));`
+- **Einzelnes Icon aus einem Set:** `set="tabler"` oder mit Präfix und dem eigenen Namen des Sets, z. B.
+  `name="tabler:brand-github"`. Nicht mitgelieferte Icons sucht Milled in `node_modules` der App
+  (`npm install @tabler/icons` bzw. `lucide-static`).
+- **Strichstärke:** `stroke="1.5"` gleicht Tabler/Lucide (2) an Heroicons an.
+- Neu erzeugen: `npm run build:icons` (Zuordnung in `icons/map.json`).
+
 ## Design anpassen
 
 Alle Werte stehen zentral in [`src/theme.css`](./src/theme.css) (Farben, Radien, Schatten, Schriften).
