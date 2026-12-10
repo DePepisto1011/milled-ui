@@ -19,9 +19,13 @@
     $variant = $variant === 'outline' ? 'outline' : 'filled';
 @endphp
 
-<select {{ $attributes->class(['milled-select', "milled-select--{$size}" => $size !== 'md', 'milled-select--outline' => $variant === 'outline'])->merge(['aria-invalid' => $invalid ? 'true' : null]) }}>
+{{-- Der Pfeil ist ein eigenes SVG neben dem Feld (nicht als Hintergrundbild), damit er in jedem Browser erscheint; class landet am Rahmen --}}
+<span class="{{ \Illuminate\Support\Arr::toCssClasses(['milled-select-wrap', $attributes->get('class')]) }}">
+<select {{ $attributes->except('class')->class(['milled-select', "milled-select--{$size}" => $size !== 'md', 'milled-select--outline' => $variant === 'outline'])->merge(['aria-invalid' => $invalid ? 'true' : null]) }}>
     @if ($placeholder !== null)
         <option value="" disabled @selected(! $attributes->has('multiple')) hidden>{{ $placeholder }}</option>
     @endif
     {{ $slot }}
 </select>
+<svg class="milled-select-wrap__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5" /></svg>
+</span>

@@ -818,9 +818,9 @@ a.milled-page:focus-visible {
     display: none;
 }
 
-/* ---------- Layout (Seitengerüst), Main, Sidebar einklappen ---------- */
+/* ---------- Layout (Seitengerï¿½st), Main, Sidebar einklappen ---------- */
 .milled-shell {
-    /* Fensterhöhe; in Vorschauen mit --milled-shell-height überschreibbar */
+    /* Fensterhï¿½he; in Vorschauen mit --milled-shell-height ï¿½berschreibbar */
     --milled-shell-height: 100dvh;
     display: flex;
     min-height: var(--milled-shell-height);
@@ -875,7 +875,7 @@ a.milled-page:focus-visible {
 @media (min-width: 64rem) {
     .milled-main { padding: 2rem; }
 
-    /* Inset: Fläche mit Rand und Abstand; der Inhalt scrollt in der Fläche, die Navigation bleibt stehen */
+    /* Inset: Flï¿½che mit Rand und Abstand; der Inhalt scrollt in der Flï¿½che, die Navigation bleibt stehen */
     .milled-shell--inset .milled-shell__body { height: var(--milled-shell-height); padding: 0.5rem 0.5rem 0.5rem 0; }
     .milled-shell--inset:not(.milled-shell--has-sidebar) .milled-shell__body { padding-left: 0.5rem; }
     .milled-shell--inset .milled-main--inset {
@@ -944,3 +944,21 @@ a.milled-page:focus-visible {
 /* Eingeklappt: Marke und Knopf stehen untereinander, nichts wird abgeschnitten */
 .milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-sidebar__brand { padding-inline: 0; }
 .milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-sidebar__brand > * { flex-direction: column; align-items: center; justify-content: center; }
+
+/* Sidebar im Mobil-Menï¿½ (Drawer): der Drawer liefert Flï¿½che, Titel und Rahmen selbst, daher die Sidebar dort ohne Rahmen,
+   eigene Breite und Marke zeigen (sonst entsteht ein senkrechter Strich und die Marke doppelt) */
+.milled-dialog--drawer .milled-sidebar {
+    width: auto;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+/* Im Mobil-MenÃ¼ des Layouts steht die Marke der Sidebar oben (wie am Desktop); der Kopf des Drawers zeigt nur den SchlieÃŸen-Knopf */
+.milled-shell__drawer { position: relative; }
+.milled-shell__drawer .milled-dialog__header { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 1; padding: 0; border: 0; }
+.milled-shell__drawer .milled-sidebar__brand { padding-right: 2.5rem; }
+
+/* Pfeil im Einklapp-Knopf: eingeklappt zeigt er nach rechts (ausklappen) */
+.milled-sidebar-toggle__arrow { transform-origin: 14.5px 12px; transition: transform 0.15s ease; }
+.milled-shell[data-collapsed='true'] .milled-sidebar-toggle__arrow { transform: scaleX(-1); }

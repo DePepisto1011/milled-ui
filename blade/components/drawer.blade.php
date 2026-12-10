@@ -12,13 +12,14 @@
       icon         Icon-Name, wird als kleine Marke vor dem Titel gezeigt (optional)
       side         right | left (Standard: right)
       width        Breite als CSS-Wert (Standard: 26rem)
+      hide-title   true = Titel nur für Screenreader (z. B. wenn der Inhalt selbst eine Marke/Logo zeigt)
     Slots: Standard = Inhalt, "footer" = Bereich unten (z. B. Einstellungen oder Aktionen).
 
     Slots:
       default  Inhalt
       footer  Bereich unten
 --}}
-@props(['name', 'title' => null, 'description' => null, 'icon' => null, 'side' => 'right', 'width' => '26rem'])
+@props(['name', 'title' => null, 'description' => null, 'icon' => null, 'side' => 'right', 'width' => '26rem', 'hideTitle' => false])
 
 @php
     $side = $side === 'left' ? 'left' : 'right';
@@ -53,9 +54,9 @@
         >
             <div class="milled-dialog__header">
                 <div class="milled-dialog__heading">
-                    @if ($icon)<span class="milled-dialog__mark"><x-milled::icon :name="$icon" class="size-4" /></span>@endif
+                    @if ($icon && ! $hideTitle)<span class="milled-dialog__mark"><x-milled::icon :name="$icon" class="size-4" /></span>@endif
                     <div>
-                        @if ($title)<h2 id="{{ $titleId }}" class="milled-dialog__title">{{ $title }}</h2>@endif
+                        @if ($title)<h2 id="{{ $titleId }}" @class(['milled-dialog__title', 'milled-sr-only' => $hideTitle])>{{ $title }}</h2>@endif
                         @if ($description)<p id="{{ $titleId }}-desc" class="milled-dialog__description">{{ $description }}</p>@endif
                     </div>
                 </div>

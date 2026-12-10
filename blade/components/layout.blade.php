@@ -41,7 +41,7 @@
     @if ($hasSidebar)
         <div class="milled-shell__sidebar">{{ $sidebar }}</div>
 
-        <x-milled::drawer :name="$name" side="left" icon="squares-2x2" :title="$title" width="18rem">
+        <x-milled::drawer :name="$name" side="left" :title="$title" :hide-title="true" width="18rem" class="milled-shell__drawer">
             {{ $sidebar }}
         </x-milled::drawer>
     @endif
