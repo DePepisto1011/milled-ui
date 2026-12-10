@@ -8,7 +8,7 @@
 
 /** Selektor für alle bedienbaren Menüeinträge (deaktivierte werden übersprungen). */
 export const MENU_ITEM_SELECTOR =
-    '[role="menuitem"]:not([disabled]):not([aria-disabled="true"])';
+    ':is([role="menuitem"], [role="menuitemcheckbox"]):not([disabled]):not([aria-disabled="true"])';
 
 /**
  * Verbindet einen Auslöser (Button/Link) mit dem Fenster, das er öffnet – für Screenreader.

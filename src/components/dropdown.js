@@ -5,6 +5,7 @@
  * Warum: Das Aussehen steckt im CSS, das Verhalten (öffnen, schließen, Fokus) hier.
  */
 import { menuKeyboard, menuItems, linkTrigger } from '../lib/menu.js';
+import { floatingPosition } from '../lib/table.js';
 
 /** Dropdown: öffnet beim Klick auf den Auslöser (Slot "trigger"). */
 export function dropdown() {
@@ -22,10 +23,33 @@ export function dropdown() {
         show() {
             this.open = true;
             // Erst nach dem Rendern fokussieren, sonst ist der Eintrag noch unsichtbar.
-            this.$nextTick(() => this.focusItem(0));
+            this.$nextTick(() => {
+                this.float();
+                this.focusItem(0);
+            });
+        },
+        // In einem Bereich, der Überlauf abschneidet (data-milled-scroll, z. B. scrollende Tabelle), schwebt das Menü
+        // mit position: fixed über allem; beim Scrollen schließt es, damit es nicht vom Auslöser wegwandert.
+        float() {
+            const menu = this.$refs.menu;
+            if (!menu || !this.$el.closest('[data-milled-scroll]')) {
+                return;
+            }
+            const placement = menu.className.match(/milled-menu--([a-z-]+)/)?.[1] ?? 'bottom-start';
+            const trigger = (this.$refs.trigger.firstElementChild ?? this.$refs.trigger).getBoundingClientRect();
+            const { top, left } = floatingPosition(trigger, menu.getBoundingClientRect(), { width: window.innerWidth, height: window.innerHeight }, placement);
+            Object.assign(menu.style, { position: 'fixed', top: `${top}px`, left: `${left}px`, right: 'auto', bottom: 'auto' });
+            this.onScroll = (event) => !menu.contains(event.target) && this.close(false);
+            window.addEventListener('scroll', this.onScroll, true);
+            window.addEventListener('resize', this.onScroll);
         },
         close(returnFocus = true) {
             this.open = false;
+            if (this.onScroll) {
+                window.removeEventListener('scroll', this.onScroll, true);
+                window.removeEventListener('resize', this.onScroll);
+                this.onScroll = null;
+            }
             if (returnFocus) {
                 // Fokus zurück zum Auslöser, damit Tastaturnutzer nicht "verloren" gehen.
                 this.$refs.trigger?.querySelector('button, a, [tabindex]')?.focus();

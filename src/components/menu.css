@@ -74,6 +74,23 @@
     outline-offset: -2px;
 }
 
+/* Eintrag mit Häkchen (role="menuitemcheckbox"), z. B. Filter oder Spaltenauswahl */
+.milled-menu-check {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--color-milled-accent-contrast);
+    border: 1px solid var(--color-milled-line-strong);
+    border-radius: var(--radius-milled-small);
+}
+
+.milled-menu-check > * { visibility: hidden; width: 0.875rem; height: 0.875rem; }
+[aria-checked='true'] > .milled-menu-check { background: var(--color-milled-accent); border-color: var(--color-milled-accent); }
+[aria-checked='true'] > .milled-menu-check > * { visibility: visible; }
+
 .milled-menu-item[disabled],
 .milled-menu-item[aria-disabled='true'] {
     opacity: 0.5;
