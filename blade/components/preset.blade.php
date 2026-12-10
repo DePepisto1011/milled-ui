@@ -8,7 +8,7 @@
     Die Werte stehen in milled/src/presets.json (dieselbe Datei nutzt auch der Baukasten im Browser).
 
     Props:
-      code   Preset-Code, z. B. m1003100 (leer = nichts ausgeben)
+      code   Preset-Code, z. B. m1583106; "default" = Standard-Preset (lädt auch dessen Schriften); leer = nichts ausgeben
       scope  CSS-Selektor des Bereichs (Standard: :root = ganze Seite), z. B. [data-preset-vorschau]
       fonts  true = Schriften von Bunny Fonts laden (Standard: true)
 --}}

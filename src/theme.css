@@ -12,21 +12,21 @@
  */
 @theme static {
     /* ---------- Farben (kühle, helle Palette) ---------- */
-    --color-milled-bg: #f4f6f9; /* Seitenhintergrund */
+    --color-milled-bg: #f4f3ef; /* Seitenhintergrund */
     --color-milled-surface: #ffffff; /* Karten, Panels, Modals */
-    --color-milled-sunken: #eaeef3; /* eingelassene Flächen (Inputs, Segmented Control) */
-    --color-milled-line: #dde3ea; /* Rahmen und Trennlinien */
-    --color-milled-line-strong: #b6c0cc; /* kräftigere Linien: Rahmen von Checkbox/Radio, Dropzone, Switch (aus) */
-    --color-milled-code-bg: #fafafa; /* Hintergrund von Code-Blöcken */
-    --color-milled-code-text: #1d4ed8; /* normaler Code */
+    --color-milled-sunken: #ebe9e3; /* eingelassene Flächen (Inputs, Segmented Control) */
+    --color-milled-line: #e0ddd5; /* Rahmen und Trennlinien */
+    --color-milled-line-strong: #bcb8ad; /* kräftigere Linien: Rahmen von Checkbox/Radio, Dropzone, Switch (aus) */
+    --color-milled-code-bg: #faf9f6; /* Hintergrund von Code-Blöcken */
+    --color-milled-code-text: #276b61; /* normaler Code */
     --color-milled-code-string: #0f766e; /* Strings und @-Regeln */
-    --color-milled-code-comment: #64748b; /* Kommentare */
-    --color-milled-ink: #101827; /* Haupttext */
-    --color-milled-muted: #5b6676; /* Nebentext, Beschriftungen */
+    --color-milled-code-comment: #65645d; /* Kommentare */
+    --color-milled-ink: #111114; /* Haupttext */
+    --color-milled-muted: #65645d; /* Nebentext, Beschriftungen */
 
-    /* Akzent: Eisblau. Zentral austauschbar, alles andere leitet sich davon ab. */
-    --color-milled-accent: #2563eb;
-    --color-milled-accent-hover: #1d4ed8;
+    /* Akzent: Milled-Petrol (aus dem Logo). Zentral austauschbar, alles andere leitet sich davon ab. */
+    --color-milled-accent: #2f7f73;
+    --color-milled-accent-hover: #276b61;
     --color-milled-accent-contrast: #ffffff; /* Textfarbe auf dem Akzent */
 
     /* Gefahr: für destruktive Aktionen (Löschen, Fehler). Eigener Wert, damit er nicht vom Akzent abhängt. */
@@ -71,8 +71,9 @@
      * Das Projekt bindet sie selbst ein; fehlen sie, greifen die System-Schriften als Rückfall. */
     --font-milled-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
     --font-milled-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-    /* Überschriften: standardmäßig wie der Text; ein Preset kann eine eigene Schrift setzen (z. B. eine Serifenschrift) */
-    --font-milled-heading: var(--font-milled-sans);
+    /* Überschriften: standardmäßig Inter Tight (Schrift des Milled-Logos); fehlt sie, gilt die Textschrift.
+     * Ein Preset kann eine andere setzen (z. B. eine Serifenschrift). */
+    --font-milled-heading: 'Inter Tight', var(--font-milled-sans);
 }
 
 /*
@@ -92,19 +93,19 @@
 .milled-light,
 [data-milled-theme='light'] {
     color-scheme: light;
-    --color-milled-bg: #f4f6f9;
+    --color-milled-bg: #f4f3ef;
     --color-milled-surface: #ffffff;
-    --color-milled-sunken: #eaeef3;
-    --color-milled-line: #dde3ea;
-    --color-milled-line-strong: #b6c0cc;
-    --color-milled-code-bg: #fafafa;
-    --color-milled-code-text: #1d4ed8;
+    --color-milled-sunken: #ebe9e3;
+    --color-milled-line: #e0ddd5;
+    --color-milled-line-strong: #bcb8ad;
+    --color-milled-code-bg: #faf9f6;
+    --color-milled-code-text: #276b61;
     --color-milled-code-string: #0f766e;
-    --color-milled-code-comment: #64748b;
-    --color-milled-ink: #101827;
-    --color-milled-muted: #5b6676;
-    --color-milled-accent: #2563eb;
-    --color-milled-accent-hover: #1d4ed8;
+    --color-milled-code-comment: #65645d;
+    --color-milled-ink: #111114;
+    --color-milled-muted: #65645d;
+    --color-milled-accent: #2f7f73;
+    --color-milled-accent-hover: #276b61;
     --color-milled-accent-contrast: #ffffff;
     --color-milled-danger: #dc2626;
     --color-milled-danger-hover: #b91c1c;
@@ -124,20 +125,20 @@
 .milled-dark,
 [data-milled-theme='dark'] {
     color-scheme: dark;
-    --color-milled-bg: #0e1116; /* Graphite */
-    --color-milled-surface: #161a21;
-    --color-milled-sunken: #1d222b;
-    --color-milled-line: #2a303b;
-    --color-milled-line-strong: #3a4350;
-    --color-milled-code-bg: #12161c;
-    --color-milled-code-text: #7db0ff;
+    --color-milled-bg: #111114; /* Graphit (Milled) */
+    --color-milled-surface: #19191d;
+    --color-milled-sunken: #202025;
+    --color-milled-line: #2c2c32;
+    --color-milled-line-strong: #3d3d44;
+    --color-milled-code-bg: #151518;
+    --color-milled-code-text: #7cc4b8;
     --color-milled-code-string: #2dd4bf;
-    --color-milled-code-comment: #8b97a8;
-    --color-milled-ink: #e8ecf2;
-    --color-milled-muted: #98a2b3;
-    --color-milled-accent: #5b9bff;
-    --color-milled-accent-hover: #7db0ff;
-    --color-milled-accent-contrast: #0b1220;
+    --color-milled-code-comment: #9a988f;
+    --color-milled-ink: #f4f3ef;
+    --color-milled-muted: #a3a199;
+    --color-milled-accent: #5fb3a5;
+    --color-milled-accent-hover: #7cc4b8;
+    --color-milled-accent-contrast: #0b1513;
     --color-milled-danger: #f0625f;
     --color-milled-danger-hover: #f48280;
     --color-milled-danger-contrast: #1a0b0b;

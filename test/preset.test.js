@@ -3,8 +3,11 @@ import assert from 'node:assert/strict';
 import { matchStyle, presetFromInput, presetFromJson, presetStyles, presetToJson, accentContrastReport, contrastRatio, customAccentValues, decodePreset, defaultPreset, encodePreset, presetCss, presetFontUrl, presetVariables } from '../src/lib/preset.js';
 
 test('Standard-Preset hat einen festen Code und lässt sich zurücklesen', () => {
-    assert.equal(encodePreset(defaultPreset()), 'm1003100');
-    assert.deepEqual(decodePreset('m1003100'), defaultPreset());
+    assert.equal(encodePreset(defaultPreset()), 'm1583106');
+    assert.deepEqual(decodePreset('m1583106'), defaultPreset());
+    // Alte Codes bleiben gültig (neue Optionen werden nur hinten angehängt)
+    assert.equal(decodePreset('m1003100').base, 'eisblau');
+    assert.equal(decodePreset('m1003100').accent, 'blau');
 });
 
 test('Code hin und zurück', () => {
@@ -15,8 +18,8 @@ test('Code hin und zurück', () => {
 test('Ungültige Codes und Werte fallen auf den Standard zurück', () => {
     assert.deepEqual(decodePreset('quatsch'), defaultPreset());
     assert.deepEqual(decodePreset(''), defaultPreset());
-    assert.equal(decodePreset('m1z').base, 'eisblau');
-    assert.equal(encodePreset({ base: 'gibtsnicht' }), 'm1003100');
+    assert.equal(decodePreset('m1z').base, 'graphit');
+    assert.equal(encodePreset({ base: 'gibtsnicht' }), 'm1583106');
 });
 
 test('Variablen: Radius, Dichte, Schriften und Farben für hell und dunkel', () => {
@@ -39,15 +42,15 @@ test('CSS enthält Bereich, Dunkel- und Hell-Regeln', () => {
 });
 
 test('Schriften kommen von Bunny Fonts, Systemschrift braucht keine', () => {
-    assert.equal(presetFontUrl({ font: 'system' }), null);
+    assert.equal(presetFontUrl({ font: 'system', heading: 'gleich' }), null);
     assert.equal(presetFontUrl({ font: 'inter', heading: 'source-serif' }), 'https://fonts.bunny.net/css?family=inter:400,500,600,700|source-serif-4:500,600,700&display=swap');
 });
 test('Eigene Akzentfarbe: Code hin und zurück, ungültige Farbe fällt zurück', () => {
     const preset = { base: 'stein', accent: 'eigen', customAccent: '#B45309', radius: 'rund', density: 'normal', font: 'inter', heading: 'gleich' };
     assert.equal(encodePreset(preset), 'm13z3100b45309');
     assert.deepEqual(decodePreset('m13z3100b45309'), { ...preset, customAccent: '#b45309' });
-    assert.equal(decodePreset('m13z3100zzzzzz').accent, 'blau');
-    assert.equal(encodePreset({ accent: 'eigen', customAccent: 'kaputt' }), 'm1003100');
+    assert.equal(decodePreset('m13z3100zzzzzz').accent, defaultPreset().accent);
+    assert.equal(encodePreset({ accent: 'eigen', customAccent: 'kaputt' }), 'm1583106');
 });
 
 test('Eigene Akzentfarbe: Dunkel-Variante wird lesbar aufgehellt', () => {
@@ -76,7 +79,7 @@ test('Styles: jeder Style hat ein gültiges Preset und wird wiedererkannt', () =
     for (const style of presetStyles()) {
         assert.equal(matchStyle(style.preset), style.id);
     }
-    assert.equal(matchStyle(defaultPreset()), 'eisblau');
+    assert.equal(matchStyle(defaultPreset()), 'milled');
     assert.equal(matchStyle({ ...defaultPreset(), accent: 'rose' }), null);
 });
 

@@ -3,6 +3,8 @@
 > Zentrale Status-Datei. Wird nach **jedem** Arbeitsschritt aktualisiert, damit ein neues Kontextfenster nahtlos weiterarbeiten kann.
 
 ## 0. AKTUELLER STAND (zuerst lesen)
+**Standard-Preset „Milled“ (Code `m1583106`):** aus dem Logo (`doc/Logo/`): Grundton Graphit (hell: Span `#f4f3ef` / Graphit `#111114`, dunkel umgekehrt), Akzent Milled-Petrol `#2f7f73` (dunkel `#5fb3a5`), Text Inter, Überschriften Inter Tight, Radius rund, Dichte normal. `theme.css` enthält dieselben Werte; neue Optionen stehen in `presets.json` hinten, alte Codes (z. B. Eisblau `m1003100`) bleiben gültig. `<x-milled::preset code="default">` gibt das Standard-Preset samt Schriften aus.
+
 **Ordnerstruktur (neu):** Blade, CSS und JS sind gleich sortiert in `elements/` (Grundbausteine), `components/` (zusammengesetzte Teile) und `layout/` (Seitengerüst); zusammengehörige Teile haben einen Unterordner (z. B. `blade/components/table/`, `src/components/table/table.css` + `table.js`). Die Blade-Namen bleiben unverändert (`<x-milled::table-filter>`), weil `blade/paths.php` jeden Ordner registriert. Icons: `blade/elements/icon/`, Flaggen: `src/elements/flags.css`. CSS-Reihenfolge in `src/index.css` entspricht der früheren Reihenfolge (jeder frühere Abschnitt ist eine eigene Datei). Ältere Einträge unten nennen noch die alten Pfade.
 
 **M0–M9 sind fertig (Version 0.1.0), M10 (Host-Layout von Flux auf Milled) ist offen und wartet auf Freigabe.**
