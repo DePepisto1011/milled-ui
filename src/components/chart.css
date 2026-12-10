@@ -127,3 +127,72 @@
     stroke-linecap: round;
     vector-effect: non-scaling-stroke;
 }
+
+/* ---------- Einblend-Animation ----------
+   chart.js setzt data-chart-state: wait (versteckt, bis das Diagramm ins Bild kommt) und dann play.
+   Ohne JavaScript bzw. mit animate="false" fehlt das Attribut: das Diagramm ist sofort fertig. */
+.milled-chart[data-chart-state='wait'] .milled-chart__plot {
+    visibility: hidden;
+}
+
+/* Linie, Fläche und Sparkline werden von links nach rechts aufgedeckt */
+.milled-chart[data-chart-state='play'] .milled-chart__plot > path:not(.milled-chart__tip) {
+    animation: milled-chart-wipe 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Punkte erscheinen, wenn die Linie sie erreicht (Verzögerung nach ihrer Position) */
+.milled-chart[data-chart-state='play'] .milled-chart__point {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: milled-chart-pop 0.35s ease-out both;
+    animation-delay: calc(0.9s * var(--milled-i, 0) / max(1, var(--milled-n, 1) - 1));
+}
+
+/* Endpunkt der Sparkline zum Schluss */
+.milled-chart[data-chart-state='play'] .milled-chart__tip {
+    animation: milled-chart-fade 0.3s ease-out 0.85s both;
+}
+
+/* Balken wachsen gestaffelt von unten */
+.milled-chart[data-chart-state='play'] .milled-chart__bar {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: milled-chart-grow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--milled-i, 0) * 60ms);
+}
+
+/* Halftone: die gefüllten Punkte erscheinen Spalte für Spalte von unten nach oben */
+.milled-chart[data-chart-state='play'] .milled-chart__dot--on {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: milled-chart-pop 0.3s ease-out both;
+    animation-delay: calc(var(--milled-i, 0) * 70ms + var(--milled-r, 0) * 30ms);
+}
+
+@keyframes milled-chart-wipe {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px -6px -6px -6px); }
+}
+
+@keyframes milled-chart-pop {
+    from { opacity: 0; transform: scale(0); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes milled-chart-grow {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+}
+
+@keyframes milled-chart-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-chart[data-chart-state] .milled-chart__plot,
+    .milled-chart[data-chart-state] .milled-chart__plot * {
+        visibility: visible;
+        animation: none !important;
+    }
+}

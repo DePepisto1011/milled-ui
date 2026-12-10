@@ -13,9 +13,11 @@
       label   Kurzbeschreibung für Screenreader
       legend  false = Legende bei mehreren Reihen ausblenden
       unit    Einheit, die an Werte im Tooltip gehängt wird (z. B. "€")
+      animate  true = das Diagramm baut sich auf, sobald es ins Bild kommt (Linie zeichnet sich, Balken wachsen);
+               false = sofort fertig. Bei "Bewegung reduzieren" im System immer ohne Animation (Standard: true)
       Sparkline-Breite: Standard 7rem (passt in eine Textzeile); über eine Karte mit style="--milled-sparkline-width: 100%"
 --}}
-@props(['type' => 'line', 'data' => [], 'labels' => [], 'height' => 220, 'label' => __('milled::milled.chart.label'), 'legend' => true, 'unit' => ''])
+@props(['type' => 'line', 'data' => [], 'labels' => [], 'height' => 220, 'label' => __('milled::milled.chart.label'), 'legend' => true, 'unit' => '', 'animate' => true])
 
 @php
     $type = in_array($type, ['line', 'area', 'bar', 'sparkline', 'halftone'], true) ? $type : 'line';
@@ -65,7 +67,7 @@
         $labelStep = max(1, (int) ceil($count / 10));
     @endphp
 
-    <figure {{ $attributes->class(['milled-chart', "milled-chart--{$type}"]) }}>
+    <figure @if ($animate) x-data="milledChart" @endif {{ $attributes->class(['milled-chart', "milled-chart--{$type}"]) }}>
         <svg viewBox="0 0 {{ $width }} {{ $height }}" role="img" aria-label="{{ $label }}" preserveAspectRatio="{{ $compact ? 'none' : 'xMidYMid meet' }}" @if ($compact) style="height: {{ $height }}px" @endif>
             @if ($type === 'area')
                 <defs>
@@ -96,6 +98,8 @@
                 @endforeach
             @endunless
 
+            {{-- Die gezeichneten Werte in einer Gruppe: daran hängt die Einblend-Animation (chart.css); --milled-i staffelt sie --}}
+            <g class="milled-chart__plot">
             @if ($type === 'bar')
                 @php
                     $groupWidth = $band * 0.68;
@@ -106,7 +110,7 @@
                     @php $s = array_search($name, $names, true) @endphp
                     @foreach ($values as $i => $value)
                         @php $barX = $x($i) - $groupWidth / 2 + $s * ($barWidth + $gap) @endphp
-                        <rect class="milled-chart__bar milled-chart__s{{ ($s % 5) + 1 }}" x="{{ round($barX, 2) }}" y="{{ round($y($value), 2) }}" width="{{ round($barWidth, 2) }}" height="{{ round(max(0, $top + $plotHeight - $y($value)), 2) }}" rx="{{ min(6, $barWidth / 2) }}">
+                        <rect class="milled-chart__bar milled-chart__s{{ ($s % 5) + 1 }}" x="{{ round($barX, 2) }}" y="{{ round($y($value), 2) }}" width="{{ round($barWidth, 2) }}" height="{{ round(max(0, $top + $plotHeight - $y($value)), 2) }}" rx="{{ min(6, $barWidth / 2) }}" style="--milled-i: {{ $i }}">
                             <title>{{ ($labels[$i] ?? $i + 1) }} · {{ $name }}: {{ $format($value) }}{{ $unit }}</title>
                         </rect>
                     @endforeach
@@ -123,7 +127,7 @@
                     <g>
                         <title>{{ ($labels[$i] ?? $i + 1) }}: {{ $format($value) }}{{ $unit }}</title>
                         @for ($r = 0; $r < $rows; $r++)
-                            <circle class="milled-chart__dot {{ $r < $level ? 'milled-chart__dot--on' : '' }}" cx="{{ round($x($i), 2) }}" cy="{{ round($top + $plotHeight - ($r + 0.5) * $cell, 2) }}" r="{{ round($radius, 2) }}" />
+                            <circle class="milled-chart__dot {{ $r < $level ? 'milled-chart__dot--on' : '' }}" cx="{{ round($x($i), 2) }}" cy="{{ round($top + $plotHeight - ($r + 0.5) * $cell, 2) }}" r="{{ round($radius, 2) }}" style="--milled-i: {{ $i }}; --milled-r: {{ $r }}" />
                         @endfor
                     </g>
                 @endforeach
@@ -145,13 +149,14 @@
                 <path class="milled-chart__tip milled-chart__s{{ ($s % 5) + 1 }}" d="M{{ round($x($lastIndex), 2) }},{{ round($y($values[$lastIndex]), 2) }}h0" />
                     @else
                         @foreach ($values as $i => $value)
-                            <circle class="milled-chart__point milled-chart__s{{ ($s % 5) + 1 }}" cx="{{ round($x($i), 2) }}" cy="{{ round($y($value), 2) }}" r="3.5">
+                            <circle class="milled-chart__point milled-chart__s{{ ($s % 5) + 1 }}" cx="{{ round($x($i), 2) }}" cy="{{ round($y($value), 2) }}" r="3.5" style="--milled-i: {{ $i }}; --milled-n: {{ $count }}">
                                 <title>{{ ($labels[$i] ?? $i + 1) }} · {{ $name }}: {{ $format($value) }}{{ $unit }}</title>
                             </circle>
                         @endforeach
                     @endif
                 @endforeach
             @endif
+            </g>
         </svg>
 
         @if ($legend && $seriesCount > 1)
