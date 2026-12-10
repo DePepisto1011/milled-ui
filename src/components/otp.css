@@ -1,0 +1,29 @@
+/* Milled – otp */
+
+/* ---------- OTP / PIN ---------- */
+.milled-otp {
+    display: inline-flex;
+    gap: 0.5rem;
+}
+
+.milled-otp__cell {
+    width: 2.75rem;
+    height: 3.25rem;
+    padding: 0;
+    font-family: var(--font-milled-mono);
+    font-size: 1.25rem;
+    font-weight: 500;
+    text-align: center;
+    color: var(--color-milled-ink);
+    background-color: var(--color-milled-sunken);
+    border: 1px solid transparent;
+    border-radius: var(--radius-milled-input);
+    outline: none;
+    caret-color: var(--color-milled-accent);
+}
+
+.milled-otp__cell:focus {
+    background-color: var(--color-milled-surface);
+    border-color: var(--color-milled-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-milled-accent) 20%, transparent);
+}

@@ -16,9 +16,17 @@
 
 @if (filled($code))
     @php
-        // presets.json liegt neben den Blade-Komponenten des Pakets: blade/components/../../src/presets.json
-        $componentPath = collect(app('blade.compiler')->getAnonymousComponentPaths())->firstWhere('prefix', 'milled')['path'] ?? base_path('milled/blade/components');
-        $data = json_decode(file_get_contents(dirname($componentPath, 2).'/src/presets.json'), true);
+        // presets.json liegt im Paket unter src/; vom ersten registrierten Milled-Ordner (z. B. blade/elements) aufwärts suchen
+        $presetFile = base_path('milled/src/presets.json');
+        $ordner = collect(app('blade.compiler')->getAnonymousComponentPaths())->firstWhere('prefix', 'milled')['path'] ?? null;
+        while ($ordner && dirname($ordner) !== $ordner) {
+            if (is_file($ordner.'/src/presets.json')) {
+                $presetFile = $ordner.'/src/presets.json';
+                break;
+            }
+            $ordner = dirname($ordner);
+        }
+        $data = json_decode(file_get_contents($presetFile), true);
 
         $keys = ['base', 'accent', 'radius', 'density', 'font', 'heading'];
         $preset = $data['defaults'];

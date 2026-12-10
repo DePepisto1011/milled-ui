@@ -1,0 +1,135 @@
+/* Milled – dialog */
+
+/* Beim geöffneten Dialog wird die Seite dahinter nicht mehr gescrollt. */
+html.milled-scroll-lock {
+    overflow: hidden;
+}
+
+/* ---------- Modal & Drawer ---------- */
+.milled-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgb(16 24 39 / 0.45);
+}
+
+.milled-dialog {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: calc(100dvh - 2rem);
+    font-family: var(--font-milled-sans);
+    color: var(--color-milled-ink);
+    background: var(--color-milled-surface);
+    border-radius: var(--radius-milled-card);
+    box-shadow: var(--shadow-milled-raised);
+    outline: none;
+}
+
+.milled-dialog--sm { max-width: 24rem; }
+.milled-dialog--md { max-width: 32rem; }
+.milled-dialog--lg { max-width: 44rem; }
+
+.milled-dialog__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem 0;
+}
+
+.milled-dialog__title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.milled-dialog__description {
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    color: var(--color-milled-muted);
+}
+
+.milled-dialog__body {
+    flex: 1;
+    padding: 1.25rem 1.5rem;
+    overflow-y: auto;
+}
+
+.milled-dialog__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--color-milled-line);
+}
+
+/* Drawer: Dialog, der am Rand klebt und die volle Höhe nutzt */
+.milled-overlay--drawer-right { justify-content: flex-end; padding: 0; }
+.milled-overlay--drawer-left { justify-content: flex-start; padding: 0; }
+
+.milled-dialog--drawer {
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+}
+
+.milled-overlay--drawer-right .milled-dialog--drawer { border-radius: var(--radius-milled-card) 0 0 var(--radius-milled-card); }
+.milled-overlay--drawer-left .milled-dialog--drawer { border-radius: 0 var(--radius-milled-card) var(--radius-milled-card) 0; }
+
+/*
+ * Drawer im Stil der Sidebar: getönter Hintergrund, kompakte Abstände, Einträge als Pillen,
+ * kleine Gruppen-Überschriften und ein abgesetzter Fußbereich. So wirkt ein Drawer wie ein eingeschobenes Menü.
+ */
+.milled-dialog--drawer {
+    background: var(--color-milled-bg);
+    box-shadow: var(--shadow-milled-raised);
+}
+
+.milled-dialog--drawer .milled-dialog__header {
+    align-items: center;
+    padding: 1rem 1rem 0.5rem 1.25rem;
+}
+
+.milled-dialog--drawer .milled-dialog__heading {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+/* Kleines Symbol vor dem Titel (wie die Marke in der Sidebar) */
+.milled-dialog__mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    color: var(--color-milled-accent-contrast);
+    background: var(--color-milled-accent);
+    border-radius: var(--radius-milled-input);
+}
+
+.milled-dialog--drawer .milled-dialog__title {
+    font-size: 1rem;
+}
+
+.milled-dialog--drawer .milled-dialog__description {
+    margin-top: 0.125rem;
+    font-size: 0.8125rem;
+}
+
+.milled-dialog--drawer .milled-dialog__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0.5rem 1rem 1rem;
+}
+
+.milled-dialog--drawer .milled-dialog__footer {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--color-milled-line);
+}

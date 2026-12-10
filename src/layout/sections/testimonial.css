@@ -1,0 +1,36 @@
+/* Milled – testimonial */
+
+/* ===== Testimonial ===== */
+.milled-testimonial {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 1.75rem;
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-card);
+    box-shadow: var(--shadow-milled-soft);
+}
+
+.milled-testimonial__quote {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+.milled-testimonial__author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.milled-testimonial__name {
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.milled-testimonial__role {
+    font-size: 0.8125rem;
+    color: var(--color-milled-muted);
+}

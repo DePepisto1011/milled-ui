@@ -1,0 +1,66 @@
+/* Milled – stepper */
+
+/* ===== Stepper (Wizard) ===== */
+.milled-stepper {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.milled-stepper__item {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.875rem;
+    color: var(--color-milled-muted);
+}
+
+.milled-stepper__item:last-child {
+    flex: none;
+}
+
+.milled-stepper__item:not(:last-child)::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    margin-right: 0.625rem;
+    background: var(--color-milled-line);
+}
+
+.milled-stepper__item--done:not(:last-child)::after {
+    background: var(--color-milled-accent);
+}
+
+.milled-stepper__marker {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.875rem;
+    height: 1.875rem;
+    font-family: var(--font-milled-mono);
+    font-size: 0.8125rem;
+    color: var(--color-milled-muted);
+    background: var(--color-milled-surface);
+    border: 1.5px solid var(--color-milled-line);
+    border-radius: 50%;
+}
+
+.milled-stepper__item--done .milled-stepper__marker {
+    color: var(--color-milled-accent-contrast);
+    background: var(--color-milled-accent);
+    border-color: var(--color-milled-accent);
+}
+
+.milled-stepper__item--current {
+    font-weight: 600;
+    color: var(--color-milled-ink);
+}
+
+.milled-stepper__item--current .milled-stepper__marker {
+    color: var(--color-milled-surface);
+    background: var(--color-milled-ink);
+    border-color: var(--color-milled-ink);
+}

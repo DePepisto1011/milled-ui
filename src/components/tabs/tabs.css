@@ -1,0 +1,75 @@
+/* Milled – tabs */
+
+/* ---------- Tabs ---------- */
+.milled-tablist {
+    display: flex;
+    gap: 0.25rem;
+    font-family: var(--font-milled-sans);
+}
+
+/* Variante "line": Unterstreichung des aktiven Reiters */
+.milled-tablist--line {
+    border-bottom: 1px solid var(--color-milled-line);
+}
+
+.milled-tablist--line .milled-tab {
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+}
+
+.milled-tablist--line .milled-tab[aria-selected='true'] {
+    color: var(--color-milled-accent);
+    border-bottom-color: var(--color-milled-accent);
+}
+
+/* Variante "pills": runde Pille für den aktiven Reiter, eingelassener Hintergrund */
+.milled-tablist--pills {
+    display: inline-flex;
+    padding: 0.25rem;
+    background: var(--color-milled-sunken);
+    border-radius: var(--radius-milled-pill);
+}
+
+.milled-tablist--pills .milled-tab {
+    border-radius: var(--radius-milled-pill);
+}
+
+.milled-tablist--pills .milled-tab[aria-selected='true'],
+.milled-tablist--pills .milled-tab[aria-pressed='true'] {
+    color: var(--color-milled-ink);
+    background: var(--color-milled-surface);
+    box-shadow: var(--shadow-milled-soft);
+}
+
+.milled-tab {
+    padding: 0.5rem 0.875rem;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-milled-muted);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.milled-tab:hover {
+    color: var(--color-milled-ink);
+}
+
+.milled-tab:focus-visible {
+    outline: 2px solid var(--color-milled-accent);
+    outline-offset: 2px;
+}
+
+.milled-tab:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.milled-tab-panel {
+    padding-top: 1rem;
+    font-family: var(--font-milled-sans);
+    font-size: 0.9375rem;
+    color: var(--color-milled-ink);
+}

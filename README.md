@@ -64,7 +64,10 @@ Alpine.start();
 ```php
 use Illuminate\Support\Facades\Blade;
 
-Blade::anonymousComponentPath(base_path('milled/blade/components'), 'milled');
+// Die Komponenten liegen in elements/, components/ und layout/ (mit Unterordnern); paths.php liefert alle Ordner.
+foreach (require base_path('milled/blade/paths.php') as $path) {
+    Blade::anonymousComponentPath($path, 'milled');
+}
 ```
 
 Danach stehen alle Komponenten als `<x-milled::name>` bereit:
@@ -112,7 +115,7 @@ Für einen einzelnen Bereich: `class="milled-dark"` oder `data-milled-theme="dar
 | Inhalt | Article Card, Media Card, Code Block, Callout, Page Header |
 | Grundlagen | Icons (Heroicons), Theme & Tokens |
 
-Jede Komponente hat am Anfang ihrer Datei (`blade/components/<name>.blade.php`) einen Kommentar mit allen Eigenschaften (Props).
+Jede Komponente hat am Anfang ihrer Datei (z. B. `blade/components/table/table-filter.blade.php`) einen Kommentar mit allen Eigenschaften (Props).
 Dieser Kommentar wird in der Doku automatisch unter „Eigenschaften“ angezeigt.
 
 ## Wichtige Hinweise
@@ -150,11 +153,15 @@ Die PHP-Tests der Blade-Komponenten liegen im Host-Projekt unter `tests/Feature/
 | Pfad | Inhalt |
 |---|---|
 | `src/theme.css` | Design-Tokens, Hell-/Dunkel-Theme |
-| `src/components/*.css` | Stile je Bereich |
-| `src/components/*.js` | Alpine-Komponenten |
+| `src/elements/` | Grundbausteine: Button, Badge, Avatar, Icon, Kbd, Link, Eingabefelder, Checkbox/Radio, Switch, Slider, Toggle … (CSS und JS) |
+| `src/components/` | Zusammengesetzte Teile: Dropdown, Dialog, Tabs, Tabelle, Kalender, Kanban, Karten … (CSS und JS) |
+| `src/layout/` | Seitengerüst: Shell, Sidebar, Navbar, Card, Seitenkopf, Seitenabschnitte … (CSS und JS) |
+| `src/base.css` | Globale Grundregeln (Fokus, `milled-sr-only`, gemeinsame Schrift) |
 | `src/lib/*.js` | Reine Hilfsfunktionen (mit Tests in `test/`) |
 | `src/index.css`, `src/index.js` | Einstiegspunkte (CSS und Alpine-Plugin) |
-| `blade/components/` | Blade-Komponenten (`<x-milled::…>`), Icons unter `icon/` |
+| `blade/elements/`, `blade/components/`, `blade/layout/` | Blade-Komponenten, gleich sortiert wie `src/`; zusammengehörige Teile in einem Unterordner (z. B. `components/table/`). Die Namen bleiben kurz: `<x-milled::table-filter>` |
+| `blade/elements/icon/` | Icons (`<x-milled::icon name="…">`) |
+| `blade/paths.php` | Liste aller Komponenten-Ordner zum Registrieren |
 | `tools/build-icons.mjs` | Erzeugt die Icon-Komponenten |
 | `playground/` | Einfache Testseite ohne Laravel |
 | `doc/` | Entwürfe und Phasenplan |

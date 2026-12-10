@@ -1,0 +1,47 @@
+/* Milled – separator */
+
+/* ---------- Separator ---------- */
+.milled-separator {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0;
+    font-family: var(--font-milled-sans);
+    font-size: 0.8125rem;
+    color: var(--color-milled-muted);
+    border: 0;
+}
+
+.milled-separator::before,
+.milled-separator::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--color-milled-line);
+}
+
+.milled-separator--plain::after {
+    display: none;
+}
+
+.milled-separator--plain {
+    height: 1px;
+    background: var(--color-milled-line);
+}
+
+.milled-separator--plain::before {
+    display: none;
+}
+
+.milled-separator--vertical {
+    flex-direction: column;
+    align-self: stretch;
+    width: 1px;
+    height: auto;
+    background: var(--color-milled-line);
+}
+
+.milled-separator--vertical::before,
+.milled-separator--vertical::after {
+    display: none;
+}

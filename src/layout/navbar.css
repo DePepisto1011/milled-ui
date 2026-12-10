@@ -1,0 +1,102 @@
+/* Milled – navbar */
+
+/* ---------- Navbar ---------- */
+.milled-navbar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.75rem 1.25rem;
+    font-family: var(--font-milled-sans);
+    color: var(--color-milled-ink);
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-pill);
+}
+
+/* Variante flat: volle Breite, nur eine Linie darunter */
+.milled-navbar--flat {
+    background: var(--color-milled-bg);
+    border-width: 0 0 1px;
+    border-radius: 0;
+}
+
+/* Senkrecht: Marke oben, Einträge untereinander, Aktionen unten */
+.milled-navbar--vertical {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: stretch;
+    padding: 0.75rem;
+    border-radius: var(--radius-milled-card);
+}
+
+.milled-navbar--vertical .milled-navbar__brand { padding: 0.25rem 0.75rem; }
+.milled-navbar--vertical .milled-navbar__nav { flex: 1 1 auto; flex-direction: column; align-items: stretch; }
+.milled-navbar--vertical .milled-navbar__actions { flex-direction: column; align-items: stretch; }
+
+.milled-navbar--sticky {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+}
+
+.milled-navbar--align-center .milled-navbar__nav { justify-content: center; }
+.milled-navbar--align-end .milled-navbar__nav { justify-content: flex-end; }
+
+.milled-navbar__toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    color: var(--color-milled-ink);
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-milled-pill);
+}
+
+.milled-navbar__toggle:hover { background: var(--color-milled-sunken); }
+.milled-navbar__toggle:focus-visible { outline: 2px solid var(--color-milled-accent); outline-offset: 2px; }
+
+/* Schmale Bildschirme: Navigation hinter dem Menü-Knopf; Marke und Aktionen bleiben sichtbar */
+@media (max-width: 47.9375rem) {
+    .milled-navbar--collapsible {
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+        border-radius: var(--radius-milled-input);
+    }
+
+    .milled-navbar--collapsible .milled-navbar__toggle { display: inline-flex; order: 1; margin-left: auto; }
+    .milled-navbar--collapsible .milled-navbar__brand { order: 0; }
+    .milled-navbar--collapsible .milled-navbar__actions { order: 2; }
+
+    .milled-navbar--collapsible .milled-navbar__nav {
+        flex: 1 1 100%;
+        flex-direction: column;
+        align-items: stretch;
+        order: 3;
+    }
+
+    .milled-navbar--collapsible .milled-navbar__nav[data-open='false'] { display: none; }
+}
+
+.milled-navbar__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+}
+
+.milled-navbar__nav {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.milled-navbar__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}

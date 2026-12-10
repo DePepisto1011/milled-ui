@@ -1,0 +1,62 @@
+/* Milled – site header */
+
+/* ===== Site-Header (Navbar der Seite, mit Mobil-Menü) ===== */
+.milled-site-header {
+    position: relative;
+    background: var(--color-milled-surface);
+    border-bottom: 1px solid var(--color-milled-line);
+}
+
+.milled-site-header--sticky {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+}
+
+.milled-site-header__bar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0.875rem 1.5rem;
+}
+
+.milled-site-header__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+}
+
+.milled-site-header__nav {
+    display: none;
+    flex: 1;
+    gap: 0.25rem;
+}
+
+.milled-site-header__actions {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+
+.milled-site-header__toggle {
+    margin-left: auto;
+}
+
+.milled-site-header__mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.5rem 1rem 1rem;
+    border-top: 1px solid var(--color-milled-line);
+}
+
+@media (min-width: 768px) {
+    .milled-site-header__nav { display: flex; }
+    .milled-site-header__actions { display: flex; }
+    .milled-site-header__toggle { display: none; }
+    .milled-site-header__mobile { display: none !important; }
+}

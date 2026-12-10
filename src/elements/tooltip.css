@@ -1,0 +1,46 @@
+/* Milled – tooltip */
+
+/* ---------- Tooltip (reines CSS, erscheint bei Hover und Tastaturfokus) ---------- */
+.milled-tooltip {
+    position: relative;
+    display: inline-flex;
+}
+
+.milled-tooltip__bubble {
+    position: absolute;
+    z-index: 60;
+    left: 50%;
+    bottom: calc(100% + 0.5rem);
+    padding: 0.375rem 0.625rem;
+    font-family: var(--font-milled-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--color-milled-surface);
+    background: var(--color-milled-ink);
+    border-radius: var(--radius-milled-small);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 0.25rem);
+    transition:
+        opacity 0.12s ease,
+        transform 0.12s ease;
+}
+
+.milled-tooltip--bottom .milled-tooltip__bubble {
+    top: calc(100% + 0.5rem);
+    bottom: auto;
+    transform: translate(-50%, -0.25rem);
+}
+
+.milled-tooltip:hover .milled-tooltip__bubble,
+.milled-tooltip:focus-within .milled-tooltip__bubble {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-tooltip__bubble {
+        transition: none;
+    }
+}

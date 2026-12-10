@@ -1,5 +1,5 @@
 /**
- * Milled – erzeugt src/flags.css aus den Flaggen des Pakets "flag-icons" (MIT-Lizenz)
+ * Milled – erzeugt src/elements/flags.css aus den Flaggen des Pakets "flag-icons" (MIT-Lizenz)
  *
  * Was: Liest die SVG-Flaggen (Seitenverhältnis 4:3) der Länder aus src/lib/phone.js und schreibt je Land eine
  *      CSS-Klasse .milled-flag--xx mit der Flagge als eingebettetes Hintergrundbild.
@@ -69,6 +69,6 @@ for (const code of Object.keys(COUNTRIES).sort()) {
     css += `.milled-flag--${code.toLowerCase()} { background-image: url("data:image/svg+xml,${encode(svg)}"); }\n`;
 }
 
-const target = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'flags.css');
+const target = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'elements', 'flags.css');
 writeFileSync(target, css);
 console.log(`${target}: ${Math.round(css.length / 1024)} KB`);

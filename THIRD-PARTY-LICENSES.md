@@ -2,7 +2,7 @@
 
 ## Heroicons
 
-Die Icons unter `blade/components/icon/` stammen aus **Heroicons** (https://heroicons.com).
+Die Icons unter `blade/elements/icon/` stammen aus **Heroicons** (https://heroicons.com).
 
 ```
 MIT License
@@ -31,5 +31,5 @@ SOFTWARE.
 
 ## flag-icons (Länderflaggen)
 
-Quelle: https://github.com/lipis/flag-icons (Version 7.8.0), erzeugt in src/flags.css mit 	ools/build-flags.mjs.
+Quelle: https://github.com/lipis/flag-icons (Version 7.8.0), erzeugt in src/elements/flags.css mit 	ools/build-flags.mjs.
 Lizenz: MIT, Copyright (c) 2013 Panayiotis Lipiridis. Die Flaggen von Spanien, Mexiko, Kroatien und Serbien sind ohne Wappen vereinfacht.

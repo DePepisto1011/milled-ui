@@ -1,0 +1,75 @@
+/* Milled – timeline */
+
+/* ===== Timeline ===== */
+.milled-timeline {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.milled-timeline__item {
+    position: relative;
+    display: flex;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+}
+
+.milled-timeline__item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 1.5rem;
+    bottom: 0;
+    left: 0.6875rem;
+    width: 2px;
+    background: var(--color-milled-line);
+}
+
+.milled-timeline__item--done:not(:last-child)::before {
+    background: var(--color-milled-accent);
+}
+
+.milled-timeline__dot {
+    flex: none;
+    width: 1.375rem;
+    height: 1.375rem;
+    margin-top: 0.0625rem;
+    background: var(--color-milled-surface);
+    border: 2px solid var(--color-milled-line);
+    border-radius: 50%;
+}
+
+.milled-timeline__item--done .milled-timeline__dot {
+    background: var(--color-milled-accent);
+    border-color: var(--color-milled-accent);
+    /* Häkchen in der Kontrastfarbe des Akzents (Maske statt fest weißem Bild) */
+    display: grid;
+    place-content: center;
+}
+
+.milled-timeline__item--active .milled-timeline__dot {
+    border-color: var(--color-milled-accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-milled-accent) 18%, transparent);
+}
+
+.milled-timeline__title {
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+
+.milled-timeline__item--pending .milled-timeline__title {
+    color: var(--color-milled-muted);
+}
+
+.milled-timeline__text {
+    margin-top: 0.125rem;
+    font-size: 0.875rem;
+    color: var(--color-milled-muted);
+}
+
+.milled-timeline__time {
+    font-family: var(--font-milled-mono);
+    font-size: 0.75rem;
+    color: var(--color-milled-muted);
+}

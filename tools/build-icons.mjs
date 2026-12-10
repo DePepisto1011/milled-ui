@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const source = join(root, 'node_modules/heroicons/24/outline');
-const target = join(root, 'blade/components/icon');
+const target = join(root, 'blade/elements/icon');
 
 // Ausgewählte Icons (Namen wie bei Heroicons). Neue Icons hier ergänzen und das Skript erneut ausführen.
 const icons = [
@@ -42,7 +42,7 @@ for (const name of [...new Set(icons)]) {
 const license = readFileSync(join(root, 'node_modules/heroicons/LICENSE'), 'utf8');
 writeFileSync(
     join(root, 'THIRD-PARTY-LICENSES.md'),
-    `# Lizenzen von Drittanbietern\n\n## Heroicons\n\nDie Icons unter \`blade/components/icon/\` stammen aus **Heroicons** (https://heroicons.com).\n\n\`\`\`\n${license.trim()}\n\`\`\`\n`,
+    `# Lizenzen von Drittanbietern\n\n## Heroicons\n\nDie Icons unter \`blade/elements/icon/\` stammen aus **Heroicons** (https://heroicons.com).\n\n\`\`\`\n${license.trim()}\n\`\`\`\n`,
 );
 
 console.log(`${new Set(icons).size} Icons erzeugt.`);

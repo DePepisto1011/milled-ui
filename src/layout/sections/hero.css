@@ -1,0 +1,67 @@
+/* Milled – hero */
+
+/* ===== Hero ===== */
+.milled-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 4rem 1.5rem;
+    text-align: center;
+    align-items: center;
+}
+
+.milled-hero--left {
+    text-align: left;
+    align-items: flex-start;
+}
+
+.milled-hero__title {
+    max-width: 18ch;
+    margin: 0;
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+}
+
+.milled-hero__description {
+    max-width: 40rem;
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--color-milled-muted);
+}
+
+.milled-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+/* Geteiltes Hero: Text links, Bild/Medium rechts */
+.milled-hero--split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    text-align: left;
+}
+
+@media (min-width: 900px) {
+    .milled-hero--split {
+        grid-template-columns: 1.1fr 1fr;
+    }
+}
+
+.milled-hero__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    align-items: flex-start;
+}
+
+.milled-hero__media {
+    overflow: hidden;
+    border-radius: var(--radius-milled-card);
+}

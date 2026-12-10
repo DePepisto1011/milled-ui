@@ -1,0 +1,48 @@
+/* Milled – page header */
+
+/* ===== Seitenkopf ===== */
+.milled-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+}
+
+.milled-page-header__eyebrow {
+    margin: 0 0 0.375rem;
+    font-family: var(--font-milled-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-milled-muted);
+}
+
+.milled-page-header__title {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+}
+
+.milled-page-header__description {
+    margin: 0.25rem 0 0;
+    font-size: 0.9375rem;
+    color: var(--color-milled-muted);
+}
+
+.milled-page-header__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.milled-timeline__item--done .milled-timeline__dot::after {
+    width: 0.75rem;
+    height: 0.75rem;
+    content: '';
+    background: var(--color-milled-accent-contrast);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l2.5 2.5 5-5.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l2.5 2.5 5-5.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}

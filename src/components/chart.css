@@ -1,0 +1,127 @@
+/* Milled – chart */
+
+/* ---------- Chart ---------- */
+.milled-chart {
+    /* Farbpalette der Reihen: erst der Akzent, dann ruhige, gut unterscheidbare Farben */
+    --milled-chart-1: var(--color-milled-accent);
+    --milled-chart-2: #14b8a6;
+    --milled-chart-3: #f59e0b;
+    --milled-chart-4: #8b5cf6;
+    --milled-chart-5: #ef4444;
+    margin: 0;
+    font-family: var(--font-milled-sans);
+}
+
+.milled-chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.milled-chart__grid {
+    stroke: var(--color-milled-line);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+}
+
+.milled-chart__tick {
+    font-family: var(--font-milled-mono);
+    font-size: 11px;
+    fill: var(--color-milled-muted);
+}
+
+.milled-chart__line {
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.milled-chart__point {
+    stroke: var(--color-milled-surface);
+    stroke-width: 2;
+}
+
+.milled-chart__point:hover {
+    r: 5;
+}
+
+.milled-chart__bar:hover {
+    opacity: 0.8;
+}
+
+.milled-chart__s1 { stroke: var(--milled-chart-1); fill: var(--milled-chart-1); }
+.milled-chart__s2 { stroke: var(--milled-chart-2); fill: var(--milled-chart-2); }
+.milled-chart__s3 { stroke: var(--milled-chart-3); fill: var(--milled-chart-3); }
+.milled-chart__s4 { stroke: var(--milled-chart-4); fill: var(--milled-chart-4); }
+.milled-chart__s5 { stroke: var(--milled-chart-5); fill: var(--milled-chart-5); }
+
+/* Linien dürfen nicht gefüllt werden (Klasse s1…s5 setzt auch fill) */
+.milled-chart__line { fill: none; }
+
+.milled-chart__bar { stroke: none; }
+
+/* Halftone: Spalten aus Punkten, gefüllt bis zur Höhe des Wertes */
+.milled-chart__dot {
+    fill: var(--milled-chart-1);
+    opacity: 0.14;
+}
+
+.milled-chart__dot--on {
+    opacity: 1;
+}
+
+.milled-chart__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--color-milled-muted);
+}
+
+.milled-chart__legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.milled-chart__swatch {
+    display: inline-block;
+    width: 0.625rem;
+    height: 0.625rem;
+    border: 0;
+    border-radius: 50%;
+}
+
+.milled-chart__swatch.milled-chart__s1 { background: var(--milled-chart-1); }
+.milled-chart__swatch.milled-chart__s2 { background: var(--milled-chart-2); }
+.milled-chart__swatch.milled-chart__s3 { background: var(--milled-chart-3); }
+.milled-chart__swatch.milled-chart__s4 { background: var(--milled-chart-4); }
+.milled-chart__swatch.milled-chart__s5 { background: var(--milled-chart-5); }
+
+.milled-chart__empty {
+    margin: 0;
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--color-milled-muted);
+}
+
+/* Sparkline: klein, ohne Achsen, passt in eine Textzeile oder Tabellenzelle */
+.milled-chart--sparkline {
+    display: inline-block;
+    width: 7rem;
+}
+
+/* Die Zeichenfläche passt sich der Breite an, die Höhe bleibt fest: Strichstärke und Punkt dürfen nicht mitgestreckt werden */
+.milled-chart--sparkline .milled-chart__line {
+    vector-effect: non-scaling-stroke;
+}
+
+.milled-chart__tip {
+    fill: none;
+    stroke-width: 8;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}

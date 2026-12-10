@@ -1,0 +1,26 @@
+/* Milled – logo bar */
+
+/* ===== Logo-Leiste ===== */
+.milled-logos {
+    text-align: center;
+}
+
+.milled-logos__title {
+    margin: 0 0 1.25rem;
+    font-family: var(--font-milled-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-milled-muted);
+}
+
+.milled-logos__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem 3rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-milled-muted);
+}

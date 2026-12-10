@@ -1,0 +1,44 @@
+/* Milled – settings section */
+
+/* ===== Einstellungs-Sektion ===== */
+.milled-settings {
+    display: grid;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--color-milled-line);
+}
+
+@media (min-width: 800px) {
+    .milled-settings {
+        grid-template-columns: 16rem 1fr;
+        gap: 3rem;
+    }
+}
+
+.milled-settings__title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.milled-settings__description {
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    color: var(--color-milled-muted);
+}
+
+.milled-settings__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-card);
+}
+
+.milled-settings__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}

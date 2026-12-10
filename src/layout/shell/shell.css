@@ -1,0 +1,153 @@
+/* Milled – shell */
+
+/* ---------- Layout (Seitenger�st), Main, Sidebar einklappen ---------- */
+.milled-shell {
+    /* Fensterh�he; in Vorschauen mit --milled-shell-height �berschreibbar */
+    --milled-shell-height: 100dvh;
+    display: flex;
+    min-height: var(--milled-shell-height);
+    font-family: var(--font-milled-sans);
+    color: var(--color-milled-ink);
+    background: var(--color-milled-bg);
+}
+
+.milled-shell__sidebar {
+    position: sticky;
+    top: 0;
+    /* Eigene Ebene über dem Inhalt: aufklappende Menüs der Sidebar (Benutzermenü, Unterpunkte) liegen sonst darunter */
+    z-index: 30;
+    display: none;
+    flex: none;
+    height: var(--milled-shell-height);
+}
+
+.milled-shell__sidebar > .milled-sidebar { height: 100%; overflow-y: auto; }
+
+.milled-shell__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.milled-shell__mobilebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--color-milled-line);
+}
+
+@media (min-width: 64rem) {
+    .milled-shell__sidebar { display: block; }
+    .milled-shell__mobilebar { display: none; }
+}
+
+/* Main */
+.milled-main {
+    flex: 1;
+    min-width: 0;
+    padding: 1.5rem;
+}
+
+.milled-main__container {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+}
+
+@media (min-width: 64rem) {
+    .milled-main { padding: 2rem; }
+
+    /* Inset: Fl�che mit Rand und Abstand; der Inhalt scrollt in der Fl�che, die Navigation bleibt stehen */
+    .milled-shell--inset .milled-shell__body { height: var(--milled-shell-height); padding: 0.5rem 0.5rem 0.5rem 0; }
+    .milled-shell--inset:not(.milled-shell--has-sidebar) .milled-shell__body { padding-left: 0.5rem; }
+    .milled-shell--inset .milled-main--inset {
+        overflow-y: auto;
+        background: var(--color-milled-surface);
+        border: 1px solid var(--color-milled-line);
+        border-radius: var(--radius-milled-card);
+        box-shadow: var(--shadow-milled-soft);
+    }
+}
+
+/* Eingeklappte Sidebar: schmale Leiste, nur Symbole */
+.milled-shell { --milled-sidebar-width: 16rem; }
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar > .milled-sidebar { width: 4.5rem; padding-inline: 0.75rem; align-items: center; }
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-collapse-hide,
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-nav-item__label,
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-nav-item__badge,
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__group-label {
+    display: none;
+}
+
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-nav-item { justify-content: center; padding-inline: 0.5rem; }
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__nav,
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__group,
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__footer { align-items: center; }
+
+.milled-sidebar-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    color: var(--color-milled-muted);
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-milled-pill);
+}
+
+.milled-sidebar-toggle:hover { color: var(--color-milled-ink); background: var(--color-milled-sunken); }
+.milled-sidebar-toggle:focus-visible { outline: 2px solid var(--color-milled-accent); outline-offset: 2px; }
+.milled-shell[data-collapsible='true'] .milled-shell__sidebar .milled-sidebar-toggle { display: inline-flex; }
+
+.milled-sidebar-search {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    font-size: 0.875rem;
+    color: var(--color-milled-muted);
+    text-align: left;
+    cursor: pointer;
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-pill);
+}
+
+.milled-sidebar-search:hover { color: var(--color-milled-ink); border-color: var(--color-milled-line-strong); }
+.milled-sidebar-search:focus-visible { outline: 2px solid var(--color-milled-accent); outline-offset: 2px; }
+.milled-sidebar-search__key { margin-left: auto; }
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar-search { justify-content: center; padding-inline: 0.5rem; }
+
+/* Eingeklappt: Marke und Knopf stehen untereinander, nichts wird abgeschnitten */
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__brand { padding-inline: 0; }
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__brand > * { flex-direction: column; align-items: center; justify-content: center; }
+
+/* Sidebar im Mobil-Men� (Drawer): der Drawer liefert Fl�che, Titel und Rahmen selbst, daher die Sidebar dort ohne Rahmen,
+   eigene Breite und Marke zeigen (sonst entsteht ein senkrechter Strich und die Marke doppelt) */
+.milled-dialog--drawer .milled-sidebar {
+    width: auto;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+/* Im Mobil-Menü des Layouts steht die Marke der Sidebar oben (wie am Desktop); der Kopf des Drawers zeigt nur den Schließen-Knopf */
+.milled-shell__drawer { position: relative; }
+.milled-shell__drawer .milled-dialog__header { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 1; padding: 0; border: 0; }
+.milled-shell__drawer .milled-sidebar__brand { padding-right: 2.5rem; }
+
+/* Pfeil im Einklapp-Knopf: eingeklappt zeigt er nach rechts (ausklappen) */
+.milled-sidebar-toggle__arrow { transform-origin: 14.5px 12px; transition: transform 0.15s ease; }
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar-toggle__arrow { transform: scaleX(-1); }
+
+/* Eingeklappt: kein waagerechter Scrollbalken. Die schmale Leiste schneidet nichts ab (overflow sichtbar),
+   damit aufklappende Men�s (z. B. Benutzermen�) neben die Leiste ragen d�rfen statt einen Scrollbalken zu erzeugen. */
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar > .milled-sidebar { overflow: visible; }
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-menu { z-index: 60; }

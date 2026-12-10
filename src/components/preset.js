@@ -1,13 +1,7 @@
 /**
- * Milled – Preset-Baukasten (Alpine-Komponente "milledPresetBuilder")
- *
- * Was: Hält die Auswahl (Grundton, Akzent, Radius, Dichte, Schriften), wendet sie live auf einen Vorschau-Bereich an,
- *      lädt die Schriften und schreibt den Code in die Adresse (?preset=…), damit man die Einstellung teilen kann.
+ * Milled – preset (Alpine-Komponente)
  */
-import {
-    CUSTOM_ACCENT, PRESET_KEYS, PRESET_OPTIONS, accentContrastReport, decodePreset, encodePreset, matchStyle, normalizeHex,
-    presetCss, presetFontUrl, presetFromInput, presetFromJson, presetStyles, presetToJson,
-} from '../lib/preset.js';
+import { CUSTOM_ACCENT, PRESET_KEYS, PRESET_OPTIONS, accentContrastReport, decodePreset, encodePreset, matchStyle, normalizeHex, presetCss, presetFontUrl, presetFromInput, presetFromJson, presetStyles, presetToJson } from '../lib/preset.js';
 
 export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]' } = {}) {
     return {

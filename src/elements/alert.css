@@ -1,0 +1,43 @@
+/* Milled – alert */
+
+/* ---------- Alert ---------- */
+.milled-alert {
+    --milled-alert-color: var(--color-milled-accent);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    font-family: var(--font-milled-sans);
+    font-size: 0.875rem;
+    color: var(--color-milled-ink);
+    background: color-mix(in srgb, var(--milled-alert-color) 8%, var(--color-milled-surface));
+    border: 1px solid color-mix(in srgb, var(--milled-alert-color) 30%, transparent);
+    border-radius: var(--radius-milled-input);
+}
+
+.milled-alert--info { --milled-alert-color: var(--color-milled-accent); }
+.milled-alert--success { --milled-alert-color: var(--color-milled-success); }
+.milled-alert--warning { --milled-alert-color: var(--color-milled-warning); }
+.milled-alert--danger { --milled-alert-color: var(--color-milled-danger); }
+
+.milled-alert__icon {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.0625rem;
+    color: var(--milled-alert-color);
+}
+
+.milled-alert__body {
+    flex: 1;
+}
+
+.milled-alert__title {
+    margin: 0;
+    font-weight: 600;
+}
+
+.milled-alert__text {
+    margin: 0.125rem 0 0;
+    color: var(--color-milled-muted);
+}

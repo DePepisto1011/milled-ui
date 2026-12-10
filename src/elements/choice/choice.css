@@ -1,0 +1,113 @@
+/* Milled – choice */
+
+/* ---------- Checkbox & Radio ---------- */
+.milled-checkbox,
+.milled-radio {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0;
+    background-color: var(--color-milled-surface);
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 1.5px solid var(--color-milled-line-strong);
+    appearance: none;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.milled-checkbox {
+    border-radius: calc(var(--radius-milled-small) * 0.625); /* Checkbox: folgt dem Radius-Preset (rund = 5px) */
+}
+
+.milled-radio {
+    border-radius: 50%;
+}
+
+/* Häkchen und Strich als Maske: die Farbe kommt aus --color-milled-accent-contrast, damit sie auch auf hellen
+   (eigenen) Akzentfarben sichtbar bleibt. Die Ecken folgen über border-radius dem Radius-Preset. */
+.milled-checkbox {
+    display: inline-grid;
+    place-content: center;
+}
+
+.milled-checkbox::after {
+    width: 0.75rem;
+    height: 0.75rem;
+    content: '';
+    background: var(--color-milled-accent-contrast);
+    -webkit-mask: var(--milled-checkbox-mark) center / contain no-repeat;
+    mask: var(--milled-checkbox-mark) center / contain no-repeat;
+    transform: scale(0);
+    transition: transform 0.12s ease;
+}
+
+.milled-checkbox:checked,
+.milled-checkbox:indeterminate {
+    background-color: var(--color-milled-accent);
+    border-color: var(--color-milled-accent);
+}
+
+.milled-checkbox:checked {
+    --milled-checkbox-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5'/%3E%3C/svg%3E");
+}
+
+/* "Teilweise ausgewählt" (per JS: el.indeterminate = true) */
+.milled-checkbox:indeterminate {
+    --milled-checkbox-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 8h8'/%3E%3C/svg%3E");
+}
+
+.milled-checkbox:checked::after,
+.milled-checkbox:indeterminate::after {
+    transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-checkbox::after { transition: none; }
+}
+
+/* Windows-Kontrastmodus: Masken werden dort nicht gezeichnet, daher ein sichtbarer Rand */
+@media (forced-colors: active) {
+    .milled-checkbox:checked::after,
+    .milled-checkbox:indeterminate::after { background: CanvasText; }
+}
+.milled-radio:checked {
+    border-color: var(--color-milled-accent);
+    background-image: radial-gradient(circle, var(--color-milled-accent) 0 38%, transparent 42%);
+}
+
+.milled-checkbox:focus-visible,
+.milled-radio:focus-visible,
+.milled-switch:focus-visible {
+    outline: 2px solid var(--color-milled-accent);
+    outline-offset: 2px;
+}
+
+.milled-checkbox:disabled,
+.milled-radio:disabled,
+.milled-switch:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Zeile aus Auswahlelement und Beschriftung */
+.milled-check {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    font-family: var(--font-milled-sans);
+    font-size: 0.875rem;
+    color: var(--color-milled-ink);
+    cursor: pointer;
+}
+
+.milled-check > input {
+    margin-top: 0.125rem;
+}
+
+.milled-check__text {
+    display: flex;
+    flex-direction: column;
+}

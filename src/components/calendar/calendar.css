@@ -1,0 +1,101 @@
+/* Milled – calendar */
+
+/* ---------- Kalender ---------- */
+.milled-calendar {
+    width: 18.5rem;
+    padding: 1rem;
+    font-family: var(--font-milled-sans);
+    color: var(--color-milled-ink);
+}
+
+.milled-calendar--standalone {
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-card);
+    box-shadow: var(--shadow-milled-soft);
+}
+
+.milled-calendar__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.milled-calendar__title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.milled-calendar__grid {
+    text-align: center;
+}
+
+/* Jede Woche ist eine Zeile mit sieben gleich breiten Spalten */
+.milled-calendar__row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.125rem;
+}
+
+.milled-calendar__row + .milled-calendar__row {
+    margin-top: 0.125rem;
+}
+
+.milled-calendar__weekday {
+    padding-bottom: 0.375rem;
+    font-family: var(--font-milled-mono);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    color: var(--color-milled-muted);
+}
+
+.milled-calendar__day {
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 0;
+    font: inherit;
+    font-size: 0.8125rem;
+    color: var(--color-milled-ink);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-milled-pill);
+    cursor: pointer;
+}
+
+.milled-calendar__day:hover {
+    background: var(--color-milled-sunken);
+}
+
+.milled-calendar__day:focus-visible {
+    outline: 2px solid var(--color-milled-accent);
+    outline-offset: 1px;
+}
+
+/* Tage aus dem Vor-/Folgemonat */
+.milled-calendar__day--outside {
+    color: var(--color-milled-muted);
+}
+
+/* Heute: dünner Akzent-Ring */
+.milled-calendar__day--today {
+    border-color: var(--color-milled-accent);
+}
+
+.milled-calendar__day--selected,
+.milled-calendar__day--selected:hover {
+    color: var(--color-milled-accent-contrast);
+    background: var(--color-milled-accent);
+}
+
+.milled-calendar__day:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    background: transparent;
+}
+
+.milled-calendar__footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.75rem;
+}

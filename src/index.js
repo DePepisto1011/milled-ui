@@ -8,16 +8,35 @@
  *
  * @param {import('alpinejs').Alpine} Alpine Die Alpine-Instanz des Projekts.
  */
-import { dropdown, contextMenu, command } from './components/dropdown.js';
-import { slider, otp, combobox } from './components/forms.js';
-import { copy } from './components/code.js';
-import { overlay, tabs, accordion, popover, shell } from './components/layout.js';
-import { toastStore, table } from './components/feedback.js';
-import { kanban } from './components/kanban.js';
-import { toggle, toggleGroup, carousel, carouselControls, phone, colorPicker } from './components/extras.js';
+// elements/ – Grundbausteine
+import { slider } from './elements/slider.js';
+import { toggle, toggleGroup } from './elements/toggle/toggle.js';
+// components/ – zusammengesetzte Teile
+import { dropdown, contextMenu } from './components/dropdown/dropdown.js';
+import { command } from './components/command/command.js';
+import { overlay } from './components/dialog/dialog.js';
+import { popover } from './components/popover.js';
+import { tabs } from './components/tabs/tabs.js';
+import { accordion } from './components/accordion/accordion.js';
+import { carousel, carouselControls } from './components/carousel/carousel.js';
+import { table } from './components/table/table.js';
+import { toastStore } from './components/toast.js';
+import { kanban } from './components/kanban/kanban.js';
+import { copy } from './components/code-block.js';
+import { otp } from './components/otp.js';
+import { combobox } from './components/combobox.js';
+import { phone } from './components/phone.js';
+import { colorPicker } from './components/color-picker.js';
+import { calendar } from './components/calendar/calendar.js';
+import { datePicker } from './components/datetime/date-picker.js';
+import { timePicker } from './components/datetime/time-picker.js';
+import { editor } from './components/editor.js';
+import { fileUpload } from './components/file-upload.js';
+import { settingPicker } from './components/setting-picker/setting-picker.js';
 import { presetBuilder } from './components/preset.js';
-import { settingPicker, navGroup } from './components/picker.js';
-import { calendar, datePicker, timePicker, editor, fileUpload } from './components/pro-inputs.js';
+// layout/ – Seitengerüst
+import { shell } from './layout/shell/shell.js';
+import { navGroup } from './layout/sidebar/nav-group.js';
 
 export default function milled(Alpine) {
     Alpine.store('milled', { version: '0.1.0' });

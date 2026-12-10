@@ -1,0 +1,50 @@
+/* Milled – activity feed */
+
+/* ===== Aktivitäts-Feed ===== */
+.milled-feed {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.milled-feed__item {
+    position: relative;
+    display: flex;
+    gap: 0.875rem;
+    padding-bottom: 1.25rem;
+}
+
+/* Verbindungslinie zwischen den Einträgen */
+.milled-feed__item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 2.25rem;
+    bottom: 0.25rem;
+    left: 1rem;
+    width: 1px;
+    background: var(--color-milled-line);
+}
+
+.milled-feed__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    color: var(--color-milled-muted);
+    background: var(--color-milled-sunken);
+    border-radius: 50%;
+}
+
+.milled-feed__title {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.milled-feed__time {
+    font-family: var(--font-milled-mono);
+    font-size: 0.75rem;
+    color: var(--color-milled-muted);
+}

@@ -1,0 +1,20 @@
+/* Milled – newsletter form */
+
+/* ===== Newsletter ===== */
+.milled-newsletter {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    max-width: 28rem;
+}
+
+.milled-newsletter__row {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.milled-newsletter__row .milled-input {
+    flex: 1;
+    border-radius: var(--radius-milled-pill);
+    padding-inline: 1.125rem;
+}

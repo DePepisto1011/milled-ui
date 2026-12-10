@@ -1,0 +1,60 @@
+/* Milled – stat card */
+
+/* ===== Stat-Card ===== */
+.milled-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-card);
+    box-shadow: var(--shadow-milled-soft);
+}
+
+.milled-stat-card__label {
+    font-size: 0.875rem;
+    color: var(--color-milled-muted);
+}
+
+.milled-stat-card__row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+}
+
+.milled-stat-card__value {
+    font-size: 2.25rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+}
+
+.milled-trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.125rem;
+    padding: 0.125rem 0.5rem;
+    font-family: var(--font-milled-mono);
+    font-size: 0.75rem;
+    border-radius: var(--radius-milled-pill);
+}
+
+.milled-trend--up {
+    color: var(--color-milled-success-text);
+    background: color-mix(in srgb, var(--color-milled-success) 12%, transparent);
+}
+
+.milled-trend--down {
+    color: var(--color-milled-danger-text);
+    background: color-mix(in srgb, var(--color-milled-danger) 12%, transparent);
+}
+
+.milled-trend--flat {
+    color: var(--color-milled-muted);
+    background: var(--color-milled-sunken);
+}
+
+.milled-stat-card__hint {
+    font-size: 0.8125rem;
+    color: var(--color-milled-muted);
+}

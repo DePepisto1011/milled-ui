@@ -1,0 +1,105 @@
+/* Milled – setting picker */
+
+/* ---------- Einstellungsliste und -auswahl ---------- */
+.milled-setting-list {
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-card);
+}
+
+.milled-setting-list > .milled-setting + .milled-setting { border-top: 1px solid var(--color-milled-line); }
+.milled-setting-list > .milled-setting:first-child .milled-setting__trigger { border-radius: var(--radius-milled-card) var(--radius-milled-card) 0 0; }
+.milled-setting-list > .milled-setting:last-child .milled-setting__trigger { border-radius: 0 0 var(--radius-milled-card) var(--radius-milled-card); }
+
+.milled-setting {
+    position: relative;
+    font-family: var(--font-milled-sans);
+}
+
+.milled-setting__trigger {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    width: 100%;
+    padding: calc(0.75rem * var(--milled-density, 1)) 1rem;
+    font: inherit;
+    color: var(--color-milled-ink);
+    text-align: left;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    transition: background-color 0.15s ease;
+}
+
+.milled-setting:not(.milled-setting-list > *) .milled-setting__trigger {
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-input);
+}
+
+.milled-setting__trigger:hover,
+.milled-setting__trigger[aria-expanded='true'] { background: var(--color-milled-sunken); }
+.milled-setting__trigger:focus-visible { outline: 2px solid var(--color-milled-accent); outline-offset: -2px; }
+.milled-setting__trigger:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.milled-setting__text { display: grid; flex: 1; min-width: 0; }
+.milled-setting__label { font-size: 0.75rem; color: var(--color-milled-muted); }
+.milled-setting__value { overflow: hidden; font-size: 0.875rem; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.milled-setting__preview { display: flex; flex: none; align-items: center; }
+.milled-setting__chevron { flex: none; width: 1rem; height: 1rem; color: var(--color-milled-muted); }
+
+.milled-setting__panel {
+    position: absolute;
+    inset-inline: 0.5rem;
+    top: calc(100% - 0.25rem);
+    z-index: 40;
+    padding: 0.375rem;
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-card);
+    box-shadow: var(--shadow-milled-raised);
+}
+
+/* Liste rechts neben der Zeile (placement="right"); auf schmalen Bildschirmen bleibt sie darunter */
+@media (min-width: 64rem) {
+    .milled-setting--right .milled-setting__panel { inset-inline: auto; top: 0; left: calc(100% + 0.5rem); width: 16rem; }
+}
+
+.milled-setting__list {
+    display: grid;
+    gap: 0.125rem;
+    max-height: 26rem;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+    outline: none;
+}
+
+.milled-setting__option {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    padding: calc(0.5rem * var(--milled-density, 1)) 0.625rem;
+    font-size: 0.875rem;
+    color: var(--color-milled-ink);
+    cursor: pointer;
+    border-radius: var(--radius-milled-input);
+}
+
+.milled-setting__option[data-active='true'] { background: var(--color-milled-sunken); }
+.milled-setting__option[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; }
+.milled-setting__option-text { display: grid; flex: 1; min-width: 0; }
+.milled-setting__option-description { font-size: 0.75rem; color: var(--color-milled-muted); }
+.milled-setting__check { display: inline-flex; color: var(--color-milled-accent); }
+.milled-setting__footer { padding: 0 1rem 0.75rem; }
+
+/* Kleine Vorschauen (Farbstreifen, Farbpunkt, Ecke, Icon, Schrift) */
+/* inline-block: Breite/Höhe wirken sonst bei <span> nicht (Punkt und Ecke wären nur ein Strich) */
+.milled-swatch { flex: none; display: inline-block; }
+.milled-swatch--strip { display: flex; width: 2.25rem; height: 1.25rem; overflow: hidden; border: 1px solid rgb(0 0 0 / 0.1); border-radius: var(--radius-milled-small); }
+.milled-swatch--strip > span { flex: 1; }
+.milled-swatch--dot { width: 1.25rem; height: 1.25rem; border: 1px solid rgb(0 0 0 / 0.1); border-radius: 50%; }
+.milled-swatch--corner { width: 1rem; height: 1rem; border: 2px solid var(--color-milled-ink); border-right: 0; border-bottom: 0; }
+.milled-swatch--icon { width: 1.125rem; height: 1.125rem; color: var(--color-milled-ink); }
+.milled-swatch--font { width: 1.5rem; font-size: 0.875rem; font-weight: 600; color: var(--color-milled-ink); text-align: center; }

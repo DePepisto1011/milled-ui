@@ -1,0 +1,38 @@
+/* Milled – flag */
+
+/* ---------- Flagge ---------- */
+/* Die Bilder je Land stehen in src/elements/flags.css (Klasse .milled-flag--xx) */
+.milled-flag {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    vertical-align: middle;
+    background-color: var(--color-milled-sunken);
+    background-position: center;
+    background-size: cover;
+    border-radius: 2px;
+}
+
+.milled-flag--xs { width: 1.25rem; }
+.milled-flag--sm { width: 1.5rem; }
+.milled-flag--md { width: 2rem; }
+.milled-flag--lg { width: 2.5rem; }
+.milled-flag--xl { width: 3rem; }
+.milled-flag--circle { aspect-ratio: 1; border-radius: 50%; }
+
+/* Feiner Innenrand, damit auch wei�e Flaggen auf hellem Grund sichtbar bleiben */
+.milled-flag::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-milled-ink) 14%, transparent);
+}
+
+.milled-flag__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.milled-flag__globe { width: 66%; height: 66%; color: var(--color-milled-muted); }

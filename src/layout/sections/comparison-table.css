@@ -1,0 +1,54 @@
+/* Milled – comparison table */
+
+/* ===== Vergleichstabelle ===== */
+.milled-compare {
+    overflow-x: auto;
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-card);
+}
+
+.milled-compare table {
+    width: 100%;
+    font-size: 0.875rem;
+    border-collapse: collapse;
+}
+
+.milled-compare th,
+.milled-compare td {
+    padding: 0.875rem 1.25rem;
+    text-align: center;
+    border-bottom: 1px solid var(--color-milled-line);
+}
+
+.milled-compare th:first-child,
+.milled-compare td:first-child {
+    text-align: left;
+}
+
+.milled-compare thead th {
+    font-weight: 600;
+}
+
+.milled-compare tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* inline-block: Tailwinds Grundstil macht SVGs zu Blöcken, dann würde text-align: center nicht mehr zentrieren */
+.milled-compare__yes,
+.milled-compare__no {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.milled-compare__yes {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--color-milled-success);
+}
+
+.milled-compare__no {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--color-milled-line-strong);
+}

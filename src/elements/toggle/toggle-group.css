@@ -1,0 +1,24 @@
+/* Milled – toggle group */
+
+/* ---------- Toggle-Gruppe ---------- */
+.milled-toggle-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    align-items: center;
+}
+
+.milled-toggle-group--vertical { flex-direction: column; align-items: stretch; }
+.milled-toggle-group--vertical .milled-toggle { justify-content: flex-start; }
+.milled-toggle-group[aria-disabled='true'] { opacity: 0.5; }
+
+/* Verbunden: keine Abst�nde, nur die �u�eren Ecken rund */
+.milled-toggle-group--connected { gap: 0; flex-wrap: nowrap; }
+.milled-toggle-group--connected .milled-toggle { border-radius: 0; }
+.milled-toggle-group--connected:not(.milled-toggle-group--vertical) .milled-toggle:first-of-type { border-radius: var(--radius-milled-input) 0 0 var(--radius-milled-input); }
+.milled-toggle-group--connected:not(.milled-toggle-group--vertical) .milled-toggle:last-of-type { border-radius: 0 var(--radius-milled-input) var(--radius-milled-input) 0; }
+.milled-toggle-group--connected:not(.milled-toggle-group--vertical) .milled-toggle + .milled-toggle { margin-left: -1px; }
+.milled-toggle-group--connected.milled-toggle-group--vertical .milled-toggle:first-of-type { border-radius: var(--radius-milled-input) var(--radius-milled-input) 0 0; }
+.milled-toggle-group--connected.milled-toggle-group--vertical .milled-toggle:last-of-type { border-radius: 0 0 var(--radius-milled-input) var(--radius-milled-input); }
+.milled-toggle-group--connected.milled-toggle-group--vertical .milled-toggle + .milled-toggle { margin-top: -1px; }
+.milled-toggle-group--connected .milled-toggle:focus-visible { position: relative; z-index: 1; }

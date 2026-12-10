@@ -1,0 +1,103 @@
+/* Milled – editor */
+
+/* ---------- Rich-Text-Editor ---------- */
+.milled-editor {
+    font-family: var(--font-milled-sans);
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-input);
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.milled-editor:focus-within {
+    border-color: var(--color-milled-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-milled-accent) 20%, transparent);
+}
+
+.milled-editor__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.125rem;
+    padding: 0.375rem;
+    background: var(--color-milled-bg);
+    border-bottom: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-input) var(--radius-milled-input) 0 0;
+}
+
+.milled-editor__btn {
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 0.5rem;
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-milled-ink);
+    background: transparent;
+    border: 0;
+    border-radius: max(0px, calc(var(--radius-milled-input) - 4px));
+    cursor: pointer;
+}
+
+.milled-editor__btn:hover {
+    background: var(--color-milled-sunken);
+}
+
+.milled-editor__btn[aria-pressed='true'] {
+    color: var(--color-milled-accent-contrast);
+    background: var(--color-milled-accent);
+}
+
+.milled-editor__sep {
+    width: 1px;
+    margin: 0.375rem 0.25rem;
+    background: var(--color-milled-line);
+}
+
+.milled-editor__content {
+    min-height: 9rem;
+    padding: 0.75rem 0.875rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-milled-ink);
+    outline: none;
+}
+
+/* Platzhalter, solange das Feld leer ist */
+.milled-editor__content:empty::before {
+    content: attr(data-placeholder);
+    color: var(--color-milled-muted);
+}
+
+.milled-editor__content h2 {
+    margin: 0.5rem 0 0.25rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.milled-editor__content ul,
+.milled-editor__content ol {
+    margin: 0.25rem 0;
+    padding-left: 1.5rem;
+}
+
+.milled-editor__content ul {
+    list-style: disc;
+}
+
+.milled-editor__content ol {
+    list-style: decimal;
+}
+
+.milled-editor__content blockquote {
+    margin: 0.5rem 0;
+    padding-left: 0.875rem;
+    color: var(--color-milled-muted);
+    border-left: 3px solid var(--color-milled-line);
+}
+
+.milled-editor__content a {
+    color: var(--color-milled-accent-hover);
+    text-decoration: underline;
+}

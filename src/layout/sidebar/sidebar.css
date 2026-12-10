@@ -1,0 +1,187 @@
+/* Milled – sidebar */
+
+/* ---------- Sidebar ---------- */
+.milled-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 16rem;
+    padding: 1rem;
+    font-family: var(--font-milled-sans);
+    color: var(--color-milled-ink);
+    background: var(--color-milled-bg);
+    border-right: 1px solid var(--color-milled-line);
+}
+
+.milled-sidebar__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.25rem 0.5rem;
+    font-weight: 600;
+}
+
+.milled-sidebar__nav {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.milled-sidebar__group-label {
+    padding: 0 0.75rem 0.375rem;
+    font-family: var(--font-milled-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-milled-muted);
+}
+
+.milled-sidebar__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+}
+
+/* Ausklappbare Gruppe: Überschrift ist ein Knopf mit Pfeil */
+.milled-sidebar__group-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.75rem 0.375rem;
+    font-family: var(--font-milled-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-milled-muted);
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+}
+
+.milled-sidebar__group-toggle:hover { color: var(--color-milled-ink); }
+.milled-sidebar__group-toggle:focus-visible { outline: 2px solid var(--color-milled-accent); outline-offset: 2px; border-radius: var(--radius-milled-input); }
+
+.milled-sidebar__group-caret {
+    width: 0.875rem;
+    height: 0.875rem;
+    transition: transform 0.15s ease;
+}
+
+.milled-sidebar__group-caret[data-open='false'] { transform: rotate(-90deg); }
+
+.milled-sidebar__group-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+}
+
+/* Gemeinsamer Stil für Einträge in Sidebar und Navbar */
+.milled-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: calc(0.5rem * var(--milled-density, 1)) 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-milled-muted);
+    text-decoration: none;
+    border-radius: var(--radius-milled-pill);
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.milled-nav-item:hover {
+    color: var(--color-milled-ink);
+    background: var(--color-milled-sunken);
+}
+
+.milled-nav-item:focus-visible {
+    outline: 2px solid var(--color-milled-accent);
+    outline-offset: 2px;
+}
+
+/* Aktiver Eintrag: weiße Pille mit leichtem Schatten */
+.milled-nav-item[aria-current='page'] {
+    color: var(--color-milled-ink);
+    background: var(--color-milled-surface);
+    box-shadow: var(--shadow-milled-soft);
+}
+
+.milled-nav-item__icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
+}
+
+.milled-nav-item__icon--trailing {
+    width: 1rem;
+    height: 1rem;
+    margin-left: auto;
+}
+
+.milled-nav-item__label {
+    min-width: 0;
+}
+
+/* Ohne href ein Button: Browser-Voreinstellungen zurücksetzen, damit er wie ein Link aussieht */
+button.milled-nav-item {
+    font-family: inherit;
+    line-height: inherit;
+    text-align: left;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+}
+
+button.milled-nav-item:hover {
+    background: var(--color-milled-sunken);
+}
+
+.milled-nav-item--disabled,
+.milled-nav-item:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* In der Navbar rutscht ein nachgestelltes Icon direkt hinter den Text statt an den Rand */
+.milled-navbar .milled-nav-item__icon--trailing {
+    margin-left: 0;
+}
+
+.milled-nav-item__badge {
+    margin-left: auto;
+    min-width: 1.375rem;
+    padding: 0.0625rem 0.4375rem;
+    font-family: var(--font-milled-mono);
+    font-size: 0.6875rem;
+    text-align: center;
+    color: var(--color-milled-accent-hover);
+    background: color-mix(in srgb, var(--color-milled-accent) 14%, transparent);
+    border-radius: var(--radius-milled-pill);
+}
+
+/* Badge-Farben: tint = getönte Fläche (solid), outline = nur Rahmen */
+.milled-nav-item__badge--neutral { --milled-nav-badge: var(--color-milled-muted); }
+.milled-nav-item__badge--success { --milled-nav-badge: var(--color-milled-success-text); }
+.milled-nav-item__badge--warning { --milled-nav-badge: var(--color-milled-warning-text); }
+.milled-nav-item__badge--danger { --milled-nav-badge: var(--color-milled-danger-text); }
+
+.milled-nav-item__badge--neutral,
+.milled-nav-item__badge--success,
+.milled-nav-item__badge--warning,
+.milled-nav-item__badge--danger {
+    color: var(--milled-nav-badge);
+    background: color-mix(in srgb, var(--milled-nav-badge) 14%, transparent);
+}
+
+.milled-nav-item__badge--outline {
+    background: transparent;
+    border: 1px solid currentColor;
+}
+
+.milled-sidebar__footer {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-milled-line);
+}

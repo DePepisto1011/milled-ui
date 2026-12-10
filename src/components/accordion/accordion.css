@@ -1,0 +1,111 @@
+/* Milled – accordion */
+
+/* ---------- Accordion ---------- */
+.milled-accordion {
+    font-family: var(--font-milled-sans);
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-card);
+}
+
+.milled-accordion__item + .milled-accordion__item {
+    border-top: 1px solid var(--color-milled-line);
+}
+
+.milled-accordion__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 1rem 1.25rem;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-align: left;
+    color: var(--color-milled-ink);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.milled-accordion__trigger:focus-visible {
+    outline: 2px solid var(--color-milled-accent);
+    outline-offset: -2px;
+    border-radius: var(--radius-milled-card);
+}
+
+.milled-accordion__chevron {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--color-milled-muted);
+    transition: transform 0.2s ease;
+}
+
+.milled-accordion__item--open .milled-accordion__chevron {
+    transform: rotate(180deg);
+}
+
+/* Der Titel nimmt den restlichen Platz ein, Symbole stehen links (Icon) bzw. rechts (Pfeil/Plus) */
+.milled-accordion__title {
+    flex: 1;
+}
+
+.milled-accordion__lead {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--color-milled-muted);
+}
+
+.milled-accordion__trigger {
+    justify-content: flex-start;
+}
+
+.milled-accordion__plusminus {
+    display: grid;
+    flex: none;
+    place-items: center;
+    color: var(--color-milled-muted);
+}
+
+/* Geschlossen: Plus sichtbar. Geöffnet: Minus sichtbar (der Zustand kommt von der Klasse am Eintrag). */
+.milled-accordion__minus,
+.milled-accordion__item--open .milled-accordion__plus {
+    display: none;
+}
+
+.milled-accordion__item--open .milled-accordion__minus {
+    display: block;
+}
+
+/* Auf-/Zuklappen ohne feste Höhe: Zeilenhöhe wechselt zwischen 0fr und 1fr */
+.milled-accordion__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.2s ease;
+}
+
+.milled-accordion__item--open .milled-accordion__panel {
+    grid-template-rows: 1fr;
+}
+
+.milled-accordion__inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.milled-accordion__content {
+    padding: 0 1.25rem 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-milled-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-accordion__panel,
+    .milled-accordion__chevron {
+        transition: none;
+    }
+}

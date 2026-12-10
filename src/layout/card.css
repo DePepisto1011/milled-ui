@@ -1,0 +1,46 @@
+/* Milled – card */
+
+/* ---------- Card ---------- */
+.milled-card {
+    font-family: var(--font-milled-sans);
+    color: var(--color-milled-ink);
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-card);
+    box-shadow: var(--shadow-milled-soft);
+}
+
+.milled-card__header {
+    padding: 1.25rem 1.5rem 0;
+}
+
+.milled-card__title {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+.milled-card__description {
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    color: var(--color-milled-muted);
+}
+
+.milled-card__body {
+    padding: 1.25rem 1.5rem;
+}
+
+.milled-card--flush > .milled-card__body {
+    padding: 0;
+}
+
+.milled-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    background: var(--color-milled-bg);
+    border-top: 1px solid var(--color-milled-line);
+    border-radius: 0 0 var(--radius-milled-card) var(--radius-milled-card);
+}

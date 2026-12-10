@@ -1,0 +1,20 @@
+/*
+ * Milled – Hilfsklassen
+ *
+ * Was: Kleine Klassen, die überall gelten (z. B. nur für Screenreader sichtbar).
+ * Warum: Wird als Letztes geladen, damit eine Hilfsklasse die Regeln einer Komponente immer überschreibt
+ *        (z. B. .milled-dialog__title.milled-sr-only).
+ */
+
+.milled-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    border: 0;
+}

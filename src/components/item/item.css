@@ -1,0 +1,110 @@
+/* Milled – item */
+
+/* ---------- Item ---------- */
+.milled-item-group,
+.milled-item:not(.milled-item-group .milled-item) {
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-card);
+    box-shadow: var(--shadow-milled-soft);
+}
+
+.milled-item-group {
+    overflow: hidden;
+}
+
+/* Die Breite des Items entscheidet über den Umbruch (auch in Modal oder Sidebar), nicht die des Bildschirms */
+.milled-item {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    container-type: inline-size;
+}
+
+.milled-item-group > .milled-item + .milled-item {
+    border-top: 1px solid var(--color-milled-line);
+}
+
+.milled-item__inner {
+    display: flex;
+    gap: 0.875rem;
+    align-items: center;
+    min-height: 3.5rem;
+    padding: 0.625rem 1rem;
+    font-family: var(--font-milled-sans);
+}
+
+.milled-item--link:hover { background: var(--color-milled-sunken); }
+.milled-item--link:focus-visible { outline: 2px solid var(--color-milled-accent); outline-offset: -2px; }
+
+.milled-item__media {
+    display: flex;
+    flex: none;
+    align-items: center;
+}
+
+/* Text nimmt den freien Platz; Heading und Subheading stehen als Spalte untereinander */
+.milled-item__heading,
+.milled-item__subheading {
+    min-width: 0;
+}
+
+.milled-item__heading {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-milled-ink);
+}
+
+.milled-item__subheading {
+    font-size: 0.8125rem;
+    color: var(--color-milled-muted);
+}
+
+/* Überschrift und Unterzeile gehören zusammen: der Text-Block wächst, Aktionen bleiben am Ende */
+.milled-item__inner > .milled-item__heading { flex: 1 1 auto; }
+.milled-item__inner:has(> .milled-item__subheading) {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    column-gap: 0.875rem;
+    row-gap: 0;
+}
+.milled-item__inner:has(> .milled-item__subheading) > .milled-item__media { grid-column: 1; grid-row: 1 / span 2; }
+.milled-item__inner:has(> .milled-item__subheading) > .milled-item__heading { grid-column: 2; grid-row: 1; align-self: end; }
+.milled-item__inner:has(> .milled-item__subheading) > .milled-item__subheading { grid-column: 2; grid-row: 2; align-self: start; }
+.milled-item__inner:has(> .milled-item__subheading) > .milled-item__actions { grid-column: 3; grid-row: 1 / span 2; }
+.milled-item__inner:has(> .milled-item__subheading):not(:has(> .milled-item__media)) > .milled-item__heading,
+.milled-item__inner:has(> .milled-item__subheading):not(:has(> .milled-item__media)) > .milled-item__subheading { grid-column: 1 / span 2; }
+.milled-item__inner:has(> .milled-item__subheading):not(:has(> .milled-item__media)) > .milled-item__actions { grid-column: 3; }
+
+.milled-item__actions {
+    display: flex;
+    flex: none;
+    gap: 0.5rem;
+    align-items: center;
+    margin-left: auto;
+    font-size: 0.875rem;
+    color: var(--color-milled-muted);
+}
+
+/* Schmal: beschriftete Buttons rutschen unter den Text */
+@container (max-width: 26rem) {
+    .milled-item__inner:has(.milled-item__actions .milled-btn:not(.milled-btn--icon)) {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .milled-item__inner:has(.milled-item__actions .milled-btn:not(.milled-btn--icon)) > .milled-item__heading {
+        flex: 1 1 8rem;
+    }
+
+    .milled-item__inner:has(.milled-item__actions .milled-btn:not(.milled-btn--icon)) > .milled-item__subheading {
+        flex: 1 1 100%;
+        order: 2;
+    }
+
+    .milled-item__inner:has(.milled-item__actions .milled-btn:not(.milled-btn--icon)) > .milled-item__actions {
+        flex: 1 1 100%;
+        order: 3;
+        margin-left: 0;
+    }
+}

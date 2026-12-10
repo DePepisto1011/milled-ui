@@ -1,0 +1,31 @@
+/* Milled – field */
+
+/* ---------- Feld-Hülle: Label, Beschreibung, Fehler ---------- */
+.milled-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    font-family: var(--font-milled-sans);
+}
+
+.milled-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-milled-ink);
+}
+
+.milled-label__required {
+    margin-left: 0.125rem;
+    color: var(--color-milled-danger);
+}
+
+.milled-description {
+    font-size: 0.8125rem;
+    color: var(--color-milled-muted);
+}
+
+.milled-error {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-milled-danger-text);
+}

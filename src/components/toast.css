@@ -1,0 +1,38 @@
+/* Milled – toast */
+
+/* ---------- Toast ---------- */
+.milled-toasts {
+    position: fixed;
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    width: min(24rem, calc(100vw - 2rem));
+    pointer-events: none;
+}
+
+.milled-toasts--bottom-right { right: 1rem; bottom: 1rem; }
+.milled-toasts--bottom-left { left: 1rem; bottom: 1rem; }
+.milled-toasts--top-right { right: 1rem; top: 1rem; flex-direction: column-reverse; }
+.milled-toasts--top-left { left: 1rem; top: 1rem; flex-direction: column-reverse; }
+
+.milled-toast {
+    --milled-alert-color: var(--color-milled-accent);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    font-family: var(--font-milled-sans);
+    font-size: 0.875rem;
+    color: var(--color-milled-ink);
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-left: 3px solid var(--milled-alert-color);
+    border-radius: var(--radius-milled-input);
+    box-shadow: var(--shadow-milled-raised);
+    pointer-events: auto;
+}
+
+.milled-toast--success { --milled-alert-color: var(--color-milled-success); }
+.milled-toast--warning { --milled-alert-color: var(--color-milled-warning); }
+.milled-toast--danger { --milled-alert-color: var(--color-milled-danger); }

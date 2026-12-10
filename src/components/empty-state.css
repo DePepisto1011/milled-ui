@@ -1,0 +1,44 @@
+/* Milled – empty state */
+
+/* ===== Empty State ===== */
+.milled-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    background: var(--color-milled-surface);
+    border: 1.5px dashed var(--color-milled-line);
+    border-radius: var(--radius-milled-card);
+}
+
+.milled-empty__icon {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-milled-muted);
+    background: var(--color-milled-sunken);
+    border-radius: 50%;
+}
+
+.milled-empty__title {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+.milled-empty__description {
+    max-width: 24rem;
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-milled-muted);
+}
+
+.milled-empty__actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
