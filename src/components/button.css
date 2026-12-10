@@ -16,17 +16,17 @@
     --milled-btn-fg: var(--color-milled-ink);
     --milled-btn-border: var(--color-milled-line);
     --milled-btn-bg-hover: var(--color-milled-sunken);
-    --milled-btn-height: 2.5rem;
-    --milled-btn-padding: 1.125rem;
+    /* Innenabstand folgt der Schriftgröße: oben/unten 1em, links/rechts ca. 1,71em (z. B. 0.875rem / 1.5rem bei 0.875rem Schrift) */
     --milled-btn-font-size: 0.875rem;
+    --milled-btn-pad-y: 0.875rem;
+    --milled-btn-pad-x: 1.5rem;
 
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    height: var(--milled-btn-height);
-    padding: 0 var(--milled-btn-padding);
+    padding: var(--milled-btn-pad-y) var(--milled-btn-pad-x);
     font-family: var(--font-milled-sans);
     font-size: var(--milled-btn-font-size);
     font-weight: 500;
@@ -117,26 +117,28 @@
 
 /* ---------- Größen ---------- */
 .milled-btn--sm {
-    --milled-btn-height: 2rem;
-    --milled-btn-padding: 0.875rem;
     --milled-btn-font-size: 0.8125rem;
+    --milled-btn-pad-y: 0.8125rem;
+    --milled-btn-pad-x: 1.375rem;
 }
 
 .milled-btn--md {
-    --milled-btn-height: 2.5rem;
-    --milled-btn-padding: 1.125rem;
     --milled-btn-font-size: 0.875rem;
+    --milled-btn-pad-y: 0.875rem;
+    --milled-btn-pad-x: 1.5rem;
 }
 
 .milled-btn--lg {
-    --milled-btn-height: 3rem;
-    --milled-btn-padding: 1.5rem;
     --milled-btn-font-size: 1rem;
+    --milled-btn-pad-y: 1rem;
+    --milled-btn-pad-x: 1.75rem;
 }
 
 /* Icon-Button: quadratisch (Breite = Höhe), ohne seitlichen Innenabstand. */
 .milled-btn--icon {
-    width: var(--milled-btn-height);
+    /* Quadrat: Schrifthöhe + doppelter Abstand oben/unten + Rahmen */
+    width: calc(var(--milled-btn-font-size) + 2 * var(--milled-btn-pad-y) + 2px);
+    height: calc(var(--milled-btn-font-size) + 2 * var(--milled-btn-pad-y) + 2px);
     padding: 0;
 }
 

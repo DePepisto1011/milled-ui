@@ -11,7 +11,7 @@
 import { dropdown, contextMenu, command } from './components/dropdown.js';
 import { slider, otp, combobox } from './components/forms.js';
 import { copy } from './components/code.js';
-import { overlay, tabs, accordion, popover } from './components/layout.js';
+import { overlay, tabs, accordion, popover, shell } from './components/layout.js';
 import { toastStore, table } from './components/feedback.js';
 import { kanban } from './components/kanban.js';
 import { toggle, carousel, carouselControls, phone, colorPicker } from './components/extras.js';
@@ -46,6 +46,7 @@ export default function milled(Alpine) {
     Alpine.data('milledTabs', tabs);
     Alpine.data('milledAccordion', accordion);
     Alpine.data('milledPopover', popover);
+    Alpine.data('milledShell', shell);
 
     // M4: Pro-Inputs
     Alpine.data('milledCalendar', calendar);
