@@ -1,0 +1,115 @@
+/**
+ * Milled – Navigationen (Alpine-Komponenten)
+ *
+ * navMenu:   Menüpunkt mit Aufklapp-Panel (Dropdown oder Mega-Menü) nach dem Disclosure-Muster:
+ *            ein Button mit aria-expanded steuert das Panel; darin normale Links (kein role="menu",
+ *            denn es ist Website-Navigation und kein Anwendungsmenü).
+ * mobileNav: Handy-Menü mit Unterebenen, die seitlich hineingleiten (Drill-down).
+ */
+import { nextNavStack } from '../../lib/nav.js';
+
+/** Verzögerungen beim Überfahren mit der Maus: kurz warten, damit beim Vorbeiziehen nichts aufklappt oder flackert. */
+const HOVER_OPEN_MS = 90;
+const HOVER_CLOSE_MS = 220;
+
+export function navMenu() {
+    return {
+        open: false,
+        timer: null,
+        id: Math.random().toString(36).slice(2),
+
+        init() {
+            // Es ist immer nur ein Panel offen: öffnet ein anderes, schließt dieses
+            this.onOther = (event) => {
+                if (event.detail !== this.id) {
+                    this.open = false;
+                }
+            };
+            window.addEventListener('milled-nav-menu-open', this.onOther);
+        },
+
+        destroy() {
+            window.removeEventListener('milled-nav-menu-open', this.onOther);
+            clearTimeout(this.timer);
+        },
+
+        show() {
+            clearTimeout(this.timer);
+            if (!this.open) {
+                this.open = true;
+                window.dispatchEvent(new CustomEvent('milled-nav-menu-open', { detail: this.id }));
+            }
+        },
+
+        hide(focusTrigger = false) {
+            clearTimeout(this.timer);
+            this.open = false;
+            if (focusTrigger) {
+                this.$refs.trigger?.focus();
+            }
+        },
+
+        toggle() {
+            this.open ? this.hide() : this.show();
+        },
+
+        /** Nur bei echter Maus (nicht bei Touch, dort zählt der Tipp) */
+        canHover() {
+            return window.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
+        },
+
+        enter() {
+            if (this.canHover()) {
+                clearTimeout(this.timer);
+                this.timer = setTimeout(() => this.show(), HOVER_OPEN_MS);
+            }
+        },
+
+        leave() {
+            if (this.canHover()) {
+                clearTimeout(this.timer);
+                this.timer = setTimeout(() => this.hide(), HOVER_CLOSE_MS);
+            }
+        },
+
+        /** Fokus verlässt Menüpunkt und Panel (z. B. per Tab): schließen */
+        focusOut(event) {
+            if (!this.$root.contains(event.relatedTarget)) {
+                this.hide();
+            }
+        },
+
+        /** Pfeil nach unten auf dem Auslöser: öffnen und zum ersten Link springen */
+        firstLink() {
+            this.show();
+            this.$nextTick(() => this.$refs.panel?.querySelector('a, button')?.focus());
+        },
+    };
+}
+
+export function mobileNav() {
+    return {
+        stack: [],
+
+        isOpen(name) {
+            return this.stack.includes(name);
+        },
+
+        go(name) {
+            this.stack = nextNavStack(this.stack, 'open', name);
+            // Fokus auf den Zurück-Knopf der neuen Ebene, damit Tastatur und Screenreader dort weitermachen
+            this.$nextTick(() => this.$root.querySelector(`[data-milled-mobile-level="${CSS.escape(name)}"] [data-milled-mobile-back]`)?.focus());
+        },
+
+        back() {
+            const closing = this.stack.at(-1);
+            this.stack = nextNavStack(this.stack, 'back');
+            // Fokus zurück auf den Eintrag, der die Ebene geöffnet hat
+            this.$nextTick(() => this.$root.querySelector(`[data-milled-mobile-open="${CSS.escape(closing ?? '')}"]`)?.focus());
+        },
+
+        reset() {
+            this.stack = nextNavStack(this.stack, 'reset');
+        },
+    };
+}

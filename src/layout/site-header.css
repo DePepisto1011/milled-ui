@@ -48,12 +48,76 @@
     margin-left: auto;
 }
 
+/* Eigenes Handy-Menü (Slot "mobile", z. B. <x-milled::mobile-nav>); füllt den Bildschirm unter der Leiste */
 .milled-site-header__mobile {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    padding: 0.5rem 1rem 1rem;
+    --milled-mobile-nav-height: calc(100dvh - 6rem);
+    padding: 0.5rem 0.75rem 0.75rem;
     border-top: 1px solid var(--color-milled-line);
+}
+
+/* Ohne eigenes Handy-Menü: dieselbe Navigation klappt unter der Leiste auf, Nav-Menüs öffnen sich wie ein Akkordeon */
+@media (max-width: 767px) {
+    .milled-site-header__bar {
+        flex-wrap: wrap;
+    }
+
+    .milled-site-header--inline-menu[data-open='true'] .milled-site-header__nav {
+        display: flex;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        order: 10;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--color-milled-line);
+    }
+
+    .milled-site-header--inline-menu[data-open='true'] .milled-site-header__actions {
+        display: flex;
+        flex-basis: 100%;
+        flex-wrap: wrap;
+        order: 11;
+        margin-left: 0;
+    }
+
+    .milled-site-header__nav .milled-nav-menu {
+        flex-direction: column;
+    }
+
+    .milled-site-header__nav .milled-nav-menu__trigger {
+        width: 100%;
+    }
+
+    .milled-site-header__nav .milled-nav-menu__chevron {
+        margin-left: auto;
+    }
+
+    .milled-site-header__nav .milled-nav-menu__panel {
+        position: static;
+        width: auto;
+        min-width: 0;
+        max-width: none;
+        margin: 0.25rem 0 0.5rem 0.75rem;
+        background: transparent;
+        border: 0;
+        border-left: 2px solid var(--color-milled-line);
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .milled-site-header__nav .milled-nav-menu__inner {
+        padding: 0 0 0 0.25rem;
+    }
+
+    .milled-site-header__nav .milled-nav-menu__content {
+        grid-template-columns: 1fr;
+        padding: 0;
+    }
+
+    .milled-site-header__nav .milled-nav-menu__footer {
+        padding: 0.5rem 0.75rem;
+        background: transparent;
+        border-top: 0;
+    }
 }
 
 @media (min-width: 768px) {
@@ -61,4 +125,61 @@
     .milled-site-header__actions { display: flex; }
     .milled-site-header__toggle { display: none; }
     .milled-site-header__mobile { display: none !important; }
+}
+
+/* ===== Schwebende Kopfzeile (floating): halbtransparent mit Weichzeichner, beim Scrollen kompakter ===== */
+.milled-site-header--floating {
+    padding: 0.75rem 0.75rem 0;
+    background: transparent;
+    border-bottom: 0;
+}
+
+.milled-site-header--floating .milled-site-header__bar {
+    background: color-mix(in srgb, var(--color-milled-surface) 80%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-milled-line) 80%, transparent);
+    border-radius: var(--radius-milled-card);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    transition:
+        padding 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.milled-site-header--floating[data-scrolled='true'] .milled-site-header__bar {
+    padding-block: 0.5rem;
+    background: color-mix(in srgb, var(--color-milled-surface) 92%, transparent);
+    box-shadow: var(--shadow-milled-raised);
+}
+
+.milled-site-header--floating .milled-site-header__mobile {
+    max-width: var(--milled-site-max, 72rem);
+    margin: 0.5rem auto 0;
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-card);
+    box-shadow: var(--shadow-milled-raised);
+}
+
+.milled-site-header--floating .milled-mobile-nav {
+    --milled-mobile-nav-bg: var(--color-milled-surface);
+}
+
+/* Mega-Menü unter der schwebenden Leiste: ebenfalls schwebend und so breit wie die Leiste */
+.milled-site-header--floating .milled-nav-menu--mega .milled-nav-menu__panel {
+    top: calc(100% + 0.5rem);
+    right: 0.75rem;
+    left: 0.75rem;
+    max-width: var(--milled-site-max, 72rem);
+    margin: 0 auto;
+    border-width: 1px;
+    border-radius: var(--radius-milled-card);
+}
+
+.milled-site-header--floating .milled-nav-menu--mega .milled-nav-menu__footer {
+    padding-inline: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-site-header--floating .milled-site-header__bar { transition: none; }
 }

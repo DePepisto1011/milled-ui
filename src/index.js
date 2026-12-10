@@ -39,6 +39,7 @@ import { presetBuilder } from './components/preset.js';
 // layout/ – Seitengerüst
 import { shell } from './layout/shell/shell.js';
 import { navGroup } from './layout/sidebar/nav-group.js';
+import { navMenu, mobileNav } from './layout/navigation/navigation.js';
 
 export default function milled(Alpine) {
     Alpine.store('milled', { version: '0.1.0' });
@@ -54,6 +55,10 @@ export default function milled(Alpine) {
     Alpine.data('milledCombobox', combobox);
     Alpine.data('milledSelectMenu', selectMenu);
     Alpine.data('milledCheckAll', checkAll);
+
+    // Website-Navigation: Dropdown/Mega-Menü und Handy-Menü mit Unterebenen
+    Alpine.data('milledNavMenu', navMenu);
+    Alpine.data('milledMobileNav', mobileNav);
 
     Alpine.data('milledCopy', copy);
 

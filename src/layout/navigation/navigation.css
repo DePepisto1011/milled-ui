@@ -1,0 +1,397 @@
+/* Milled – Navigationen: Nav-Menü (Dropdown und Mega-Menü), Nav-Link und Handy-Menü */
+
+/* ===== Nav-Menü ===== */
+
+/* Dropdown: Panel hängt am Menüpunkt; Mega-Menü: Panel hängt an der Kopfzeile (nächster positionierter Vorfahr) */
+.milled-nav-menu {
+    position: relative;
+    display: flex;
+}
+
+.milled-nav-menu--mega {
+    position: static;
+}
+
+/* Die Navbar trägt das Mega-Panel, auch wenn sie nicht sticky ist */
+.milled-navbar:not(.milled-navbar--sticky) {
+    position: relative;
+}
+
+.milled-nav-menu__trigger {
+    width: auto;
+}
+
+.milled-nav-menu__trigger[aria-expanded='true'],
+.milled-nav-menu__trigger[data-current] {
+    background: var(--color-milled-sunken);
+}
+
+.milled-nav-menu__chevron {
+    width: 1rem;
+    height: 1rem;
+    color: var(--color-milled-muted);
+    transition: transform 0.2s ease;
+}
+
+.milled-nav-menu__trigger[aria-expanded='true'] .milled-nav-menu__chevron {
+    transform: rotate(180deg);
+}
+
+.milled-nav-menu__panel {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    z-index: 50;
+    width: max-content;
+    min-width: 18rem;
+    max-width: min(24rem, calc(100vw - 2rem));
+    overflow: hidden;
+    font-family: var(--font-milled-sans);
+    text-align: left;
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-card);
+    box-shadow: var(--shadow-milled-raised);
+}
+
+.milled-nav-menu--end .milled-nav-menu__panel {
+    right: 0;
+    left: auto;
+}
+
+.milled-nav-menu__content {
+    display: grid;
+    gap: 0.125rem;
+    padding: 0.5rem;
+}
+
+/* Mega-Menü: über die ganze Breite der Kopfzeile, Inhalt so breit wie die Seite */
+.milled-nav-menu--mega .milled-nav-menu__panel {
+    top: 100%;
+    right: 0;
+    left: 0;
+    width: auto;
+    max-width: none;
+    border-width: 1px 0;
+    border-radius: 0;
+}
+
+.milled-nav-menu--mega .milled-nav-menu__inner {
+    display: grid;
+    gap: 1.5rem;
+    max-width: var(--milled-site-max, 72rem);
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+    .milled-nav-menu--mega .milled-nav-menu__inner:has(> .milled-nav-menu__featured) {
+        grid-template-columns: 1fr 20rem;
+    }
+}
+
+.milled-nav-menu--mega .milled-nav-menu__content {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.5rem;
+    padding: 0;
+}
+
+.milled-nav-menu__column {
+    display: grid;
+    align-content: start;
+    gap: 0.125rem;
+}
+
+.milled-nav-menu__title {
+    margin: 0 0 0.25rem;
+    padding: 0 0.75rem;
+    font-family: var(--font-milled-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-milled-muted);
+}
+
+.milled-nav-menu__featured {
+    display: grid;
+    align-content: start;
+}
+
+.milled-nav-menu__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    background: color-mix(in srgb, var(--color-milled-sunken) 60%, var(--color-milled-surface));
+    border-top: 1px solid var(--color-milled-line);
+}
+
+/* Fußleiste im Mega-Menü: so breit wie der Inhalt darüber */
+.milled-nav-menu--mega .milled-nav-menu__footer {
+    padding-inline: max(1.5rem, calc((100% - var(--milled-site-max, 72rem)) / 2 + 1.5rem));
+}
+
+/* Ein- und Ausblenden: kurz und weich, ohne Bewegung bei reduzierter Bewegung */
+.milled-nav-menu__enter,
+.milled-nav-menu__leave {
+    transition:
+        opacity 0.16s ease,
+        transform 0.16s ease;
+}
+
+.milled-nav-menu__enter-start {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-nav-menu__enter,
+    .milled-nav-menu__leave,
+    .milled-nav-menu__chevron {
+        transition: none;
+    }
+}
+
+/* ===== Nav-Link (in Dropdown und Mega-Menü) ===== */
+.milled-nav-link {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 0.625rem 0.75rem;
+    color: var(--color-milled-ink);
+    text-decoration: none;
+    border-radius: var(--radius-milled-input);
+    transition: background-color 0.15s ease;
+}
+
+.milled-nav-link--plain {
+    padding-block: 0.5rem;
+}
+
+.milled-nav-link:hover,
+.milled-nav-link[aria-current='page'] {
+    background: var(--color-milled-sunken);
+}
+
+.milled-nav-link:focus-visible {
+    outline: 2px solid var(--color-milled-accent);
+    outline-offset: -2px;
+}
+
+.milled-nav-link__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--color-milled-muted);
+    background: var(--color-milled-sunken);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-small);
+    transition:
+        color 0.15s ease,
+        background-color 0.15s ease;
+}
+
+.milled-nav-link:hover .milled-nav-link__icon {
+    color: var(--color-milled-accent-text);
+    background: var(--color-milled-surface);
+}
+
+.milled-nav-link__text {
+    display: grid;
+    gap: 0.125rem;
+}
+
+.milled-nav-link__title {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.milled-nav-link__description {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--color-milled-muted);
+}
+
+/* ===== Handy-Menü mit Unterebenen ===== */
+.milled-mobile-nav {
+    --milled-mobile-nav-bg: var(--color-milled-bg);
+    display: flex;
+    flex-direction: column;
+    /* Feste Höhe, weil die Ebenen übereinander liegen; per style="--milled-mobile-nav-height: …" änderbar */
+    height: var(--milled-mobile-nav-height, min(36rem, calc(100dvh - 6rem)));
+    font-family: var(--font-milled-sans);
+}
+
+.milled-mobile-nav__stage {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+}
+
+.milled-mobile-nav__level {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    background: var(--milled-mobile-nav-bg);
+    transition: visibility 0s;
+}
+
+/* Verdeckte Ebenen: erst nach dem Hereingleiten der neuen ausblenden, dann sind sie für Tastatur und Screenreader weg */
+.milled-mobile-nav__level.is-covered {
+    visibility: hidden;
+    transition-delay: 0.25s;
+}
+
+.milled-mobile-nav__level:not(.is-covered) {
+    visibility: visible;
+}
+
+.milled-mobile-nav__list {
+    display: grid;
+    gap: 0.125rem;
+    padding: 0.25rem 0;
+}
+
+.milled-mobile-nav__row {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-milled-ink);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    border-radius: var(--radius-milled-input);
+    transition: background-color 0.15s ease;
+}
+
+.milled-mobile-nav__row:hover,
+.milled-mobile-nav__row:active {
+    background: var(--color-milled-sunken);
+}
+
+.milled-mobile-nav__row[aria-current='page'] {
+    color: var(--color-milled-accent-text);
+    background: var(--color-milled-sunken);
+}
+
+.milled-mobile-nav__row:focus-visible,
+.milled-mobile-nav__back:focus-visible {
+    outline: 2px solid var(--color-milled-accent);
+    outline-offset: -2px;
+}
+
+.milled-mobile-nav__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    color: var(--color-milled-muted);
+    background: var(--color-milled-sunken);
+    border-radius: var(--radius-milled-small);
+}
+
+.milled-mobile-nav__text {
+    display: grid;
+    flex: 1;
+    gap: 0.0625rem;
+}
+
+.milled-mobile-nav__description {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--color-milled-muted);
+}
+
+.milled-mobile-nav__chevron {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--color-milled-muted);
+}
+
+.milled-mobile-nav__head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.25rem 0 0.75rem;
+    margin-bottom: 0.25rem;
+    background: var(--milled-mobile-nav-bg);
+    border-bottom: 1px solid var(--color-milled-line);
+}
+
+.milled-mobile-nav__back {
+    display: inline-flex;
+    gap: 0.25rem;
+    align-items: center;
+    justify-self: start;
+    height: var(--milled-control-md);
+    padding: 0 0.75rem 0 0.375rem;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-milled-accent-text);
+    cursor: pointer;
+    background: none;
+    border: 0;
+    border-radius: var(--radius-milled-control);
+}
+
+.milled-mobile-nav__back:hover {
+    background: var(--color-milled-sunken);
+}
+
+.milled-mobile-nav__heading {
+    margin: 0;
+    padding: 0 0.75rem;
+    font-family: var(--font-milled-heading, inherit);
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.milled-mobile-nav__footer {
+    display: grid;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-milled-line);
+}
+
+/* Hereingleiten von rechts */
+.milled-mobile-nav__slide {
+    transition:
+        transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+        opacity 0.25s ease;
+}
+
+.milled-mobile-nav__slide-out {
+    opacity: 0.6;
+    transform: translateX(100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-mobile-nav__slide {
+        transition: none;
+    }
+    .milled-mobile-nav__level.is-covered {
+        transition-delay: 0s;
+    }
+}

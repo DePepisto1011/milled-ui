@@ -54,6 +54,7 @@
 @import "./layout/sections/stats-bar.css";
 @import "./layout/sections/cta-banner.css";
 @import "./layout/site-header.css";
+@import "./layout/navigation/navigation.css";
 @import "./layout/footer.css";
 @import "./layout/sections/pricing.css";
 @import "./layout/sections/testimonial.css";
