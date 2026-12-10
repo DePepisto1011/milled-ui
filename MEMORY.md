@@ -40,6 +40,12 @@ Heute erledigt (alles committet):
      oder Livewire-Methode; heute schon `filter=server` mit Livewire-Demo (`components/docs/⚡ort-suche.blade.php`).
    - Wo die Klassen liegen: Paket ist ein npm-Paket mit Blade-Ordner; PHP-Klassen wie `blade/Icons.php` per `require_once` aus
      register.php laden, oder (sauberer) ein kleines Composer-Paket bzw. PSR-4 über die App → morgen entscheiden.
+   - **Nutzer fragte, wie Flux es macht** (Antwort gegeben): Flux ist ein Composer-Paket, daher `use Flux\Flux; Flux::toast(heading:,
+     text:, variant:, duration:, link:, action:)` aus Livewire, `$flux.toast()` / `window.Flux.toast()` in JS, `<flux:toast />` mit
+     `@persist('toast')` im Layout. **Vorschlag Milled:** `use Milled\Milled; Milled::toast(...)` gleich aufgebaut, zusätzlich aus
+     Controllern per Session (nach Redirect sichtbar), dazu `$milled.toast()` als Alpine-Magic. Empfehlung: Milled bekommt zusätzlich
+     eine `composer.json` (PSR-4 `Milled\`), damit Editor/Prüfwerkzeuge die Klassen kennen; CSS/JS weiter über npm.
+     Heute vorhanden: `window.milledToast({title, variant})`, Ereignis `milled-toast`, `<milled:toast-container />`.
 3. Offen von früher: voller axe-Lauf über alle Docs-Seiten; nach `view:clear` bricht der erste Aufruf schwerer Seiten (Startseite,
    Docs-Übersicht) manchmal ab (nur lokal beim ersten Kompilieren).
 
