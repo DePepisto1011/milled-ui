@@ -43,3 +43,35 @@
         color: HighlightText;
     }
 }
+
+/* Schmale, dezente Scrollleiste: z. B. für Seitenleisten und Navigationslisten (Klasse milled-scrollbar).
+   Firefox nutzt scrollbar-width/-color, Chrome/Safari/Edge die ::-webkit-scrollbar-Regeln. */
+.milled-scrollbar,
+.milled-sidebar {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-milled-muted) 35%, transparent) transparent;
+}
+
+.milled-scrollbar::-webkit-scrollbar,
+.milled-sidebar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.milled-scrollbar::-webkit-scrollbar-track,
+.milled-sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.milled-scrollbar::-webkit-scrollbar-thumb,
+.milled-sidebar::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--color-milled-muted) 35%, transparent);
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+}
+
+.milled-scrollbar::-webkit-scrollbar-thumb:hover,
+.milled-sidebar::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in srgb, var(--color-milled-muted) 60%, transparent);
+}

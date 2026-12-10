@@ -5,12 +5,15 @@
  * Warum: navigator.clipboard funktioniert nur auf sicheren Seiten (https oder localhost).
  *        Als Rückfall wird ein unsichtbares Textfeld verwendet, damit es auch sonst klappt.
  */
-export function copy() {
+export function copy({ wrap = false } = {}) {
     return {
         copied: false,
+        // Umbruch langer Zeilen (Knopf in den Aktionen schaltet um)
+        wrapped: wrap,
         timer: null,
         async copy() {
-            const text = this.$refs.code?.textContent ?? '';
+            // Der reine Code steht in einem template (ohne Zeilennummern und Diff-Markierungen)
+            const text = this.$refs.source?.content?.textContent ?? this.$refs.code?.textContent ?? '';
             try {
                 await navigator.clipboard.writeText(text);
             } catch {

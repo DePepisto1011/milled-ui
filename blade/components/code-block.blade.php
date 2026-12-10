@@ -1,55 +1,148 @@
 {{--
-    Milled – Code-Block mit Kopieren-Button
+    Milled – Code-Block
 
-    Was: Zeigt Code hell und gut lesbar an (Vorlage: doc/entwuerfe/Codepreview.png) und kopiert ihn per Klick.
-    Warum: Beispiele sollen sich mit einem Klick übernehmen lassen. Die Farben werden serverseitig vergeben,
-           es wird also kein zusätzliches JavaScript zum Einfärben geladen.
+    Zeigt Code, Terminal-Ausgaben und Diffs: optional mit Kopfzeile (Titel und Aktionen), Zeilennummern, Umbruch,
+    hervorgehobenen Zeilen, Diff-Markierungen, begrenzter Höhe und Kopieren-Knopf. Die Farben werden serverseitig vergeben,
+    es wird kein zusätzliches JavaScript zum Einfärben geladen. Kopiert wird immer der reine Code
+    (ohne Zeilennummern und ohne +/- der Diff-Zeilen).
+
+    Ohne Kopfzeile schwebt der Kopieren-Knopf oben rechts und erscheint beim Hovern oder Fokussieren (auf Touch-Geräten immer).
 
     Props:
-      code      Der Code als Text (alternativ als Slot, dann am besten in @verbatim … @endverbatim)
-      copyable  true = Kopieren-Knopf oben rechts (Standard), false = nur Anzeige ohne Knopf
-      language  Hinweis für Screenreader/Styling, z. B. css, html, js (die Einfärbung ist sprachübergreifend)
+      code         Der Code als Text (alternativ als Slot, dann am besten in @verbatim … @endverbatim)
+      language     Hinweis für Screenreader/Styling, z. B. css, html, js, bash (die Einfärbung ist sprachübergreifend)
+      title        Titel in einer Kopfzeile, z. B. ein Dateiname oder "Terminal"
+      icon         Icon-Name vor dem Titel (optional)
+      copyable     true = Kopieren-Knopf (Standard), false = nur Anzeige ohne Knopf
+      line-numbers  true = Zeilennummern am Rand (werden nicht mitkopiert)
+      start-line   Nummer der ersten Zeile, z. B. für einen Ausschnitt aus der Mitte einer Datei (Standard: 1)
+      wrap         true = lange Zeilen umbrechen statt waagerecht zu scrollen
+      wrap-toggle  true = Knopf in den Aktionen, mit dem der Leser den Umbruch umschaltet
+      highlight    Hervorgehobene Zeilen, z. B. "2" oder "2,4-6"
+      diff         true = Zeilen, die mit + oder - beginnen, als hinzugefügt/entfernt markieren
+      max-height   Höchste Höhe als CSS-Wert, z. B. 18rem; darüber scrollt der Inhalt
+      size         default | sm (kleinere Schrift und Abstände, z. B. für Werkzeug-Ausgaben)
+      variant      default | destructive (rote Tönung, z. B. für Fehlermeldungen)
+    Slots:
+      actions  Eigene Knöpfe in der Kopfzeile (vor dem Kopieren-Knopf)
+      footer   Zeile unter dem Code, z. B. für einen "Mehr anzeigen"-Knopf
 
     Einfärbung: Kommentare grau, Strings und @-Regeln türkis, alles andere blau.
 --}}
-@props(['code' => null, 'language' => 'text', 'copyable' => true])
+@props(['code' => null, 'language' => 'text', 'title' => null, 'icon' => null, 'copyable' => true, 'lineNumbers' => false, 'startLine' => 1, 'wrap' => false, 'wrapToggle' => false, 'highlight' => '', 'diff' => false, 'maxHeight' => null, 'size' => 'default', 'variant' => 'default'])
 
 @php
     $source = rtrim((string) ($code ?? html_entity_decode((string) $slot)), "\r\n");
+    $source = str_replace("\r\n", "\n", $source);
+    $size = $size === 'sm' ? 'sm' : 'default';
+    $variant = $variant === 'destructive' ? 'destructive' : 'default';
 
-    // Ein Durchlauf mit mehreren Mustern. Die Reihenfolge ist wichtig: Kommentare und Strings zuerst,
-    // damit darin enthaltener Text nicht noch einmal eingefärbt wird.
+    // Diff: das erste Zeichen jeder Zeile (+, - oder Leerzeichen) ist die Markierung und gehört nicht zum Code
+    $rawLines = explode("\n", $source);
+    $markers = [];
+    if ($diff) {
+        foreach ($rawLines as $i => $line) {
+            $first = $line[0] ?? '';
+            $markers[$i] = in_array($first, ['+', '-'], true) ? $first : '';
+            $rawLines[$i] = in_array($first, ['+', '-', ' '], true) ? substr($line, 1) : $line;
+        }
+        $source = implode("\n", $rawLines);
+    }
+
+    // Hervorgehobene Zeilen aus "2,4-6" lesen (Nummern beziehen sich auf die angezeigten Zeilennummern)
+    $highlighted = [];
+    foreach (array_filter(array_map('trim', explode(',', (string) $highlight))) as $part) {
+        [$from, $to] = array_pad(explode('-', $part, 2), 2, null);
+        foreach (range((int) $from, (int) ($to ?? $from)) as $n) {
+            $highlighted[$n] = true;
+        }
+    }
+
+    // Einfärben: erst den ganzen Text in Abschnitte zerlegen (Kommentare und Strings zuerst), dann in Zeilen aufteilen
     $pattern = '~(?<comment>/\*.*?\*/|<!--.*?-->|\{\{--.*?--\}\}|(?<![:\w])//[^\n]*)'
         .'|(?<string>"(?:\\\\.|[^"\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\n])*\')'
         .'|(?<rule>@[a-zA-Z][\w-]*)~su';
 
-    $html = '';
+    $segments = [];
     $offset = 0;
     preg_match_all($pattern, $source, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
     foreach ($matches as $match) {
         [$text, $position] = $match[0];
-        $html .= e(substr($source, $offset, $position - $offset));
+        $segments[] = [null, substr($source, $offset, $position - $offset)];
         $type = ! empty($match['comment'][0]) ? 'comment' : (! empty($match['string'][0]) ? 'string' : 'rule');
-        $html .= '<span class="milled-code__'.$type.'">'.e($text).'</span>';
+        $segments[] = [$type, $text];
         $offset = $position + strlen($text);
     }
-    $html .= e(substr($source, $offset));
+    $segments[] = [null, substr($source, $offset)];
+
+    $lines = [''];
+    foreach ($segments as [$type, $text]) {
+        foreach (explode("\n", $text) as $k => $piece) {
+            if ($k > 0) {
+                $lines[] = '';
+            }
+            if ($piece !== '') {
+                $lines[count($lines) - 1] .= $type ? '<span class="milled-code__'.$type.'">'.e($piece).'</span>' : e($piece);
+            }
+        }
+    }
+
+    // Einfache Darstellung (ohne Zeilen-Extras) bleibt ein durchgehender Text
+    $perLine = $lineNumbers || $diff || $highlighted !== [];
+    $hasHeader = $title !== null || isset($actions) || $wrapToggle;
+    $startLine = max(1, (int) $startLine);
+    $gutter = strlen((string) ($startLine + count($lines) - 1));
 @endphp
 
-<div x-data="milledCopy" {{ $attributes->class('milled-code') }}>
-    @if ($copyable)
-    <button
-        type="button"
-        class="milled-code__copy"
-        x-on:click="copy()"
-        aria-label="Code kopieren"
-        x-bind:aria-label="copied ? 'Kopiert' : 'Code kopieren'"
-        x-bind:title="copied ? 'Kopiert' : 'Code kopieren'"
-    >
-        <svg x-show="!copied" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3h6.5L20 7.5V17a2 2 0 01-2 2h-1V8.5L13.5 5H9a2 2 0 012-2z" opacity=".55" /><path d="M5 6a2 2 0 012-2h5l4 4v9a2 2 0 01-2 2H7a2 2 0 01-2-2V6z" /></svg>
-        <svg x-show="copied" x-cloak width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-    </button>
-    <span class="milled-sr-only" role="status" x-text="copied ? 'Code kopiert' : ''"></span>
+<div
+    x-data="milledCopy({ wrap: @js((bool) $wrap) })"
+    {{ $attributes->class(['milled-code', "milled-code--{$size}" => $size !== 'default', 'milled-code--destructive' => $variant === 'destructive', 'milled-code--has-header' => $hasHeader]) }}
+>
+    <template x-ref="source">{{ $source }}</template>
+
+    @if ($hasHeader || $copyable)
+        <div @class(['milled-code__header' => $hasHeader, 'milled-code__floating' => ! $hasHeader])>
+            @if ($hasHeader)
+                <div class="milled-code__title">
+                    @if ($icon)<x-milled::icon :name="$icon" class="size-4 shrink-0" />@endif
+                    @if ($title)<span class="truncate">{{ $title }}</span>@endif
+                </div>
+            @endif
+            <div class="milled-code__actions">
+                @isset($actions){{ $actions }}@endisset
+                @if ($wrapToggle)
+                    <button type="button" class="milled-code__action" aria-label="Zeilen umbrechen" title="Zeilen umbrechen" x-bind:aria-pressed="wrapped ? 'true' : 'false'" x-on:click="wrapped = !wrapped">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h15a3 3 0 0 1 0 6h-4m0 0 2-2m-2 2 2 2M3 18h7" /></svg>
+                    </button>
+                @endif
+                @if ($copyable)
+                    <button
+                        type="button"
+                        class="milled-code__action milled-code__copy"
+                        x-on:click="copy()"
+                        aria-label="Code kopieren"
+                        x-bind:aria-label="copied ? 'Kopiert' : 'Code kopieren'"
+                        x-bind:title="copied ? 'Kopiert' : 'Code kopieren'"
+                    >
+                        <svg x-show="!copied" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" /><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" /></svg>
+                        <svg x-show="copied" x-cloak width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                    </button>
+                    <span class="milled-sr-only" role="status" x-text="copied ? 'Code kopiert' : ''"></span>
+                @endif
+            </div>
+        </div>
     @endif
-    <pre class="milled-code__pre" tabindex="0" data-language="{{ $language }}"><code x-ref="code">{!! $html !!}</code></pre>
+
+    <pre
+        class="milled-code__pre"
+        tabindex="0"
+        data-language="{{ $language }}"
+        @if ($maxHeight) style="max-height: {{ $maxHeight }}" @endif
+        x-bind:data-wrap="wrapped ? 'true' : 'false'"
+        data-wrap="{{ $wrap ? 'true' : 'false' }}"
+    ><code x-ref="code">@if ($perLine)@foreach ($lines as $i => $html)<span @class(['milled-code__line', 'milled-code__line--added' => ($markers[$i] ?? '') === '+', 'milled-code__line--removed' => ($markers[$i] ?? '') === '-', 'milled-code__line--highlighted' => isset($highlighted[$startLine + $i])])>@if ($lineNumbers)<span class="milled-code__num" aria-hidden="true" style="min-width: {{ $gutter }}ch">{{ $startLine + $i }}</span>@endif{{-- --}}@if ($diff)<span class="milled-code__marker" aria-hidden="true">{{ ($markers[$i] ?? '') === '+' ? '+' : (($markers[$i] ?? '') === '-' ? '−' : ' ') }}</span>@endif<span class="milled-code__text">{!! $html !!}</span></span>@endforeach{{-- --}}@else{!! implode("\n", $lines) !!}@endif</code></pre>
+
+    @isset($footer)
+        <div class="milled-code__footer">{{ $footer }}</div>
+    @endisset
 </div>

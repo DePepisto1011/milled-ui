@@ -962,3 +962,8 @@ a.milled-page:focus-visible {
 /* Pfeil im Einklapp-Knopf: eingeklappt zeigt er nach rechts (ausklappen) */
 .milled-sidebar-toggle__arrow { transform-origin: 14.5px 12px; transition: transform 0.15s ease; }
 .milled-shell[data-collapsed='true'] .milled-sidebar-toggle__arrow { transform: scaleX(-1); }
+
+/* Eingeklappt: kein waagerechter Scrollbalken. Die schmale Leiste schneidet nichts ab (overflow sichtbar),
+   damit aufklappende Menüs (z. B. Benutzermenü) neben die Leiste ragen dürfen statt einen Scrollbalken zu erzeugen. */
+.milled-shell[data-collapsed='true'] .milled-shell__sidebar > .milled-sidebar { overflow: visible; }
+.milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-menu { z-index: 60; }
