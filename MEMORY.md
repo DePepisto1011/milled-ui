@@ -196,3 +196,5 @@ Kontext-Reset ist jetzt sinnvoll (Meilenstein abgeschlossen).
 - src/presets.json (Grundton, Akzent, Radius, Dichte, Schrift, Überschriften), src/lib/preset.js (Code m1+6 Zeichen Basis36, presetCss, Bunny-Fonts-URL, getestet), Blade <x-milled::preset code scope fonts> (gleiche Logik in PHP), Alpine milledPresetBuilder.
 - Neue Tokens: --milled-density (Buttons, Felder, Toggles, Nav-Items), --font-milled-heading (Titel der Komponenten, Klasse milled-heading).
 - Host: Seite /dashboard/presets (resources/views/presets.blade.php + presets/preview.blade.php), Docs übernehmen ?preset=. Standard-Preset ist noch Eisblau (m1003100); der Nutzer will später ein anderes festlegen.
+
+- Preset übernehmen: POST/DELETE dashboard/presets/apply setzt/entfernt Cookie milled_preset; partials/head bindet <x-milled::preset> damit ein. Neu: setting-picker/setting-list/setting-swatch, nav-group (flyout in eingeklappter Sidebar), Sidebar z-index 30.
