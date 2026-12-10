@@ -49,3 +49,17 @@ export function sliderPercent(value, min, max) {
     const percent = ((value - min) / (max - min)) * 100;
     return Math.max(0, Math.min(100, percent));
 }
+
+/**
+ * Zustand einer "Alle auswählen"-Checkbox aus der Zahl der angehakten Einträge.
+ * Keiner = aus, alle = an, einige = teilweise (Strich). Ohne Einträge bleibt sie aus.
+ * @param {number} checked Zahl der angehakten Einträge
+ * @param {number} total   Zahl aller (nicht gesperrten) Einträge
+ * @returns {{checked: boolean, indeterminate: boolean}}
+ */
+export function checkAllState(checked, total) {
+    return {
+        checked: total > 0 && checked === total,
+        indeterminate: checked > 0 && checked < total,
+    };
+}

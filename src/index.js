@@ -11,6 +11,7 @@
 // elements/ – Grundbausteine
 import { slider } from './elements/slider.js';
 import { toggle, toggleGroup } from './elements/toggle/toggle.js';
+import { checkAll } from './elements/choice/check-all.js';
 // components/ – zusammengesetzte Teile
 import { dropdown, contextMenu } from './components/dropdown/dropdown.js';
 import { command } from './components/command/command.js';
@@ -52,6 +53,7 @@ export default function milled(Alpine) {
     Alpine.data('milledOtp', otp);
     Alpine.data('milledCombobox', combobox);
     Alpine.data('milledSelectMenu', selectMenu);
+    Alpine.data('milledCheckAll', checkAll);
 
     Alpine.data('milledCopy', copy);
 

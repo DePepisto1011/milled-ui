@@ -19,7 +19,7 @@
 }
 
 .milled-tablist--line .milled-tab[aria-selected='true'] {
-    color: var(--color-milled-accent);
+    color: var(--color-milled-accent-text);
     border-bottom-color: var(--color-milled-accent);
 }
 

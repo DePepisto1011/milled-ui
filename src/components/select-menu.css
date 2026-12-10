@@ -116,7 +116,7 @@
 .milled-select-menu__icon { flex: none; width: 1.125rem; height: 1.125rem; color: var(--color-milled-muted); }
 .milled-select-menu__text { display: grid; flex: 1; min-width: 0; }
 .milled-select-menu__description { font-size: 0.75rem; color: var(--color-milled-muted); }
-.milled-select-menu__check { display: inline-flex; flex: none; color: var(--color-milled-accent); }
+.milled-select-menu__check { display: inline-flex; flex: none; color: var(--color-milled-accent-text); }
 
 .milled-select-menu__empty {
     padding: 1rem 0.625rem;

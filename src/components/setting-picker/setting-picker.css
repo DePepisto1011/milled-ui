@@ -91,7 +91,7 @@
 .milled-setting__option[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; }
 .milled-setting__option-text { display: grid; flex: 1; min-width: 0; }
 .milled-setting__option-description { font-size: 0.75rem; color: var(--color-milled-muted); }
-.milled-setting__check { display: inline-flex; color: var(--color-milled-accent); }
+.milled-setting__check { display: inline-flex; color: var(--color-milled-accent-text); }
 .milled-setting__footer { padding: 0 1rem 0.75rem; }
 
 /* Kleine Vorschauen (Farbstreifen, Farbpunkt, Ecke, Icon, Schrift) */

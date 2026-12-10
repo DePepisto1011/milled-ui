@@ -82,7 +82,7 @@
 /* Outline: nur Rahmen und Text in Akzentfarbe, Fläche bleibt durchsichtig. */
 .milled-btn--outline {
     --milled-btn-bg: transparent;
-    --milled-btn-fg: var(--color-milled-accent);
+    --milled-btn-fg: var(--color-milled-accent-text);
     --milled-btn-border: var(--color-milled-accent);
     --milled-btn-bg-hover: color-mix(in srgb, var(--color-milled-accent) 10%, transparent);
 }

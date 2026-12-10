@@ -104,11 +104,23 @@
         $font = $option('font');
         $heading = $option('heading');
 
-        $colors = function (string $mode) use ($base, $accent) {
+        // Akzent als Schrift: gleiche Rechnung wie readableAccent() in src/lib/preset.js (hell abdunkeln, dunkel aufhellen,
+        // bis 4,5 : 1 auf Hintergrund, Karte und eingelassener Fläche erreicht sind)
+        $readableAccent = function (string $hex, array $surfaces, string $mode) use ($contrast, $shift) {
+            $lowest = fn (string $color) => min(array_map(fn (string $surface) => $contrast($color, $surface), $surfaces));
+            for ($i = 0; $i < 40 && $lowest($hex) < 4.5; $i++) {
+                $hex = $shift($hex, $mode === 'light' ? -0.02 : 0.02);
+            }
+
+            return $hex;
+        };
+
+        $colors = function (string $mode) use ($base, $accent, $readableAccent) {
             $vars = [];
             foreach (array_merge($base[$mode], $accent[$mode]) as $name => $value) {
                 $vars['--color-milled-'.$name] = $value;
             }
+            $vars['--color-milled-accent-text'] = $readableAccent($accent[$mode]['accent'], [$base[$mode]['bg'], $base[$mode]['surface'], $base[$mode]['sunken']], $mode);
             $vars['--color-milled-code-text'] = $accent[$mode]['accent-hover'];
 
             return $vars;
@@ -118,6 +130,8 @@
             '--radius-milled-card' => $radius['card'],
             '--radius-milled-input' => $radius['input'],
             '--radius-milled-small' => $radius['small'],
+            // Checkboxen: bei "rund" ein Kreis wie die Buttons; ältere Preset-Daten ohne check nutzen small
+            '--radius-milled-check' => $radius['check'] ?? $radius['small'],
             '--radius-milled-control' => $radius['control'] ?? $radius['pill'],
             '--milled-density' => $option('density')['value'],
             '--font-milled-sans' => $font['family'],

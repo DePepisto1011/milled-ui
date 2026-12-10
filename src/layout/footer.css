@@ -48,7 +48,7 @@
 }
 
 .milled-footer__links a:hover {
-    color: var(--color-milled-accent);
+    color: var(--color-milled-accent-text);
 }
 
 .milled-footer__bottom {

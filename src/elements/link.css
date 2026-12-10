@@ -2,7 +2,7 @@
 
 /* ---------- Link ---------- */
 .milled-link {
-    color: var(--color-milled-accent);
+    color: var(--color-milled-accent-text);
     text-decoration: underline;
     text-decoration-color: transparent;
     text-underline-offset: 4px;

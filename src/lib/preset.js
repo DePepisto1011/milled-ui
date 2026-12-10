@@ -113,6 +113,23 @@ function textOn(hex) {
 }
 
 /**
+ * Akzentfarbe als Schrift (Links, aktive Tabs, Outline-Buttons): so weit abgedunkelt (hell) bzw. aufgehellt (dunkel),
+ * bis sie auf allen Flächen des Grundtons mindestens 4,5 : 1 erreicht. Reicht der Akzent schon, bleibt er unverändert.
+ *
+ * @param {string} hex          Akzentfarbe
+ * @param {string[]} surfaces   Flächen, auf denen Text in Akzentfarbe stehen kann (bg, surface, sunken)
+ * @param {'light'|'dark'} mode hell = abdunkeln, dunkel = aufhellen
+ */
+export function readableAccent(hex, surfaces, mode = 'light') {
+    let color = normalizeHex(hex) ?? hex;
+    const lowest = () => Math.min(...surfaces.map((surface) => contrastRatio(color, surface)));
+    for (let i = 0; i < 40 && lowest() < 4.5; i++) {
+        color = shiftLightness(color, mode === 'light' ? -0.02 : 0.02);
+    }
+    return color;
+}
+
+/**
  * Hell- und Dunkel-Werte einer eigenen Akzentfarbe. Hell nimmt die Farbe so, wie sie ist; dunkel wird sie aufgehellt,
  * bis sie auf der dunklen Fläche mindestens 4,5 : 1 erreicht.
  */
@@ -147,7 +164,8 @@ export function accentContrastReport(hex, baseId = data.defaults.base) {
     };
     return [
         check('button', 'Text auf Akzent-Buttons', values.light['accent-contrast'], color, 4.5),
-        check('text', 'Akzent als Text/Link auf Karten', color, base.light.surface, 4.5),
+        // Schrift in Akzentfarbe wird automatisch angepasst (readableAccent); geprüft wird der tatsächlich genutzte Wert
+        check('text', 'Akzent als Text/Link auf dem Hintergrund', readableAccent(color, [base.light.bg, base.light.surface, base.light.sunken]), base.light.bg, 4.5),
         check('ui', 'Akzent als Rahmen/Schalter auf dem Hintergrund', color, base.light.bg, 3),
     ];
 }
@@ -171,6 +189,8 @@ export function presetVariables(preset) {
         for (const [name, value] of Object.entries({ ...base[mode], ...accent[mode] })) {
             vars[`--color-milled-${name}`] = value;
         }
+        // Akzent als Schrift: abgeleitet, damit Links und aktive Tabs auf jeder Fläche lesbar sind (WCAG AA)
+        vars['--color-milled-accent-text'] = readableAccent(accent[mode].accent, [base[mode].bg, base[mode].surface, base[mode].sunken], mode);
         // Code-Farbe folgt dem Akzent, damit Beispiele zum Preset passen
         vars['--color-milled-code-text'] = accent[mode]['accent-hover'];
         return vars;
@@ -182,6 +202,8 @@ export function presetVariables(preset) {
             '--radius-milled-card': radius.card,
             '--radius-milled-input': radius.input,
             '--radius-milled-small': radius.small,
+            // Checkboxen: bei "rund" ein Kreis wie die Buttons; ältere Preset-Daten ohne check nutzen small
+            '--radius-milled-check': radius.check ?? radius.small,
         '--radius-milled-control': radius.control ?? radius.pill,
             '--milled-density': option('density', p.density).value,
             '--font-milled-sans': font.family,

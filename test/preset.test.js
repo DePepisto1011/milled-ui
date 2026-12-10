@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { matchStyle, presetFromInput, presetFromJson, presetStyles, presetToJson, accentContrastReport, contrastRatio, customAccentValues, decodePreset, defaultPreset, encodePreset, presetCss, presetFontUrl, presetVariables } from '../src/lib/preset.js';
+import { matchStyle, presetFromInput, presetFromJson, presetStyles, presetToJson, accentContrastReport, contrastRatio, customAccentValues, decodePreset, defaultPreset, encodePreset, presetCss, presetFontUrl, presetVariables, readableAccent } from '../src/lib/preset.js';
 
 test('Standard-Preset hat einen festen Code und lässt sich zurücklesen', () => {
     assert.equal(encodePreset(defaultPreset()), 'm1583106');
@@ -64,10 +64,28 @@ test('Eigene Akzentfarbe: Dunkel-Variante wird lesbar aufgehellt', () => {
 test('Kontrastprüfung meldet zu helle Farben', () => {
     assert.equal(contrastRatio('#ffffff', '#000000'), 21);
     const hell = accentContrastReport('#f59e0b');
-    assert.equal(hell.find((r) => r.id === 'text').ok, false);
+    // Schrift in Akzentfarbe wird automatisch abgedunkelt (readableAccent); zu hell bleibt die Farbe für Rahmen und Schalter
+    assert.equal(hell.find((r) => r.id === 'text').ok, true);
+    assert.equal(hell.find((r) => r.id === 'ui').ok, false);
     assert.equal(hell.find((r) => r.id === 'button').ok, true);
     assert.ok(accentContrastReport('#1d4ed8').every((r) => r.ok));
     assert.deepEqual(accentContrastReport('nix'), []);
+});
+
+test('Akzent als Schrift erreicht auf allen Flächen 4,5 : 1, ohne unnötig zu verändern', () => {
+    const flaechen = ['#f4f3ef', '#ffffff', '#ebe9e3'];
+    const text = readableAccent('#2f7f73', flaechen, 'light');
+    assert.ok(flaechen.every((f) => contrastRatio(text, f) >= 4.5));
+    assert.equal(readableAccent('#1d4ed8', flaechen, 'light'), '#1d4ed8');
+    const dunkel = readableAccent('#2f7f73', ['#111114', '#19191d', '#202025'], 'dark');
+    assert.ok(contrastRatio(dunkel, '#202025') >= 4.5);
+    assert.equal(presetVariables({}).light['--color-milled-accent-text'], '#297166');
+});
+
+test('Checkboxen sind bei Radius rund ein Kreis, sonst wie small', () => {
+    assert.equal(presetVariables({ radius: 'rund' }).shared['--radius-milled-check'], '999px');
+    assert.equal(presetVariables({ radius: 'mittel' }).shared['--radius-milled-check'], '6px');
+    assert.equal(presetVariables({ radius: 'eckig' }).shared['--radius-milled-check'], '0px');
 });
 
 test('Radius setzt auch kleine Rundungen (Checkbox, Icon-Knöpfe)', () => {

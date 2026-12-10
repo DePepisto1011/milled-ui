@@ -396,7 +396,8 @@
                 "card": "0px",
                 "input": "0px",
                 "small": "0px",
-                "control": "0px"
+                "control": "0px",
+                "check": "0px"
             }
         },
         {
@@ -407,7 +408,8 @@
                 "card": "8px",
                 "input": "6px",
                 "small": "4px",
-                "control": "6px"
+                "control": "6px",
+                "check": "4px"
             }
         },
         {
@@ -418,7 +420,8 @@
                 "card": "14px",
                 "input": "10px",
                 "small": "6px",
-                "control": "10px"
+                "control": "10px",
+                "check": "6px"
             }
         },
         {
@@ -429,7 +432,8 @@
                 "card": "20px",
                 "input": "12px",
                 "small": "8px",
-                "control": "999px"
+                "control": "999px",
+                "check": "999px"
             }
         }
     ],

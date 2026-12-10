@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fillDigits, filterOptions, sliderPercent } from '../src/lib/forms.js';
+import { checkAllState, fillDigits, filterOptions, sliderPercent } from '../src/lib/forms.js';
 
 test('fillDigits: einzelne Ziffer wird gesetzt und Fokus rückt vor', () => {
     const r = fillDigits(['', '', '', ''], 0, '7');
@@ -39,4 +39,11 @@ test('sliderPercent: berechnet und begrenzt auf 0 bis 100', () => {
     assert.equal(sliderPercent(150, 0, 100), 100);
     assert.equal(sliderPercent(-5, 0, 100), 0);
     assert.equal(sliderPercent(5, 10, 10), 0);
+});
+
+test('checkAllState: keiner, einige, alle und leere Gruppe', () => {
+    assert.deepEqual(checkAllState(0, 3), { checked: false, indeterminate: false });
+    assert.deepEqual(checkAllState(2, 3), { checked: false, indeterminate: true });
+    assert.deepEqual(checkAllState(3, 3), { checked: true, indeterminate: false });
+    assert.deepEqual(checkAllState(0, 0), { checked: false, indeterminate: false });
 });

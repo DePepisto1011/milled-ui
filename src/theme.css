@@ -16,7 +16,7 @@
     --color-milled-surface: #ffffff; /* Karten, Panels, Modals */
     --color-milled-sunken: #ebe9e3; /* eingelassene Flächen (Inputs, Segmented Control) */
     --color-milled-line: #e0ddd5; /* Rahmen und Trennlinien */
-    --color-milled-line-strong: #bcb8ad; /* kräftigere Linien: Rahmen von Checkbox/Radio, Dropzone, Switch (aus) */
+    --color-milled-line-strong: #bcb8ad; /* kräftigere Linien: Dropzone, Rahmen von Pills und Karten (Checkbox, Radio und Switch nutzen einen dunkleren Ton) */
     --color-milled-code-bg: #faf9f6; /* Hintergrund von Code-Blöcken */
     --color-milled-code-text: #276b61; /* normaler Code */
     --color-milled-code-string: #0f766e; /* Strings und @-Regeln */
@@ -28,6 +28,7 @@
     --color-milled-accent: #2f7f73;
     --color-milled-accent-hover: #276b61;
     --color-milled-accent-contrast: #ffffff; /* Textfarbe auf dem Akzent */
+    --color-milled-accent-text: #297166; /* Akzent als Schrift (Links, aktive Tabs): mindestens 4,5 : 1 auf allen Flächen */
 
     /* Gefahr: für destruktive Aktionen (Löschen, Fehler). Eigener Wert, damit er nicht vom Akzent abhängt. */
     --color-milled-danger: #dc2626;
@@ -51,7 +52,8 @@
     --radius-milled-card: 20px; /* Karten, Modals */
     --radius-milled-input: 12px; /* Flächen in Feld-Größe: Menüs, Hinweise, Textareas, Code */
     --radius-milled-control: 999px; /* einzeilige Bedienelemente: Input, Select, Picker, Toggle – wie Buttons (bei Preset "Rund" voll rund) */
-    --radius-milled-small: 8px; /* kleine Elemente: Checkbox (anteilig), Icon-Knöpfe in Feldern, Farbfelder, Toasts */
+    --radius-milled-small: 8px; /* kleine Elemente: Icon-Knöpfe in Feldern, Farbfelder, Toasts */
+    --radius-milled-check: 999px; /* Checkboxen: eckig 0, klein 4, mittel 6 px, rund = Kreis */
 
     /* ---------- Höhen der Bedienelemente ----------
      * Gilt für Buttons, Eingabefelder, Selects, Combobox, Picker, Phone, Color Picker und Toggles, damit sie
@@ -107,6 +109,7 @@
     --color-milled-accent: #2f7f73;
     --color-milled-accent-hover: #276b61;
     --color-milled-accent-contrast: #ffffff;
+    --color-milled-accent-text: #297166;
     --color-milled-danger: #dc2626;
     --color-milled-danger-hover: #b91c1c;
     --color-milled-danger-contrast: #ffffff;
@@ -114,7 +117,7 @@
     --color-milled-success-contrast: #ffffff;
     --color-milled-warning: #b45309;
     --color-milled-warning-contrast: #ffffff;
-        --color-milled-danger-text: #b91c1c;
+    --color-milled-danger-text: #b91c1c;
     --color-milled-success-text: #166534;
     --color-milled-warning-text: #92400e;
     --shadow-milled-soft: 0 1px 2px rgb(16 24 39 / 0.05), 0 4px 14px rgb(59 130 246 / 0.08);
@@ -139,6 +142,7 @@
     --color-milled-accent: #5fb3a5;
     --color-milled-accent-hover: #7cc4b8;
     --color-milled-accent-contrast: #0b1513;
+    --color-milled-accent-text: #5fb3a5;
     --color-milled-danger: #f0625f;
     --color-milled-danger-hover: #f48280;
     --color-milled-danger-contrast: #1a0b0b;
