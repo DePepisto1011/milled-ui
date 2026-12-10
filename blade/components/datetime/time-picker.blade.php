@@ -20,7 +20,7 @@
 @php
     $panelId = 'milled-picker-'.substr(md5(uniqid('', true)), 0, 8);
 @endphp
-@props(['value' => '', 'step' => 30, 'size' => 'md', 'min' => '00:00', 'max' => '23:59', 'mode' => 'list', 'clearable' => false, 'placeholder' => 'Uhrzeit wählen', 'invalid' => false, 'id' => null])
+@props(['value' => '', 'step' => 30, 'size' => 'md', 'min' => '00:00', 'max' => '23:59', 'mode' => 'list', 'clearable' => false, 'placeholder' => __('milled::milled.time.choose'), 'invalid' => false, 'id' => null])
 
 @php
     $mode = $mode === 'columns' ? 'columns' : 'list';
@@ -58,7 +58,7 @@
         x-cloak
         id="{{ $panelId }}"
         role="dialog"
-        aria-label="Uhrzeit wählen"
+        aria-label="{{ __('milled::milled.time.choose') }}"
         class="milled-picker__panel milled-time-panel"
         x-bind:class="mode === 'columns' ? 'milled-time-panel--columns' : 'milled-time-panel--list'"
         x-on:keydown.arrow-down.prevent="moveFocus(1, $event)"
@@ -67,7 +67,7 @@
         x-on:keydown.end.prevent="moveFocus('last', $event)"
     >
         {{-- Liste: alle Zeiten untereinander --}}
-        <div x-show="mode === 'list'" class="milled-time__column milled-time__column--single" role="listbox" aria-label="Uhrzeit">
+        <div x-show="mode === 'list'" class="milled-time__column milled-time__column--single" role="listbox" aria-label="{{ __('milled::milled.time.label') }}">
             <template x-for="slot in slots" x-bind:key="slot">
                 <button
                     type="button"
@@ -83,12 +83,12 @@
 
         {{-- Spalten: Stunde und Minute --}}
         <div x-show="mode === 'columns'" class="milled-time">
-            <div class="milled-time__column" role="listbox" aria-label="Stunde">
+            <div class="milled-time__column" role="listbox" aria-label="{{ __('milled::milled.time.hour') }}">
                 <template x-for="h in hours()" x-bind:key="h">
                     <button type="button" role="option" class="milled-time__option" x-bind:class="{ 'milled-time__option--selected': h === hour() }" x-bind:aria-selected="h === hour()" x-text="label(h)" x-on:click="setHour(h)"></button>
                 </template>
             </div>
-            <div class="milled-time__column" role="listbox" aria-label="Minute">
+            <div class="milled-time__column" role="listbox" aria-label="{{ __('milled::milled.time.minute') }}">
                 <template x-for="m in minutes()" x-bind:key="m">
                     <button type="button" role="option" class="milled-time__option" x-bind:class="{ 'milled-time__option--selected': m === minute() }" x-bind:aria-selected="m === minute()" x-text="label(m)" x-on:click="setMinute(m)"></button>
                 </template>
@@ -97,8 +97,8 @@
 
         @if ($clearable || $mode === 'columns')
             <div class="milled-time__footer">
-                <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm" x-on:click="clear()">Löschen</button>
-                <button type="button" class="milled-btn milled-btn--primary milled-btn--sm" x-show="mode === 'columns'" x-on:click="open = false">Fertig</button>
+                <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm" x-on:click="clear()">{{ __('milled::milled.date.clear') }}</button>
+                <button type="button" class="milled-btn milled-btn--primary milled-btn--sm" x-show="mode === 'columns'" x-on:click="open = false">{{ __('milled::milled.time.done') }}</button>
             </div>
         @endif
     </div>

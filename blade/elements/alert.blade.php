@@ -31,7 +31,7 @@
         @isset($actions)<div class="mt-3 flex gap-2">{{ $actions }}</div>@endisset
     </div>
     @if ($dismissible)
-        <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm milled-btn--icon" aria-label="Hinweis schließen" x-on:click="shown = false">
+        <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm milled-btn--icon" aria-label="{{ __('milled::milled.common.dismiss_alert') }}" x-on:click="shown = false">
             <milled:icon name="x-mark" class="size-4" />
         </button>
     @endif

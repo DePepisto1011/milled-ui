@@ -13,7 +13,7 @@
       window     Anzahl Seiten links/rechts neben der aktuellen (Standard: 1)
       label      Zugänglicher Name der Navigation (Standard: Seitennavigation); bei mehreren Paginierungen auf einer Seite eindeutig wählen
 --}}
-@props(['paginator' => null, 'current' => 1, 'last' => 1, 'url' => '?page=', 'window' => 1, 'label' => 'Seitennavigation'])
+@props(['paginator' => null, 'current' => 1, 'last' => 1, 'url' => '?page=', 'window' => 1, 'label' => __('milled::milled.pagination.label')])
 
 @php
     $current = (int) ($paginator?->currentPage() ?? $current);
@@ -42,9 +42,9 @@
         <ul>
             <li>
                 @if ($current > 1)
-                    <a class="milled-page" href="{{ $link($current - 1) }}" rel="prev" aria-label="Vorherige Seite"><milled:icon name="chevron-left" class="size-4" /></a>
+                    <a class="milled-page" href="{{ $link($current - 1) }}" rel="prev" aria-label="{{ __('milled::milled.pagination.previous') }}"><milled:icon name="chevron-left" class="size-4" /></a>
                 @else
-                    <span class="milled-page" role="link" aria-disabled="true" aria-label="Vorherige Seite"><milled:icon name="chevron-left" class="size-4" /></span>
+                    <span class="milled-page" role="link" aria-disabled="true" aria-label="{{ __('milled::milled.pagination.previous') }}"><milled:icon name="chevron-left" class="size-4" /></span>
                 @endif
             </li>
             @foreach ($items as $item)
@@ -54,15 +54,15 @@
                     @elseif ($item === $current)
                         <span class="milled-page" aria-current="page">{{ $item }}</span>
                     @else
-                        <a class="milled-page" href="{{ $link($item) }}" aria-label="Seite {{ $item }}">{{ $item }}</a>
+                        <a class="milled-page" href="{{ $link($item) }}" aria-label="{{ __('milled::milled.pagination.page', ['page' => $item]) }}">{{ $item }}</a>
                     @endif
                 </li>
             @endforeach
             <li>
                 @if ($current < $last)
-                    <a class="milled-page" href="{{ $link($current + 1) }}" rel="next" aria-label="Nächste Seite"><milled:icon name="chevron-right" class="size-4" /></a>
+                    <a class="milled-page" href="{{ $link($current + 1) }}" rel="next" aria-label="{{ __('milled::milled.pagination.next') }}"><milled:icon name="chevron-right" class="size-4" /></a>
                 @else
-                    <span class="milled-page" role="link" aria-disabled="true" aria-label="Nächste Seite"><milled:icon name="chevron-right" class="size-4" /></span>
+                    <span class="milled-page" role="link" aria-disabled="true" aria-label="{{ __('milled::milled.pagination.next') }}"><milled:icon name="chevron-right" class="size-4" /></span>
                 @endif
             </li>
         </ul>

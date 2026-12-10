@@ -8,7 +8,7 @@
     Props:
       label  Zugänglicher Name (Standard: Sidebar ein-/ausklappen)
 --}}
-@props(['label' => 'Sidebar ein-/ausklappen'])
+@props(['label' => __('milled::milled.common.toggle_sidebar')])
 
 <button type="button" aria-label="{{ $label }}" title="{{ $label }}" x-data x-bind:aria-expanded="typeof collapsed === 'undefined' ? null : (collapsed ? 'false' : 'true')" x-on:click="$dispatch('milled-sidebar-collapse')" {{ $attributes->class('milled-sidebar-toggle') }}>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true">

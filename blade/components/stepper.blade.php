@@ -7,7 +7,7 @@
 --}}
 @props(['steps' => [], 'current' => 1])
 
-<ol aria-label="Fortschritt" {{ $attributes->class('milled-stepper') }}>
+<ol aria-label="{{ __('milled::milled.common.progress') }}" {{ $attributes->class('milled-stepper') }}>
     @foreach ($steps as $i => $name)
         @php
             $number = $i + 1;

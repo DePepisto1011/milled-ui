@@ -17,7 +17,7 @@
       default  Einträge (nav-item)
       actions  Buttons rechts
 --}}
-@props(['label' => 'Hauptnavigation', 'variant' => 'pill', 'sticky' => false, 'collapsible' => false, 'vertical' => false, 'align' => 'start'])
+@props(['label' => __('milled::milled.common.main_navigation'), 'variant' => 'pill', 'sticky' => false, 'collapsible' => false, 'vertical' => false, 'align' => 'start'])
 
 @php
     $variant = $variant === 'flat' ? 'flat' : 'pill';
@@ -36,7 +36,7 @@
     @endisset
     @if ($collapsible)
         <button type="button" class="milled-navbar__toggle" aria-controls="{{ $navId }}" aria-expanded="false" x-bind:aria-expanded="open ? 'true' : 'false'" x-on:click="open = !open">
-            <span class="milled-sr-only" x-text="open ? 'Navigation schließen' : 'Navigation öffnen'">Navigation öffnen</span>
+            <span class="milled-sr-only" x-text="open ? @js(__('milled::milled.common.close_navigation')) : @js(__('milled::milled.common.open_navigation'))">{{ __('milled::milled.common.open_navigation') }}</span>
             <milled:icon name="bars-3" class="size-5" x-show="!open" />
             <milled:icon name="x-mark" class="size-5" x-show="open" x-cloak />
         </button>

@@ -6,7 +6,8 @@ import { publish } from '../lib/publish.js';
 
 /** Phone: Länderauswahl plus Nummernfeld. Der Wert (E.164) steht im versteckten Feld. */
 export function phone({ value = '', country = '', countries = null, first = [] } = {}) {
-    const list = countryList(countries, first);
+    // Ländernamen in der Sprache der Seite (<html lang>), z. B. Germany statt Deutschland
+    const list = countryList(countries, first, document.documentElement.lang || 'de');
     const parsed = splitE164(value, list.map((c) => c.code));
     const start = parsed?.country ?? (list.some((c) => c.code === String(country).toUpperCase()) ? String(country).toUpperCase() : '');
     return {

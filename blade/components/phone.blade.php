@@ -45,8 +45,8 @@
             aria-controls="{{ $listId }}"
             x-bind:aria-expanded="open ? 'true' : 'false'"
             aria-expanded="false"
-            x-bind:aria-label="'Land wählen, aktuell ' + (selected() ? selected().name + ' +' + selected().dial : 'keines')"
-            aria-label="Land wählen"
+            x-bind:aria-label="@js(__('milled::milled.phone.current')).replace(':country', selected() ? selected().name + ' +' + selected().dial : @js(__('milled::milled.phone.none')))"
+            aria-label="{{ __('milled::milled.phone.choose') }}"
             @disabled($locked)
             x-on:click="toggle()"
         >
@@ -61,7 +61,7 @@
             autocomplete="tel-national"
             class="milled-phone__input"
             @if ($id) id="{{ $id }}" @endif
-            placeholder="{{ $placeholder ?? 'Telefonnummer' }}"
+            placeholder="{{ $placeholder ?? __('milled::milled.phone.label') }}"
             @if ($invalid) aria-invalid="true" @endif
             @disabled($disabled)
             @readonly($readonly)
@@ -72,8 +72,8 @@
     <input type="hidden" x-ref="hidden" {{ $attributes }} value="{{ $value }}" />
 
     <div x-show="open" x-cloak class="milled-phone__panel" x-on:keydown="onKey($event)">
-        <input x-ref="search" type="search" class="milled-input milled-input--sm" placeholder="Land suchen …" aria-label="Land suchen" x-model="query" x-on:input="active = 0" role="combobox" aria-expanded="true" aria-controls="{{ $listId }}" x-bind:aria-activedescendant="filtered()[active] ? '{{ $listId }}-' + filtered()[active].code : null" />
-        <ul x-ref="list" id="{{ $listId }}" role="listbox" aria-label="Länder" class="milled-phone__list">
+        <input x-ref="search" type="search" class="milled-input milled-input--sm" placeholder="{{ __('milled::milled.phone.search_placeholder') }}" aria-label="{{ __('milled::milled.phone.search') }}" x-model="query" x-on:input="active = 0" role="combobox" aria-expanded="true" aria-controls="{{ $listId }}" x-bind:aria-activedescendant="filtered()[active] ? '{{ $listId }}-' + filtered()[active].code : null" />
+        <ul x-ref="list" id="{{ $listId }}" role="listbox" aria-label="{{ __('milled::milled.phone.countries') }}" class="milled-phone__list">
             <template x-for="(item, i) in filtered()" x-bind:key="item.code">
                 <li role="option" x-bind:id="'{{ $listId }}-' + item.code" class="milled-phone__option" x-bind:data-active="i === active" x-bind:aria-selected="item.code === country" x-on:click="choose(item.code)" x-on:mousemove="active = i">
                     <span class="milled-flag milled-flag--xs" aria-hidden="true" x-bind:class="'milled-flag--' + item.code.toLowerCase()"></span>
@@ -81,7 +81,7 @@
                     <span class="milled-phone__code" x-text="'+' + item.dial"></span>
                 </li>
             </template>
-            <li x-show="filtered().length === 0" class="milled-phone__empty">Kein Land gefunden</li>
+            <li x-show="filtered().length === 0" class="milled-phone__empty">{{ __('milled::milled.phone.empty') }}</li>
         </ul>
     </div>
 </div>

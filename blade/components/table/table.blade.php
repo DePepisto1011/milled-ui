@@ -36,8 +36,8 @@
     'columns' => false,
     'remember' => null,
     'sticky' => null,
-    'placeholder' => 'Suchen …',
-    'empty' => 'Keine Einträge gefunden.',
+    'placeholder' => __('milled::milled.common.search_placeholder'),
+    'empty' => __('milled::milled.table.empty'),
     'caption' => null,
 ])
 
@@ -56,19 +56,19 @@
             <div class="milled-table-toolbar__start">
                 @if ($searchable)
                     <div class="w-full sm:w-60">
-                        <milled:input type="search" size="sm" placeholder="{{ $placeholder }}" aria-label="Tabelle durchsuchen" x-model="query" x-on:input="filter()" />
+                        <milled:input type="search" size="sm" placeholder="{{ $placeholder }}" :aria-label="__('milled::milled.table.search')" x-model="query" x-on:input="filter()" />
                     </div>
                 @endif
                 @if ($hasFilters)
                     {{ $filters }}
                     <milled:button variant="ghost" size="sm" x-show="activeFilters() > 0" x-cloak x-on:click="clearAll()">
-                        <milled:icon name="x-mark" class="size-4" /> Filter zurücksetzen
+                        <milled:icon name="x-mark" class="size-4" /> {{ __('milled::milled.table.reset_filters') }}
                     </milled:button>
                 @endif
             </div>
             <div class="milled-table-toolbar__end">
                 @if ($searchable || $hasFilters)
-                    <span class="font-milled-mono text-xs text-milled-muted" aria-live="polite"><span x-text="visible"></span> Einträge</span>
+                    <span class="font-milled-mono text-xs text-milled-muted" aria-live="polite"><span x-text="visible"></span> {{ __('milled::milled.table.entries') }}</span>
                 @endif
                 {{ $actions ?? '' }}
                 @if ($columns)
@@ -79,7 +79,7 @@
                                 <span class="milled-table__count" x-show="hiddenCount() > 0" x-cloak x-text="columns.length - hiddenCount() + '/' + columns.length"></span>
                             </milled:button>
                         </x-slot:trigger>
-                        <milled:menu-label>Spalten anzeigen</milled:menu-label>
+                        <milled:menu-label>{{ __('milled::milled.table.columns') }}</milled:menu-label>
                         <template x-for="column in hideableColumns()" x-bind:key="column.key">
                             <button type="button" role="menuitemcheckbox" tabindex="-1" class="milled-menu-item" x-bind:aria-checked="column.shown ? 'true' : 'false'" x-on:click="toggleColumn(column.key)">
                                 <span class="milled-menu-check" aria-hidden="true"><milled:icon name="check" class="size-4" /></span>
@@ -87,7 +87,7 @@
                             </button>
                         </template>
                         <milled:menu-separator />
-                        <milled:menu-item x-on:click="showAllColumns()">Alle anzeigen</milled:menu-item>
+                        <milled:menu-item x-on:click="showAllColumns()">{{ __('milled::milled.table.show_all') }}</milled:menu-item>
                     </milled:dropdown>
                 @endif
             </div>

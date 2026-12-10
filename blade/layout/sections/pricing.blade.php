@@ -10,9 +10,9 @@
 <div x-data="{ yearly: false }" {{ $attributes }}>
     @if ($toggle)
         <div class="milled-pricing__toggle">
-            <div class="milled-tablist milled-tablist--pills" role="group" aria-label="Abrechnungszeitraum">
-                <button type="button" class="milled-tab" x-bind:aria-pressed="!yearly" x-on:click="yearly = false">Monatlich</button>
-                <button type="button" class="milled-tab" x-bind:aria-pressed="yearly" x-on:click="yearly = true">Jährlich <span class="font-milled-mono text-xs text-milled-success-text">−20 %</span></button>
+            <div class="milled-tablist milled-tablist--pills" role="group" aria-label="{{ __('milled::milled.pricing.period') }}">
+                <button type="button" class="milled-tab" x-bind:aria-pressed="!yearly" x-on:click="yearly = false">{{ __('milled::milled.pricing.monthly') }}</button>
+                <button type="button" class="milled-tab" x-bind:aria-pressed="yearly" x-on:click="yearly = true">{{ __('milled::milled.pricing.yearly') }} <span class="font-milled-mono text-xs text-milled-success-text">−20 %</span></button>
             </div>
         </div>
     @endif

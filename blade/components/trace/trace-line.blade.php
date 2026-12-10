@@ -22,7 +22,7 @@
     $status = in_array($status, ['done', 'running', 'error', 'pending'], true) ? $status : 'done';
     $hasDetail = isset($detail) && $detail->isNotEmpty();
     $detailId = 'milled-trace-'.substr(md5(uniqid('', true)), 0, 8);
-    $statusText = ['running' => 'läuft', 'error' => 'fehlgeschlagen', 'pending' => 'offen'][$status] ?? null;
+    $statusText = in_array($status, ['running', 'error', 'pending'], true) ? __('milled::milled.trace.'.$status) : null;
 @endphp
 
 <li {{ $attributes->class(['milled-trace__item', "milled-trace__item--{$status}"]) }} @if ($hasDetail) x-data="{ open: @js((bool) $open) }" @endif>

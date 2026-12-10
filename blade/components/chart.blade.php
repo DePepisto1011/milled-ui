@@ -15,7 +15,7 @@
       unit    Einheit, die an Werte im Tooltip gehängt wird (z. B. "€")
       Sparkline-Breite: Standard 7rem (passt in eine Textzeile); über eine Karte mit style="--milled-sparkline-width: 100%"
 --}}
-@props(['type' => 'line', 'data' => [], 'labels' => [], 'height' => 220, 'label' => 'Diagramm', 'legend' => true, 'unit' => ''])
+@props(['type' => 'line', 'data' => [], 'labels' => [], 'height' => 220, 'label' => __('milled::milled.chart.label'), 'legend' => true, 'unit' => ''])
 
 @php
     $type = in_array($type, ['line', 'area', 'bar', 'sparkline', 'halftone'], true) ? $type : 'line';
@@ -30,7 +30,7 @@
 @endphp
 
 @if ($count === 0)
-    <p class="milled-chart__empty">Keine Daten vorhanden.</p>
+    <p class="milled-chart__empty">{{ __('milled::milled.chart.empty') }}</p>
 @else
     @php
         // Höchstwert auf eine "schöne" Zahl aufrunden (1, 2, 5 × 10^n), damit die Achse sauber beschriftet ist.
@@ -167,7 +167,7 @@
         <div class="milled-sr-only">
             <table>
                 <caption>{{ $label }}</caption>
-                <thead><tr><th>Position</th>@foreach ($names as $name)<th>{{ $name }}</th>@endforeach</tr></thead>
+                <thead><tr><th>{{ __('milled::milled.chart.position') }}</th>@foreach ($names as $name)<th>{{ $name }}</th>@endforeach</tr></thead>
                 <tbody>
                     @for ($i = 0; $i < $count; $i++)
                         <tr><th>{{ $labels[$i] ?? $i + 1 }}</th>@foreach ($series as $values)<td>{{ isset($values[$i]) ? $format($values[$i]).$unit : '' }}</td>@endforeach</tr>

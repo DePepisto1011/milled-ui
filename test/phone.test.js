@@ -37,3 +37,9 @@ test('flagEmoji und formatNational', () => {
     assert.equal(formatNational('15112345678'), '151 1234 5678');
     assert.equal(formatNational('123'), '123');
 });
+
+test('countryList: Ländernamen in der gewünschten Sprache', () => {
+    assert.equal(countryList(['DE'], [], 'de')[0].name, 'Deutschland');
+    assert.equal(countryList(['DE'], [], 'en')[0].name, 'Germany');
+    assert.deepEqual(countryList(['AT', 'DE', 'GB'], [], 'en').map((c) => c.name), ['Austria', 'Germany', 'United Kingdom']);
+});

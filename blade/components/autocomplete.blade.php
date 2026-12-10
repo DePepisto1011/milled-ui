@@ -31,7 +31,7 @@
     'placeholder' => null,
     'filter' => 'client',
     'minChars' => 1,
-    'empty' => 'Keine Vorschläge, deine Eingabe wird übernommen.',
+    'empty' => __('milled::milled.autocomplete.empty'),
     'size' => 'md',
     'variant' => 'filled',
     'invalid' => false,

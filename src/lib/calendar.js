@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 /**
  * Milled – reine Hilfsfunktionen für Kalender, Datum und Uhrzeit (ohne Alpine, daher testbar)
  *
@@ -183,11 +184,11 @@ export function validateFiles(files, { accept = '', maxSize = 0, max = 0 } = {})
     const errors = [];
     for (const file of files) {
         if (!matches(file)) {
-            errors.push(`${file.name}: Dateityp nicht erlaubt.`);
+            errors.push(t('upload.type', { file: file.name }));
         } else if (maxSize > 0 && file.size > maxSize) {
-            errors.push(`${file.name}: zu groß (max. ${formatFileSize(maxSize)}).`);
+            errors.push(t('upload.size', { file: file.name, max: formatFileSize(maxSize) }));
         } else if (max > 0 && ok.length >= max) {
-            errors.push(`${file.name}: es sind höchstens ${max} Dateien erlaubt.`);
+            errors.push(t('upload.count', { file: file.name, max }));
         } else {
             ok.push(file);
         }

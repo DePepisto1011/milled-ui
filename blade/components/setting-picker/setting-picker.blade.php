@@ -19,7 +19,7 @@
       disabled     true = nicht bedienbar
       placement    bottom | right (Standard: bottom); right öffnet die Liste rechts neben der Zeile (ab 64rem Breite, sonst darunter)
 --}}
-@props(['label', 'options' => [], 'value' => null, 'name' => null, 'placement' => 'bottom', 'placeholder' => 'Bitte wählen', 'disabled' => false])
+@props(['label', 'options' => [], 'value' => null, 'name' => null, 'placement' => 'bottom', 'placeholder' => __('milled::milled.common.choose'), 'disabled' => false])
 
 @php
     // Optionen vereinheitlichen: ['a' => 'A'] wird zu [['value' => 'a', 'label' => 'A']]

@@ -5,7 +5,7 @@
       label  Zugänglicher Name der Navigation (Standard: Brotkrumen)
       items  Liste aus ['label' => 'Text', 'href' => '/url']. Der letzte Eintrag ist die aktuelle Seite (href kann fehlen).
 --}}
-@props(['items' => [], 'label' => 'Brotkrumen'])
+@props(['items' => [], 'label' => __('milled::milled.common.breadcrumbs')])
 
 <nav aria-label="{{ $label }}" {{ $attributes->class('milled-breadcrumbs') }}>
     <ol>

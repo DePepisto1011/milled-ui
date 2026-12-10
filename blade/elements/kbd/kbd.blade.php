@@ -17,7 +17,7 @@
 @endphp
 
 @if ($mod)
-    <kbd {{ $attributes->class(['milled-kbd', 'milled-kbd--sm' => $size === 'sm']) }} x-data x-init="/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) && ($el.textContent = '⌘', $el.title = 'Command')" title="Steuerung">Strg</kbd>
+    <kbd {{ $attributes->class(['milled-kbd', 'milled-kbd--sm' => $size === 'sm']) }} x-data x-init="/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) && ($el.textContent = '⌘', $el.title = 'Command')" title="{{ __('milled::milled.kbd.control') }}">{{ __('milled::milled.kbd.ctrl') }}</kbd>
 @else
     <kbd {{ $attributes->class(['milled-kbd', 'milled-kbd--sm' => $size === 'sm']) }}>{{ $slot }}</kbd>
 @endif

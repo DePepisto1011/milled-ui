@@ -111,7 +111,7 @@
             <div class="milled-code__actions">
                 @isset($actions){{ $actions }}@endisset
                 @if ($wrapToggle)
-                    <button type="button" class="milled-code__action" aria-label="Zeilen umbrechen" title="Zeilen umbrechen" x-bind:aria-pressed="wrapped ? 'true' : 'false'" x-on:click="wrapped = !wrapped">
+                    <button type="button" class="milled-code__action" aria-label="{{ __('milled::milled.code.wrap') }}" title="{{ __('milled::milled.code.wrap') }}" x-bind:aria-pressed="wrapped ? 'true' : 'false'" x-on:click="wrapped = !wrapped">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h15a3 3 0 0 1 0 6h-4m0 0 2-2m-2 2 2 2M3 18h7" /></svg>
                     </button>
                 @endif
@@ -120,14 +120,14 @@
                         type="button"
                         class="milled-code__action milled-code__copy"
                         x-on:click="copy()"
-                        aria-label="Code kopieren"
-                        x-bind:aria-label="copied ? 'Kopiert' : 'Code kopieren'"
-                        x-bind:title="copied ? 'Kopiert' : 'Code kopieren'"
+                        aria-label="{{ __('milled::milled.code.copy') }}"
+                        x-bind:aria-label="copied ? @js(__('milled::milled.common.copied')) : @js(__('milled::milled.code.copy'))"
+                        x-bind:title="copied ? @js(__('milled::milled.common.copied')) : @js(__('milled::milled.code.copy'))"
                     >
                         <svg x-show="!copied" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" /><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" /></svg>
                         <svg x-show="copied" x-cloak width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
                     </button>
-                    <span class="milled-sr-only" role="status" x-text="copied ? 'Code kopiert' : ''"></span>
+                    <span class="milled-sr-only" role="status" x-text="copied ? @js(__('milled::milled.code.copied')) : ''"></span>
                 @endif
             </div>
         </div>

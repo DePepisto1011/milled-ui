@@ -16,7 +16,7 @@
         <div class="milled-dl__row">
             <dt class="milled-dl__term">
                 @if ($mono)<code>{{ $item['term'] }}</code>@else{{ $item['term'] }}@endif
-                @if (! empty($item['required']))<span class="milled-dl__required">Pflicht</span>@endif
+                @if (! empty($item['required']))<span class="milled-dl__required">{{ __('milled::milled.common.required') }}</span>@endif
             </dt>
             <dd class="milled-dl__desc">
                 @if (! empty($item['description']))<span>{{ $item['description'] }}</span>@endif

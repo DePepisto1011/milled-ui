@@ -17,7 +17,7 @@
     Slots:
       action  Button am Ende der Karte
 --}}
-@props(['name', 'price', 'yearlyPrice' => null, 'currency' => '€', 'period' => '/ Monat', 'description' => null, 'features' => [], 'featured' => false, 'badge' => 'Beliebt', 'level' => 3])
+@props(['name', 'price', 'yearlyPrice' => null, 'currency' => '€', 'period' => __('milled::milled.pricing.per_month'), 'description' => null, 'features' => [], 'featured' => false, 'badge' => __('milled::milled.pricing.popular'), 'level' => 3])
 @php
     // Überschrift h2–h6; ungültige Werte werden auf diesen Bereich begrenzt
     $heading = min(6, max(2, (int) $level));

@@ -2,6 +2,7 @@
  * Milled – preset (Alpine-Komponente)
  */
 import { CUSTOM_ACCENT, PRESET_KEYS, PRESET_OPTIONS, accentContrastReport, decodePreset, encodePreset, matchStyle, normalizeHex, presetCss, presetFontUrl, presetFromInput, presetFromJson, presetStyles, presetToJson } from '../lib/preset.js';
+import { t } from '../lib/i18n.js';
 
 export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]' } = {}) {
     return {
@@ -179,7 +180,7 @@ export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]
             const style = this.styles.find((s) => s.id === id);
             if (style) {
                 this.preset = { ...style.preset };
-                this.notice = `Style ${style.label} geladen.`;
+                this.notice = t('preset.style_loaded', { name: style.label });
             }
         },
 
@@ -190,13 +191,13 @@ export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]
         loadCode() {
             const preset = presetFromInput(this.codeInput);
             if (!preset) {
-                this.codeError = 'Kein gültiger Preset-Code. Erwartet wird z. B. m1003100 oder ein geteilter Link.';
+                this.codeError = t('preset.code');
                 return false;
             }
             this.preset = preset;
             this.codeError = '';
             this.codeInput = '';
-            this.notice = 'Preset geladen.';
+            this.notice = t('preset.loaded');
             return true;
         },
 
@@ -222,7 +223,7 @@ export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]
                 this.presetName = name;
                 this.importError = '';
                 this.importText = '';
-                this.notice = name ? `Preset ${name} importiert.` : 'Preset importiert.';
+                this.notice = name ? t('preset.imported_named', { name }) : t('preset.imported');
                 return true;
             } catch (error) {
                 this.importError = error.message;

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { t } from '../src/lib/i18n.js';
 import { checkAllState, fillDigits, filterOptions, matchesSearch, normalizeSearch, sliderPercent } from '../src/lib/forms.js';
 
 test('fillDigits: einzelne Ziffer wird gesetzt und Fokus rückt vor', () => {
@@ -54,4 +55,11 @@ test('matchesSearch: ohne Groß-/Kleinschreibung und Akzente, jedes Wort muss vo
     assert.ok(matchesSearch('Freiburg im Breisgau', 'frei br'));
     assert.ok(!matchesSearch('Freiburg im Breisgau', 'frei köln'));
     assert.ok(matchesSearch('Berlin', '   '));
+});
+
+test('i18n: Texte auf Deutsch und Englisch mit Platzhaltern, unbekannte Sprache wird Englisch', () => {
+    assert.equal(t('upload.count', { file: 'a.pdf', max: 3 }, 'de'), 'a.pdf: es sind höchstens 3 Dateien erlaubt.');
+    assert.equal(t('upload.count', { file: 'a.pdf', max: 3 }, 'en'), 'a.pdf: at most 3 files are allowed.');
+    assert.equal(t('preset.loaded', {}, 'fr'), 'Preset geladen.', 'ohne eigene Übersetzung gilt Deutsch als Rückfall');
+    assert.equal(t('gibt.es.nicht', {}, 'en'), 'gibt.es.nicht');
 });

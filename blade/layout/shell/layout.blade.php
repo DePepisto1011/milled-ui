@@ -27,7 +27,7 @@
       mobile   Rechts in der schmalen Leiste auf kleinen Bildschirmen (z. B. Benutzermenü)
       default  Inhalt des Hauptbereichs
 --}}
-@props(['inset' => false, 'container' => false, 'collapsible' => false, 'name' => 'milled-menu', 'title' => 'Menü'])
+@props(['inset' => false, 'container' => false, 'collapsible' => false, 'name' => 'milled-menu', 'title' => __('milled::milled.common.menu')])
 
 @php
     $hasSidebar = isset($sidebar) && trim((string) $sidebar) !== '';
@@ -54,7 +54,7 @@
             {{ $topbar }}
         @elseif ($hasSidebar)
             <div class="milled-shell__mobilebar">
-                <milled:button :icon="true" variant="ghost" label="Menü öffnen" x-data x-on:click="$dispatch('milled-modal-open', '{{ $name }}')">
+                <milled:button :icon="true" variant="ghost" :label="__('milled::milled.common.open_menu')" x-data x-on:click="$dispatch('milled-modal-open', '{{ $name }}')">
                     <milled:icon name="bars-3" class="size-5" />
                 </milled:button>
                 @isset($mobile){{ $mobile }}@endisset

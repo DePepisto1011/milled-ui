@@ -13,9 +13,14 @@
  *      (auch schließende Tags). Beide Schreibweisen funktionieren; Slots bleiben <x-slot:name>.
  *      Unberührt bleiben @php … @endphp, @php(…), @verbatim … @endverbatim und <?php … ?>: Dort steht Text (z. B. Code-Beispiele),
  *      keine Komponenten. Außerhalb davon Code-Beispiele maskiert schreiben (&lt;milled:…).
+ *   3. Texte (Deutsch und Englisch) unter __('milled::milled.…') anmelden; die Sprache folgt der App (app.locale).
+ *      Eigene Anpassungen: lang/vendor/milled/{de,en}/milled.php in der App (nur die geänderten Schlüssel).
  */
 
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Lang;
+
+Lang::addNamespace('milled', dirname(__DIR__).'/lang');
 
 foreach (require __DIR__.'/paths.php' as $milledPath) {
     Blade::anonymousComponentPath($milledPath, 'milled');

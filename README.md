@@ -96,6 +96,16 @@ Für Meldungen einmal im Layout einbauen: `<milled:toast-container />`.
 
 > Die Komponenten funktionieren auch ohne Blade: Die CSS-Klassen (`milled-btn`, `milled-input` …) lassen sich direkt auf HTML-Elemente setzen.
 
+## Sprache (Deutsch und Englisch)
+
+Die festen Texte der Komponenten (z. B. „Schließen“, Beschriftungen für Screenreader, Fehlermeldungen beim Upload)
+gibt es auf Deutsch und Englisch. Blade-Komponenten folgen der Sprache der App (`APP_LOCALE` bzw. `app()->setLocale()`),
+Meldungen im JavaScript sowie die Ländernamen im Telefonfeld folgen `<html lang="…">`. Kalender, Date- und Time-Picker
+nehmen ohne `locale`-Prop ebenfalls die Sprache der App. Andere Sprachen fallen auf Englisch zurück.
+
+Eigene Texte: in der App `lang/vendor/milled/de/milled.php` (bzw. `en/`) anlegen und nur die geänderten Schlüssel
+eintragen; die Schlüssel stehen in [`lang/de/milled.php`](./lang/de/milled.php).
+
 ## Design anpassen
 
 Alle Werte stehen zentral in [`src/theme.css`](./src/theme.css) (Farben, Radien, Schatten, Schriften).

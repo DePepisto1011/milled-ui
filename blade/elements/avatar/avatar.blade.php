@@ -35,6 +35,6 @@
         @endif
     @endif
     @if ($status)
-        <span class="milled-avatar__status milled-avatar__status--{{ $status }}" aria-hidden="true"></span><span class="milled-sr-only">{{ ['online' => 'online', 'busy' => 'beschäftigt', 'away' => 'abwesend', 'offline' => 'offline'][$status] ?? $status }}</span>
+        <span class="milled-avatar__status milled-avatar__status--{{ $status }}" aria-hidden="true"></span><span class="milled-sr-only">{{ in_array($status, ['online', 'busy', 'away', 'offline'], true) ? __('milled::milled.avatar.'.$status) : $status }}</span>
     @endif
 </span>

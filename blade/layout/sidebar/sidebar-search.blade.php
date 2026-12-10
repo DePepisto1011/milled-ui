@@ -10,7 +10,7 @@
       target       Name der Palette, falls mehrere auf der Seite sind (<milled:command name="…">)
       shortcut     Taste, die mit Strg/⌘ angezeigt wird (Standard: K); false = kein Kürzel anzeigen
 --}}
-@props(['placeholder' => 'Suchen', 'target' => null, 'shortcut' => 'K'])
+@props(['placeholder' => __('milled::milled.common.search'), 'target' => null, 'shortcut' => 'K'])
 
 <button
     type="button"

@@ -16,7 +16,7 @@
     Slots:
       footer  Links unter dem Formular
 --}}
-@props(['action' => '#', 'method' => 'POST', 'title' => 'Willkommen zurück', 'description' => 'Melde dich mit deinem Konto an.', 'submit' => 'Anmelden', 'messages' => [], 'email' => '', 'remember' => true])
+@props(['action' => '#', 'method' => 'POST', 'title' => __('milled::milled.login.title'), 'description' => __('milled::milled.login.description'), 'submit' => __('milled::milled.login.submit'), 'messages' => [], 'email' => '', 'remember' => true])
 
 <div {{ $attributes->class('milled-auth') }}>
     <div class="milled-auth__head">
@@ -30,13 +30,13 @@
                 @foreach ($messages as $message)<div>{{ $message }}</div>@endforeach
             </milled:alert>
         @endif
-        <milled:field label="E-Mail" for="milled-login-email">
+        <milled:field :label="__('milled::milled.common.email')" for="milled-login-email">
             <milled:input id="milled-login-email" type="email" name="email" :value="$email" autocomplete="email" required />
         </milled:field>
-        <milled:field label="Passwort" for="milled-login-password">
+        <milled:field :label="__('milled::milled.login.password')" for="milled-login-password">
             <milled:input id="milled-login-password" type="password" name="password" autocomplete="current-password" required />
         </milled:field>
-        @if ($remember)<milled:checkbox name="remember" label="Angemeldet bleiben" />@endif
+        @if ($remember)<milled:checkbox name="remember" :label="__('milled::milled.login.remember')" />@endif
         <milled:button type="submit" class="w-full">{{ $submit }}</milled:button>
     </form>
     @isset($footer)<div class="milled-auth__foot">{{ $footer }}</div>@endisset

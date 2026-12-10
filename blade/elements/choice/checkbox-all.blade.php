@@ -10,7 +10,7 @@
       description  Hilfetext unter dem Label
       hide-label   true = Beschriftung nur für Screenreader (z. B. im Tabellenkopf)
 --}}
-@props(['label' => 'Alle auswählen', 'description' => null, 'hideLabel' => false])
+@props(['label' => __('milled::milled.common.select_all'), 'description' => null, 'hideLabel' => false])
 
 <label class="milled-check milled-check--all" x-data="milledCheckAll" @if ($hideLabel) title="{{ $label }}" @endif>
     <input type="checkbox" x-ref="box" data-milled-check-all x-on:change="toggleAll()" @if ($hideLabel) aria-label="{{ $label }}" @endif {{ $attributes->class('milled-checkbox') }} />

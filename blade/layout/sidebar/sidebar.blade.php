@@ -12,7 +12,7 @@
       default  Navigation (sidebar-group, nav-item)
       footer  Bereich unten, z. B. Einstellungen
 --}}
-@props(['label' => 'Hauptnavigation'])
+@props(['label' => __('milled::milled.common.main_navigation')])
 
 <aside {{ $attributes->class('milled-sidebar') }}>
     @isset($brand)

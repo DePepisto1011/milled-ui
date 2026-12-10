@@ -14,7 +14,7 @@
       default  Links neben dem Knopf, z. B. <milled:breadcrumbs>
       actions  Rechts, z. B. Status, Suche oder Benutzermenü
 --}}
-@props(['label' => 'Sidebar ein-/ausklappen', 'toggle' => true, 'sticky' => true])
+@props(['label' => __('milled::milled.common.toggle_sidebar'), 'toggle' => true, 'sticky' => true])
 
 <header {{ $attributes->class(['milled-topbar', 'milled-topbar--sticky' => $sticky]) }}>
     @if ($toggle)

@@ -37,6 +37,6 @@
     </div>
     <div x-show="filterCount('{{ $column }}') > 0" x-cloak>
         <milled:menu-separator />
-        <milled:menu-item x-on:click="clearFilter('{{ $column }}')">Auswahl aufheben</milled:menu-item>
+        <milled:menu-item x-on:click="clearFilter('{{ $column }}')">{{ __('milled::milled.table.clear') }}</milled:menu-item>
     </div>
 </milled:dropdown>

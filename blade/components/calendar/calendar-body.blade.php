@@ -6,11 +6,11 @@
            Hat kein eigenes x-data: es erbt den Zustand der umgebenden Komponente (milledCalendar/milledDatePicker).
 --}}
 <div class="milled-calendar__header">
-    <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm milled-btn--icon" aria-label="Voriger Monat" x-on:click="prevMonth()">
+    <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm milled-btn--icon" aria-label="{{ __('milled::milled.date.previous_month') }}" x-on:click="prevMonth()">
         <svg class="size-4" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-5 5 5 5" /></svg>
     </button>
     <div class="milled-calendar__title" aria-live="polite" x-text="title()"></div>
-    <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm milled-btn--icon" aria-label="Nächster Monat" x-on:click="nextMonth()">
+    <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm milled-btn--icon" aria-label="{{ __('milled::milled.date.next_month') }}" x-on:click="nextMonth()">
         <svg class="size-4" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5" /></svg>
     </button>
 </div>

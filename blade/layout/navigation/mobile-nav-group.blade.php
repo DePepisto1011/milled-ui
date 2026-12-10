@@ -41,7 +41,7 @@
     >
         <div class="milled-mobile-nav__head">
             <button type="button" class="milled-mobile-nav__back" data-milled-mobile-back x-on:click="back()">
-                <milled:icon name="chevron-left" class="size-5" /> Zurück
+                <milled:icon name="chevron-left" class="size-5" /> {{ __('milled::milled.common.back') }}
             </button>
             <p class="milled-mobile-nav__heading">{{ $label }}</p>
         </div>

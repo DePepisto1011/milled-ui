@@ -10,7 +10,7 @@
     Der Gesamtwert steht in einem versteckten Feld (Attribute wie name oder wire:model gehören dorthin).
     Bei vollständiger Eingabe wird das Ereignis "milled-otp-complete" ausgelöst.
 --}}
-@props(['length' => 6, 'numeric' => true, 'value' => '', 'label' => 'Code'])
+@props(['length' => 6, 'numeric' => true, 'value' => '', 'label' => __('milled::milled.otp.label')])
 
 <div
     class="milled-otp"

@@ -11,7 +11,7 @@
       name         Name, falls mehrere Paletten auf einer Seite sind: öffnet dann nur bei $dispatch('milled-command-open', 'name')
       label        Zugänglicher Name des Dialogs (Standard: Befehlspalette)
 --}}
-@props(['placeholder' => 'Befehl suchen …', 'shortcut' => 'k', 'name' => null, 'label' => 'Befehlspalette'])
+@props(['placeholder' => __('milled::milled.command.placeholder'), 'shortcut' => 'k', 'name' => null, 'label' => __('milled::milled.command.label')])
 
 @php
     $listId = 'milled-command-list-'.substr(md5(uniqid('', true)), 0, 8);
@@ -47,8 +47,8 @@
                 class="milled-command__input"
                 placeholder="{{ $placeholder }}"
             />
-            <div x-ref="list" id="{{ $listId }}" class="milled-command__list" role="listbox" aria-label="Befehle">{{ $slot }}</div>
-            <p x-show="empty" x-cloak class="milled-command__empty">Keine Treffer.</p>
+            <div x-ref="list" id="{{ $listId }}" class="milled-command__list" role="listbox" aria-label="{{ __('milled::milled.command.list') }}">{{ $slot }}</div>
+            <p x-show="empty" x-cloak class="milled-command__empty">{{ __('milled::milled.common.no_results') }}</p>
         </div>
     </div>
 </div>

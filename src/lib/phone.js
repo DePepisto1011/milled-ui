@@ -33,14 +33,23 @@ export function flagEmoji(code) {
  *
  * @param {string[]|null} only    nur diese Länder (null = alle bekannten)
  * @param {string[]} first        Länder, die oben stehen sollen (in dieser Reihenfolge)
+ * @param {string} locale         Sprache der Ländernamen, z. B. de oder en (Namen vom Browser über Intl.DisplayNames;
+ *                                 ohne Unterstützung bleiben die deutschen Namen aus COUNTRIES)
  * @returns {{code:string,name:string,dial:string,flag:string}[]}
  */
-export function countryList(only = null, first = []) {
+export function countryList(only = null, first = [], locale = 'de') {
     const known = Object.keys(COUNTRIES);
     const codes = (only && only.length ? only.map((c) => c.toUpperCase()).filter((c) => known.includes(c)) : known);
-    const entry = (code) => ({ code, name: COUNTRIES[code][0], dial: COUNTRIES[code][1], flag: flagEmoji(code) });
+    let names = null;
+    try {
+        names = new Intl.DisplayNames([locale], { type: 'region' });
+    } catch {
+        names = null;
+    }
+    const name = (code) => names?.of(code) ?? COUNTRIES[code][0];
+    const entry = (code) => ({ code, name: name(code), dial: COUNTRIES[code][1], flag: flagEmoji(code) });
     const top = first.map((c) => c.toUpperCase()).filter((c) => codes.includes(c));
-    const rest = codes.filter((c) => !top.includes(c)).sort((a, b) => COUNTRIES[a][0].localeCompare(COUNTRIES[b][0], 'de'));
+    const rest = codes.filter((c) => !top.includes(c)).sort((a, b) => name(a).localeCompare(name(b), locale));
     return [...top, ...rest].map(entry);
 }
 

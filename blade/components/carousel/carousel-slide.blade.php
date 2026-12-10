@@ -11,4 +11,4 @@
     $hasWidth = str_contains((string) $attributes->get('class', ''), 'w-');
 @endphp
 
-<div {{ $attributes->class(['milled-carousel__slide', 'w-full' => ! $hasWidth]) }} role="group" aria-roledescription="Folie">{{ $slot }}</div>
+<div {{ $attributes->class(['milled-carousel__slide', 'w-full' => ! $hasWidth]) }} role="group" aria-roledescription="{{ __('milled::milled.carousel.slide') }}">{{ $slot }}</div>

@@ -14,7 +14,7 @@
       default  Einträge (mobile-nav-item) und Unterebenen (mobile-nav-group)
       footer   Bereich unten, bleibt auf allen Ebenen sichtbar (z. B. Anmelden, Kontakt)
 --}}
-@props(['label' => 'Hauptnavigation'])
+@props(['label' => __('milled::milled.common.main_navigation')])
 
 <nav x-data="milledMobileNav" aria-label="{{ $label }}" {{ $attributes->class('milled-mobile-nav') }}>
     <div class="milled-mobile-nav__stage">

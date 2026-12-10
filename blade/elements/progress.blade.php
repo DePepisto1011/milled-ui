@@ -10,7 +10,7 @@
       label          true = zeigt die Prozentzahl rechts neben dem Balken
       name           Zugänglicher Name des Balkens für Screenreader (Standard: Fortschritt)
 --}}
-@props(['value' => 0, 'max' => 100, 'variant' => 'accent', 'size' => 'md', 'indeterminate' => false, 'label' => false, 'name' => 'Fortschritt'])
+@props(['value' => 0, 'max' => 100, 'variant' => 'accent', 'size' => 'md', 'indeterminate' => false, 'label' => false, 'name' => __('milled::milled.common.progress')])
 
 @php
     $variant = in_array($variant, ['accent', 'success', 'warning', 'danger'], true) ? $variant : 'accent';

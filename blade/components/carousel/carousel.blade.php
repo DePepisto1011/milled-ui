@@ -24,7 +24,7 @@
     Slots:
       default  die <milled:carousel-slide>-Folien
 --}}
-@props(['arrows' => true, 'arrowsPosition' => 'inside', 'autoplay' => false, 'autoplayInterval' => 5000, 'indicators' => false, 'disabled' => false, 'fade' => false, 'bleed' => false, 'snap' => 'proximity', 'scroll' => 'smooth', 'advance' => 'slide', 'wrap' => 'none', 'name' => '', 'trackClass' => '', 'label' => 'Karussell'])
+@props(['arrows' => true, 'arrowsPosition' => 'inside', 'autoplay' => false, 'autoplayInterval' => 5000, 'indicators' => false, 'disabled' => false, 'fade' => false, 'bleed' => false, 'snap' => 'proximity', 'scroll' => 'smooth', 'advance' => 'slide', 'wrap' => 'none', 'name' => '', 'trackClass' => '', 'label' => __('milled::milled.carousel.label')])
 
 @php
     $arrowsPosition = in_array($arrowsPosition, ['inside', 'overlap', 'outside'], true) ? $arrowsPosition : 'inside';
@@ -37,7 +37,7 @@
 <div
     {{ $attributes->class(['milled-carousel', "milled-carousel--arrows-{$arrowsPosition}", 'milled-carousel--fade' => $fade, 'milled-carousel--bleed' => $bleed]) }}
     role="region"
-    aria-roledescription="Karussell"
+    aria-roledescription="{{ __('milled::milled.carousel.label') }}"
     aria-label="{{ $label }}"
     x-data="milledCarousel({ name: @js((string) $name), advance: @js($advance), scroll: @js($scroll), wrap: @js($wrap), autoplay: @js((bool) $autoplay), interval: {{ (int) $autoplayInterval }} })"
     x-on:mouseenter="paused = true"
@@ -59,19 +59,19 @@
         >{{ $slot }}</div>
 
         @if ($arrows)
-            <button type="button" class="milled-carousel__arrow milled-carousel__arrow--prev" aria-label="Vorherige Folie" @disabled($disabled) x-bind:disabled="{{ $disabled ? 'true' : '!(canPrev || ' . ($wrap === 'rewind' ? 'true' : 'false') . ')' }}" x-on:click="prev()">
+            <button type="button" class="milled-carousel__arrow milled-carousel__arrow--prev" aria-label="{{ __('milled::milled.carousel.previous') }}" @disabled($disabled) x-bind:disabled="{{ $disabled ? 'true' : '!(canPrev || ' . ($wrap === 'rewind' ? 'true' : 'false') . ')' }}" x-on:click="prev()">
                 <milled:icon name="chevron-left" class="size-4" />
             </button>
-            <button type="button" class="milled-carousel__arrow milled-carousel__arrow--next" aria-label="Nächste Folie" @disabled($disabled) x-bind:disabled="{{ $disabled ? 'true' : '!(canNext || ' . ($wrap === 'rewind' ? 'true' : 'false') . ')' }}" x-on:click="next()">
+            <button type="button" class="milled-carousel__arrow milled-carousel__arrow--next" aria-label="{{ __('milled::milled.carousel.next') }}" @disabled($disabled) x-bind:disabled="{{ $disabled ? 'true' : '!(canNext || ' . ($wrap === 'rewind' ? 'true' : 'false') . ')' }}" x-on:click="next()">
                 <milled:icon name="chevron-right" class="size-4" />
             </button>
         @endif
     </div>
 
     @if ($indicators)
-        <div class="milled-carousel__dots" role="group" aria-label="Folie wählen">
+        <div class="milled-carousel__dots" role="group" aria-label="{{ __('milled::milled.carousel.choose') }}">
             <template x-for="(_, i) in Array.from({ length: count })" x-bind:key="i">
-                <button type="button" class="milled-carousel__dot" @disabled($disabled) x-bind:aria-current="i === current ? 'true' : null" x-bind:aria-label="'Folie ' + (i + 1) + ' von ' + count" x-bind:data-active="i === current" x-on:click="paused = true; goTo(i)"></button>
+                <button type="button" class="milled-carousel__dot" @disabled($disabled) x-bind:aria-current="i === current ? 'true' : null" x-bind:aria-label="@js(__('milled::milled.carousel.slide_of')).replace(':current', i + 1).replace(':total', count)" x-bind:data-active="i === current" x-on:click="paused = true; goTo(i)"></button>
             </template>
         </div>
     @endif

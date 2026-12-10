@@ -13,7 +13,7 @@
 @php
     $panelId = 'milled-picker-'.substr(md5(uniqid('', true)), 0, 8);
 @endphp
-@props(['value' => '', 'min' => '', 'max' => '', 'size' => 'md', 'locale' => 'de-DE', 'weekStart' => 1, 'placeholder' => 'Datum wählen', 'invalid' => false, 'id' => null, 'clearable' => true])
+@props(['value' => '', 'min' => '', 'max' => '', 'size' => 'md', 'locale' => str_replace('_', '-', app()->getLocale()), 'weekStart' => 1, 'placeholder' => __('milled::milled.date.choose'), 'invalid' => false, 'id' => null, 'clearable' => true])
 
 <div
     class="milled-picker"
@@ -40,12 +40,12 @@
     <svg class="milled-picker__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="2.5" /><path d="M3 8.5h14M7 3v3M13 3v3" /></svg>
     <input type="hidden" x-ref="hidden" {{ $attributes }} value="{{ $value }}" />
 
-    <div x-show="open" x-cloak id="{{ $panelId }}" role="dialog" aria-label="Datum wählen" class="milled-picker__panel milled-calendar" x-on:keydown="onKey($event)">
+    <div x-show="open" x-cloak id="{{ $panelId }}" role="dialog" aria-label="{{ __('milled::milled.date.choose') }}" class="milled-picker__panel milled-calendar" x-on:keydown="onKey($event)">
         <milled:calendar-body />
         @if ($clearable)
             <div class="milled-calendar__footer">
-                <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm" x-on:click="pick(today)">Heute</button>
-                <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm" x-on:click="clear()">Löschen</button>
+                <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm" x-on:click="pick(today)">{{ __('milled::milled.date.today') }}</button>
+                <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm" x-on:click="clear()">{{ __('milled::milled.date.clear') }}</button>
             </div>
         @endif
     </div>

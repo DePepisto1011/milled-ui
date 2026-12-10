@@ -14,6 +14,7 @@
  */
 import data from '../presets.json' with { type: 'json' };
 import { formatColor, hslToRgb, parseColor, rgbToHsl } from './color.js';
+import { t } from './i18n.js';
 
 /** Kennung der eigenen Akzentfarbe (im Code als "z" plus Hex-Wert). */
 export const CUSTOM_ACCENT = 'eigen';
@@ -163,10 +164,10 @@ export function accentContrastReport(hex, baseId = data.defaults.base) {
         return { id, label, ratio, min, ok: ratio >= min };
     };
     return [
-        check('button', 'Text auf Akzent-Buttons', values.light['accent-contrast'], color, 4.5),
+        check('button', t('contrast.button'), values.light['accent-contrast'], color, 4.5),
         // Schrift in Akzentfarbe wird automatisch angepasst (readableAccent); geprüft wird der tatsächlich genutzte Wert
-        check('text', 'Akzent als Text/Link auf dem Hintergrund', readableAccent(color, [base.light.bg, base.light.surface, base.light.sunken]), base.light.bg, 4.5),
-        check('ui', 'Akzent als Rahmen/Schalter auf dem Hintergrund', color, base.light.bg, 3),
+        check('text', t('contrast.text'), readableAccent(color, [base.light.bg, base.light.surface, base.light.sunken]), base.light.bg, 4.5),
+        check('ui', t('contrast.ui'), color, base.light.bg, 3),
     ];
 }
 const option = (key, id) => data[key].find((o) => o.id === id) ?? data[key][0];
@@ -286,10 +287,10 @@ export function presetFromJson(text) {
     try {
         json = JSON.parse(String(text ?? ''));
     } catch {
-        throw new Error('Das ist kein gültiges JSON.');
+        throw new Error(t('preset.json'));
     }
     if (!json || typeof json !== 'object') {
-        throw new Error('Das JSON enthält kein Preset.');
+        throw new Error(t('preset.json_empty'));
     }
     const name = typeof json.name === 'string' ? json.name : '';
     const source = json.preset && typeof json.preset === 'object' ? json.preset : json;
@@ -303,5 +304,5 @@ export function presetFromJson(text) {
             return { preset, name };
         }
     }
-    throw new Error('Im JSON wurde kein Preset gefunden (erwartet: "preset" oder "code").');
+    throw new Error(t('preset.json_missing'));
 }
