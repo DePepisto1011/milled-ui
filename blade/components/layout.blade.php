@@ -49,7 +49,7 @@
     <div class="milled-shell__body">
         @if ($hasSidebar)
             <div class="milled-shell__mobilebar">
-                <x-milled::button :icon="true" variant="ghost" label="Menü öffnen" x-data x-on:click="$dispatch('milled-modal-open', @js($name))">
+                <x-milled::button :icon="true" variant="ghost" label="Menü öffnen" x-data x-on:click="$dispatch('milled-modal-open', '{{ $name }}')">
                     <x-milled::icon name="bars-3" class="size-5" />
                 </x-milled::button>
                 @isset($mobile){{ $mobile }}@endisset

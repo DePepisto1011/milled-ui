@@ -188,3 +188,6 @@ Kontext-Reset ist jetzt sinnvoll (Meilenstein abgeschlossen).
 ## M10 Teil 3 erledigt
 - Einstellungsseiten (profile, security, appearance, delete-user, 2FA, Recovery-Codes, Passkeys) und alle Layouts laufen ohne Flux-Komponenten. Toasts per dispatch('milled-toast'), Modals per wire:model/x-model, Hell/Dunkel per partials/appearance (localStorage 'appearance').
 - Flux-Pakete sind noch installiert (Entfernen nur nach ausdrücklicher Freigabe); host resources/views/flux/* sind jetzt ungenutzt.
+
+## Layout-Gerüst
+- Neu: x-milled::layout (sidebar/header/mobile-Slots, inset, container, collapsible), main, sidebar-toggle, sidebar-search; Host-App nutzt das Layout. Buttons: Innenabstand 0.875rem/1.5rem bei 0.875rem Schrift (em-Verhältnis), Höhe ergibt sich aus Padding.

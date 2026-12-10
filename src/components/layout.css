@@ -940,3 +940,7 @@ a.milled-page:focus-visible {
 .milled-sidebar-search:focus-visible { outline: 2px solid var(--color-milled-accent); outline-offset: 2px; }
 .milled-sidebar-search__key { margin-left: auto; font-family: var(--font-milled-mono); font-size: 0.6875rem; color: var(--color-milled-muted); }
 .milled-shell[data-collapsed='true'] .milled-sidebar-search { justify-content: center; padding-inline: 0.5rem; }
+
+/* Eingeklappt: Marke und Knopf stehen untereinander, nichts wird abgeschnitten */
+.milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-sidebar__brand { padding-inline: 0; }
+.milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-sidebar__brand > * { flex-direction: column; align-items: center; justify-content: center; }
