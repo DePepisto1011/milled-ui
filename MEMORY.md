@@ -191,3 +191,8 @@ Kontext-Reset ist jetzt sinnvoll (Meilenstein abgeschlossen).
 
 ## Layout-Gerüst
 - Neu: x-milled::layout (sidebar/header/mobile-Slots, inset, container, collapsible), main, sidebar-toggle, sidebar-search; Host-App nutzt das Layout. Buttons: Innenabstand 0.875rem/1.5rem bei 0.875rem Schrift (em-Verhältnis), Höhe ergibt sich aus Padding.
+
+## Presets
+- src/presets.json (Grundton, Akzent, Radius, Dichte, Schrift, Überschriften), src/lib/preset.js (Code m1+6 Zeichen Basis36, presetCss, Bunny-Fonts-URL, getestet), Blade <x-milled::preset code scope fonts> (gleiche Logik in PHP), Alpine milledPresetBuilder.
+- Neue Tokens: --milled-density (Buttons, Felder, Toggles, Nav-Items), --font-milled-heading (Titel der Komponenten, Klasse milled-heading).
+- Host: Seite /dashboard/presets (resources/views/presets.blade.php + presets/preview.blade.php), Docs übernehmen ?preset=. Standard-Preset ist noch Eisblau (m1003100); der Nutzer will später ein anderes festlegen.

@@ -15,6 +15,7 @@ import { overlay, tabs, accordion, popover, shell } from './components/layout.js
 import { toastStore, table } from './components/feedback.js';
 import { kanban } from './components/kanban.js';
 import { toggle, toggleGroup, carousel, carouselControls, phone, colorPicker } from './components/extras.js';
+import { presetBuilder } from './components/preset.js';
 import { calendar, datePicker, timePicker, editor, fileUpload } from './components/pro-inputs.js';
 
 export default function milled(Alpine) {
@@ -58,6 +59,7 @@ export default function milled(Alpine) {
     // M11: Toggle, Carousel, Phone, Color Picker
     Alpine.data('milledToggle', toggle);
     Alpine.data('milledToggleGroup', toggleGroup);
+    Alpine.data('milledPresetBuilder', presetBuilder);
     Alpine.data('milledCarousel', carousel);
     Alpine.data('milledCarouselControls', carouselControls);
     Alpine.data('milledPhone', phone);

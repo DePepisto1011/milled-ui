@@ -26,7 +26,8 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: var(--milled-btn-pad-y) var(--milled-btn-pad-x);
+    /* --milled-density (Preset: kompakt/normal/luftig) skaliert die Abstände */
+    padding: calc(var(--milled-btn-pad-y) * var(--milled-density, 1)) calc(var(--milled-btn-pad-x) * var(--milled-density, 1));
     font-family: var(--font-milled-sans);
     font-size: var(--milled-btn-font-size);
     font-weight: 500;
@@ -137,8 +138,8 @@
 /* Icon-Button: quadratisch (Breite = Höhe), ohne seitlichen Innenabstand. */
 .milled-btn--icon {
     /* Quadrat: Schrifthöhe + doppelter Abstand oben/unten + Rahmen */
-    width: calc(var(--milled-btn-font-size) + 2 * var(--milled-btn-pad-y) + 2px);
-    height: calc(var(--milled-btn-font-size) + 2 * var(--milled-btn-pad-y) + 2px);
+    width: calc(var(--milled-btn-font-size) + 2 * var(--milled-btn-pad-y) * var(--milled-density, 1) + 2px);
+    height: calc(var(--milled-btn-font-size) + 2 * var(--milled-btn-pad-y) * var(--milled-density, 1) + 2px);
     padding: 0;
 }
 

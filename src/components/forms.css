@@ -43,7 +43,7 @@
 .milled-textarea,
 .milled-select {
     width: 100%;
-    height: 2.5rem;
+    height: calc(2.5rem * var(--milled-density, 1));
     padding: 0 0.875rem;
     font-family: var(--font-milled-sans);
     font-size: 0.875rem;
@@ -142,13 +142,13 @@
 /* Größen */
 .milled-input--sm,
 .milled-select--sm {
-    height: 2rem;
+    height: calc(2rem * var(--milled-density, 1));
     font-size: 0.8125rem;
 }
 
 .milled-input--lg,
 .milled-select--lg {
-    height: 3rem;
+    height: calc(3rem * var(--milled-density, 1));
     font-size: 1rem;
 }
 
@@ -172,14 +172,14 @@
 
 .milled-select {
     height: auto;
-    padding: 0.5625rem 2.25rem 0.5625rem 0.875rem;
+    padding: calc(0.5625rem * var(--milled-density, 1)) 2.25rem calc(0.5625rem * var(--milled-density, 1)) 0.875rem;
     line-height: 1.25rem;
     appearance: none;
     cursor: pointer;
 }
 
-.milled-select--sm { padding-top: 0.3125rem; padding-bottom: 0.3125rem; line-height: 1.25rem; }
-.milled-select--lg { padding-top: 0.8125rem; padding-bottom: 0.8125rem; line-height: 1.25rem; }
+.milled-select--sm { padding-top: calc(0.3125rem * var(--milled-density, 1)); padding-bottom: calc(0.3125rem * var(--milled-density, 1)); line-height: 1.25rem; }
+.milled-select--lg { padding-top: calc(0.8125rem * var(--milled-density, 1)); padding-bottom: calc(0.8125rem * var(--milled-density, 1)); line-height: 1.25rem; }
 /* Variante outline wie beim Input */
 .milled-select--outline {
     background-color: var(--color-milled-surface);

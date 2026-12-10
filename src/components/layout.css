@@ -490,7 +490,7 @@ html.milled-scroll-lock {
     display: flex;
     align-items: center;
     gap: 0.625rem;
-    padding: 0.5rem 0.75rem;
+    padding: calc(0.5rem * var(--milled-density, 1)) 0.75rem;
     font-size: 0.875rem;
     font-weight: 500;
     color: var(--color-milled-muted);
@@ -964,6 +964,6 @@ a.milled-page:focus-visible {
 .milled-shell[data-collapsed='true'] .milled-sidebar-toggle__arrow { transform: scaleX(-1); }
 
 /* Eingeklappt: kein waagerechter Scrollbalken. Die schmale Leiste schneidet nichts ab (overflow sichtbar),
-   damit aufklappende Menüs (z. B. Benutzermenü) neben die Leiste ragen dürfen statt einen Scrollbalken zu erzeugen. */
+   damit aufklappende Menï¿½s (z. B. Benutzermenï¿½) neben die Leiste ragen dï¿½rfen statt einen Scrollbalken zu erzeugen. */
 .milled-shell[data-collapsed='true'] .milled-shell__sidebar > .milled-sidebar { overflow: visible; }
 .milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-menu { z-index: 60; }

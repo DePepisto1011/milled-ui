@@ -61,6 +61,8 @@
      * Das Projekt bindet sie selbst ein; fehlen sie, greifen die System-Schriften als Rückfall. */
     --font-milled-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
     --font-milled-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    /* Überschriften: standardmäßig wie der Text; ein Preset kann eine eigene Schrift setzen (z. B. eine Serifenschrift) */
+    --font-milled-heading: var(--font-milled-sans);
 }
 
 /*
