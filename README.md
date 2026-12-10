@@ -21,6 +21,18 @@ Planung und Stand: [`doc/phasenplan.md`](./doc/phasenplan.md) und [`MEMORY.md`](
 
 ## Installation in einem Laravel-Projekt
 
+**Schnell:** Paket installieren und einrichten lassen:
+
+```bash
+npm install ../milled      # oder die Git-URL
+npx milled install         # zeigt den Status, trägt nur Fehlendes ein, fragt vor jeder Änderung
+npx milled status          # prüft jederzeit, ob alles vorhanden ist (Fehlercode 1, wenn etwas fehlt)
+```
+
+Optionen für `install`: `--yes` (ohne Rückfragen), `--preset=CODE`, `--dry-run` (nur anzeigen).
+
+**Von Hand** (das trägt der Befehl ein):
+
 **1. Paket einbinden** (lokal, per Ordner-Verknüpfung):
 
 ```bash

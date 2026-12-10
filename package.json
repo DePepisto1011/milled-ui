@@ -11,10 +11,15 @@
         "./js": "./src/index.js",
         "./package.json": "./package.json"
     },
+    "bin": {
+        "milled": "bin/milled.mjs"
+    },
     "files": [
         "src",
         "blade",
-        "README.md"
+        "bin",
+        "README.md",
+        "THIRD-PARTY-LICENSES.md"
     ],
     "scripts": {
         "build:playground": "tailwindcss -i playground/playground.css -o playground/dist/playground.css",
