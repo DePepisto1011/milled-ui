@@ -71,11 +71,15 @@ export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]
             }
         },
 
-        // ----- Vorschau hell/dunkel -----
-        previewMode: 'auto',
+        // ----- Hell/Dunkel: schaltet die Darstellung der ganzen Seite um (die Vorschau folgt ihr) -----
+        // Nutzt die App eine eigene Speicherung (window.milledSetAppearance), wird die Wahl dort gemerkt.
         toggleDark() {
-            const dark = this.previewMode === 'auto' ? document.documentElement.classList.contains('dark') : this.previewMode === 'dark';
-            this.previewMode = dark ? 'light' : 'dark';
+            const dark = !document.documentElement.classList.contains('dark');
+            if (typeof window.milledSetAppearance === 'function') {
+                window.milledSetAppearance(dark ? 'dark' : 'light');
+            } else {
+                document.documentElement.classList.toggle('dark', dark);
+            }
         },
 
         // Dialog "Preset öffnen" (Code, Link oder JSON)
