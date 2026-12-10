@@ -140,6 +140,53 @@ export function patchProvider(php, registerFile) {
     return insertAfterLine(php, php.indexOf('{', boot), [`    ${comment}`, `    require base_path('${registerFile}');`, '']);
 }
 
+/** Gültiger Preset-Code (auch mit eigener Farbe sowie Anhängen für Schatten und Icon-Set) oder "default"? */
+export function isPresetCode(code) {
+    return code === 'default' || /^m1[0-9a-z]{6}([0-9a-f]{6})?(s[0-9a-z])?(i[0-9a-z])?$/i.test(String(code));
+}
+
+/** Sagt die App Milled, welches Preset gilt (für das Icon-Set des Presets)? */
+export function providerUsesIconPreset(php) {
+    return /Icons::presetUsing\(/.test(php);
+}
+
+/** Preset-Code, der schon fest im <head> steht (<milled:preset code="…">), sonst null. */
+export function presetCodeFromViews(views) {
+    for (const { content } of views) {
+        const match = content.match(/<(?:milled:|x-milled::)preset\s[^>]*\bcode="([^"]+)"/);
+        if (match && isPresetCode(match[1])) {
+            return match[1];
+        }
+    }
+    return null;
+}
+
+/**
+ * PHP: Milled den Preset-Code der App nennen, damit <milled:icon> das Icon-Set des Presets nutzt (Tabler, Lucide …).
+ * Kommt direkt hinter die Zeile mit register.php (dort wird die Klasse Milled\Icons geladen).
+ *
+ * @param {string} php   Inhalt von app/Providers/AppServiceProvider.php
+ * @param {string} code  derselbe Preset-Code wie im <head>
+ */
+export function patchIconPreset(php, code = 'default') {
+    if (providerUsesIconPreset(php)) {
+        return null;
+    }
+    const register = php.search(/require[^\r\n]*milled\/blade\/register\.php[^\r\n]*/);
+    if (register === -1) {
+        return null;
+    }
+    const lineStart = php.lastIndexOf('\n', register) + 1;
+    const indent = php.slice(lineStart).match(/^[ \t]*/)[0];
+    const eol = eolOf(php);
+    const lineEnd = php.indexOf('\n', register);
+    const insert = [
+        `${indent}// Milled: Preset-Code der App (gleicher Code wie <milled:preset> im <head>), damit Icons das Icon-Set des Presets nutzen`,
+        `${indent}\\Milled\\Icons::presetUsing(fn () => '${code}');`,
+    ].join(eol);
+    return lineEnd === -1 ? `${php}${eol}${insert}${eol}` : `${php.slice(0, lineEnd + 1)}${insert}${eol}${php.slice(lineEnd + 1)}`;
+}
+
 /**
  * Blade: Preset im <head> nach der @vite-Zeile.
  *
@@ -204,6 +251,7 @@ export function checkSetup(app) {
         { label: 'JavaScript: Alpine-Plugin @local/milled/js', ok: has(app.js, '@local/milled/js'), hint: 'resources/js/app.js' },
         { label: 'Blade: Komponenten registriert', ok: typeof app.provider === 'string' && providerRegistered(app.provider), hint: 'AppServiceProvider::boot()' },
         { label: 'Blade: Kurzschreibweise <milled:…>', ok: typeof app.provider === 'string' && providerUsesRegister(app.provider), hint: "in boot(): require base_path('…/milled/blade/register.php') statt eigener Schleife" },
+        { label: 'Icons: Icon-Set aus dem Preset', ok: typeof app.provider === 'string' && providerUsesIconPreset(app.provider), hint: "in boot(): \\Milled\\Icons::presetUsing(fn () => '<Preset-Code>')" },
         { label: 'Preset im <head>', ok: heads.length > 0 && heads.some((v) => usesComponent(v.content, 'preset')), hint: heads.length ? heads.map((v) => v.file).join(', ') : 'keine View mit @vite gefunden' },
         { label: 'Toasts in den Layouts', ok: layouts.length > 0 && layouts.every((v) => usesComponent(v.content, 'toast-container')), hint: layouts.filter((v) => !usesComponent(v.content, 'toast-container')).map((v) => v.file).join(', ') || 'keine Seite mit </body> gefunden' },
     ];

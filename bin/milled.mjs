@@ -9,7 +9,8 @@
  *   npx milled install --preset=m1583106   bestimmtes Preset (sonst wird gefragt; Enter = Standard)
  *   npx milled install --dry-run    nur anzeigen, nichts ändern
  *
- * Was eingetragen wird: CSS (Import + @source), JavaScript (Alpine-Plugin), Blade-Komponenten im AppServiceProvider,
+ * Was eingetragen wird: CSS (Import + @source), JavaScript (Alpine-Plugin), Blade-Komponenten und der Preset-Code für das
+ * Icon-Set im AppServiceProvider,
  * Preset im <head> (Datei mit @vite) und der Toast-Container in den Layouts. Was schon da ist, bleibt unverändert.
  */
 import { execSync } from 'node:child_process';
@@ -17,7 +18,7 @@ import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from '
 import { dirname, join, relative, sep } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
-import { checkSetup, headViews, toastTargets, patchCss, patchHead, patchJs, patchProvider, patchToasts } from './lib/patch.mjs';
+import { checkSetup, headViews, isPresetCode, presetCodeFromViews, toastTargets, patchCss, patchHead, patchIconPreset, patchJs, patchProvider, patchToasts } from './lib/patch.mjs';
 
 const args = process.argv.slice(2);
 const command = args.find((a) => !a.startsWith('-')) ?? 'help';
@@ -125,7 +126,8 @@ function bladeFiles(dir) {
     });
 }
 
-const readJson = (file) => (existsSync(join(root, file)) ? JSON.parse(readFileSync(join(root, file), 'utf8')) : {});
+// Ein BOM am Anfang (z. B. von Windows-Editoren) wird ignoriert, sonst scheitert JSON.parse
+const readJson = (file) => (existsSync(join(root, file)) ? JSON.parse(readFileSync(join(root, file), 'utf8').replace(/^﻿/, '')) : {});
 const composer = readJson('composer.json');
 const npm = readJson('package.json');
 const livewire = Boolean(composer.require?.['livewire/livewire']);
@@ -177,7 +179,7 @@ if (!presetArg && rl) {
     const answer = (await rl.question(`\nPreset-Code von der Preset-Seite ${dim('(Enter = Standard „Milled“)')}: `)).trim();
     preset = answer || 'default';
 }
-if (preset !== 'default' && !/^m1[0-9a-z]{6}([0-9a-f]{6})?$/i.test(preset)) {
+if (!isPresetCode(preset)) {
     console.log(yellow(`„${preset}“ ist kein gültiger Preset-Code, es gilt der Standard.`));
     preset = 'default';
 }
@@ -196,8 +198,15 @@ if (isMissing('JavaScript')) await apply('resources/js/app.js', (js) => patchJs(
 // 3. Blade-Komponenten
 if (isMissing('Blade')) await apply('app/Providers/AppServiceProvider.php', (php) => patchProvider(php, registerFile), `  // in boot():\n  require base_path('${registerFile}');`);
 
-// 4. Preset im <head> (Dateien mit @vite)
 const allViews = bladeFiles('resources/views').map((file) => ({ file, content: readFileSync(join(root, file), 'utf8') }));
+
+// 3b. Icon-Set aus dem Preset: derselbe Code wie im <head> (steht dort schon einer, gilt der)
+if (isMissing('Icons')) {
+    const iconCode = presetCodeFromViews(allViews) ?? preset;
+    await apply('app/Providers/AppServiceProvider.php', (php) => patchIconPreset(php, iconCode), `  // in boot(), nach der Zeile mit register.php:\n  \\Milled\\Icons::presetUsing(fn () => '${iconCode}');`);
+}
+
+// 4. Preset im <head> (Dateien mit @vite)
 const heads = isMissing('Preset') ? headViews(allViews).map((v) => v.file) : [];
 if (isMissing('Preset') && heads.length === 0) {
     console.log(`\n${yellow('•')} Keine View mit @vite gefunden – Preset bitte selbst in den <head>: <milled:preset code="${preset}" />`);

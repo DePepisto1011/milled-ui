@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkSetup, headViews, providerRegistered, patchCss, patchHead, patchJs, patchProvider, patchToasts } from '../bin/lib/patch.mjs';
+import { checkSetup, headViews, isPresetCode, presetCodeFromViews, providerRegistered, patchCss, patchHead, patchIconPreset, patchJs, patchProvider, patchToasts } from '../bin/lib/patch.mjs';
 
 const blade = '../../node_modules/@local/milled/blade';
 
@@ -104,7 +104,7 @@ test('checkSetup: zeigt, was fehlt, und erkennt eine fertige Einrichtung', () =>
         installed: true,
         css: patchCss("@import 'tailwindcss';", blade),
         js: patchJs('', true),
-        provider: "require base_path('node_modules/@local/milled/blade/register.php');",
+        provider: "require base_path('node_modules/@local/milled/blade/register.php');\n\\Milled\\Icons::presetUsing(fn () => 'default');",
         views: [{ file: 'resources/views/layouts/app.blade.php', content: view }],
         livewire: true,
         alpine: false,
@@ -136,4 +136,21 @@ test('headViews und providerRegistered: nur echte Seitenköpfe, eigene Registrie
     assert.equal(providerRegistered("require base_path('node_modules/@local/milled/blade/register.php');"), true);
     assert.equal(providerRegistered('<?php // nichts'), false);
     assert.equal(patchProvider("Blade::anonymousComponentPath($path, 'milled');", 'x'), null);
+});
+
+test('patchIconPreset: Preset-Code für das Icon-Set direkt nach register.php, gleiche Einrückung, einmalig', () => {
+    const php = "<?php\r\nclass AppServiceProvider\r\n{\r\n    public function boot(): void\r\n    {\r\n        require base_path('node_modules/@local/milled/blade/register.php');\r\n    }\r\n}\r\n";
+    const next = patchIconPreset(php, 'm1583106i1');
+    assert.match(next, /register\.php'\);\r\n        \/\/ Milled: Preset-Code[^\r\n]*\r\n        \\Milled\\Icons::presetUsing\(fn \(\) => 'm1583106i1'\);\r\n    \}/);
+    assert.equal(patchIconPreset(next, 'm1583106i1'), null, 'beim zweiten Mal nichts mehr');
+    assert.equal(patchIconPreset('<?php // ohne register.php', 'default'), null, 'ohne register.php keine Stelle');
+});
+
+test('Preset-Codes: Anhänge für Schatten und Icons sind gültig; Code aus dem <head> wird übernommen', () => {
+    assert.ok(isPresetCode('default'));
+    assert.ok(isPresetCode('m15z3106b45309s2i1'));
+    assert.ok(!isPresetCode('m1583106x1'));
+    const views = [{ file: 'resources/views/partials/head.blade.php', content: '<milled:preset code="m1583106i2" />' }];
+    assert.equal(presetCodeFromViews(views), 'm1583106i2');
+    assert.equal(presetCodeFromViews([{ file: 'x', content: '<milled:preset :code="$code" />' }]), null);
 });
