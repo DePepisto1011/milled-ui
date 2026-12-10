@@ -3,6 +3,13 @@
 > Zentrale Status-Datei. Wird nach **jedem** Arbeitsschritt aktualisiert, damit ein neues Kontextfenster nahtlos weiterarbeiten kann.
 
 ## 0. AKTUELLER STAND (zuerst lesen)
+**Für später (vom Nutzer zurückgestellt):**
+- **Farben als OKLCH statt Hex** (wie die Standardpalette von Tailwind v4). Stand: Milled nutzt überall Hex (`theme.css`, `presets.json`);
+  Hex ist in Tailwind v4 weiter voll erlaubt. Die Kontrastprüfung, die eigene Akzentfarbe und `readableAccent()` rechnen mit Hex,
+  in JS (`src/lib/preset.js`, `src/lib/color.js`) und gleich in PHP (`blade/components/preset.blade.php`).
+  Wege: (a) leicht: CSS-Ausgabe als OKLCH, intern weiter Hex; (b) komplett: Werte auf OKLCH umstellen, Rechnungen in JS und PHP
+  mit Umrechnung. Nutzen: vor allem kräftigere Akzente auf P3-Bildschirmen, sonst kaum sichtbar. Empfehlung war: bei Hex bleiben.
+
 **Standard-Preset „Milled“ (Code `m1583106`):** aus dem Logo (`doc/Logo/`): Grundton Graphit (hell: Span `#f4f3ef` / Graphit `#111114`, dunkel umgekehrt), Akzent Milled-Petrol `#2f7f73` (dunkel `#5fb3a5`), Text Inter, Überschriften Inter Tight, Radius rund, Dichte normal. `theme.css` enthält dieselben Werte; neue Optionen stehen in `presets.json` hinten, alte Codes (z. B. Eisblau `m1003100`) bleiben gültig. `<milled:preset code="default">` gibt das Standard-Preset samt Schriften aus.
 
 **Ordnerstruktur (neu):** Blade, CSS und JS sind gleich sortiert in `elements/` (Grundbausteine), `components/` (zusammengesetzte Teile) und `layout/` (Seitengerüst); zusammengehörige Teile haben einen Unterordner (z. B. `blade/components/table/`, `src/components/table/table.css` + `table.js`). Die Blade-Namen bleiben unverändert (`<milled:table-filter>`), weil `blade/paths.php` jeden Ordner registriert. Icons: `blade/elements/icon/`, Flaggen: `src/elements/flags.css`. CSS-Reihenfolge in `src/index.css` entspricht der früheren Reihenfolge (jeder frühere Abschnitt ist eine eigene Datei). Ältere Einträge unten nennen noch die alten Pfade.
