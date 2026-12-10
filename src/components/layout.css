@@ -891,18 +891,18 @@ a.milled-page:focus-visible {
 
 /* Eingeklappte Sidebar: schmale Leiste, nur Symbole */
 .milled-shell { --milled-sidebar-width: 16rem; }
-.milled-shell[data-collapsed='true'] .milled-shell__sidebar > .milled-sidebar { width: 4.5rem; padding-inline: 0.75rem; align-items: center; }
-.milled-shell[data-collapsed='true'] .milled-collapse-hide,
-.milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-nav-item__label,
-.milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-nav-item__badge,
-.milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-sidebar__group-label {
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar > .milled-sidebar { width: 4.5rem; padding-inline: 0.75rem; align-items: center; }
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-collapse-hide,
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-nav-item__label,
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-nav-item__badge,
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__group-label {
     display: none;
 }
 
-.milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-nav-item { justify-content: center; padding-inline: 0.5rem; }
-.milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-sidebar__nav,
-.milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-sidebar__group,
-.milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-sidebar__footer { align-items: center; }
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-nav-item { justify-content: center; padding-inline: 0.5rem; }
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__nav,
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__group,
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__footer { align-items: center; }
 
 .milled-sidebar-toggle {
     display: none;
@@ -941,11 +941,11 @@ a.milled-page:focus-visible {
 .milled-sidebar-search:hover { color: var(--color-milled-ink); border-color: var(--color-milled-line-strong); }
 .milled-sidebar-search:focus-visible { outline: 2px solid var(--color-milled-accent); outline-offset: 2px; }
 .milled-sidebar-search__key { margin-left: auto; }
-.milled-shell[data-collapsed='true'] .milled-sidebar-search { justify-content: center; padding-inline: 0.5rem; }
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar-search { justify-content: center; padding-inline: 0.5rem; }
 
 /* Eingeklappt: Marke und Knopf stehen untereinander, nichts wird abgeschnitten */
-.milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-sidebar__brand { padding-inline: 0; }
-.milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-sidebar__brand > * { flex-direction: column; align-items: center; justify-content: center; }
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__brand { padding-inline: 0; }
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__brand > * { flex-direction: column; align-items: center; justify-content: center; }
 
 /* Sidebar im Mobil-Men� (Drawer): der Drawer liefert Fl�che, Titel und Rahmen selbst, daher die Sidebar dort ohne Rahmen,
    eigene Breite und Marke zeigen (sonst entsteht ein senkrechter Strich und die Marke doppelt) */
@@ -963,9 +963,9 @@ a.milled-page:focus-visible {
 
 /* Pfeil im Einklapp-Knopf: eingeklappt zeigt er nach rechts (ausklappen) */
 .milled-sidebar-toggle__arrow { transform-origin: 14.5px 12px; transition: transform 0.15s ease; }
-.milled-shell[data-collapsed='true'] .milled-sidebar-toggle__arrow { transform: scaleX(-1); }
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar-toggle__arrow { transform: scaleX(-1); }
 
 /* Eingeklappt: kein waagerechter Scrollbalken. Die schmale Leiste schneidet nichts ab (overflow sichtbar),
    damit aufklappende Men�s (z. B. Benutzermen�) neben die Leiste ragen d�rfen statt einen Scrollbalken zu erzeugen. */
-.milled-shell[data-collapsed='true'] .milled-shell__sidebar > .milled-sidebar { overflow: visible; }
-.milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-menu { z-index: 60; }
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar > .milled-sidebar { overflow: visible; }
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-menu { z-index: 60; }
