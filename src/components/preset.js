@@ -76,7 +76,10 @@ export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]
         // Nutzt die App eine eigene Speicherung (window.milledSetAppearance), wird die Wahl dort gemerkt.
         toggleDark() {
             const dark = !document.documentElement.classList.contains('dark');
-            if (typeof window.milledSetAppearance === 'function') {
+            // Wie der Umschalter der App: zum Gegenteil, bei Gleichstand mit dem System zurück auf "System"
+            if (typeof window.milledToggleAppearance === 'function') {
+                window.milledToggleAppearance();
+            } else if (typeof window.milledSetAppearance === 'function') {
                 window.milledSetAppearance(dark ? 'dark' : 'light');
             } else {
                 document.documentElement.classList.toggle('dark', dark);
