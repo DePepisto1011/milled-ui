@@ -63,3 +63,25 @@ export function checkAllState(checked, total) {
         indeterminate: checked > 0 && checked < total,
     };
 }
+
+/** Text für die Suche vergleichbar machen: klein, ohne Akzente und Umlaut-Punkte (ö → o), Leerraum zusammengefasst. */
+export function normalizeSearch(text) {
+    return String(text ?? '')
+        .normalize('NFD')
+        .replace(/\p{Diacritic}/gu, '')
+        .toLowerCase()
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+/**
+ * Passt ein Vorschlag zur Eingabe? Jedes eingegebene Wort muss irgendwo im Text vorkommen,
+ * z. B. findet "frei br" den Eintrag "Freiburg im Breisgau". Leere Eingabe passt immer.
+ */
+export function matchesSearch(text, query) {
+    const haystack = normalizeSearch(text);
+    return normalizeSearch(query)
+        .split(' ')
+        .filter(Boolean)
+        .every((word) => haystack.includes(word));
+}

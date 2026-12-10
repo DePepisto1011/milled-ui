@@ -18,7 +18,7 @@
 @import "./elements/switch.css";
 @import "./elements/slider.css";
 @import "./components/otp.css";
-@import "./components/combobox.css";
+@import "./components/autocomplete.css";
 @import "./components/select-menu.css";
 @import "./components/datetime/date-picker.css";
 @import "./components/calendar/calendar.css";

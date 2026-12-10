@@ -121,7 +121,7 @@ Aufbauend auf den Basis-Komponenten (M2–M7). Jedes Element mit Varianten (Grö
 | M0 | Fundament | `package.json`, `README.md`, Build/Test-Setup, Playground-Grundgerüst, `.gitignore` |
 | M1 | Theme & Tokens | `theme.css`: Farben, Fonts, Radien, Schatten, Light (Frost) + Dark (Graphite), Akzent zentral austauschbar |
 | M2 | Actions | Buttons (alle Varianten), Button-Group, Dropdown, Context-Menu, Command-Palette |
-| M3 | Formulare | Input, Textarea, Select, Combobox, Checkbox, Radio, Switch, Slider, OTP, Labels, Fehler |
+| M3 | Formulare | Input, Textarea, Select, Autocomplete (früher Combobox), Checkbox, Radio, Switch, Slider, OTP, Labels, Fehler |
 | M4 | Pro-Inputs | Datepicker/Calendar, Timepicker, Editor, File-Upload |
 | M5 | Layout & Navigation | Card, Modal, Drawer, Tabs, Accordion, Breadcrumbs, Sidebar/Navbar, Pagination, Popover, Separator |
 | M6 | Feedback & Data | Badge, Alert, Toast, Tooltip, Avatar, Table, Skeleton, Progress |

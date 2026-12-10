@@ -121,7 +121,7 @@ Für einen einzelnen Bereich: `class="milled-dark"` oder `data-milled-theme="dar
 | Bereich | Komponenten |
 |---|---|
 | Actions & Menüs | Button, Button-Gruppe, Dropdown, Context-Menu, Command-Palette |
-| Formulare | Field, Input, Textarea, Select, Combobox, Checkbox, Radio, Switch, Slider, OTP |
+| Formulare | Field, Input, Textarea, Select, Select Menu, Autocomplete, Checkbox, Radio, Switch, Slider, OTP |
 | Pro-Inputs | Calendar, Date Picker, Time Picker, Editor, File Upload |
 | Layout & Navigation | Card, Modal, Drawer, Tabs, Accordion, Breadcrumbs, Sidebar, Navbar, Pagination, Popover, Separator |
 | Feedback & Daten | Badge, Alert, Toast, Tooltip, Avatar, Table, Skeleton, Progress |
@@ -139,7 +139,7 @@ Dieser Kommentar wird in der Doku automatisch unter „Eigenschaften“ angezeig
 - **Editor:** Der erzeugte HTML-Text ist nicht bereinigt. Bereinige ihn serverseitig, bevor du ihn speicherst oder anzeigst.
 - **Tabelle:** Sortieren und Suchen passieren im Browser. Für große Datenmengen serverseitig lösen (z. B. mit Livewire).
 - **File Upload:** Die Prüfung im Browser ist nur Komfort. Prüfe Dateien immer auch auf dem Server.
-- **Livewire:** Felder mit mehreren Elementen (Combobox, Date Picker, OTP, Editor …) schreiben ihren Wert in ein verstecktes Feld und lösen dort `input`/`change` aus. Dadurch funktioniert `wire:model` darauf.
+- **Livewire:** Felder mit mehreren Elementen (Select Menu, Date Picker, OTP, Editor …) schreiben ihren Wert in ein verstecktes Feld und lösen dort `input`/`change` aus. Dadurch funktioniert `wire:model` darauf.
 
 ## Ereignisse
 

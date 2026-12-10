@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkAllState, fillDigits, filterOptions, sliderPercent } from '../src/lib/forms.js';
+import { checkAllState, fillDigits, filterOptions, matchesSearch, normalizeSearch, sliderPercent } from '../src/lib/forms.js';
 
 test('fillDigits: einzelne Ziffer wird gesetzt und Fokus rückt vor', () => {
     const r = fillDigits(['', '', '', ''], 0, '7');
@@ -46,4 +46,12 @@ test('checkAllState: keiner, einige, alle und leere Gruppe', () => {
     assert.deepEqual(checkAllState(2, 3), { checked: false, indeterminate: true });
     assert.deepEqual(checkAllState(3, 3), { checked: true, indeterminate: false });
     assert.deepEqual(checkAllState(0, 0), { checked: false, indeterminate: false });
+});
+
+test('matchesSearch: ohne Groß-/Kleinschreibung und Akzente, jedes Wort muss vorkommen', () => {
+    assert.equal(normalizeSearch('  Österreich  Süd '), 'osterreich sud');
+    assert.ok(matchesSearch('Österreich', 'osterr'));
+    assert.ok(matchesSearch('Freiburg im Breisgau', 'frei br'));
+    assert.ok(!matchesSearch('Freiburg im Breisgau', 'frei köln'));
+    assert.ok(matchesSearch('Berlin', '   '));
 });

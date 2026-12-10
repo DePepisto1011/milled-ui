@@ -2,7 +2,7 @@
     Milled – Auswahlliste (natives <select>, daher voll tastatur- und mobiltauglich)
 
     Die <option>-Elemente (auch in <optgroup>) kommen als Inhalt. Für eine durchsuchbare Liste mit eigenem Aussehen
-    gibt es die Combobox. Ein Label, Hilfetext und Fehler liefert das Field drumherum.
+    gibt es das Select Menu, für freie Eingabe mit Vorschlägen das Autocomplete. Ein Label, Hilfetext und Fehler liefert das Field drumherum.
 
     Props:
       size         xs | sm | md | lg (Standard: md) – Höhe 24/32/40/48 px, gleich wie Buttons derselben Größe

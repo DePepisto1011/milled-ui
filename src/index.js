@@ -25,7 +25,7 @@ import { toastStore } from './components/toast.js';
 import { kanban } from './components/kanban/kanban.js';
 import { copy } from './components/code-block.js';
 import { otp } from './components/otp.js';
-import { combobox } from './components/combobox.js';
+import { autocomplete } from './components/autocomplete.js';
 import { selectMenu } from './components/select-menu.js';
 import { phone } from './components/phone.js';
 import { colorPicker } from './components/color-picker.js';
@@ -52,7 +52,7 @@ export default function milled(Alpine) {
     // M3: Formulare
     Alpine.data('milledSlider', slider);
     Alpine.data('milledOtp', otp);
-    Alpine.data('milledCombobox', combobox);
+    Alpine.data('milledAutocomplete', autocomplete);
     Alpine.data('milledSelectMenu', selectMenu);
     Alpine.data('milledCheckAll', checkAll);
 
