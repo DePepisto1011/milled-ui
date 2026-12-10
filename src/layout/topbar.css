@@ -72,8 +72,16 @@
     .milled-topbar .milled-breadcrumbs li:not(:last-child) { display: none; }
 }
 
-@media (min-width: 64rem) {
+/* Seitenrand wie beim Hauptbereich (1rem, ab sm 1.5rem, ab xl 2rem), damit Topbar und Inhalt bündig sind */
+@media (min-width: 40rem) {
     .milled-topbar { padding-inline: 1.5rem; }
+}
+
+@media (min-width: 80rem) {
+    .milled-topbar { padding-inline: 2rem; }
+}
+
+@media (min-width: 64rem) {
 
     /* Am Desktop gibt es ohne collapsible nichts einzuklappen: Knopf und Trennstrich ausblenden */
     .milled-shell[data-collapsible='false'] .milled-topbar__toggle,
