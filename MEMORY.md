@@ -23,7 +23,14 @@ Heute erledigt (alles committet):
 
 ### Plan für morgen (vom Nutzer)
 1. **Nutzer prüft jede Komponente** in verschiedenen Browsern und Geräten und meldet Funde → einzeln beheben, je mit Test/Commit.
-2. **Überlegen: PHP-Klassen**, damit Komponenten direkt aus PHP nutzbar sind (Nutzer nannte Data Tables, Toast, Autocomplete,
+2. **Milled als Composer-Paket (Nutzer fragte, Empfehlung: ja, wie Flux; vor den PHP-Klassen umsetzen):**
+   - ServiceProvider mit Package Discovery statt `require …/register.php` (Komponenten, Kurzschreibweise, Sprachen, Icons);
+     `config/milled.php` als eine Quelle für Preset-Code und Icon-Set (ersetzt `Icons::presetUsing`-Zeile und doppelten Code im <head>).
+   - `php artisan milled:install` / `milled:status` statt `npx milled` (Logik und Tests aus `bin/lib/patch.mjs` übertragen).
+   - CSS: `@import` + `@source` auf den Paketpfad in `vendor/`; JS: Alpine-Plugin per Pfad aus `vendor/` in `app.js` (Vite baut mit).
+   - `package.json` bleibt nur zum Entwickeln (JS-Tests, `build:icons`). Host-App bindet Milled per Composer-Pfad-Repository ein.
+   - Paket-Tests mit Orchestra Testbench; Docs-Seite Installation und README umstellen. Vorher kurz Paketnamen (z. B. vendor/milled) klären.
+3. **Überlegen: PHP-Klassen**, damit Komponenten direkt aus PHP nutzbar sind (Nutzer nannte Data Tables, Toast, Autocomplete,
    Pagination, Filter, Alert). Erste Überlegungen (noch nicht abgestimmt, Vorschlag morgen vorstellen):
    - **Toast:** `Milled\Toast::success('Gespeichert')` aus Controllern (Session-Flash, der `<milled:toast-container>` beim nächsten
      Laden zeigt) und aus Livewire (`$this->dispatch('milled-toast', …)` als Trait `WithToasts`). Größter Nutzen, wenig Aufwand.
@@ -46,14 +53,14 @@ Heute erledigt (alles committet):
      Controllern per Session (nach Redirect sichtbar), dazu `$milled.toast()` als Alpine-Magic. Empfehlung: Milled bekommt zusätzlich
      eine `composer.json` (PSR-4 `Milled\`), damit Editor/Prüfwerkzeuge die Klassen kennen; CSS/JS weiter über npm.
      Heute vorhanden: `window.milledToast({title, variant})`, Ereignis `milled-toast`, `<milled:toast-container />`.
-3. **KI-Unterstützung (vom Nutzer gewünscht, ganz am Ende nach Prüfung und PHP-Klassen):**
+4. **KI-Unterstützung (vom Nutzer gewünscht, ganz am Ende nach Prüfung und PHP-Klassen):**
    - **Skill** für KI-Assistenten (z. B. `.ai/skills/milled/SKILL.md` bzw. Boost-Format), damit eine KI Milled richtig nutzt:
      Kurzschreibweise `<milled:…>`, Komponenten mit Props/Slots (Quelle: Kommentare der Blade-Dateien, `ComponentApi`),
      Presets und Codes, Icons und Sets, Toast/PHP-Klassen, Regeln (gleiche Höhen, Barrierefreiheit, deutsche Texte), typische Muster
      aus der Galerie. Am besten aus den Docs erzeugt, damit er nicht veraltet.
    - **MCP-Server** für Milled (Tools z. B. Komponente suchen, Props/Slots/Beispiele einer Komponente liefern, Icon suchen,
      Preset-Code erzeugen/erklären, Galerie-Bildschirm als Vorlage holen). Umfang und Technik (Laravel MCP, eigenes Paket) dann klären.
-4. Offen von früher: voller axe-Lauf über alle Docs-Seiten; nach `view:clear` bricht der erste Aufruf schwerer Seiten (Startseite,
+5. Offen von früher: voller axe-Lauf über alle Docs-Seiten; nach `view:clear` bricht der erste Aufruf schwerer Seiten (Startseite,
    Docs-Übersicht) manchmal ab (nur lokal beim ersten Kompilieren).
 
 **Für später (vom Nutzer zurückgestellt):**
