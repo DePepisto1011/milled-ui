@@ -832,6 +832,8 @@ a.milled-page:focus-visible {
 .milled-shell__sidebar {
     position: sticky;
     top: 0;
+    /* Eigene Ebene über dem Inhalt: aufklappende Menüs der Sidebar (Benutzermenü, Unterpunkte) liegen sonst darunter */
+    z-index: 30;
     display: none;
     flex: none;
     height: var(--milled-shell-height);
