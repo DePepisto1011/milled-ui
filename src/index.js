@@ -42,7 +42,7 @@ import { navGroup } from './layout/sidebar/nav-group.js';
 import { navMenu, mobileNav } from './layout/navigation/navigation.js';
 
 export default function milled(Alpine) {
-    Alpine.store('milled', { version: '0.1.0' });
+    Alpine.store('milled', { version: '0.4.0' });
 
     // M2: Menüs
     Alpine.data('milledDropdown', dropdown);

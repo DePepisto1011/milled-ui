@@ -66,6 +66,10 @@
     /* ---------- Schatten (weich, leicht bläulich) ---------- */
     /* Bewusst ohne negativen Spread-Wert: manche Renderer zeichnen die Karte damit fehlerhaft. */
     --shadow-milled-soft: 0 1px 2px rgb(16 24 39 / 0.05), 0 4px 14px rgb(59 130 246 / 0.08);
+    /* Schatten der Flächen (Karten, Kacheln, Items); das Preset stellt ihn auf aus, soft oder raised */
+    --shadow-milled-surface: 0 1px 2px rgb(16 24 39 / 0.05), 0 4px 14px rgb(59 130 246 / 0.08);
+    /* Schatten kleiner Bedienelemente (aktive Navigationspunkte, Tabs-Pillen); im Preset "aus" entfällt er */
+    --shadow-milled-control: 0 1px 2px rgb(16 24 39 / 0.05), 0 4px 14px rgb(59 130 246 / 0.08);
     --shadow-milled-raised: 0 1px 2px rgb(16 24 39 / 0.06), 0 10px 28px rgb(16 24 39 / 0.14);
 
     /* ---------- Schriften ----------
@@ -121,6 +125,10 @@
     --color-milled-success-text: #166534;
     --color-milled-warning-text: #92400e;
     --shadow-milled-soft: 0 1px 2px rgb(16 24 39 / 0.05), 0 4px 14px rgb(59 130 246 / 0.08);
+    /* Schatten der Flächen (Karten, Kacheln, Items); das Preset stellt ihn auf aus, soft oder raised */
+    --shadow-milled-surface: 0 1px 2px rgb(16 24 39 / 0.05), 0 4px 14px rgb(59 130 246 / 0.08);
+    /* Schatten kleiner Bedienelemente (aktive Navigationspunkte, Tabs-Pillen); im Preset "aus" entfällt er */
+    --shadow-milled-control: 0 1px 2px rgb(16 24 39 / 0.05), 0 4px 14px rgb(59 130 246 / 0.08);
     --shadow-milled-raised: 0 1px 2px rgb(16 24 39 / 0.06), 0 10px 28px rgb(16 24 39 / 0.14);
 }
 
@@ -154,6 +162,10 @@
     --color-milled-success-text: #5fd68a;
     --color-milled-warning-text: #f5b454;
     --shadow-milled-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.25);
+    /* Schatten der Flächen (Karten, Kacheln, Items); das Preset stellt ihn auf aus, soft oder raised */
+    --shadow-milled-surface: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.25);
+    /* Schatten kleiner Bedienelemente (aktive Navigationspunkte, Tabs-Pillen); im Preset "aus" entfällt er */
+    --shadow-milled-control: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.25);
     --shadow-milled-raised: 0 1px 2px rgb(0 0 0 / 0.5), 0 10px 28px rgb(0 0 0 / 0.5);
 }
 

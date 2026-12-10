@@ -1,7 +1,7 @@
 /**
  * Milled – preset (Alpine-Komponente)
  */
-import { CUSTOM_ACCENT, PRESET_KEYS, PRESET_OPTIONS, accentContrastReport, decodePreset, encodePreset, matchStyle, normalizeHex, presetCss, presetFontUrl, presetFromInput, presetFromJson, presetStyles, presetToJson } from '../lib/preset.js';
+import { CUSTOM_ACCENT, PRESET_ALL_KEYS, PRESET_OPTIONS, accentContrastReport, decodePreset, encodePreset, matchStyle, normalizeHex, presetCss, presetFontUrl, presetFromInput, presetFromJson, presetStyles, presetToJson } from '../lib/preset.js';
 import { t } from '../lib/i18n.js';
 
 export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]' } = {}) {
@@ -243,7 +243,7 @@ export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]
         // Zufälliges Preset (wie "Shuffle" bei shadcn/create)
         shuffle() {
             const next = {};
-            for (const key of PRESET_KEYS) {
+            for (const key of PRESET_ALL_KEYS) {
                 const list = this.options[key];
                 next[key] = list[Math.floor(Math.random() * list.length)].id;
             }

@@ -7,7 +7,7 @@
     x-model und wire:model am Element binden ihn. Bei jeder Wahl wird das Ereignis "milled-picked" ausgelöst.
 
     Optionen: ['wert' => 'Beschriftung'] oder Liste von Arrays mit
-      value, label und optional description, color (Farbpunkt), colors (Farbstreifen), radius (Ecke, z. B. 8px),
+      value, label und optional description, color (Farbpunkt), colors (Farbstreifen), radius (Ecke, z. B. 8px), shadow (Fläche mit diesem box-shadow),
       icon (Icon-Name), font (Schriftfamilie für "Aa" und die Beschriftung), disabled.
 
     Props:

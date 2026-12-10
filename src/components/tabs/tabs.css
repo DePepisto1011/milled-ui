@@ -39,7 +39,7 @@
 .milled-tablist--pills .milled-tab[aria-pressed='true'] {
     color: var(--color-milled-ink);
     background: var(--color-milled-surface);
-    box-shadow: var(--shadow-milled-soft);
+    box-shadow: var(--shadow-milled-control);
 }
 
 .milled-tab {

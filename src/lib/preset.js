@@ -1,5 +1,5 @@
 /**
- * Milled – Presets (Grundton, Akzent, Radius, Dichte, Schriften)
+ * Milled – Presets (Grundton, Akzent, Radius, Dichte, Schatten, Schriften)
  *
  * Was: Liest die Optionen aus presets.json, wandelt ein Preset in einen kurzen Code (für die URL) und zurück
  *      und erzeugt das CSS, das die Theme-Variablen überschreibt.
@@ -11,6 +11,8 @@
  *              Beispiel: "m1003100" = Eisblau, Blau, Rund, Normal, Inter, wie der Text.
  *              Eigene Akzentfarbe: an der Akzent-Stelle steht "z", danach folgen die 6 Hex-Zeichen der Farbe,
  *              z. B. "m10z3100b45309".
+ *              Schatten der Flächen: nur wenn er vom Standard (soft) abweicht, am Ende "s" + Index, z. B. "m1583106s0"
+ *              (aus) oder "m1583106s2" (raised). So bleiben alle älteren Codes gültig und unverändert.
  */
 import data from '../presets.json' with { type: 'json' };
 import { formatColor, hslToRgb, parseColor, rgbToHsl } from './color.js';
@@ -21,6 +23,12 @@ export const CUSTOM_ACCENT = 'eigen';
 
 /** Reihenfolge der Bestandteile im Code. */
 export const PRESET_KEYS = ['base', 'accent', 'radius', 'density', 'font', 'heading'];
+
+/** Einstellungen, die nur als Anhang im Code stehen, wenn sie vom Standard abweichen: Schlüssel => Kennbuchstabe. */
+export const PRESET_SUFFIXES = { shadow: 's' };
+
+/** Alle einstellbaren Bestandteile (für Auswahllisten, Zufall und Prüfung). */
+export const PRESET_ALL_KEYS = [...PRESET_KEYS, ...Object.keys(PRESET_SUFFIXES)];
 
 /** Alle Optionen (für Auswahllisten). */
 export const PRESET_OPTIONS = data;
@@ -34,7 +42,11 @@ export function defaultPreset() {
 export function encodePreset(preset) {
     const full = normalizePreset(preset);
     const chars = PRESET_KEYS.map((key) => (key === 'accent' && full.accent === CUSTOM_ACCENT ? 'z' : data[key].findIndex((o) => o.id === full[key]).toString(36)));
-    return `m${data.version}${chars.join('')}${full.accent === CUSTOM_ACCENT ? full.customAccent.slice(1) : ''}`;
+    const suffix = Object.entries(PRESET_SUFFIXES)
+        .filter(([key]) => full[key] !== data.defaults[key])
+        .map(([key, letter]) => letter + data[key].findIndex((o) => o.id === full[key]).toString(36))
+        .join('');
+    return `m${data.version}${chars.join('')}${full.accent === CUSTOM_ACCENT ? full.customAccent.slice(1) : ''}${suffix}`;
 }
 
 /** Code => Preset-Objekt. Ungültige oder fehlende Stellen fallen auf den Standard zurück. */
@@ -44,7 +56,18 @@ export function decodePreset(code) {
     if (!text.startsWith(`m${data.version}`)) {
         return preset;
     }
-    const digits = text.slice(2);
+    let digits = text.slice(2);
+    // Anhänge wie "s2" (Schatten) vom Ende lesen; der Rest ist der bisherige Code
+    for (const [key, letter] of Object.entries(PRESET_SUFFIXES).reverse()) {
+        const match = digits.match(new RegExp(`${letter}([0-9a-z])$`));
+        if (match && digits.length > PRESET_KEYS.length) {
+            const choice = data[key][parseInt(match[1], 36)];
+            if (choice) {
+                preset[key] = choice.id;
+            }
+            digits = digits.slice(0, -2);
+        }
+    }
     PRESET_KEYS.forEach((key, i) => {
         if (key === 'accent' && digits[i] === 'z') {
             const hex = normalizeHex(digits.slice(PRESET_KEYS.length, PRESET_KEYS.length + 6));
@@ -65,7 +88,7 @@ export function decodePreset(code) {
 /** Ergänzt fehlende/unbekannte Werte mit dem Standard. Eine eigene Akzentfarbe braucht einen gültigen Hex-Wert. */
 export function normalizePreset(preset = {}) {
     const result = defaultPreset();
-    for (const key of PRESET_KEYS) {
+    for (const key of PRESET_ALL_KEYS) {
         if (data[key].some((o) => o.id === preset[key])) {
             result[key] = preset[key];
         }
@@ -184,6 +207,7 @@ export function presetVariables(preset) {
     const radius = option('radius', p.radius).values;
     const font = option('font', p.font);
     const heading = option('heading', p.heading);
+    const shadow = option('shadow', p.shadow);
 
     const colors = (mode) => {
         const vars = {};
@@ -194,6 +218,10 @@ export function presetVariables(preset) {
         vars['--color-milled-accent-text'] = readableAccent(accent[mode].accent, [base[mode].bg, base[mode].surface, base[mode].sunken], mode);
         // Code-Farbe folgt dem Akzent, damit Beispiele zum Preset passen
         vars['--color-milled-code-text'] = accent[mode]['accent-hover'];
+        // Schatten der Flächen (Karten, Kacheln …); hell und dunkel haben eigene Werte
+        vars['--shadow-milled-surface'] = shadow[mode];
+        // Kleine Bedienelemente (aktive Navigationspunkte, Tabs-Pillen): bei "aus" ohne, sonst zart
+        vars['--shadow-milled-control'] = shadow.control?.[mode] ?? shadow[mode];
         return vars;
     };
 
@@ -260,7 +288,7 @@ export function presetFromInput(text) {
     const value = String(text ?? '').trim();
     const fromUrl = value.match(/[?&]preset=([0-9a-z]+)/i);
     const code = (fromUrl ? fromUrl[1] : value).toLowerCase();
-    if (!/^m1[0-9a-z]{6}([0-9a-f]{6})?$/.test(code)) {
+    if (!/^m1[0-9a-z]{6}([0-9a-f]{6})?(s[0-9a-z])?$/.test(code)) {
         return null;
     }
     const preset = decodePreset(code);
@@ -294,7 +322,7 @@ export function presetFromJson(text) {
     }
     const name = typeof json.name === 'string' ? json.name : '';
     const source = json.preset && typeof json.preset === 'object' ? json.preset : json;
-    const known = PRESET_KEYS.some((key) => key in source) || 'customAccent' in source;
+    const known = PRESET_ALL_KEYS.some((key) => key in source) || 'customAccent' in source;
     if (known) {
         return { preset: normalizePreset(source), name };
     }

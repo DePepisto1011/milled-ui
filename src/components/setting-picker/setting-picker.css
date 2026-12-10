@@ -101,5 +101,7 @@
 .milled-swatch--strip > span { flex: 1; }
 .milled-swatch--dot { width: 1.25rem; height: 1.25rem; border: 1px solid rgb(0 0 0 / 0.1); border-radius: 50%; }
 .milled-swatch--corner { width: 1rem; height: 1rem; border: 2px solid var(--color-milled-ink); border-right: 0; border-bottom: 0; }
+/* Schatten: kleine Fläche mit Rand, darunter der Schatten der Option */
+.milled-swatch--shadow { width: 1.125rem; height: 0.875rem; background: var(--color-milled-sunken); border: 1px solid var(--color-milled-line); border-radius: 3px; }
 .milled-swatch--icon { width: 1.125rem; height: 1.125rem; color: var(--color-milled-ink); }
 .milled-swatch--font { width: 1.5rem; font-size: 0.875rem; font-weight: 600; color: var(--color-milled-ink); text-align: center; }

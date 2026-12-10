@@ -58,7 +58,7 @@
     background: var(--color-milled-surface);
     border: 1px solid var(--color-milled-line);
     border-radius: var(--radius-milled-input);
-    box-shadow: var(--shadow-milled-soft);
+    box-shadow: var(--shadow-milled-surface);
     cursor: grab;
     user-select: none;
 }

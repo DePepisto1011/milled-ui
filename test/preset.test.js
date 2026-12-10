@@ -11,7 +11,7 @@ test('Standard-Preset hat einen festen Code und lässt sich zurücklesen', () =>
 });
 
 test('Code hin und zurück', () => {
-    const preset = { base: 'stein', accent: 'rose', radius: 'klein', density: 'kompakt', font: 'geist', heading: 'source-serif' };
+    const preset = { base: 'stein', accent: 'rose', radius: 'klein', density: 'kompakt', shadow: 'raised', font: 'geist', heading: 'source-serif' };
     assert.deepEqual(decodePreset(encodePreset(preset)), preset);
 });
 
@@ -46,7 +46,7 @@ test('Schriften kommen von Bunny Fonts, Systemschrift braucht keine', () => {
     assert.equal(presetFontUrl({ font: 'inter', heading: 'source-serif' }), 'https://fonts.bunny.net/css?family=inter:400,500,600,700|source-serif-4:500,600,700&display=swap');
 });
 test('Eigene Akzentfarbe: Code hin und zurück, ungültige Farbe fällt zurück', () => {
-    const preset = { base: 'stein', accent: 'eigen', customAccent: '#B45309', radius: 'rund', density: 'normal', font: 'inter', heading: 'gleich' };
+    const preset = { base: 'stein', accent: 'eigen', customAccent: '#B45309', radius: 'rund', density: 'normal', shadow: 'soft', font: 'inter', heading: 'gleich' };
     assert.equal(encodePreset(preset), 'm13z3100b45309');
     assert.deepEqual(decodePreset('m13z3100b45309'), { ...preset, customAccent: '#b45309' });
     assert.equal(decodePreset('m13z3100zzzzzz').accent, defaultPreset().accent);
@@ -110,10 +110,10 @@ test('Code-Eingabe: Code oder geteilter Link, ungültiges wird abgelehnt', () =>
 });
 
 test('JSON: Export und Import ergeben dasselbe Preset', () => {
-    const preset = { base: 'stein', accent: 'eigen', customAccent: '#b45309', radius: 'klein', density: 'kompakt', font: 'geist', heading: 'source-serif' };
+    const preset = { base: 'stein', accent: 'eigen', customAccent: '#b45309', radius: 'klein', density: 'kompakt', shadow: 'aus', font: 'geist', heading: 'source-serif' };
     const json = presetToJson(preset, 'Mein Style');
     assert.match(json, /"\$type": "milled-preset"/);
-    assert.match(json, /"code": "m13z1021b45309"/);
+    assert.match(json, /"code": "m13z1021b45309s0"/);
     assert.deepEqual(presetFromJson(json), { preset, name: 'Mein Style' });
 });
 
@@ -122,4 +122,33 @@ test('JSON: einfache Objekte und reine Codes gehen auch, Fehler werden verständ
     assert.equal(presetFromJson('{"code":"m1361021"}').preset.accent, 'rose');
     assert.throws(() => presetFromJson('kein json'), /kein gültiges JSON/);
     assert.throws(() => presetFromJson('{"foo":1}'), /kein Preset gefunden/);
+});
+
+test('Schatten: nur bei Abweichung als Anhang im Code, alte Codes bleiben gleich', () => {
+    assert.equal(defaultPreset().shadow, 'soft');
+    assert.equal(encodePreset({ ...defaultPreset(), shadow: 'aus' }), 'm1583106s0');
+    assert.equal(encodePreset({ ...defaultPreset(), shadow: 'raised' }), 'm1583106s2');
+    assert.equal(decodePreset('m1583106s2').shadow, 'raised');
+    assert.equal(decodePreset('m1583106').shadow, 'soft');
+    // mit eigener Akzentfarbe: Hex-Wert und Schatten lassen sich beide zurücklesen
+    const eigen = decodePreset('m15z3106b45309s0');
+    assert.equal(eigen.customAccent, '#b45309');
+    assert.equal(eigen.shadow, 'aus');
+    assert.equal(encodePreset(eigen), 'm15z3106b45309s0');
+    assert.equal(presetFromInput('https://x.test/presets?preset=m1583106s2')?.shadow, 'raised');
+    assert.equal(presetFromInput('m1583106s9'), null, 'unbekannter Schatten ist kein gültiger Code');
+});
+
+test('Schatten: CSS setzt --shadow-milled-surface getrennt für hell und dunkel', () => {
+    const vars = presetVariables({ ...defaultPreset(), shadow: 'aus' });
+    assert.equal(vars.light['--shadow-milled-surface'], 'none');
+    assert.equal(vars.dark['--shadow-milled-surface'], 'none');
+    // aus: auch aktive Navigationspunkte und Tabs-Pillen ohne Schatten
+    assert.equal(vars.light['--shadow-milled-control'], 'none');
+    assert.equal(vars.dark['--shadow-milled-control'], 'none');
+    const raised = presetVariables({ ...defaultPreset(), shadow: 'raised' });
+    assert.match(raised.light['--shadow-milled-surface'], /28px/);
+    assert.notEqual(raised.light['--shadow-milled-surface'], raised.dark['--shadow-milled-surface']);
+    // raised: kleine Bedienelemente bleiben beim zarten Schatten
+    assert.equal(raised.light['--shadow-milled-control'], presetVariables(defaultPreset()).light['--shadow-milled-surface']);
 });

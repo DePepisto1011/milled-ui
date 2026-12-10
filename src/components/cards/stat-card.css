@@ -9,7 +9,7 @@
     background: var(--color-milled-surface);
     border: 1px solid var(--color-milled-line);
     border-radius: var(--radius-milled-card);
-    box-shadow: var(--shadow-milled-soft);
+    box-shadow: var(--shadow-milled-surface);
 }
 
 .milled-stat-card__label {

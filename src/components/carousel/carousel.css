@@ -55,7 +55,7 @@
     background: var(--color-milled-surface);
     border: 1px solid var(--color-milled-line);
     border-radius: var(--radius-milled-pill);
-    box-shadow: var(--shadow-milled-soft);
+    box-shadow: var(--shadow-milled-control);
     transition: opacity 0.15s ease, background-color 0.15s ease;
 }
 

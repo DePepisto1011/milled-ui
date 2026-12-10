@@ -1,7 +1,7 @@
 {{--
     Milled – Preset anwenden
 
-    Setzt Grundton, Akzent, Radius, Dichte und Schriften eines Presets für die ganze Seite oder einen Bereich.
+    Setzt Grundton, Akzent, Radius, Dichte, Schatten und Schriften eines Presets für die ganze Seite oder einen Bereich.
     Den Code erzeugt die Preset-Seite (z. B. "m1003100"; mit eigener Akzentfarbe z. B. "m10z3100b45309"). Am besten im <head> einbinden:
         <milled:preset code="m1203100" />
     Die Schriften kommen von Bunny Fonts (DSGVO-freundlich). Ungültige Codes fallen auf das Standard-Preset zurück.
@@ -32,12 +32,26 @@
         $preset = $data['defaults'];
         $customAccent = null;
         $text = strtolower(trim((string) $code));
+        // Anhänge wie s2 (Schatten) nur bei Abweichung vom Standard; gleiche Regeln wie decodePreset() in src/lib/preset.js
+        $suffixes = ['shadow' => 's'];
+        foreach (array_keys($suffixes) as $key) {
+            $preset[$key] ??= $data['defaults'][$key] ?? $data[$key][0]['id'];
+        }
+        $digits = substr($text, 2);
         if (str_starts_with($text, 'm'.$data['version'])) {
+            foreach (array_reverse($suffixes, true) as $key => $letter) {
+                if (strlen($digits) > count($keys) && preg_match('/'.$letter.'([0-9a-z])$/', $digits, $match)) {
+                    if (isset($data[$key][intval($match[1], 36)])) {
+                        $preset[$key] = $data[$key][intval($match[1], 36)]['id'];
+                    }
+                    $digits = substr($digits, 0, -2);
+                }
+            }
             foreach ($keys as $i => $key) {
-                $char = $text[2 + $i] ?? '';
+                $char = $digits[$i] ?? '';
                 // Eigene Akzentfarbe: "z" an der Akzent-Stelle, die Farbe folgt als 6 Hex-Zeichen am Ende
                 if ($key === 'accent' && $char === 'z') {
-                    $hex = substr($text, 2 + count($keys), 6);
+                    $hex = substr($digits, count($keys), 6);
                     if (preg_match('/^[0-9a-f]{6}$/', $hex)) {
                         $customAccent = '#'.$hex;
                     }
@@ -103,6 +117,7 @@
         $radius = $option('radius')['values'];
         $font = $option('font');
         $heading = $option('heading');
+        $shadow = $option('shadow');
 
         // Akzent als Schrift: gleiche Rechnung wie readableAccent() in src/lib/preset.js (hell abdunkeln, dunkel aufhellen,
         // bis 4,5 : 1 auf Hintergrund, Karte und eingelassener Fläche erreicht sind)
@@ -115,13 +130,17 @@
             return $hex;
         };
 
-        $colors = function (string $mode) use ($base, $accent, $readableAccent) {
+        $colors = function (string $mode) use ($base, $accent, $readableAccent, $shadow) {
             $vars = [];
             foreach (array_merge($base[$mode], $accent[$mode]) as $name => $value) {
                 $vars['--color-milled-'.$name] = $value;
             }
             $vars['--color-milled-accent-text'] = $readableAccent($accent[$mode]['accent'], [$base[$mode]['bg'], $base[$mode]['surface'], $base[$mode]['sunken']], $mode);
             $vars['--color-milled-code-text'] = $accent[$mode]['accent-hover'];
+            // Schatten der Flächen (Karten, Kacheln …), hell und dunkel getrennt
+            $vars['--shadow-milled-surface'] = $shadow[$mode];
+            // Kleine Bedienelemente (aktive Navigationspunkte, Tabs-Pillen): bei "aus" ohne, sonst zart
+            $vars['--shadow-milled-control'] = $shadow['control'][$mode] ?? $shadow[$mode];
 
             return $vars;
         };
