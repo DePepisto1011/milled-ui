@@ -67,3 +67,15 @@
 
 /* Viele Schritte auf schmalen Bildschirmen: die Leiste scrollt seitlich */
 .milled-stepper { max-width: 100%; overflow-x: auto; scrollbar-width: thin; }
+
+/* Schmale Bildschirme: nur der Name des aktuellen Schritts ist sichtbar, die anderen bleiben für Screenreader lesbar */
+@media (max-width: 639px) {
+    .milled-stepper__item:not(.milled-stepper__item--current) .milled-stepper__label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}

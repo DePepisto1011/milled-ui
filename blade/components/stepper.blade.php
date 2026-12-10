@@ -17,7 +17,7 @@
             <span class="milled-stepper__marker">
                 @if ($state === 'done')<x-milled::icon name="check" class="size-4" />@else{{ $number }}@endif
             </span>
-            <span>{{ $name }}</span>
+            <span class="milled-stepper__label">{{ $name }}</span>
         </li>
     @endforeach
 </ol>
