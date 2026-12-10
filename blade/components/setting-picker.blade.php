@@ -17,8 +17,9 @@
       name         Feldname für Formulare
       placeholder  Text, solange nichts gewählt ist (Standard: Bitte wählen)
       disabled     true = nicht bedienbar
+      placement    bottom | right (Standard: bottom); right öffnet die Liste rechts neben der Zeile (ab 64rem Breite, sonst darunter)
 --}}
-@props(['label', 'options' => [], 'value' => null, 'name' => null, 'placeholder' => 'Bitte wählen', 'disabled' => false])
+@props(['label', 'options' => [], 'value' => null, 'name' => null, 'placement' => 'bottom', 'placeholder' => 'Bitte wählen', 'disabled' => false])
 
 @php
     // Optionen vereinheitlichen: ['a' => 'A'] wird zu [['value' => 'a', 'label' => 'A']]
@@ -33,7 +34,7 @@
     x-data="milledSettingPicker({ value: @js($value === null ? null : (string) $value), options: @js($clientItems) })"
     x-modelable="value"
     x-on:click.outside="close(false)"
-    {{ $outer->class('milled-setting') }}
+    {{ $outer->class(['milled-setting', 'milled-setting--right' => $placement === 'right']) }}
 >
     <button
         type="button"

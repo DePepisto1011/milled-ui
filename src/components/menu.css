@@ -35,6 +35,11 @@
 .milled-menu--bottom-end { top: calc(100% + 0.375rem); right: 0; }
 .milled-menu--top-start { bottom: calc(100% + 0.375rem); left: 0; }
 .milled-menu--top-end { bottom: calc(100% + 0.375rem); right: 0; }
+/* Rechts neben dem Auslöser (z. B. aus einer Seitenleiste heraus); auf schmalen Bildschirmen darunter */
+.milled-menu--right-start { top: calc(100% + 0.375rem); left: 0; }
+@media (min-width: 64rem) {
+    .milled-menu--right-start { top: 0; left: calc(100% + 0.5rem); }
+}
 
 /* Context-Menu wird an der Mausposition frei platziert (x/y kommen per Inline-Style). */
 .milled-menu--fixed {

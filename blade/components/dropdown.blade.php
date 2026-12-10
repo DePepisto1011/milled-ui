@@ -5,7 +5,8 @@
     Warum: Tastaturbedienung (Pfeile, Esc) und Schließen bei Klick daneben sind eingebaut.
 
     Props:
-      placement  bottom-start | bottom-end | top-start | top-end (Standard: bottom-start)
+      placement  bottom-start | bottom-end | top-start | top-end | right-start (Standard: bottom-start);
+                 right-start öffnet rechts neben dem Auslöser (ab 64rem Breite, sonst darunter)
 
     Slots:
       trigger  Auslöser, z. B. ein Button
@@ -14,7 +15,7 @@
 @props(['placement' => 'bottom-start'])
 
 @php
-    $placement = in_array($placement, ['bottom-start', 'bottom-end', 'top-start', 'top-end'], true) ? $placement : 'bottom-start';
+    $placement = in_array($placement, ['bottom-start', 'bottom-end', 'top-start', 'top-end', 'right-start'], true) ? $placement : 'bottom-start';
 @endphp
 
 <div

@@ -791,6 +791,11 @@ a.milled-trace__line:hover { color: var(--color-milled-ink); background: var(--c
     box-shadow: var(--shadow-milled-raised);
 }
 
+/* Liste rechts neben der Zeile (placement="right"); auf schmalen Bildschirmen bleibt sie darunter */
+@media (min-width: 64rem) {
+    .milled-setting--right .milled-setting__panel { inset-inline: auto; top: 0; left: calc(100% + 0.5rem); width: 16rem; }
+}
+
 .milled-setting__list {
     display: grid;
     gap: 0.125rem;
