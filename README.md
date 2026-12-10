@@ -33,6 +33,9 @@ npm install ./milled
 @import 'tailwindcss';
 @import '@local/milled/css';
 
+/* Tailwind durchsucht node_modules nicht von selbst: die Blade-Komponenten von Milled angeben */
+@source '../../node_modules/@local/milled/blade';
+
 /* Nur nötig, wenn du Tailwind-Klassen (z. B. bg-milled-surface) in deinen Views benutzt:
    Tailwind muss wissen, wo es danach suchen soll. */
 @source '../views';
@@ -65,7 +68,8 @@ Alpine.start();
 use Illuminate\Support\Facades\Blade;
 
 // Die Komponenten liegen in elements/, components/ und layout/ (mit Unterordnern); paths.php liefert alle Ordner.
-foreach (require base_path('milled/blade/paths.php') as $path) {
+// Pfad zum Paket in node_modules (hier im Demo-Projekt liegt es stattdessen im Ordner milled/)
+foreach (require base_path('node_modules/@local/milled/blade/paths.php') as $path) {
     Blade::anonymousComponentPath($path, 'milled');
 }
 ```
