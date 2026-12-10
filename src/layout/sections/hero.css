@@ -61,7 +61,15 @@
     align-items: flex-start;
 }
 
+/* Kein overflow: hidden, sonst schneidet der Rand aufklappende Menüs und Datepicker im Medium ab;
+   abgerundet werden nur Bilder und Videos direkt im Medienbereich */
 .milled-hero__media {
-    overflow: hidden;
     border-radius: var(--radius-milled-card);
+}
+
+.milled-hero__media > :is(img, picture, video, iframe) {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border-radius: inherit;
 }
