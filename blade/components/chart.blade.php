@@ -8,7 +8,7 @@
     Props:
       type    line | area | bar | sparkline | halftone (Standard: line)
       data    eine Liste von Zahlen [3, 5, 2] ODER mehrere Reihen ['Umsatz' => [..], 'Kosten' => [..]]
-      labels  Beschriftungen der x-Achse (gleiche Anzahl wie Werte)
+      labels  Beschriftungen der x-Achse (gleiche Anzahl wie Werte; bei mehr als 10 wird nur jede n-te gezeichnet)
       height  Höhe in Pixeln des Zeichenbereichs (Standard: 220)
       label   Kurzbeschreibung für Screenreader
       legend  false = Legende bei mehreren Reihen ausblenden
@@ -58,6 +58,10 @@
 
         $names = array_keys($series);
         $seriesCount = count($series);
+
+        // Bei vielen Werten (z. B. 30 Tage) nur jede n-te Beschriftung zeichnen, damit sie sich nicht überlappen;
+        // Tooltip und Datentabelle nennen weiterhin jede Beschriftung.
+        $labelStep = max(1, (int) ceil($count / 10));
     @endphp
 
     <figure {{ $attributes->class(['milled-chart', "milled-chart--{$type}"]) }}>
@@ -85,7 +89,7 @@
             {{-- Beschriftung der x-Achse --}}
             @unless ($compact)
                 @foreach ($labels as $i => $text)
-                    @if ($i < $count)
+                    @if ($i < $count && $i % $labelStep === 0)
                         <text class="milled-chart__tick" x="{{ round($x($i), 2) }}" y="{{ $height - 8 }}" text-anchor="middle">{{ $text }}</text>
                     @endif
                 @endforeach
