@@ -46,7 +46,14 @@ Heute erledigt (alles committet):
      Controllern per Session (nach Redirect sichtbar), dazu `$milled.toast()` als Alpine-Magic. Empfehlung: Milled bekommt zusätzlich
      eine `composer.json` (PSR-4 `Milled\`), damit Editor/Prüfwerkzeuge die Klassen kennen; CSS/JS weiter über npm.
      Heute vorhanden: `window.milledToast({title, variant})`, Ereignis `milled-toast`, `<milled:toast-container />`.
-3. Offen von früher: voller axe-Lauf über alle Docs-Seiten; nach `view:clear` bricht der erste Aufruf schwerer Seiten (Startseite,
+3. **KI-Unterstützung (vom Nutzer gewünscht, ganz am Ende nach Prüfung und PHP-Klassen):**
+   - **Skill** für KI-Assistenten (z. B. `.ai/skills/milled/SKILL.md` bzw. Boost-Format), damit eine KI Milled richtig nutzt:
+     Kurzschreibweise `<milled:…>`, Komponenten mit Props/Slots (Quelle: Kommentare der Blade-Dateien, `ComponentApi`),
+     Presets und Codes, Icons und Sets, Toast/PHP-Klassen, Regeln (gleiche Höhen, Barrierefreiheit, deutsche Texte), typische Muster
+     aus der Galerie. Am besten aus den Docs erzeugt, damit er nicht veraltet.
+   - **MCP-Server** für Milled (Tools z. B. Komponente suchen, Props/Slots/Beispiele einer Komponente liefern, Icon suchen,
+     Preset-Code erzeugen/erklären, Galerie-Bildschirm als Vorlage holen). Umfang und Technik (Laravel MCP, eigenes Paket) dann klären.
+4. Offen von früher: voller axe-Lauf über alle Docs-Seiten; nach `view:clear` bricht der erste Aufruf schwerer Seiten (Startseite,
    Docs-Übersicht) manchmal ab (nur lokal beim ersten Kompilieren).
 
 **Für später (vom Nutzer zurückgestellt):**
