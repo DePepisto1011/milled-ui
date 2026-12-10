@@ -7,9 +7,11 @@
 
     Props:
       placeholder  Platzhaltertext im Suchfeld
-      shortcut     Taste zusammen mit Strg/Cmd (Standard: k)
+      shortcut     Taste zusammen mit Strg/Cmd (Standard: k); false = kein Kurzbefehl
+      name         Name, falls mehrere Paletten auf einer Seite sind: öffnet dann nur bei $dispatch('milled-command-open', 'name')
+      label        Zugänglicher Name des Dialogs (Standard: Befehlspalette)
 --}}
-@props(['placeholder' => 'Befehl suchen …', 'shortcut' => 'k'])
+@props(['placeholder' => 'Befehl suchen …', 'shortcut' => 'k', 'name' => null, 'label' => 'Befehlspalette'])
 
 @php
     $listId = 'milled-command-list-'.substr(md5(uniqid('', true)), 0, 8);
@@ -17,8 +19,9 @@
 
 <div
     x-data="milledCommand"
-    x-on:keydown.window="($event.ctrlKey || $event.metaKey) && $event.key.toLowerCase() === '{{ $shortcut }}' && ($event.preventDefault(), show())"
-    x-on:milled-command-open.window="show()"
+    @if ($shortcut) x-on:keydown.window="($event.ctrlKey || $event.metaKey) && $event.key.toLowerCase() === '{{ $shortcut }}' && ($event.preventDefault(), show())" @endif
+    {{-- Mit name öffnet nur das passende Ereignis; ohne name jedes Ereignis ohne Namen --}}
+    x-on:milled-command-open.window="({{ $name ? "'".$name."'" : 'null' }}) === (typeof $event.detail === 'string' ? $event.detail : null) && show()"
     {{ $attributes }}
 >
     <div x-show="open" x-cloak x-transition.opacity.duration.100ms class="milled-command-backdrop" x-on:click.self="close()" x-on:keydown.escape.window="open && close()">
@@ -26,7 +29,7 @@
             class="milled-command"
             role="dialog"
             aria-modal="true"
-            aria-label="Befehlspalette"
+            aria-label="{{ $label }}"
             x-on:keydown.arrow-down.prevent="move(1)"
             x-on:keydown.arrow-up.prevent="move(-1)"
             x-on:keydown.enter.prevent="choose()"
