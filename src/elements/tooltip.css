@@ -8,6 +8,10 @@
 
 .milled-tooltip__bubble {
     position: absolute;
+    /* Text und Tastenkürzel nebeneinander */
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
     z-index: 60;
     left: 50%;
     bottom: calc(100% + 0.5rem);

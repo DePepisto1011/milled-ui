@@ -134,6 +134,12 @@
     color: var(--color-milled-muted);
 }
 
+/* Tastenkürzel als Tasten (Prop shortcut) */
+.milled-menu-item__shortcut {
+    margin-left: auto;
+    padding-left: 1rem;
+}
+
 .milled-menu-label {
     padding: 0.375rem 0.625rem;
     font-family: var(--font-milled-mono);

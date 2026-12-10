@@ -217,6 +217,30 @@
     margin-left: -1px;
 }
 
+/* Buttons in einer Hülle (z. B. <x-milled::tooltip>) gehören genauso zur Gruppe */
+.milled-btn-group > :not(.milled-btn) > .milled-btn {
+    border-radius: 0;
+}
+
+.milled-btn-group > :not(.milled-btn):first-child > .milled-btn {
+    border-top-left-radius: var(--radius-milled-pill);
+    border-bottom-left-radius: var(--radius-milled-pill);
+}
+
+.milled-btn-group > :not(.milled-btn):last-child > .milled-btn {
+    border-top-right-radius: var(--radius-milled-pill);
+    border-bottom-right-radius: var(--radius-milled-pill);
+}
+
+.milled-btn-group > :not(.milled-btn) + *,
+.milled-btn-group > * + :not(.milled-btn) {
+    margin-left: -1px;
+}
+
+.milled-btn-group > :not(.milled-btn):has(> .milled-btn:hover, > .milled-btn:focus-visible) {
+    z-index: 1;
+}
+
 /* Gehoverter/fokussierter Button liegt oben, damit sein Rahmen nicht verdeckt wird. */
 .milled-btn-group > .milled-btn:hover,
 .milled-btn-group > .milled-btn:focus-visible {
