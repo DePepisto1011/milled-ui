@@ -2,7 +2,7 @@
     Milled – Preset anwenden
 
     Setzt Grundton, Akzent, Radius, Dichte und Schriften eines Presets für die ganze Seite oder einen Bereich.
-    Den Code erzeugt die Preset-Seite (z. B. "m1003100"). Am besten im <head> einbinden:
+    Den Code erzeugt die Preset-Seite (z. B. "m1003100"; mit eigener Akzentfarbe z. B. "m10z3100b45309"). Am besten im <head> einbinden:
         <x-milled::preset code="m1203100" />
     Die Schriften kommen von Bunny Fonts (DSGVO-freundlich). Ungültige Codes fallen auf das Standard-Preset zurück.
     Die Werte stehen in milled/src/presets.json (dieselbe Datei nutzt auch der Baukasten im Browser).
@@ -22,10 +22,20 @@
 
         $keys = ['base', 'accent', 'radius', 'density', 'font', 'heading'];
         $preset = $data['defaults'];
+        $customAccent = null;
         $text = strtolower(trim((string) $code));
         if (str_starts_with($text, 'm'.$data['version'])) {
             foreach ($keys as $i => $key) {
                 $char = $text[2 + $i] ?? '';
+                // Eigene Akzentfarbe: "z" an der Akzent-Stelle, die Farbe folgt als 6 Hex-Zeichen am Ende
+                if ($key === 'accent' && $char === 'z') {
+                    $hex = substr($text, 2 + count($keys), 6);
+                    if (preg_match('/^[0-9a-f]{6}$/', $hex)) {
+                        $customAccent = '#'.$hex;
+                    }
+
+                    continue;
+                }
                 $index = $char !== '' && ctype_alnum($char) ? intval($char, 36) : -1;
                 if (isset($data[$key][$index])) {
                     $preset[$key] = $data[$key][$index]['id'];
@@ -35,7 +45,53 @@
         $option = fn ($key) => collect($data[$key])->firstWhere('id', $preset[$key]) ?? $data[$key][0];
 
         $base = $option('base');
-        $accent = $option('accent');
+        // Eigene Akzentfarbe: gleiche Rechnung wie customAccentValues() in src/lib/preset.js
+        $rgb = fn (string $hex) => array_map('hexdec', str_split(ltrim($hex, '#'), 2));
+        $luminance = function (string $hex) use ($rgb) {
+            $c = array_map(fn ($v) => ($s = $v / 255) <= 0.03928 ? $s / 12.92 : (($s + 0.055) / 1.055) ** 2.4, $rgb($hex));
+
+            return 0.2126 * $c[0] + 0.7152 * $c[1] + 0.0722 * $c[2];
+        };
+        $contrast = function (string $a, string $b) use ($luminance) {
+            [$hi, $lo] = [max($luminance($a), $luminance($b)), min($luminance($a), $luminance($b))];
+
+            return round(($hi + 0.05) / ($lo + 0.05), 2);
+        };
+        $shift = function (string $hex, float $delta) use ($rgb) {
+            [$r, $g, $b] = array_map(fn ($v) => $v / 255, $rgb($hex));
+            $max = max($r, $g, $b);
+            $min = min($r, $g, $b);
+            $l = ($max + $min) / 2;
+            $d = $max - $min;
+            $h = 0;
+            $s = 0;
+            if ($d != 0) {
+                $s = $d / (1 - abs(2 * $l - 1));
+                $h = $max == $r ? fmod(($g - $b) / $d, 6) : ($max == $g ? ($b - $r) / $d + 2 : ($r - $g) / $d + 4);
+                $h = round(fmod($h * 60 + 360, 360));
+            }
+            $l = min(1, max(0, $l + $delta));
+            $c = (1 - abs(2 * $l - 1)) * $s;
+            $x = $c * (1 - abs(fmod($h / 60, 2) - 1));
+            $m = $l - $c / 2;
+            [$r, $g, $b] = [[$c, $x, 0], [$x, $c, 0], [0, $c, $x], [0, $x, $c], [$x, 0, $c], [$c, 0, $x]][((int) floor($h / 60)) % 6];
+
+            return '#'.implode('', array_map(fn ($v) => str_pad(dechex((int) round(($v + $m) * 255)), 2, '0', STR_PAD_LEFT), [$r, $g, $b]));
+        };
+        $textOn = fn (string $hex) => $contrast('#ffffff', $hex) >= $contrast('#0b1220', $hex) ? '#ffffff' : '#0b1220';
+
+        if ($customAccent) {
+            $dark = $customAccent;
+            for ($i = 0; $i < 25 && $contrast($dark, $base['dark']['surface']) < 4.5; $i++) {
+                $dark = $shift($dark, 0.04);
+            }
+            $accent = [
+                'light' => ['accent' => $customAccent, 'accent-hover' => $shift($customAccent, -0.08), 'accent-contrast' => $textOn($customAccent)],
+                'dark' => ['accent' => $dark, 'accent-hover' => $shift($dark, 0.08), 'accent-contrast' => $textOn($dark)],
+            ];
+        } else {
+            $accent = $option('accent');
+        }
         $radius = $option('radius')['values'];
         $font = $option('font');
         $heading = $option('heading');
@@ -53,6 +109,7 @@
             '--radius-milled-pill' => $radius['pill'],
             '--radius-milled-card' => $radius['card'],
             '--radius-milled-input' => $radius['input'],
+            '--radius-milled-small' => $radius['small'],
             '--milled-density' => $option('density')['value'],
             '--font-milled-sans' => $font['family'],
             '--font-milled-heading' => $heading['family'] ?? 'var(--font-milled-sans)',

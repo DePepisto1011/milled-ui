@@ -1222,7 +1222,7 @@ a.milled-media:focus-visible {
     font-size: 0.8125rem;
     color: var(--color-milled-ink);
     background: var(--color-milled-sunken);
-    border-radius: 0.5rem;
+    border-radius: var(--radius-milled-small);
 }
 
 .milled-dl__required {

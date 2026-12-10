@@ -4,13 +4,15 @@
  * Was: Hält die Auswahl (Grundton, Akzent, Radius, Dichte, Schriften), wendet sie live auf einen Vorschau-Bereich an,
  *      lädt die Schriften und schreibt den Code in die Adresse (?preset=…), damit man die Einstellung teilen kann.
  */
-import { PRESET_KEYS, PRESET_OPTIONS, decodePreset, encodePreset, presetCss, presetFontUrl } from '../lib/preset.js';
+import { CUSTOM_ACCENT, PRESET_KEYS, PRESET_OPTIONS, accentContrastReport, decodePreset, encodePreset, normalizeHex, presetCss, presetFontUrl } from '../lib/preset.js';
 
 export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]' } = {}) {
     return {
         options: PRESET_OPTIONS,
         preset: decodePreset(code),
         copied: '',
+        // Eingabe der eigenen Akzentfarbe (Hex); wird erst übernommen, wenn sie gültig ist
+        customInput: decodePreset(code).customAccent ?? '#b45309',
         init() {
             this.apply();
             this.$watch('preset', () => this.apply(), { deep: true });
@@ -50,6 +52,27 @@ export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]
             const url = new URL(window.location.href);
             url.searchParams.set('preset', this.code());
             window.history.replaceState(window.history.state, '', url);
+        },
+        // Eigene Akzentfarbe wählen (aus Farbfeld oder Hex-Eingabe)
+        setCustom(value) {
+            this.customInput = value;
+            const hex = normalizeHex(value);
+            if (hex) {
+                this.preset = { ...this.preset, accent: CUSTOM_ACCENT, customAccent: hex };
+            }
+        },
+        isCustom() {
+            return this.preset.accent === CUSTOM_ACCENT;
+        },
+        customValid() {
+            return normalizeHex(this.customInput) !== null;
+        },
+        // Kontrastprüfung der eigenen Farbe gegen den gewählten Grundton
+        report() {
+            return this.isCustom() ? accentContrastReport(this.preset.customAccent, this.preset.base) : [];
+        },
+        reportOk() {
+            return this.report().every((r) => r.ok);
         },
         // Zufälliges Preset (wie "Shuffle" bei shadcn/create)
         shuffle() {

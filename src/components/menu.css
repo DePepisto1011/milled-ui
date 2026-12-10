@@ -55,7 +55,7 @@
     white-space: nowrap;
     background: transparent;
     border: 0;
-    border-radius: calc(var(--radius-milled-input) - 4px);
+    border-radius: max(0px, calc(var(--radius-milled-input) - 4px));
     cursor: pointer;
 }
 

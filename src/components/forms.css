@@ -211,7 +211,7 @@
 }
 
 .milled-checkbox {
-    border-radius: 0.3125rem;
+    border-radius: calc(var(--radius-milled-small) * 0.625); /* Checkbox: folgt dem Radius-Preset (rund = 5px) */
 }
 
 .milled-radio {
@@ -455,7 +455,7 @@
 
 .milled-listbox__option {
     padding: 0.5rem 0.625rem;
-    border-radius: calc(var(--radius-milled-input) - 4px);
+    border-radius: max(0px, calc(var(--radius-milled-input) - 4px));
     cursor: pointer;
 }
 

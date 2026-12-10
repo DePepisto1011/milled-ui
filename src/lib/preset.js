@@ -9,8 +9,14 @@
  *
  * Code-Aufbau: "m1" + je ein Zeichen (Index in Basis 36) für base, accent, radius, density, font, heading.
  *              Beispiel: "m1003100" = Eisblau, Blau, Rund, Normal, Inter, wie der Text.
+ *              Eigene Akzentfarbe: an der Akzent-Stelle steht "z", danach folgen die 6 Hex-Zeichen der Farbe,
+ *              z. B. "m10z3100b45309".
  */
 import data from '../presets.json' with { type: 'json' };
+import { formatColor, hslToRgb, parseColor, rgbToHsl } from './color.js';
+
+/** Kennung der eigenen Akzentfarbe (im Code als "z" plus Hex-Wert). */
+export const CUSTOM_ACCENT = 'eigen';
 
 /** Reihenfolge der Bestandteile im Code. */
 export const PRESET_KEYS = ['base', 'accent', 'radius', 'density', 'font', 'heading'];
@@ -26,7 +32,8 @@ export function defaultPreset() {
 /** Preset-Objekt => Code, z. B. "m1003100". Unbekannte Werte werden durch den Standard ersetzt. */
 export function encodePreset(preset) {
     const full = normalizePreset(preset);
-    return `m${data.version}` + PRESET_KEYS.map((key) => data[key].findIndex((o) => o.id === full[key]).toString(36)).join('');
+    const chars = PRESET_KEYS.map((key) => (key === 'accent' && full.accent === CUSTOM_ACCENT ? 'z' : data[key].findIndex((o) => o.id === full[key]).toString(36)));
+    return `m${data.version}${chars.join('')}${full.accent === CUSTOM_ACCENT ? full.customAccent.slice(1) : ''}`;
 }
 
 /** Code => Preset-Objekt. Ungültige oder fehlende Stellen fallen auf den Standard zurück. */
@@ -38,6 +45,14 @@ export function decodePreset(code) {
     }
     const digits = text.slice(2);
     PRESET_KEYS.forEach((key, i) => {
+        if (key === 'accent' && digits[i] === 'z') {
+            const hex = normalizeHex(digits.slice(PRESET_KEYS.length, PRESET_KEYS.length + 6));
+            if (hex) {
+                preset.accent = CUSTOM_ACCENT;
+                preset.customAccent = hex;
+            }
+            return;
+        }
         const index = parseInt(digits[i] ?? '', 36);
         if (!Number.isNaN(index) && data[key][index]) {
             preset[key] = data[key][index].id;
@@ -46,7 +61,7 @@ export function decodePreset(code) {
     return preset;
 }
 
-/** Ergänzt fehlende/unbekannte Werte mit dem Standard. */
+/** Ergänzt fehlende/unbekannte Werte mit dem Standard. Eine eigene Akzentfarbe braucht einen gültigen Hex-Wert. */
 export function normalizePreset(preset = {}) {
     const result = defaultPreset();
     for (const key of PRESET_KEYS) {
@@ -54,9 +69,88 @@ export function normalizePreset(preset = {}) {
             result[key] = preset[key];
         }
     }
+    const hex = normalizeHex(preset.customAccent);
+    if (preset.accent === CUSTOM_ACCENT && hex) {
+        result.accent = CUSTOM_ACCENT;
+        result.customAccent = hex;
+    }
     return result;
 }
 
+/** "#AbC", "aabbcc" … => "#aabbcc" oder null. */
+export function normalizeHex(value) {
+    const match = String(value ?? '').trim().toLowerCase().match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/);
+    if (!match) {
+        return null;
+    }
+    const digits = match[1].length === 3 ? match[1].split('').map((c) => c + c).join('') : match[1];
+    return `#${digits}`;
+}
+
+/** Kontrastverhältnis zweier Farben nach WCAG (1 bis 21). */
+export function contrastRatio(a, b) {
+    const lum = (hex) => {
+        const c = parseColor(hex);
+        const channel = (v) => {
+            const s = v / 255;
+            return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+        };
+        return 0.2126 * channel(c.r) + 0.7152 * channel(c.g) + 0.0722 * channel(c.b);
+    };
+    const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+    return Math.round(((hi + 0.05) / (lo + 0.05)) * 100) / 100;
+}
+
+/** Helligkeit (HSL-L) um delta ändern, z. B. -0.08 = etwas dunkler. */
+function shiftLightness(hex, delta) {
+    const { h, s, l } = rgbToHsl(parseColor(hex));
+    return formatColor({ ...hslToRgb(h, s, Math.min(1, Math.max(0, l + delta))), a: 1 }, 'hex');
+}
+
+/** Textfarbe auf einer Fläche: Weiß oder fast Schwarz, je nachdem was stärker kontrastiert. */
+function textOn(hex) {
+    return contrastRatio('#ffffff', hex) >= contrastRatio('#0b1220', hex) ? '#ffffff' : '#0b1220';
+}
+
+/**
+ * Hell- und Dunkel-Werte einer eigenen Akzentfarbe. Hell nimmt die Farbe so, wie sie ist; dunkel wird sie aufgehellt,
+ * bis sie auf der dunklen Fläche mindestens 4,5 : 1 erreicht.
+ */
+export function customAccentValues(hex, darkSurface = '#161a21') {
+    const color = normalizeHex(hex) ?? '#2563eb';
+    let dark = color;
+    for (let i = 0; i < 25 && contrastRatio(dark, darkSurface) < 4.5; i++) {
+        dark = shiftLightness(dark, 0.04);
+    }
+    return {
+        light: { accent: color, 'accent-hover': shiftLightness(color, -0.08), 'accent-contrast': textOn(color) },
+        dark: { accent: dark, 'accent-hover': shiftLightness(dark, 0.08), 'accent-contrast': textOn(dark) },
+    };
+}
+
+/**
+ * Prüft eine Akzentfarbe gegen die Flächen des Grundtons (hell) und meldet zu wenig Kontrast.
+ * Text braucht mindestens 4,5 : 1, Bedienelemente und Rahmen (Fokus, Schalter) mindestens 3 : 1.
+ *
+ * @returns {{id:string,label:string,ratio:number,min:number,ok:boolean}[]}
+ */
+export function accentContrastReport(hex, baseId = data.defaults.base) {
+    const color = normalizeHex(hex);
+    if (!color) {
+        return [];
+    }
+    const base = option('base', baseId);
+    const values = customAccentValues(color, base.dark.surface);
+    const check = (id, label, a, b, min) => {
+        const ratio = contrastRatio(a, b);
+        return { id, label, ratio, min, ok: ratio >= min };
+    };
+    return [
+        check('button', 'Text auf Akzent-Buttons', values.light['accent-contrast'], color, 4.5),
+        check('text', 'Akzent als Text/Link auf Karten', color, base.light.surface, 4.5),
+        check('ui', 'Akzent als Rahmen/Schalter auf dem Hintergrund', color, base.light.bg, 3),
+    ];
+}
 const option = (key, id) => data[key].find((o) => o.id === id) ?? data[key][0];
 
 /**
@@ -67,7 +161,7 @@ const option = (key, id) => data[key].find((o) => o.id === id) ?? data[key][0];
 export function presetVariables(preset) {
     const p = normalizePreset(preset);
     const base = option('base', p.base);
-    const accent = option('accent', p.accent);
+    const accent = p.accent === CUSTOM_ACCENT ? customAccentValues(p.customAccent, option('base', p.base).dark.surface) : option('accent', p.accent);
     const radius = option('radius', p.radius).values;
     const font = option('font', p.font);
     const heading = option('heading', p.heading);
@@ -87,6 +181,7 @@ export function presetVariables(preset) {
             '--radius-milled-pill': radius.pill,
             '--radius-milled-card': radius.card,
             '--radius-milled-input': radius.input,
+            '--radius-milled-small': radius.small,
             '--milled-density': option('density', p.density).value,
             '--font-milled-sans': font.family,
             '--font-milled-heading': heading.family ?? 'var(--font-milled-sans)',

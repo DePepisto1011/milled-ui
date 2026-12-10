@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { decodePreset, defaultPreset, encodePreset, presetCss, presetFontUrl, presetVariables } from '../src/lib/preset.js';
+import { accentContrastReport, contrastRatio, customAccentValues, decodePreset, defaultPreset, encodePreset, presetCss, presetFontUrl, presetVariables } from '../src/lib/preset.js';
 
 test('Standard-Preset hat einen festen Code und lässt sich zurücklesen', () => {
     assert.equal(encodePreset(defaultPreset()), 'm1003100');
@@ -41,4 +41,33 @@ test('CSS enthält Bereich, Dunkel- und Hell-Regeln', () => {
 test('Schriften kommen von Bunny Fonts, Systemschrift braucht keine', () => {
     assert.equal(presetFontUrl({ font: 'system' }), null);
     assert.equal(presetFontUrl({ font: 'inter', heading: 'source-serif' }), 'https://fonts.bunny.net/css?family=inter:400,500,600,700|source-serif-4:500,600,700&display=swap');
+});
+test('Eigene Akzentfarbe: Code hin und zurück, ungültige Farbe fällt zurück', () => {
+    const preset = { base: 'stein', accent: 'eigen', customAccent: '#B45309', radius: 'rund', density: 'normal', font: 'inter', heading: 'gleich' };
+    assert.equal(encodePreset(preset), 'm13z3100b45309');
+    assert.deepEqual(decodePreset('m13z3100b45309'), { ...preset, customAccent: '#b45309' });
+    assert.equal(decodePreset('m13z3100zzzzzz').accent, 'blau');
+    assert.equal(encodePreset({ accent: 'eigen', customAccent: 'kaputt' }), 'm1003100');
+});
+
+test('Eigene Akzentfarbe: Dunkel-Variante wird lesbar aufgehellt', () => {
+    const values = customAccentValues('#b45309', '#1c1917');
+    assert.deepEqual(values.light, { accent: '#b45309', 'accent-hover': '#8d4107', 'accent-contrast': '#ffffff' });
+    assert.deepEqual(values.dark, { accent: '#da650b', 'accent-hover': '#f3781a', 'accent-contrast': '#0b1220' });
+    assert.ok(contrastRatio(values.dark.accent, '#1c1917') >= 4.5);
+    assert.equal(presetVariables({ accent: 'eigen', customAccent: '#b45309', base: 'stein' }).dark['--color-milled-accent'], '#da650b');
+});
+
+test('Kontrastprüfung meldet zu helle Farben', () => {
+    assert.equal(contrastRatio('#ffffff', '#000000'), 21);
+    const hell = accentContrastReport('#f59e0b');
+    assert.equal(hell.find((r) => r.id === 'text').ok, false);
+    assert.equal(hell.find((r) => r.id === 'button').ok, true);
+    assert.ok(accentContrastReport('#1d4ed8').every((r) => r.ok));
+    assert.deepEqual(accentContrastReport('nix'), []);
+});
+
+test('Radius setzt auch kleine Rundungen (Checkbox, Icon-Knöpfe)', () => {
+    assert.equal(presetVariables({ radius: 'eckig' }).shared['--radius-milled-small'], '0px');
+    assert.equal(presetVariables({ radius: 'rund' }).shared['--radius-milled-small'], '8px');
 });

@@ -39,10 +39,10 @@
         { "id": "schwarz", "label": "Schwarz", "light": { "accent": "#18181b", "accent-hover": "#3f3f46", "accent-contrast": "#ffffff" }, "dark": { "accent": "#f4f4f5", "accent-hover": "#ffffff", "accent-contrast": "#18181b" } }
     ],
     "radius": [
-        { "id": "eckig", "label": "Eckig", "values": { "pill": "0px", "card": "0px", "input": "0px" } },
-        { "id": "klein", "label": "Klein", "values": { "pill": "6px", "card": "8px", "input": "6px" } },
-        { "id": "mittel", "label": "Mittel", "values": { "pill": "10px", "card": "14px", "input": "10px" } },
-        { "id": "rund", "label": "Rund", "values": { "pill": "999px", "card": "20px", "input": "12px" } }
+        { "id": "eckig", "label": "Eckig", "values": { "pill": "0px", "card": "0px", "input": "0px", "small": "0px" } },
+        { "id": "klein", "label": "Klein", "values": { "pill": "6px", "card": "8px", "input": "6px", "small": "4px" } },
+        { "id": "mittel", "label": "Mittel", "values": { "pill": "10px", "card": "14px", "input": "10px", "small": "6px" } },
+        { "id": "rund", "label": "Rund", "values": { "pill": "999px", "card": "20px", "input": "12px", "small": "8px" } }
     ],
     "density": [
         { "id": "kompakt", "label": "Kompakt", "value": "0.85" },

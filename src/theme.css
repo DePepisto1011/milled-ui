@@ -50,6 +50,7 @@
     --radius-milled-pill: 999px; /* Buttons, Badges, Tabs: voll rund */
     --radius-milled-card: 20px; /* Karten, Modals */
     --radius-milled-input: 12px; /* Eingabefelder, Selects */
+    --radius-milled-small: 8px; /* kleine Elemente: Checkbox (anteilig), Icon-Knöpfe in Feldern, Farbfelder, Toasts */
 
     /* ---------- Schatten (weich, leicht bläulich) ---------- */
     /* Bewusst ohne negativen Spread-Wert: manche Renderer zeichnen die Karte damit fehlerhaft. */
