@@ -3,7 +3,7 @@
 
     Auf kleinen Bildschirmen öffnet ein Menü-Knopf die Navigation. Ohne Slot "mobile" klappt dieselbe Navigation
     untereinander auf (Nav-Menüs öffnen sich dort wie ein Akkordeon); mit Slot "mobile" erscheint stattdessen ein eigenes
-    Handy-Menü, z. B. <x-milled::mobile-nav> mit Unterebenen.
+    Handy-Menü, z. B. <milled:mobile-nav> mit Unterebenen.
 
     Props:
       sticky    true = bleibt beim Scrollen oben
@@ -14,7 +14,7 @@
       brand    Logo oder Name
       default  Navigationseinträge (nav-item, nav-menu)
       actions  Buttons rechts
-      mobile   eigenes Handy-Menü (z. B. <x-milled::mobile-nav>); ohne diesen Slot klappt die normale Navigation auf
+      mobile   eigenes Handy-Menü (z. B. <milled:mobile-nav>); ohne diesen Slot klappt die normale Navigation auf
 --}}
 @props(['sticky' => false, 'floating' => false, 'label' => 'Hauptnavigation'])
 @php
@@ -36,8 +36,8 @@
         <nav @unless ($hasMobile) id="{{ $menuId }}" x-on:click="$event.target.closest('a') && (open = false)" @endunless class="milled-site-header__nav" aria-label="{{ $label }}">{{ $slot }}</nav>
         @isset($actions)<div class="milled-site-header__actions">{{ $actions }}</div>@endisset
         <button type="button" class="milled-btn milled-btn--ghost milled-btn--icon milled-site-header__toggle" aria-label="Menü" aria-controls="{{ $menuId }}" x-bind:aria-expanded="open" x-on:click="open = !open">
-            <x-milled::icon name="bars-3" x-show="!open" />
-            <x-milled::icon name="x-mark" x-show="open" x-cloak />
+            <milled:icon name="bars-3" x-show="!open" />
+            <milled:icon name="x-mark" x-show="open" x-cloak />
         </button>
     </div>
     @if ($hasMobile)

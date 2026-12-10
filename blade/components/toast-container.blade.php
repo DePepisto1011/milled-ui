@@ -40,7 +40,7 @@
                 <p class="text-milled-muted" x-show="toast.message" x-text="toast.message"></p>
             </div>
             <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm milled-btn--icon" aria-label="Meldung schließen" x-on:click="$store.milledToast.dismiss(toast.id)">
-                <x-milled::icon name="x-mark" class="size-4" />
+                <milled:icon name="x-mark" class="size-4" />
             </button>
         </div>
     </template>

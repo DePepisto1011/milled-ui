@@ -77,25 +77,22 @@ Alpine.start();
 **4. Blade-Komponenten** registrieren (z. B. in `AppServiceProvider::boot()`):
 
 ```php
-use Illuminate\Support\Facades\Blade;
-
-// Die Komponenten liegen in elements/, components/ und layout/ (mit Unterordnern); paths.php liefert alle Ordner.
 // Pfad zum Paket in node_modules (hier im Demo-Projekt liegt es stattdessen im Ordner milled/)
-foreach (require base_path('node_modules/@local/milled/blade/paths.php') as $path) {
-    Blade::anonymousComponentPath($path, 'milled');
-}
+require base_path('node_modules/@local/milled/blade/register.php');
 ```
 
-Danach stehen alle Komponenten als `<x-milled::name>` bereit:
+Danach stehen alle Komponenten in der kurzen Schreibweise `<milled:name>` bereit; die lange Form `<x-milled::name>`
+funktioniert ebenso. Slots schreibt man wie gewohnt als `<x-slot:name>`. Hinweis: Die kurze Schreibweise wird vor dem
+Kompilieren umgeschrieben; Code-Beispiele außerhalb von `@php`/`@verbatim` deshalb maskiert schreiben (`&lt;milled:…`).
 
 ```blade
-<x-milled::button variant="primary">Speichern</x-milled::button>
-<x-milled::field label="E-Mail" for="mail">
-    <x-milled::input id="mail" type="email" wire:model="email" />
-</x-milled::field>
+<milled:button variant="primary">Speichern</milled:button>
+<milled:field label="E-Mail" for="mail">
+    <milled:input id="mail" type="email" wire:model="email" />
+</milled:field>
 ```
 
-Für Meldungen einmal im Layout einbauen: `<x-milled::toast-container />`.
+Für Meldungen einmal im Layout einbauen: `<milled:toast-container />`.
 
 > Die Komponenten funktionieren auch ohne Blade: Die CSS-Klassen (`milled-btn`, `milled-input` …) lassen sich direkt auf HTML-Elemente setzen.
 
@@ -175,9 +172,10 @@ Die PHP-Tests der Blade-Komponenten liegen im Host-Projekt unter `tests/Feature/
 | `src/base.css` | Globale Grundregeln (Fokus, `milled-sr-only`, gemeinsame Schrift) |
 | `src/lib/*.js` | Reine Hilfsfunktionen (mit Tests in `test/`) |
 | `src/index.css`, `src/index.js` | Einstiegspunkte (CSS und Alpine-Plugin) |
-| `blade/elements/`, `blade/components/`, `blade/layout/` | Blade-Komponenten, gleich sortiert wie `src/`; zusammengehörige Teile in einem Unterordner (z. B. `components/table/`). Die Namen bleiben kurz: `<x-milled::table-filter>` |
-| `blade/elements/icon/` | Icons (`<x-milled::icon name="…">`) |
-| `blade/paths.php` | Liste aller Komponenten-Ordner zum Registrieren |
+| `blade/elements/`, `blade/components/`, `blade/layout/` | Blade-Komponenten, gleich sortiert wie `src/`; zusammengehörige Teile in einem Unterordner (z. B. `components/table/`). Die Namen bleiben kurz: `<milled:table-filter>` |
+| `blade/elements/icon/` | Icons (`<milled:icon name="…">`) |
+| `blade/register.php` | Registrierung in der App: Komponenten und kurze Schreibweise `<milled:…>` |
+| `blade/paths.php` | Liste aller Komponenten-Ordner (nutzt `register.php`) |
 | `tools/build-icons.mjs` | Erzeugt die Icon-Komponenten |
 | `playground/` | Einfache Testseite ohne Laravel |
 | `doc/` | Entwürfe und Phasenplan |

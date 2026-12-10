@@ -4,7 +4,7 @@
     Props:
       name          Name des Plans
       price         Preis pro Monat (Zahl oder Text wie "Kostenlos")
-      yearly-price  Preis pro Monat bei jährlicher Zahlung (nur mit <x-milled::pricing :toggle="true">)
+      yearly-price  Preis pro Monat bei jährlicher Zahlung (nur mit <milled:pricing :toggle="true">)
       currency      Währungszeichen (Standard: €)
       period        Zusatz hinter dem Preis (Standard: "/ Monat")
       description   Kurzbeschreibung
@@ -24,7 +24,7 @@
 @endphp
 
 <div {{ $attributes->class(['milled-plan', 'milled-plan--featured' => $featured]) }}>
-    @if ($featured)<x-milled::badge variant="accent" :solid="true" class="milled-plan__badge">{{ $badge }}</x-milled::badge>@endif
+    @if ($featured)<milled:badge variant="accent" :solid="true" class="milled-plan__badge">{{ $badge }}</milled:badge>@endif
     <div>
         <h{{ $heading }} class="milled-plan__name">{{ $name }}</h{{ $heading }}>
         @if ($description)<p class="milled-plan__description">{{ $description }}</p>@endif
@@ -40,7 +40,7 @@
     </div>
     <ul class="milled-plan__features">
         @foreach ($features as $feature)
-            <li><x-milled::icon name="check" class="milled-plan__check" />{{ $feature }}</li>
+            <li><milled:icon name="check" class="milled-plan__check" />{{ $feature }}</li>
         @endforeach
     </ul>
     @isset($action){{ $action }}@endisset

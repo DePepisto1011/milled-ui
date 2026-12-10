@@ -47,10 +47,10 @@
     >
         @if ($offIconName || $onIconName)
             @if ($offIconName)
-                <x-milled::icon :name="$offIconName" class="milled-toggle__icon" x-show="!on" :x-cloak="$checked ? true : null" />
+                <milled:icon :name="$offIconName" class="milled-toggle__icon" x-show="!on" :x-cloak="$checked ? true : null" />
             @endif
             @if ($onIconName)
-                <x-milled::icon :name="$onIconName" class="milled-toggle__icon milled-toggle__icon--on" x-show="on" :x-cloak="$checked ? null : true" />
+                <milled:icon :name="$onIconName" class="milled-toggle__icon milled-toggle__icon--on" x-show="on" :x-cloak="$checked ? null : true" />
             @endif
         @endif
         @if ($hasText)

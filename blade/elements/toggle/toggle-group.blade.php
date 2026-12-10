@@ -17,7 +17,7 @@
       name         Feldname für Formulare
       label        Zugänglicher Name der Gruppe
     Slots:
-      default  die <x-milled::toggle-group-item>-Knöpfe
+      default  die <milled:toggle-group-item>-Knöpfe
 --}}
 @props(['type' => 'single', 'value' => null, 'variant' => 'default', 'size' => 'base', 'spacing' => true, 'vertical' => false, 'disabled' => false, 'name' => null, 'label' => null])
 

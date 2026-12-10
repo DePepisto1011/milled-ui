@@ -2,15 +2,15 @@
     Milled – Tabelle mit Sortierung, Suche, Filtern, Spaltenauswahl und fixierten Spalten
 
     Aufbau:
-      <x-milled::table searchable columns sticky="last">
+      <milled:table searchable columns sticky="last">
           <x-slot:filters>
-              <x-milled::table-filter column="rolle" label="Rolle" />
+              <milled:table-filter column="rolle" label="Rolle" />
           </x-slot:filters>
           <x-slot:head>
-              <tr><x-milled::th sortable>Name</x-milled::th><x-milled::th key="rolle">Rolle</x-milled::th><x-milled::th label="Aktionen" :hideable="false" /></tr>
+              <tr><milled:th sortable>Name</milled:th><milled:th key="rolle">Rolle</milled:th><milled:th label="Aktionen" :hideable="false" /></tr>
           </x-slot:head>
-          <x-milled::tr><x-milled::td>Anna</x-milled::td><x-milled::td>Admin</x-milled::td><x-milled::td>…</x-milled::td></x-milled::tr>
-      </x-milled::table>
+          <milled:tr><milled:td>Anna</milled:td><milled:td>Admin</milled:td><milled:td>…</milled:td></milled:tr>
+      </milled:table>
 
     Sortieren, Suchen und Filtern passieren im Browser auf den gelieferten Zeilen. Für große Datenmengen
     (Seitenweise Laden, Sortieren in der Datenbank) bitte serverseitig lösen (z. B. mit Livewire); eigene Bedienelemente
@@ -28,7 +28,7 @@
     Slots:
       head     Kopfzeile (tr mit th)
       default  Zeilen (tr)
-      filters  Filter links in der Leiste, z. B. <x-milled::table-filter>
+      filters  Filter links in der Leiste, z. B. <milled:table-filter>
       actions  Eigene Knöpfe rechts in der Leiste (z. B. "Exportieren")
 --}}
 @props([
@@ -56,14 +56,14 @@
             <div class="milled-table-toolbar__start">
                 @if ($searchable)
                     <div class="w-full sm:w-60">
-                        <x-milled::input type="search" size="sm" placeholder="{{ $placeholder }}" aria-label="Tabelle durchsuchen" x-model="query" x-on:input="filter()" />
+                        <milled:input type="search" size="sm" placeholder="{{ $placeholder }}" aria-label="Tabelle durchsuchen" x-model="query" x-on:input="filter()" />
                     </div>
                 @endif
                 @if ($hasFilters)
                     {{ $filters }}
-                    <x-milled::button variant="ghost" size="sm" x-show="activeFilters() > 0" x-cloak x-on:click="clearAll()">
-                        <x-milled::icon name="x-mark" class="size-4" /> Filter zurücksetzen
-                    </x-milled::button>
+                    <milled:button variant="ghost" size="sm" x-show="activeFilters() > 0" x-cloak x-on:click="clearAll()">
+                        <milled:icon name="x-mark" class="size-4" /> Filter zurücksetzen
+                    </milled:button>
                 @endif
             </div>
             <div class="milled-table-toolbar__end">
@@ -72,23 +72,23 @@
                 @endif
                 {{ $actions ?? '' }}
                 @if ($columns)
-                    <x-milled::dropdown placement="bottom-end">
+                    <milled:dropdown placement="bottom-end">
                         <x-slot:trigger>
-                            <x-milled::button variant="secondary" size="sm">
-                                <x-milled::icon name="adjustments-horizontal" class="size-4" /> Spalten
+                            <milled:button variant="secondary" size="sm">
+                                <milled:icon name="adjustments-horizontal" class="size-4" /> Spalten
                                 <span class="milled-table__count" x-show="hiddenCount() > 0" x-cloak x-text="columns.length - hiddenCount() + '/' + columns.length"></span>
-                            </x-milled::button>
+                            </milled:button>
                         </x-slot:trigger>
-                        <x-milled::menu-label>Spalten anzeigen</x-milled::menu-label>
+                        <milled:menu-label>Spalten anzeigen</milled:menu-label>
                         <template x-for="column in hideableColumns()" x-bind:key="column.key">
                             <button type="button" role="menuitemcheckbox" tabindex="-1" class="milled-menu-item" x-bind:aria-checked="column.shown ? 'true' : 'false'" x-on:click="toggleColumn(column.key)">
-                                <span class="milled-menu-check" aria-hidden="true"><x-milled::icon name="check" class="size-4" /></span>
+                                <span class="milled-menu-check" aria-hidden="true"><milled:icon name="check" class="size-4" /></span>
                                 <span x-text="column.label"></span>
                             </button>
                         </template>
-                        <x-milled::menu-separator />
-                        <x-milled::menu-item x-on:click="showAllColumns()">Alle anzeigen</x-milled::menu-item>
-                    </x-milled::dropdown>
+                        <milled:menu-separator />
+                        <milled:menu-item x-on:click="showAllColumns()">Alle anzeigen</milled:menu-item>
+                    </milled:dropdown>
                 @endif
             </div>
         </div>

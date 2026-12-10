@@ -98,13 +98,13 @@
         x-on:keydown.arrow-up.prevent="show()"
     >
         <span class="milled-select-menu__value" x-bind:data-placeholder="selected() ? null : 'true'" @if (! $selectedLabel) data-placeholder="true" @endif x-text="selected()?.label ?? @js($placeholder)">{{ $selectedLabel ?? $placeholder }}</span>
-        <x-milled::icon name="chevron-up-down" class="milled-select-menu__chevron" />
+        <milled:icon name="chevron-up-down" class="milled-select-menu__chevron" />
     </button>
 
     <div x-ref="panel" x-show="open" x-cloak x-transition.opacity.duration.100ms class="milled-select-menu__panel" x-on:keydown="onKey($event)">
         @if ($searchable)
             <div class="milled-select-menu__search">
-                <x-milled::icon name="magnifying-glass" class="milled-select-menu__search-icon" />
+                <milled:icon name="magnifying-glass" class="milled-select-menu__search-icon" />
                 <input
                     x-ref="search"
                     x-model="query"
@@ -147,12 +147,12 @@
                     x-on:mousemove="@if (empty($item['disabled'])) active = {{ $index }} @endif"
                     x-on:click="choose({{ $index }})"
                 >
-                    @if (! empty($item['icon']))<x-milled::icon :name="$item['icon']" class="milled-select-menu__icon" />@endif
+                    @if (! empty($item['icon']))<milled:icon :name="$item['icon']" class="milled-select-menu__icon" />@endif
                     <span class="milled-select-menu__text">
                         <span>{{ $item['label'] }}</span>
                         @if (! empty($item['description']))<span class="milled-select-menu__description">{{ $item['description'] }}</span>@endif
                     </span>
-                    <span class="milled-select-menu__check" x-show="value === @js($item['value'])" aria-hidden="true"><x-milled::icon name="check" class="size-4" /></span>
+                    <span class="milled-select-menu__check" x-show="value === @js($item['value'])" aria-hidden="true"><milled:icon name="check" class="size-4" /></span>
                 </li>
             @endforeach
         </ul>

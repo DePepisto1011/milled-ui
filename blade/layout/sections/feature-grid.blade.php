@@ -4,7 +4,7 @@
     Props:
       columns  2 | 3 | 4 (Standard: 3) – Mindestbreite der Spalten, das Raster bricht von selbst um
       list     true = Icon links neben dem Text (statt darüber)
-    Einträge: <x-milled::feature icon="bolt" title="Schnell">Text</x-milled::feature>
+    Einträge: <milled:feature icon="bolt" title="Schnell">Text</milled:feature>
 
     Slots:
       default  Einträge (feature)

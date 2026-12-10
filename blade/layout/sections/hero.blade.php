@@ -20,7 +20,7 @@
 
 <section {{ $attributes->class(['milled-hero', 'milled-hero--left' => $align === 'left' && ! $split, 'milled-hero--split' => $split]) }}>
     @if ($split)<div class="milled-hero__body">@endif
-        @if ($eyebrow)<x-milled::badge variant="accent">{{ $eyebrow }}</x-milled::badge>@endif
+        @if ($eyebrow)<milled:badge variant="accent">{{ $eyebrow }}</milled:badge>@endif
         <h1 class="milled-hero__title">{{ $title }}</h1>
         @if ($description)<p class="milled-hero__description">{{ $description }}</p>@endif
         @isset($actions)<div class="milled-hero__actions">{{ $actions }}</div>@endisset

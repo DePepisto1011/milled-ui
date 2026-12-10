@@ -1,7 +1,7 @@
 {{--
     Milled – "Alle auswählen"
 
-    Hakt alle Checkboxen der umgebenden <x-milled::checkbox-group> (oder eines Elements mit data-milled-check-group,
+    Hakt alle Checkboxen der umgebenden <milled:checkbox-group> (oder eines Elements mit data-milled-check-group,
     z. B. einer Tabelle) an oder ab. Sind nur einige angehakt, zeigt sie "teilweise" (Strich).
     Geänderte Einträge lösen input/change aus, wire:model und x-model bekommen den neuen Zustand mit.
 

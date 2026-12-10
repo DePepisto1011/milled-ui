@@ -135,7 +135,7 @@ const hasAlpine = Boolean(npm.dependencies?.alpinejs || npm.devDependencies?.alp
 const installed = join(root, 'node_modules', '@local', 'milled');
 const milledDir = existsSync(installed) ? installed : packageRoot;
 const bladeFromCss = slash(relative(join(root, 'resources', 'css'), join(milledDir, 'blade')));
-const pathsFile = slash(relative(root, join(milledDir, 'blade', 'paths.php')));
+const registerFile = slash(relative(root, join(milledDir, 'blade', 'register.php')));
 
 // ----- Status -----
 const readOrNull = (file) => (existsSync(join(root, file)) ? readFileSync(join(root, file), 'utf8') : null);
@@ -155,7 +155,7 @@ const printStatus = (checks) => {
 };
 
 console.log(`${bold('Milled')} ${packageInfo.version} · ${dim(root)}`);
-console.log(dim(`Livewire: ${livewire ? 'ja' : 'nein'} · Blade-Komponenten: ${pathsFile}`));
+console.log(dim(`Livewire: ${livewire ? 'ja' : 'nein'} · Registrierung: ${registerFile}`));
 console.log(`\n${bold('Status')}`);
 const before = status();
 printStatus(before);
@@ -194,13 +194,13 @@ if (isMissing('Alpine') && !dryRun && (await confirm(`\nAlpine.js fehlt (Milled 
 if (isMissing('JavaScript')) await apply('resources/js/app.js', (js) => patchJs(js, livewire), "  import milled from '@local/milled/js';  (siehe Docs: Installation)");
 
 // 3. Blade-Komponenten
-if (isMissing('Blade')) await apply('app/Providers/AppServiceProvider.php', (php) => patchProvider(php, pathsFile), `  // in boot():\n  foreach (require base_path('${pathsFile}') as $path) {\n      Blade::anonymousComponentPath($path, 'milled');\n  }`);
+if (isMissing('Blade')) await apply('app/Providers/AppServiceProvider.php', (php) => patchProvider(php, registerFile), `  // in boot():\n  require base_path('${registerFile}');`);
 
 // 4. Preset im <head> (Dateien mit @vite)
 const allViews = bladeFiles('resources/views').map((file) => ({ file, content: readFileSync(join(root, file), 'utf8') }));
 const heads = isMissing('Preset') ? headViews(allViews).map((v) => v.file) : [];
 if (isMissing('Preset') && heads.length === 0) {
-    console.log(`\n${yellow('•')} Keine View mit @vite gefunden – Preset bitte selbst in den <head>: <x-milled::preset code="${preset}" />`);
+    console.log(`\n${yellow('•')} Keine View mit @vite gefunden – Preset bitte selbst in den <head>: <milled:preset code="${preset}" />`);
 }
 for (const file of heads) {
     await apply(file, (html) => patchHead(html, preset), null);
@@ -222,4 +222,4 @@ if (!dryRun) {
     console.log(`\n${bold('Status danach')}`);
     printStatus(status());
 }
-console.log(`\nFertig. Jetzt ${bold('npm run dev')} (oder ${bold('npm run build')}) starten; danach steht z. B. ${bold('<x-milled::button>')} bereit.`);
+console.log(`\nFertig. Jetzt ${bold('npm run dev')} (oder ${bold('npm run build')}) starten; danach steht z. B. ${bold('<milled:button>')} bereit.`);

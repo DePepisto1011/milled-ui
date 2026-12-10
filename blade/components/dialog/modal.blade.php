@@ -59,7 +59,7 @@
                     </div>
                     @if ($closeable)
                         <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm milled-btn--icon" aria-label="Schließen" x-on:click="hide()">
-                            <x-milled::icon name="x-mark" class="size-4" />
+                            <milled:icon name="x-mark" class="size-4" />
                         </button>
                     @endif
                 </div>

@@ -17,7 +17,7 @@
 @elseif (isset($option['radius']))
     <span class="milled-swatch milled-swatch--corner" style="border-top-left-radius: {{ $option['radius'] }}" aria-hidden="true"></span>
 @elseif (! empty($option['icon']))
-    <x-milled::icon :name="$option['icon']" class="milled-swatch milled-swatch--icon" />
+    <milled:icon :name="$option['icon']" class="milled-swatch milled-swatch--icon" />
 @elseif (array_key_exists('font', $option))
     <span class="milled-swatch milled-swatch--font" @if ($option['font']) style="font-family: {{ $option['font'] }}" @endif aria-hidden="true">Aa</span>
 @endif

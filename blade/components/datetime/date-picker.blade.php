@@ -41,7 +41,7 @@
     <input type="hidden" x-ref="hidden" {{ $attributes }} value="{{ $value }}" />
 
     <div x-show="open" x-cloak id="{{ $panelId }}" role="dialog" aria-label="Datum wählen" class="milled-picker__panel milled-calendar" x-on:keydown="onKey($event)">
-        <x-milled::calendar-body />
+        <milled:calendar-body />
         @if ($clearable)
             <div class="milled-calendar__footer">
                 <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm" x-on:click="pick(today)">Heute</button>

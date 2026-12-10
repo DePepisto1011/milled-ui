@@ -4,7 +4,7 @@
  * Was: Liest die Optionen aus presets.json, wandelt ein Preset in einen kurzen Code (für die URL) und zurück
  *      und erzeugt das CSS, das die Theme-Variablen überschreibt.
  * Warum: Alle Komponenten lesen nur Theme-Variablen. Ein Preset setzt diese Variablen neu, für hell und dunkel.
- *        Die gleiche Datei presets.json liest auch die Blade-Komponente <x-milled::preset>, damit Server und Browser
+ *        Die gleiche Datei presets.json liest auch die Blade-Komponente <milled:preset>, damit Server und Browser
  *        dasselbe Ergebnis liefern.
  *
  * Code-Aufbau: "m1" + je ein Zeichen (Index in Basis 36) für base, accent, radius, density, font, heading.

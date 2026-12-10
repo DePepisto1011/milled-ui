@@ -1,7 +1,7 @@
 {{--
     Milled – Navbar (horizontale Leiste)
 
-    Marke links, Einträge in der Mitte, Aktionen rechts. Die Einträge sind <x-milled::nav-item>; ein Eintrag ohne href
+    Marke links, Einträge in der Mitte, Aktionen rechts. Die Einträge sind <milled:nav-item>; ein Eintrag ohne href
     wird ein Button und kann ein Dropdown öffnen. Mit collapsible klappt die Navigation auf kleinen Bildschirmen
     hinter einen Menü-Knopf.
 
@@ -37,8 +37,8 @@
     @if ($collapsible)
         <button type="button" class="milled-navbar__toggle" aria-controls="{{ $navId }}" aria-expanded="false" x-bind:aria-expanded="open ? 'true' : 'false'" x-on:click="open = !open">
             <span class="milled-sr-only" x-text="open ? 'Navigation schließen' : 'Navigation öffnen'">Navigation öffnen</span>
-            <x-milled::icon name="bars-3" class="size-5" x-show="!open" />
-            <x-milled::icon name="x-mark" class="size-5" x-show="open" x-cloak />
+            <milled:icon name="bars-3" class="size-5" x-show="!open" />
+            <milled:icon name="x-mark" class="size-5" x-show="open" x-cloak />
         </button>
     @endif
     <nav id="{{ $navId }}" class="milled-navbar__nav" aria-label="{{ $label }}" @if ($collapsible) x-bind:data-open="open ? 'true' : 'false'" data-open="false" x-on:click="$event.target.closest('a') && (open = false)" @endif>{{ $slot }}</nav>

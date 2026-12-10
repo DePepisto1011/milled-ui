@@ -1,7 +1,7 @@
 {{--
     Milled – Command-Palette
 
-    Was: Suchfeld mit filterbarer Liste (Strg/Cmd + K). Einträge sind <x-milled::command-item>.
+    Was: Suchfeld mit filterbarer Liste (Strg/Cmd + K). Einträge sind <milled:command-item>.
     Warum: Schneller Zugriff auf Aktionen per Tastatur. Öffnen geht auch per Ereignis:
            x-on:click="$dispatch('milled-command-open')"
 

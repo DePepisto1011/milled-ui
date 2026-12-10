@@ -2,11 +2,11 @@
     Milled – Kanban-Board
 
     Aufbau:
-      <x-milled::kanban x-on:milled-kanban-move="speichern($event.detail)">
-          <x-milled::kanban-column id="todo" title="Offen">
-              <x-milled::kanban-card id="1">Aufgabe</x-milled::kanban-card>
-          </x-milled::kanban-column>
-      </x-milled::kanban>
+      <milled:kanban x-on:milled-kanban-move="speichern($event.detail)">
+          <milled:kanban-column id="todo" title="Offen">
+              <milled:kanban-card id="1">Aufgabe</milled:kanban-card>
+          </milled:kanban-column>
+      </milled:kanban>
 
     Bedienung: Karten mit der Maus ziehen oder per Tastatur mit Alt + Pfeiltasten verschieben.
     Nach jeder Änderung wird "milled-kanban-move" mit { id, from, to, index } ausgelöst

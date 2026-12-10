@@ -22,9 +22,9 @@
                     @foreach (array_slice($row, 1) as $cell)
                         <td>
                             @if ($cell === true)
-                                <x-milled::icon name="check" class="milled-compare__yes" /><span class="milled-sr-only">Ja</span>
+                                <milled:icon name="check" class="milled-compare__yes" /><span class="milled-sr-only">Ja</span>
                             @elseif ($cell === false)
-                                <x-milled::icon name="minus" class="milled-compare__no" /><span class="milled-sr-only">Nein</span>
+                                <milled:icon name="minus" class="milled-compare__no" /><span class="milled-sr-only">Nein</span>
                             @else
                                 {{ $cell }}
                             @endif

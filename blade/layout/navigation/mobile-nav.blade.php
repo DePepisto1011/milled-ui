@@ -2,7 +2,7 @@
     Milled – Handy-Menü mit Unterebenen (Drill-down)
 
     Große Tippflächen; Unterebenen (mobile-nav-group) gleiten seitlich herein und haben einen Zurück-Knopf.
-    Gedacht für den Slot "mobile" des <x-milled::site-header>, funktioniert aber auch in einem Drawer.
+    Gedacht für den Slot "mobile" des <milled:site-header>, funktioniert aber auch in einem Drawer.
     Verdeckte Ebenen sind für Tastatur und Screenreader ausgeblendet; beim Öffnen und Zurückgehen wandert der Fokus mit.
 
     Höhe: fest, weil die Ebenen übereinander liegen. Im Site-Header füllt das Menü den Bildschirm, sonst höchstens 36rem;

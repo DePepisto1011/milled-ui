@@ -15,7 +15,7 @@
 @endphp
 
 <aside {{ $attributes->class(['milled-callout', "milled-callout--{$variant}"]) }}>
-    <x-milled::icon :name="$icon" class="milled-callout__icon" />
+    <milled:icon :name="$icon" class="milled-callout__icon" />
     <div>
         @if ($title)<p class="milled-callout__title">{{ $title }}</p>@endif
         <div>{{ $slot }}</div>

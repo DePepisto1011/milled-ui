@@ -1,7 +1,7 @@
 {{--
     Milled – Sidebar-Knopf zum Einklappen
 
-    Klappt die Sidebar eines <x-milled::layout collapsible> am Desktop zu einer schmalen Leiste ein und wieder aus.
+    Klappt die Sidebar eines <milled:layout collapsible> am Desktop zu einer schmalen Leiste ein und wieder aus.
     Gehört in den Kopf der Sidebar. Auf kleinen Bildschirmen ist er ausgeblendet (dort gibt es das Mobil-Menü).
     Das Symbol zeigt eine Seitenleiste mit Pfeil: nach links = einklappen, nach rechts = ausklappen.
 

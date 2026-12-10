@@ -2,9 +2,9 @@
     Milled – Sortierbare Liste (Reihenfolge per Drag & Drop ändern)
 
     Aufbau:
-      <x-milled::sortable x-on:milled-kanban-move="neueReihenfolge($event.detail)">
-          <x-milled::sortable-item id="a">Eintrag A</x-milled::sortable-item>
-      </x-milled::sortable>
+      <milled:sortable x-on:milled-kanban-move="neueReihenfolge($event.detail)">
+          <milled:sortable-item id="a">Eintrag A</milled:sortable-item>
+      </milled:sortable>
 
     Tastatur: Alt + Pfeil hoch/runter. Meldet "milled-kanban-move" mit { id, from, to, index }.
 --}}

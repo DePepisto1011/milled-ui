@@ -16,10 +16,10 @@
 
 <a href="{{ $href }}" {{ $attributes->class(['milled-nav-link', 'milled-nav-link--plain' => ! $icon])->merge(['aria-current' => $current ? 'page' : null]) }}>
     @if ($icon)
-        <span class="milled-nav-link__icon" aria-hidden="true"><x-milled::icon :name="$icon" class="size-5" /></span>
+        <span class="milled-nav-link__icon" aria-hidden="true"><milled:icon :name="$icon" class="size-5" /></span>
     @endif
     <span class="milled-nav-link__text">
-        <span class="milled-nav-link__title">{{ $slot }}@if ($badge)<x-milled::badge variant="accent" size="sm">{{ $badge }}</x-milled::badge>@endif</span>
+        <span class="milled-nav-link__title">{{ $slot }}@if ($badge)<milled:badge variant="accent" size="sm">{{ $badge }}</milled:badge>@endif</span>
         @if ($description)<span class="milled-nav-link__description">{{ $description }}</span>@endif
     </span>
 </a>

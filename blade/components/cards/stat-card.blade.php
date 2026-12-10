@@ -20,7 +20,7 @@
         <span class="milled-stat-card__value">{{ $value }}</span>
         @if ($trend !== null)
             <span class="milled-trend milled-trend--{{ $direction }}">
-                @if ($direction === 'up')<x-milled::icon name="arrow-up-right" class="size-3" />@endif{{ $trend }}
+                @if ($direction === 'up')<milled:icon name="arrow-up-right" class="size-3" />@endif{{ $trend }}
             </span>
         @endif
     </div>

@@ -16,8 +16,8 @@
 <form action="{{ $action }}" method="{{ strtoupper($method) === 'GET' ? 'GET' : 'POST' }}" {{ $attributes->class('milled-newsletter') }}>
     @csrf
     <div class="milled-newsletter__row">
-        <x-milled::input type="email" name="email" :invalid="(bool) $error" placeholder="{{ $placeholder }}" aria-label="E-Mail-Adresse" required />
-        <x-milled::button type="submit">{{ $button }}</x-milled::button>
+        <milled:input type="email" name="email" :invalid="(bool) $error" placeholder="{{ $placeholder }}" aria-label="E-Mail-Adresse" required />
+        <milled:button type="submit">{{ $button }}</milled:button>
     </div>
     @if ($error)<p class="milled-error" role="alert">{{ $error }}</p>@elseif ($hint)<p class="milled-description">{{ $hint }}</p>@endif
 </form>

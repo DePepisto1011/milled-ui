@@ -38,9 +38,9 @@
             @if ($status === 'running')
                 <span class="milled-trace__spinner"></span>
             @elseif ($status === 'error')
-                <x-milled::icon name="exclamation-circle" class="size-4" />
+                <milled:icon name="exclamation-circle" class="size-4" />
             @elseif ($icon)
-                <x-milled::icon :name="$icon" class="size-4" />
+                <milled:icon :name="$icon" class="size-4" />
             @else
                 <span class="milled-trace__dot"></span>
             @endif
@@ -49,9 +49,9 @@
         @if ($description)<span class="milled-trace__description">{{ $description }}</span>@endif
         @if ($statusText)<span class="milled-sr-only">({{ $statusText }})</span>@endif
         @if ($hasDetail)
-            <x-milled::icon name="chevron-right" class="milled-trace__chevron" x-bind:data-open="open ? 'true' : 'false'" />
+            <milled:icon name="chevron-right" class="milled-trace__chevron" x-bind:data-open="open ? 'true' : 'false'" />
         @elseif ($href)
-            <x-milled::icon name="arrow-up-right" class="milled-trace__chevron" />
+            <milled:icon name="arrow-up-right" class="milled-trace__chevron" />
         @endif
     </{{ $tag }}>
     @if ($hasDetail)

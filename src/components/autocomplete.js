@@ -3,7 +3,7 @@
  *
  * Was: Ein Textfeld mit Vorschlägen. Der Wert ist immer der eingetippte Text; ein Vorschlag füllt ihn nur aus.
  * Warum: Für Eingaben, die frei sein dürfen (Ort, Schlagwort, Firmenname) oder deren Vorschläge vom Server kommen.
- *        Für eine feste Auswahl ist <x-milled::select-menu> da.
+ *        Für eine feste Auswahl ist <milled:select-menu> da.
  *
  * Die Vorschläge stehen als <li role="option"> im HTML. So kann Livewire sie neu zeichnen (filter="server"),
  * ohne dass die Komponente davon wissen muss; bei filter="client" blendet sie unpassende Einträge selbst aus.

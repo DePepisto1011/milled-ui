@@ -15,7 +15,7 @@
         @endphp
         <li class="milled-stepper__item milled-stepper__item--{{ $state }}" @if ($state === 'current') aria-current="step" @endif>
             <span class="milled-stepper__marker">
-                @if ($state === 'done')<x-milled::icon name="check" class="size-4" />@else{{ $number }}@endif
+                @if ($state === 'done')<milled:icon name="check" class="size-4" />@else{{ $number }}@endif
             </span>
             <span class="milled-stepper__label">{{ $name }}</span>
         </li>

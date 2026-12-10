@@ -18,10 +18,10 @@
 <form action="{{ $action }}" method="{{ strtoupper($method) === 'GET' ? 'GET' : 'POST' }}" {{ $attributes->class('grid gap-4') }}>
     @csrf
     <div class="grid gap-4 sm:grid-cols-2">
-        <x-milled::field label="Name" for="milled-contact-name" :error="$first('name')"><x-milled::input id="milled-contact-name" name="name" :invalid="(bool) $first('name')" required /></x-milled::field>
-        <x-milled::field label="E-Mail" for="milled-contact-email" :error="$first('email')"><x-milled::input id="milled-contact-email" type="email" name="email" :invalid="(bool) $first('email')" required /></x-milled::field>
+        <milled:field label="Name" for="milled-contact-name" :error="$first('name')"><milled:input id="milled-contact-name" name="name" :invalid="(bool) $first('name')" required /></milled:field>
+        <milled:field label="E-Mail" for="milled-contact-email" :error="$first('email')"><milled:input id="milled-contact-email" type="email" name="email" :invalid="(bool) $first('email')" required /></milled:field>
     </div>
-    <x-milled::field label="Betreff" for="milled-contact-subject" :error="$first('subject')"><x-milled::input id="milled-contact-subject" name="subject" :invalid="(bool) $first('subject')" /></x-milled::field>
-    <x-milled::field label="Nachricht" for="milled-contact-message" :error="$first('message')"><x-milled::textarea id="milled-contact-message" name="message" :invalid="(bool) $first('message')" required></x-milled::textarea></x-milled::field>
-    <div><x-milled::button type="submit">{{ $submit }}</x-milled::button></div>
+    <milled:field label="Betreff" for="milled-contact-subject" :error="$first('subject')"><milled:input id="milled-contact-subject" name="subject" :invalid="(bool) $first('subject')" /></milled:field>
+    <milled:field label="Nachricht" for="milled-contact-message" :error="$first('message')"><milled:textarea id="milled-contact-message" name="message" :invalid="(bool) $first('message')" required></milled:textarea></milled:field>
+    <div><milled:button type="submit">{{ $submit }}</milled:button></div>
 </form>

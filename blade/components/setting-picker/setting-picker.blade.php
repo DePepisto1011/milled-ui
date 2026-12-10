@@ -3,7 +3,7 @@
 
     Eine Zeile mit Titel, aktuellem Wert und kleiner Vorschau; ein Klick öffnet die Auswahlliste mit allen Optionen
     (je mit Vorschau und Häkchen). Tastatur: Pfeil runter öffnet, Pfeiltasten/Home/Ende wandern, Enter wählt, Esc schließt.
-    Am besten mehrere Zeilen in einer <x-milled::setting-list>. Der Wert steht in einem versteckten Feld (name);
+    Am besten mehrere Zeilen in einer <milled:setting-list>. Der Wert steht in einem versteckten Feld (name);
     x-model und wire:model am Element binden ihn. Bei jeder Wahl wird das Ereignis "milled-picked" ausgelöst.
 
     Optionen: ['wert' => 'Beschriftung'] oder Liste von Arrays mit
@@ -54,10 +54,10 @@
         </span>
         <span class="milled-setting__preview">
             @foreach ($items as $index => $option)
-                <span x-show="value === @js((string) $option['value'])" @if ((string) $option['value'] !== (string) $value) style="display: none" @endif><x-milled::setting-swatch :option="$option" /></span>
+                <span x-show="value === @js((string) $option['value'])" @if ((string) $option['value'] !== (string) $value) style="display: none" @endif><milled:setting-swatch :option="$option" /></span>
             @endforeach
         </span>
-        <x-milled::icon name="chevron-up-down" class="milled-setting__chevron" />
+        <milled:icon name="chevron-up-down" class="milled-setting__chevron" />
     </button>
 
     <div x-show="open" x-cloak x-transition.opacity.duration.100ms class="milled-setting__panel">
@@ -83,12 +83,12 @@
                     x-on:mousemove="active = {{ $index }}"
                     x-on:click="choose({{ $index }})"
                 >
-                    <x-milled::setting-swatch :option="$option" />
+                    <milled:setting-swatch :option="$option" />
                     <span class="milled-setting__option-text">
                         <span @if (! empty($option['font'])) style="font-family: {{ $option['font'] }}" @endif>{{ $option['label'] }}</span>
                         @if (! empty($option['description']))<span class="milled-setting__option-description">{{ $option['description'] }}</span>@endif
                     </span>
-                    <span class="milled-setting__check" x-show="value === '{{ $option['value'] }}'" aria-hidden="true"><x-milled::icon name="check" class="size-4" /></span>
+                    <span class="milled-setting__check" x-show="value === '{{ $option['value'] }}'" aria-hidden="true"><milled:icon name="check" class="size-4" /></span>
                 </li>
             @endforeach
         </ul>

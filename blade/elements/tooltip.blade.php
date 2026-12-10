@@ -19,7 +19,7 @@
     <span id="{{ $id }}" role="tooltip" class="milled-tooltip__bubble">
         <span>{{ $text }}</span>
         @if ($shortcut)
-            <x-milled::kbd-group :keys="$shortcut" size="sm" />
+            <milled:kbd-group :keys="$shortcut" size="sm" />
         @endif
     </span>
 </span>

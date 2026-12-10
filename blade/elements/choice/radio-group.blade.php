@@ -13,7 +13,7 @@
       horizontal   true = Einträge nebeneinander (nur bei default)
       columns      feste Spaltenzahl für cards und tiles (Standard: so viele, wie hineinpassen); 1 = untereinander
     Slots:
-      default  die <x-milled::radio>-Einträge
+      default  die <milled:radio>-Einträge
 --}}
 @props(['label' => null, 'description' => null, 'variant' => 'default', 'horizontal' => false, 'columns' => null])
 

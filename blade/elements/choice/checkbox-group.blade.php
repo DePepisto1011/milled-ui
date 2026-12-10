@@ -13,7 +13,7 @@
       horizontal   true = Einträge nebeneinander (nur bei default)
       columns      feste Spaltenzahl für cards und tiles (Standard: so viele, wie hineinpassen); 1 = untereinander
     Slots:
-      default  die <x-milled::checkbox>-Einträge, optional zuerst <x-milled::checkbox-all>
+      default  die <milled:checkbox>-Einträge, optional zuerst <milled:checkbox-all>
 --}}
 @props(['label' => null, 'description' => null, 'variant' => 'default', 'horizontal' => false, 'columns' => null])
 

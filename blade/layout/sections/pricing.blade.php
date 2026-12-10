@@ -3,7 +3,7 @@
 
     Props:
       toggle  true = Umschalter Monatlich/Jährlich (die Pläne brauchen dann yearly-price)
-    Pläne: <x-milled::pricing-plan name="Pro" price="19" yearly-price="15" :features="[…]">
+    Pläne: <milled:pricing-plan name="Pro" price="19" yearly-price="15" :features="[…]">
 --}}
 @props(['toggle' => false])
 

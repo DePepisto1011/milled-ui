@@ -17,6 +17,6 @@
     x-on:keydown="onKey($event)"
     @class(['milled-calendar', 'milled-calendar--standalone' => $standalone])
 >
-    <x-milled::calendar-body />
+    <milled:calendar-body />
     <input type="hidden" x-bind:value="value" {{ $attributes }} />
 </div>

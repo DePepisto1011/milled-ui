@@ -104,7 +104,7 @@
         <div @class(['milled-code__header' => $hasHeader, 'milled-code__floating' => ! $hasHeader])>
             @if ($hasHeader)
                 <div class="milled-code__title">
-                    @if ($icon)<x-milled::icon :name="$icon" class="size-4 shrink-0" />@endif
+                    @if ($icon)<milled:icon :name="$icon" class="size-4 shrink-0" />@endif
                     @if ($title)<span class="truncate">{{ $title }}</span>@endif
                 </div>
             @endif

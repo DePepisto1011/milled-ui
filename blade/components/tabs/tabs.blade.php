@@ -2,14 +2,14 @@
     Milled – Tabs
 
     Aufbau:
-      <x-milled::tabs default="a">
+      <milled:tabs default="a">
           <x-slot:list>
-              <x-milled::tab name="a">Erster</x-milled::tab>
-              <x-milled::tab name="b">Zweiter</x-milled::tab>
+              <milled:tab name="a">Erster</milled:tab>
+              <milled:tab name="b">Zweiter</milled:tab>
           </x-slot:list>
-          <x-milled::tab-panel name="a">…</x-milled::tab-panel>
-          <x-milled::tab-panel name="b">…</x-milled::tab-panel>
-      </x-milled::tabs>
+          <milled:tab-panel name="a">…</milled:tab-panel>
+          <milled:tab-panel name="b">…</milled:tab-panel>
+      </milled:tabs>
 
     Props:
       default  Name des zuerst aktiven Reiters

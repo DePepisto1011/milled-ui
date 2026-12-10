@@ -2,8 +2,8 @@
     Milled – Pagination (Seitenzahlen)
 
     Zwei Arten der Nutzung:
-      1) Mit Laravel-Paginator:  <x-milled::pagination :paginator="$users" />
-      2) Von Hand:               <x-milled::pagination :current="3" :last="12" url="?page=" />
+      1) Mit Laravel-Paginator:  <milled:pagination :paginator="$users" />
+      2) Von Hand:               <milled:pagination :current="3" :last="12" url="?page=" />
 
     Props:
       paginator  LengthAwarePaginator (liefert current/last/url automatisch)
@@ -42,9 +42,9 @@
         <ul>
             <li>
                 @if ($current > 1)
-                    <a class="milled-page" href="{{ $link($current - 1) }}" rel="prev" aria-label="Vorherige Seite"><x-milled::icon name="chevron-left" class="size-4" /></a>
+                    <a class="milled-page" href="{{ $link($current - 1) }}" rel="prev" aria-label="Vorherige Seite"><milled:icon name="chevron-left" class="size-4" /></a>
                 @else
-                    <span class="milled-page" role="link" aria-disabled="true" aria-label="Vorherige Seite"><x-milled::icon name="chevron-left" class="size-4" /></span>
+                    <span class="milled-page" role="link" aria-disabled="true" aria-label="Vorherige Seite"><milled:icon name="chevron-left" class="size-4" /></span>
                 @endif
             </li>
             @foreach ($items as $item)
@@ -60,9 +60,9 @@
             @endforeach
             <li>
                 @if ($current < $last)
-                    <a class="milled-page" href="{{ $link($current + 1) }}" rel="next" aria-label="Nächste Seite"><x-milled::icon name="chevron-right" class="size-4" /></a>
+                    <a class="milled-page" href="{{ $link($current + 1) }}" rel="next" aria-label="Nächste Seite"><milled:icon name="chevron-right" class="size-4" /></a>
                 @else
-                    <span class="milled-page" role="link" aria-disabled="true" aria-label="Nächste Seite"><x-milled::icon name="chevron-right" class="size-4" /></span>
+                    <span class="milled-page" role="link" aria-disabled="true" aria-label="Nächste Seite"><milled:icon name="chevron-right" class="size-4" /></span>
                 @endif
             </li>
         </ul>

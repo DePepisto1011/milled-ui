@@ -31,7 +31,7 @@
         @if ($name !== '')
             <span role="img" aria-label="{{ $name }}">{{ $initials }}</span>
         @else
-            <x-milled::icon name="user" class="milled-avatar__fallback" />
+            <milled:icon name="user" class="milled-avatar__fallback" />
         @endif
     @endif
     @if ($status)

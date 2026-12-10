@@ -3,7 +3,7 @@
 
     Der Inhaltsbereich neben oder unter der Navigation. Mit inset erscheint er als Fläche mit Rand und runden Ecken;
     auf großen Bildschirmen scrollt dann der Inhalt innerhalb der Fläche, auf kleinen ist sie volle Breite mit normalem Scrollen.
-    Meist steckt er in <x-milled::layout>, funktioniert aber auch allein.
+    Meist steckt er in <milled:layout>, funktioniert aber auch allein.
 
     Props:
       inset      true = Inhalt in einer Fläche mit Rand, runden Ecken und Abstand außen (ab lg)

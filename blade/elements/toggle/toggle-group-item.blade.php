@@ -32,6 +32,6 @@
     x-on:click="press(@js((string) $value))"
     {{ $attributes }}
 >
-    @if ($icon)<x-milled::icon :name="$icon" class="milled-toggle__icon" />@endif
+    @if ($icon)<milled:icon :name="$icon" class="milled-toggle__icon" />@endif
     @if ($slot->isNotEmpty())<span class="milled-toggle__text">{{ $slot }}</span>@endif
 </button>

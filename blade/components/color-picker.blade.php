@@ -49,11 +49,11 @@
             <input type="text" class="milled-color__input" @if ($id) id="{{ $id }}" @endif x-model="text" x-on:input="fromText()" x-on:blur="normalize()" placeholder="{{ $placeholder ?? '' }}" x-bind:placeholder="@js($placeholder) || placeholder" autocomplete="off" spellcheck="false" aria-label="Farbwert" @if ($invalid) aria-invalid="true" @endif @disabled($disabled) />
             @if ($copyable)
                 <button type="button" class="milled-color__action" aria-label="Farbwert kopieren" x-bind:title="copied ? 'Kopiert' : 'Kopieren'" x-show="has" x-cloak @disabled($disabled) x-on:click="copy()">
-                    <x-milled::icon name="clipboard-document" class="size-4" x-show="!copied" /><x-milled::icon name="check" class="size-4" x-show="copied" x-cloak />
+                    <milled:icon name="clipboard-document" class="size-4" x-show="!copied" /><milled:icon name="check" class="size-4" x-show="copied" x-cloak />
                 </button>
             @endif
             @if ($clearable)
-                <button type="button" class="milled-color__action" aria-label="Farbe entfernen" x-show="has" x-cloak @disabled($disabled) x-on:click="clear()"><x-milled::icon name="x-mark" class="size-4" /></button>
+                <button type="button" class="milled-color__action" aria-label="Farbe entfernen" x-show="has" x-cloak @disabled($disabled) x-on:click="clear()"><milled:icon name="x-mark" class="size-4" /></button>
             @endif
         </div>
     @else
@@ -61,7 +61,7 @@
             <span class="milled-color__chip" x-bind:style="has ? 'background:' + css() : ''" x-bind:data-empty="!has"></span>
             <span class="milled-color__value" x-text="has ? output() : @js($placeholder ?? 'Farbe wählen')">{{ $placeholder ?? 'Farbe wählen' }}</span>
             @if ($clearable)
-                <span role="button" tabindex="0" class="milled-color__action" aria-label="Farbe entfernen" x-show="has" x-cloak x-on:click.stop="clear()" x-on:keydown.enter.stop.prevent="clear()"><x-milled::icon name="x-mark" class="size-4" /></span>
+                <span role="button" tabindex="0" class="milled-color__action" aria-label="Farbe entfernen" x-show="has" x-cloak x-on:click.stop="clear()" x-on:keydown.enter.stop.prevent="clear()"><milled:icon name="x-mark" class="size-4" /></span>
             @endif
         </button>
     @endif

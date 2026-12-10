@@ -21,14 +21,14 @@
     <div class="milled-article__body">
         @if ($category || $date)
             <div class="milled-article__meta">
-                @if ($category)<x-milled::badge variant="accent" size="sm">{{ $category }}</x-milled::badge>@endif
+                @if ($category)<milled:badge variant="accent" size="sm">{{ $category }}</milled:badge>@endif
                 @if ($date)<span>{{ $date }}</span>@endif
             </div>
         @endif
         <h3 class="milled-article__title">{{ $title }}</h3>
         @if ($excerpt)<p class="milled-article__excerpt">{{ $excerpt }}</p>@endif
         @if ($author)
-            <div class="milled-article__author"><x-milled::avatar :name="$author" size="xs" />{{ $author }}</div>
+            <div class="milled-article__author"><milled:avatar :name="$author" size="xs" />{{ $author }}</div>
         @endif
     </div>
 </{{ $tag }}>

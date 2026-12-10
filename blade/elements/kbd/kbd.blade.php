@@ -1,8 +1,8 @@
 {{--
     Milled – Kbd (Taste)
 
-    Zeigt eine Taste oder Eingabe über die Tastatur, z. B. <x-milled::kbd>Strg</x-milled::kbd>. Mehrere Tasten mit
-    <x-milled::kbd-group> zusammenfassen. Mit mod zeigt die Taste "Strg" und auf Apple-Geräten "⌘".
+    Zeigt eine Taste oder Eingabe über die Tastatur, z. B. <milled:kbd>Strg</milled:kbd>. Mehrere Tasten mit
+    <milled:kbd-group> zusammenfassen. Mit mod zeigt die Taste "Strg" und auf Apple-Geräten "⌘".
 
     Props:
       mod   true = Steuerungstaste je nach System: Strg (Windows/Linux) bzw. ⌘ (macOS/iOS)

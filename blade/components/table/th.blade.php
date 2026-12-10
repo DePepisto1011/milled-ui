@@ -2,7 +2,7 @@
     Milled – Tabellenkopf-Zelle
 
     Props:
-      sortable  true = klickbar zum Sortieren (nur innerhalb von <x-milled::table>)
+      sortable  true = klickbar zum Sortieren (nur innerhalb von <milled:table>)
       index     Spaltennummer ab 0; wird bei sortable automatisch gezählt, wenn nicht angegeben
       key       Schlüssel der Spalte für Filter und gespeicherte Spaltenauswahl (Standard: aus der Beschriftung, z. B. "erstellt-am")
       label     Name im Menü "Spalten", wenn die Zelle selbst keinen Text hat (z. B. "Aktionen"; wird nur für Screenreader angezeigt)
@@ -24,7 +24,7 @@
     <th scope="col" x-data="{ col: Array.from($el.parentElement.children).indexOf($el) }" x-bind:aria-sort="ariaSort(col)" {{ $attributes->merge($data) }}>
         <button type="button" class="milled-table__sort" x-on:click="sortBy(col)">
             <span>{{ $slot }}</span>
-            <x-milled::icon name="chevron-up-down" class="milled-table__sort-icon" />
+            <milled:icon name="chevron-up-down" class="milled-table__sort-icon" />
         </button>
     </th>
 @else

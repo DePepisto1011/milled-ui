@@ -3,7 +3,7 @@
 
     Waagerecht scrollende Folien mit Einrasten und Pfeilen, die am Rand der Spur ausgeblendet werden.
     Bedienung: Pfeil-Knöpfe, Wischen/Scrollen, Pfeiltasten (Spur fokussiert), Indikatoren.
-    Die Breite der Folien bestimmen Klassen an <x-milled::carousel-slide> (z. B. w-full oder md:w-1/3).
+    Die Breite der Folien bestimmen Klassen an <milled:carousel-slide> (z. B. w-full oder md:w-1/3).
 
     Props:
       arrows           true = Pfeile anzeigen (Standard: true)
@@ -18,11 +18,11 @@
       scroll           smooth | instant (Standard: smooth)
       advance          slide | page: Pfeile springen eine Folie oder eine Seite (Standard: slide)
       wrap             none | rewind: nach der letzten Folie wieder zur ersten (Standard: none)
-      name             Eindeutiger Name, um externe <x-milled::carousel-controls> zu verbinden
+      name             Eindeutiger Name, um externe <milled:carousel-controls> zu verbinden
       track-class       Zusätzliche Klassen für die Spur
       label            Zugänglicher Name (Standard: Karussell)
     Slots:
-      default  die <x-milled::carousel-slide>-Folien
+      default  die <milled:carousel-slide>-Folien
 --}}
 @props(['arrows' => true, 'arrowsPosition' => 'inside', 'autoplay' => false, 'autoplayInterval' => 5000, 'indicators' => false, 'disabled' => false, 'fade' => false, 'bleed' => false, 'snap' => 'proximity', 'scroll' => 'smooth', 'advance' => 'slide', 'wrap' => 'none', 'name' => '', 'trackClass' => '', 'label' => 'Karussell'])
 
@@ -60,10 +60,10 @@
 
         @if ($arrows)
             <button type="button" class="milled-carousel__arrow milled-carousel__arrow--prev" aria-label="Vorherige Folie" @disabled($disabled) x-bind:disabled="{{ $disabled ? 'true' : '!(canPrev || ' . ($wrap === 'rewind' ? 'true' : 'false') . ')' }}" x-on:click="prev()">
-                <x-milled::icon name="chevron-left" class="size-4" />
+                <milled:icon name="chevron-left" class="size-4" />
             </button>
             <button type="button" class="milled-carousel__arrow milled-carousel__arrow--next" aria-label="Nächste Folie" @disabled($disabled) x-bind:disabled="{{ $disabled ? 'true' : '!(canNext || ' . ($wrap === 'rewind' ? 'true' : 'false') . ')' }}" x-on:click="next()">
-                <x-milled::icon name="chevron-right" class="size-4" />
+                <milled:icon name="chevron-right" class="size-4" />
             </button>
         @endif
     </div>

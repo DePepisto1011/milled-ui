@@ -39,12 +39,12 @@
 @else
     <button type="button" @disabled($disabled) {{ $attributes->class($classes)->merge(['aria-current' => $isCurrent ? 'page' : null]) }}>
 @endif
-    @if ($icon)<x-milled::icon :name="$icon" class="milled-nav-item__icon" />@endif
+    @if ($icon)<milled:icon :name="$icon" class="milled-nav-item__icon" />@endif
     <span class="milled-nav-item__label">{{ $slot }}</span>
     @if ($badge !== null && $badge !== false)
         <span class="milled-nav-item__badge milled-nav-item__badge--{{ $badgeColor }} milled-nav-item__badge--{{ $badgeVariant }}">{{ $badge === true ? '' : $badge }}</span>
     @endif
-    @if ($iconTrailing)<x-milled::icon :name="$iconTrailing" class="milled-nav-item__icon milled-nav-item__icon--trailing" />@endif
+    @if ($iconTrailing)<milled:icon :name="$iconTrailing" class="milled-nav-item__icon milled-nav-item__icon--trailing" />@endif
 @if ($href)
     </a>
 @else

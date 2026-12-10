@@ -2,7 +2,7 @@
     Milled – Kalender-Inhalt (intern)
 
     Was: Kopfzeile (Monat, Pfeile), Wochentage und Tagesraster.
-    Warum: Wird von <x-milled::calendar> und <x-milled::date-picker> gemeinsam genutzt.
+    Warum: Wird von <milled:calendar> und <milled:date-picker> gemeinsam genutzt.
            Hat kein eigenes x-data: es erbt den Zustand der umgebenden Komponente (milledCalendar/milledDatePicker).
 --}}
 <div class="milled-calendar__header">

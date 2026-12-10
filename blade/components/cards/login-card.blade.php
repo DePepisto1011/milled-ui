@@ -26,18 +26,18 @@
     <form action="{{ $action }}" method="{{ strtoupper($method) === 'GET' ? 'GET' : 'POST' }}" class="milled-auth__form">
         @csrf
         @if (count($messages) > 0)
-            <x-milled::alert variant="danger">
+            <milled:alert variant="danger">
                 @foreach ($messages as $message)<div>{{ $message }}</div>@endforeach
-            </x-milled::alert>
+            </milled:alert>
         @endif
-        <x-milled::field label="E-Mail" for="milled-login-email">
-            <x-milled::input id="milled-login-email" type="email" name="email" :value="$email" autocomplete="email" required />
-        </x-milled::field>
-        <x-milled::field label="Passwort" for="milled-login-password">
-            <x-milled::input id="milled-login-password" type="password" name="password" autocomplete="current-password" required />
-        </x-milled::field>
-        @if ($remember)<x-milled::checkbox name="remember" label="Angemeldet bleiben" />@endif
-        <x-milled::button type="submit" class="w-full">{{ $submit }}</x-milled::button>
+        <milled:field label="E-Mail" for="milled-login-email">
+            <milled:input id="milled-login-email" type="email" name="email" :value="$email" autocomplete="email" required />
+        </milled:field>
+        <milled:field label="Passwort" for="milled-login-password">
+            <milled:input id="milled-login-password" type="password" name="password" autocomplete="current-password" required />
+        </milled:field>
+        @if ($remember)<milled:checkbox name="remember" label="Angemeldet bleiben" />@endif
+        <milled:button type="submit" class="w-full">{{ $submit }}</milled:button>
     </form>
     @isset($footer)<div class="milled-auth__foot">{{ $footer }}</div>@endisset
 </div>

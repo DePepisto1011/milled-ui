@@ -95,7 +95,7 @@ export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]
             return presetCss(this.preset, ':root');
         },
         blade() {
-            return `<x-milled::preset code="${this.code()}" />`;
+            return `<milled:preset code="${this.code()}" />`;
         },
         shareUrl() {
             const url = new URL(window.location.href);

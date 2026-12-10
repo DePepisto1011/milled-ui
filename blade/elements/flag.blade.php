@@ -25,6 +25,6 @@
     <span {{ $attributes->class($classes) }} data-country="{{ strtoupper((string) $code) }}"><img src="{{ $src }}" alt="{{ $alt }}" loading="lazy" decoding="async" class="milled-flag__img" /></span>
 @else
     <span {{ $attributes->class($classes) }} data-country="{{ strtoupper((string) $code) }}" @if ($alt) role="img" aria-label="{{ $alt }}" @else aria-hidden="true" @endif>
-        @unless ($code)<x-milled::icon name="globe-alt" class="milled-flag__globe" />@endunless
+        @unless ($code)<milled:icon name="globe-alt" class="milled-flag__globe" />@endunless
     </span>
 @endif

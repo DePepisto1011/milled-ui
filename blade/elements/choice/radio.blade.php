@@ -1,7 +1,7 @@
 {{--
     Milled – Radio-Button
 
-    Radios mit gleichem name bilden eine Gruppe. In einer <x-milled::radio-group> bestimmt die Gruppe das Aussehen
+    Radios mit gleichem name bilden eine Gruppe. In einer <milled:radio-group> bestimmt die Gruppe das Aussehen
     (Liste, Karten, Pills, Buttons, Kacheln). Weitere Attribute (name, value, checked, wire:model) landen auf dem input.
 
     Props:
@@ -22,7 +22,7 @@
         <span class="milled-check__media" aria-hidden="true">@isset($media){{ $media }}@else<img src="{{ $image }}" alt="" loading="lazy" />@endisset</span>
     @endif
     @if ($icon)
-        <span class="milled-check__icon" aria-hidden="true"><x-milled::icon :name="$icon" class="size-5" /></span>
+        <span class="milled-check__icon" aria-hidden="true"><milled:icon :name="$icon" class="size-5" /></span>
     @endif
     @if ($label || $description || $eyebrow || $slot->isNotEmpty())
         <span class="milled-check__text">

@@ -9,7 +9,7 @@
 @props(['status' => 'neutral', 'label' => null, 'meta' => null])
 
 <li {{ $attributes->class('milled-status-list__item') }}>
-    <x-milled::badge :variant="$status" :dot="true" :size="'sm'">{{ $label ?? ucfirst($status) }}</x-milled::badge>
+    <milled:badge :variant="$status" :dot="true" :size="'sm'">{{ $label ?? ucfirst($status) }}</milled:badge>
     <span class="milled-status-list__name">{{ $slot }}</span>
     @if ($meta)<span class="milled-status-list__meta">{{ $meta }}</span>@endif
 </li>

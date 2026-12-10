@@ -7,8 +7,8 @@
 --}}
 @props(['items' => [], 'multiple' => false])
 
-<x-milled::accordion :multiple="$multiple" {{ $attributes }}>
+<milled:accordion :multiple="$multiple" {{ $attributes }}>
     @foreach ($items as $i => $item)
-        <x-milled::accordion-item :id="'faq-'.$i" :title="$item['q']">{{ $item['a'] }}</x-milled::accordion-item>
+        <milled:accordion-item :id="'faq-'.$i" :title="$item['q']">{{ $item['a'] }}</milled:accordion-item>
     @endforeach
-</x-milled::accordion>
+</milled:accordion>

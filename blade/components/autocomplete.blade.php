@@ -3,7 +3,7 @@
 
     Was: Ein Textfeld, das beim Tippen passende Vorschläge zeigt. Der Wert ist immer der eingetippte Text; ein Vorschlag
          füllt ihn nur aus. Eigene Eingaben sind erlaubt (z. B. ein neues Schlagwort oder ein Ort, der nicht in der Liste steht).
-    Abgrenzung: Für eine Auswahl aus festen Einträgen (mit Gruppen, Icons, gesperrten Einträgen) ist <x-milled::select-menu> da.
+    Abgrenzung: Für eine Auswahl aus festen Einträgen (mit Gruppen, Icons, gesperrten Einträgen) ist <milled:select-menu> da.
     Bedienung: Pfeiltasten wählen einen Vorschlag, Enter übernimmt ihn (ohne gewählten Vorschlag bleibt die eigene Eingabe),
                Esc schließt die Liste, ein zweites Esc leert das Feld. Jede Übernahme löst "milled-picked" aus.
     Vom Server (Livewire): filter="server" und wire:model.live am Feld; die Komponente zeigt dann genau die Vorschläge,

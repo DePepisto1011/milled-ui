@@ -18,12 +18,12 @@
 
 <div class="milled-mobile-nav__group">
     <button type="button" class="milled-mobile-nav__row" data-milled-mobile-open="{{ $name }}" x-on:click="go(@js($name))" x-bind:aria-expanded="isOpen(@js($name)) ? 'true' : 'false'" aria-expanded="false">
-        @if ($icon)<span class="milled-mobile-nav__icon" aria-hidden="true"><x-milled::icon :name="$icon" class="size-5" /></span>@endif
+        @if ($icon)<span class="milled-mobile-nav__icon" aria-hidden="true"><milled:icon :name="$icon" class="size-5" /></span>@endif
         <span class="milled-mobile-nav__text">
             <span>{{ $label }}</span>
             @if ($description)<span class="milled-mobile-nav__description">{{ $description }}</span>@endif
         </span>
-        <x-milled::icon name="chevron-right" class="milled-mobile-nav__chevron" />
+        <milled:icon name="chevron-right" class="milled-mobile-nav__chevron" />
     </button>
 
     <div
@@ -41,7 +41,7 @@
     >
         <div class="milled-mobile-nav__head">
             <button type="button" class="milled-mobile-nav__back" data-milled-mobile-back x-on:click="back()">
-                <x-milled::icon name="chevron-left" class="size-5" /> Zurück
+                <milled:icon name="chevron-left" class="size-5" /> Zurück
             </button>
             <p class="milled-mobile-nav__heading">{{ $label }}</p>
         </div>

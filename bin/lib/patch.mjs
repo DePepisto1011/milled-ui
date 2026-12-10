@@ -35,9 +35,19 @@ function insertBeforeLine(text, index, lines, extraIndent = '') {
     return `${text.slice(0, start)}${block}${eol}${text.slice(start)}`;
 }
 
-/** Ist Milled im AppServiceProvider schon registriert (paths.php oder eigener Aufruf mit Präfix "milled")? */
+/** Nutzt die App die zentrale Registrierung (register.php)? Nur dann gibt es die Kurzschreibweise <milled:…>. */
+export function providerUsesRegister(php) {
+    return php.includes('milled/blade/register.php');
+}
+
+/** Ist Milled im AppServiceProvider registriert (register.php, paths.php oder eigener Aufruf mit Präfix "milled")? */
 export function providerRegistered(php) {
-    return php.includes('milled/blade/paths.php') || /anonymousComponentPath\([^)]*['"]milled['"]\)/.test(php);
+    return providerUsesRegister(php) || php.includes('milled/blade/paths.php') || /anonymousComponentPath\([^)]*['"]milled['"]\)/.test(php);
+}
+
+/** Kommt eine Milled-Komponente vor, in langer (<x-milled::name) oder kurzer Schreibweise (<milled:name)? */
+export function usesComponent(html, name) {
+    return new RegExp(`<(x-milled::|milled:)${name}[\\s/>]`).test(html);
 }
 
 /**
@@ -104,12 +114,22 @@ export function patchJs(js, livewire) {
 }
 
 /**
- * PHP: Blade-Komponenten im AppServiceProvider registrieren (in boot()).
+ * PHP: Milled im AppServiceProvider registrieren (in boot()) über register.php: Komponenten, Kurzschreibweise <milled:…>.
+ * Ersetzt die Schleife, die ältere Versionen des Installers eingetragen haben; eine eigene Registrierung bleibt unangetastet.
  *
- * @param {string} php        Inhalt von app/Providers/AppServiceProvider.php
- * @param {string} pathsFile  Pfad zu paths.php relativ zum Projekt, z. B. node_modules/@local/milled/blade/paths.php
+ * @param {string} php           Inhalt von app/Providers/AppServiceProvider.php
+ * @param {string} registerFile  Pfad zu register.php relativ zum Projekt, z. B. node_modules/@local/milled/blade/register.php
  */
-export function patchProvider(php, pathsFile) {
+export function patchProvider(php, registerFile) {
+    if (providerUsesRegister(php)) {
+        return null;
+    }
+    const eol = eolOf(php);
+    const comment = '// Milled: Komponenten als <milled:button> und <x-milled::button>';
+    const legacy = /([ \t]*)\/\/ Milled: Blade-Komponenten[^\r\n]*\r?\n[ \t]*foreach \(require base_path\('[^']*paths\.php'\) as \$path\) \{\r?\n[^\r\n]*anonymousComponentPath[^\r\n]*\r?\n[ \t]*\}\r?\n/;
+    if (legacy.test(php)) {
+        return php.replace(legacy, (match, indent) => `${indent}${comment}${eol}${indent}require base_path('${registerFile}');${eol}`);
+    }
     if (providerRegistered(php)) {
         return null;
     }
@@ -117,23 +137,7 @@ export function patchProvider(php, pathsFile) {
     if (boot === -1) {
         return null;
     }
-    const brace = php.indexOf('{', boot);
-    let next = insertAfterLine(php, brace, [
-        '    // Milled: Blade-Komponenten als <x-milled::…> (alle Ordner aus paths.php)',
-        `    foreach (require base_path('${pathsFile}') as $path) {`,
-        "        Blade::anonymousComponentPath($path, 'milled');",
-        '    }',
-        '',
-    ]);
-    if (!/^use Illuminate\\Support\\Facades\\Blade;/m.test(next)) {
-        const lastUse = [...next.matchAll(/^use [^;]+;/gm)].pop();
-        const namespace = next.search(/^namespace [^;]+;/m);
-        const anchor = lastUse ? lastUse.index : namespace;
-        if (anchor !== -1) {
-            next = insertAfterLine(next, anchor, lastUse ? ['use Illuminate\\Support\\Facades\\Blade;'] : ['', 'use Illuminate\\Support\\Facades\\Blade;']);
-        }
-    }
-    return next;
+    return insertAfterLine(php, php.indexOf('{', boot), [`    ${comment}`, `    require base_path('${registerFile}');`, '']);
 }
 
 /**
@@ -143,14 +147,14 @@ export function patchProvider(php, pathsFile) {
  * @param {string} code  Preset-Code oder "default"
  */
 export function patchHead(html, code = 'default') {
-    if (html.includes('x-milled::preset')) {
+    if (usesComponent(html, 'preset')) {
         return null;
     }
     const vite = html.search(/@vite\(/);
     if (vite === -1) {
         return null;
     }
-    const lines = ['{{-- Milled: Preset (Farben, Radien, Dichte) und Schriften --}}', `<x-milled::preset code="${code}" />`];
+    const lines = ['{{-- Milled: Preset (Farben, Radien, Dichte) und Schriften --}}', `<milled:preset code="${code}" />`];
     // Steht @vite in einem @if (z. B. nur mit Build, wie in welcome.blade.php), kommt das Preset hinter das @endif:
     // es braucht kein Vite und soll immer gelten
     const lineStart = html.lastIndexOf('\n', vite - 1);
@@ -198,20 +202,21 @@ export function checkSetup(app) {
         { label: 'CSS: @source auf die Blade-Komponenten', ok: has(app.css, /@source\s+['"][^'"]*milled\/blade['"]/), hint: 'sonst fehlen Tailwind-Klassen der Komponenten' },
         ...(app.livewire ? [] : [{ label: 'Alpine.js installiert', ok: app.alpine, hint: 'npm install alpinejs (ohne Livewire nötig)' }]),
         { label: 'JavaScript: Alpine-Plugin @local/milled/js', ok: has(app.js, '@local/milled/js'), hint: 'resources/js/app.js' },
-        { label: 'Blade: <x-milled::…> registriert', ok: typeof app.provider === 'string' && providerRegistered(app.provider), hint: 'AppServiceProvider::boot()' },
-        { label: 'Preset im <head>', ok: heads.length > 0 && heads.some((v) => v.content.includes('x-milled::preset')), hint: heads.length ? heads.map((v) => v.file).join(', ') : 'keine View mit @vite gefunden' },
-        { label: 'Toasts in den Layouts', ok: layouts.length > 0 && layouts.every((v) => v.content.includes('x-milled::toast-container')), hint: layouts.filter((v) => !v.content.includes('x-milled::toast-container')).map((v) => v.file).join(', ') || 'keine Seite mit </body> gefunden' },
+        { label: 'Blade: Komponenten registriert', ok: typeof app.provider === 'string' && providerRegistered(app.provider), hint: 'AppServiceProvider::boot()' },
+        { label: 'Blade: Kurzschreibweise <milled:…>', ok: typeof app.provider === 'string' && providerUsesRegister(app.provider), hint: "in boot(): require base_path('…/milled/blade/register.php') statt eigener Schleife" },
+        { label: 'Preset im <head>', ok: heads.length > 0 && heads.some((v) => usesComponent(v.content, 'preset')), hint: heads.length ? heads.map((v) => v.file).join(', ') : 'keine View mit @vite gefunden' },
+        { label: 'Toasts in den Layouts', ok: layouts.length > 0 && layouts.every((v) => usesComponent(v.content, 'toast-container')), hint: layouts.filter((v) => !usesComponent(v.content, 'toast-container')).map((v) => v.file).join(', ') || 'keine Seite mit </body> gefunden' },
     ];
 }
 
 /** Blade: Container für Meldungen (Toasts) vor </body>. */
 export function patchToasts(html) {
-    if (html.includes('x-milled::toast-container')) {
+    if (usesComponent(html, 'toast-container')) {
         return null;
     }
     const body = html.search(/<\/body>/);
     if (body === -1) {
         return null;
     }
-    return insertBeforeLine(html, body, ['{{-- Milled: Meldungen (Toasts) --}}', '<x-milled::toast-container />'], '    ');
+    return insertBeforeLine(html, body, ['{{-- Milled: Meldungen (Toasts) --}}', '<milled:toast-container />'], '    ');
 }

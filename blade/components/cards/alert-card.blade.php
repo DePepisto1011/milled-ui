@@ -17,7 +17,7 @@
 
 <div role="{{ in_array($variant, ['danger', 'warning'], true) ? 'alert' : 'status' }}" {{ $attributes->class(['milled-alert-card', "milled-alert-card--{$variant}"]) }}>
     <div class="milled-alert-card__head">
-        <span class="milled-alert-card__icon"><x-milled::icon :name="$icon" class="size-5" /></span>
+        <span class="milled-alert-card__icon"><milled:icon :name="$icon" class="size-5" /></span>
         <div>
             <p class="milled-alert-card__title">{{ $title }}</p>
             <p class="milled-alert-card__text">{{ $slot }}</p>

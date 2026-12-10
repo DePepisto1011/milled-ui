@@ -3,9 +3,9 @@
 > Zentrale Status-Datei. Wird nach **jedem** Arbeitsschritt aktualisiert, damit ein neues Kontextfenster nahtlos weiterarbeiten kann.
 
 ## 0. AKTUELLER STAND (zuerst lesen)
-**Standard-Preset „Milled“ (Code `m1583106`):** aus dem Logo (`doc/Logo/`): Grundton Graphit (hell: Span `#f4f3ef` / Graphit `#111114`, dunkel umgekehrt), Akzent Milled-Petrol `#2f7f73` (dunkel `#5fb3a5`), Text Inter, Überschriften Inter Tight, Radius rund, Dichte normal. `theme.css` enthält dieselben Werte; neue Optionen stehen in `presets.json` hinten, alte Codes (z. B. Eisblau `m1003100`) bleiben gültig. `<x-milled::preset code="default">` gibt das Standard-Preset samt Schriften aus.
+**Standard-Preset „Milled“ (Code `m1583106`):** aus dem Logo (`doc/Logo/`): Grundton Graphit (hell: Span `#f4f3ef` / Graphit `#111114`, dunkel umgekehrt), Akzent Milled-Petrol `#2f7f73` (dunkel `#5fb3a5`), Text Inter, Überschriften Inter Tight, Radius rund, Dichte normal. `theme.css` enthält dieselben Werte; neue Optionen stehen in `presets.json` hinten, alte Codes (z. B. Eisblau `m1003100`) bleiben gültig. `<milled:preset code="default">` gibt das Standard-Preset samt Schriften aus.
 
-**Ordnerstruktur (neu):** Blade, CSS und JS sind gleich sortiert in `elements/` (Grundbausteine), `components/` (zusammengesetzte Teile) und `layout/` (Seitengerüst); zusammengehörige Teile haben einen Unterordner (z. B. `blade/components/table/`, `src/components/table/table.css` + `table.js`). Die Blade-Namen bleiben unverändert (`<x-milled::table-filter>`), weil `blade/paths.php` jeden Ordner registriert. Icons: `blade/elements/icon/`, Flaggen: `src/elements/flags.css`. CSS-Reihenfolge in `src/index.css` entspricht der früheren Reihenfolge (jeder frühere Abschnitt ist eine eigene Datei). Ältere Einträge unten nennen noch die alten Pfade.
+**Ordnerstruktur (neu):** Blade, CSS und JS sind gleich sortiert in `elements/` (Grundbausteine), `components/` (zusammengesetzte Teile) und `layout/` (Seitengerüst); zusammengehörige Teile haben einen Unterordner (z. B. `blade/components/table/`, `src/components/table/table.css` + `table.js`). Die Blade-Namen bleiben unverändert (`<milled:table-filter>`), weil `blade/paths.php` jeden Ordner registriert. Icons: `blade/elements/icon/`, Flaggen: `src/elements/flags.css`. CSS-Reihenfolge in `src/index.css` entspricht der früheren Reihenfolge (jeder frühere Abschnitt ist eine eigene Datei). Ältere Einträge unten nennen noch die alten Pfade.
 
 **M0–M9 sind fertig (Version 0.1.0), M10 (Host-Layout von Flux auf Milled) ist offen und wartet auf Freigabe.**
 - Paket: `milled/` (eigenes Git-Repo, `origin` = milled-ui, **nichts gepusht**). Host: Laravel-Starterkit im Ordner darüber (eigenes Repo, ignoriert `/milled/`).
@@ -151,20 +151,20 @@ Nach jedem Meilenstein: Test in Playground → Commit → Kontext-Reset vorschla
   - **Bekannter Darstellungsfehler (nur Preview-Screenshot):** Elemente mit `box-shadow` werden im Herd-Preview falsch gezeichnet (Schatten „innerhalb“ der Karte, weißes Kästchen). Tritt auch mit Tailwinds eingebautem `shadow-md` auf → Renderer-Eigenheit, kein Token-Fehler. Im normalen Browser prüfen.
   - Dark-Mode (Graphite `#0E1116`) und Schriftdateien folgen später.
 
-- [~] **M2 Actions (in Arbeit):** Button + Button-Gruppe fertig (`src/components/button.css`, `blade/components/button*.blade.php`, Blade-Namespace `<x-milled::...>` über `Blade::anonymousComponentPath` im Host-`AppServiceProvider`, neues Token `danger`), Docs-Abschnitt „Actions & Menüs“, Tests `MilledButtonTest` (6) + `MilledDocsTest` grün. **Offen in M2:** Dropdown, Context-Menu, Command-Palette (Alpine). Phasenplan liegt in `doc/phasenplan.md`.
+- [~] **M2 Actions (in Arbeit):** Button + Button-Gruppe fertig (`src/components/button.css`, `blade/components/button*.blade.php`, Blade-Namespace `<milled:...>` über `Blade::anonymousComponentPath` im Host-`AppServiceProvider`, neues Token `danger`), Docs-Abschnitt „Actions & Menüs“, Tests `MilledButtonTest` (6) + `MilledDocsTest` grün. **Offen in M2:** Dropdown, Context-Menu, Command-Palette (Alpine). Phasenplan liegt in `doc/phasenplan.md`.
   - Hinweis: Der Preview-Screenshot schlägt auf der Docs-Seite mit `IndexSizeError: setEnd` fehl (Werkzeugfehler, Seite selbst rendert laut Text-Abruf vollständig). Visuelle Prüfung der Buttons daher offen → im normalen Browser prüfen.
 
 ## Neue Anforderung (Nutzer)
 - **M10:** Am Ende soll das komplette Layout und alle Menüs des Host-Projekts von Flux auf Milled umgestellt sein (siehe `doc/phasenplan.md`, M10). Flux-Entfernung nur nach ausdrücklicher Freigabe.
 
 ## 8. Offene Fragen
-9. **Eigene Inhaltselemente:** Welche Bausteine genau (z. B. Hero, Feature-Grid, Pricing, Stat-Card, FAQ, CTA, Testimonial, Dashboard-Shell)? Als Blade-Komponenten (`<x-milled::...>`)? Welche Abweichung vom Vorbild ist gewünscht (Farbe, Schrift, Formen)?
+9. **Eigene Inhaltselemente:** Welche Bausteine genau (z. B. Hero, Feature-Grid, Pricing, Stat-Card, FAQ, CTA, Testimonial, Dashboard-Shell)? Als Blade-Komponenten (`<milled:...>`)? Welche Abweichung vom Vorbild ist gewünscht (Farbe, Schrift, Formen)?
 1. ~~Lizenz~~ (entschärft, siehe Richtungsentscheidung). Ursprünglich: Mullion ist kommerziell (Weitergabe als UI-Kit/Theme untersagt). Nur privat/eigene Projekte, oder Weitergabe? Lizenz vorhanden?
 2. **Akzentfarbe:** Welcher exakte Hex für Limette (Light + Dark)? Marketingseite nutzt Blau `#3D55F0`, Entwürfe zeigen Limette.
 3. **Schriftart:** Welche Sans-Schrift und welche Mono-Schrift exakt? (Entwürfe ≠ Geist)
 4. **Dark-Mode „Graphite“:** Es gibt keinen Entwurf dazu – Screenshots nötig.
 5. ~~Flux Pro~~ → erledigt: Flux + Flux Pro 2.22.0 sind im Host-Projekt installiert und dienen als Referenz.
-10. **Bereitstellung (neu, wegen „ohne Flux“):** Nur CSS-Klassen + Alpine (framework-unabhängig), oder zusätzlich Blade-Komponenten (`<x-milled::button>`)? Livewire-Kompatibilität gewünscht (`wire:model`)?
+10. **Bereitstellung (neu, wegen „ohne Flux“):** Nur CSS-Klassen + Alpine (framework-unabhängig), oder zusätzlich Blade-Komponenten (`<milled:button>`)? Livewire-Kompatibilität gewünscht (`wire:model`)?
 8. ~~Strategie Flux-Overrides~~ → hinfällig. Ursprünglich: Nur CSS-Overrides über `[data-flux-*]` (bleibt update-sicher, aber begrenzt) oder zusätzlich eigene Blade-Stubs/Komponenten? Empfehlung: CSS-Overrides als Standard, eigene Stubs nur dort, wo CSS nicht reicht (z. B. Glas-/Beam-Button).
 6. **Komponenten ohne Vorlage** (Modal, Toast, Datepicker, Editor, Tooltip usw.): Screenshots aus dem Live-Preview nötig, sonst entscheide ich nicht selbst.
 7. Meilenstein-Plan (Abschnitt 6) bestätigen/anpassen.
@@ -197,8 +197,8 @@ Kontext-Reset ist jetzt sinnvoll (Meilenstein abgeschlossen).
 - Neu: x-milled::layout (sidebar/header/mobile-Slots, inset, container, collapsible), main, sidebar-toggle, sidebar-search; Host-App nutzt das Layout. Buttons: Innenabstand 0.875rem/1.5rem bei 0.875rem Schrift (em-Verhältnis), Höhe ergibt sich aus Padding.
 
 ## Presets
-- src/presets.json (Grundton, Akzent, Radius, Dichte, Schrift, Überschriften), src/lib/preset.js (Code m1+6 Zeichen Basis36, presetCss, Bunny-Fonts-URL, getestet), Blade <x-milled::preset code scope fonts> (gleiche Logik in PHP), Alpine milledPresetBuilder.
+- src/presets.json (Grundton, Akzent, Radius, Dichte, Schrift, Überschriften), src/lib/preset.js (Code m1+6 Zeichen Basis36, presetCss, Bunny-Fonts-URL, getestet), Blade <milled:preset code scope fonts> (gleiche Logik in PHP), Alpine milledPresetBuilder.
 - Neue Tokens: --milled-density (Buttons, Felder, Toggles, Nav-Items), --font-milled-heading (Titel der Komponenten, Klasse milled-heading).
 - Host: Seite /dashboard/presets (resources/views/presets.blade.php + presets/preview.blade.php), Docs übernehmen ?preset=. Standard-Preset ist noch Eisblau (m1003100); der Nutzer will später ein anderes festlegen.
 
-- Preset übernehmen: POST/DELETE dashboard/presets/apply setzt/entfernt Cookie milled_preset; partials/head bindet <x-milled::preset> damit ein. Neu: setting-picker/setting-list/setting-swatch, nav-group (flyout in eingeklappter Sidebar), Sidebar z-index 30.
+- Preset übernehmen: POST/DELETE dashboard/presets/apply setzt/entfernt Cookie milled_preset; partials/head bindet <milled:preset> damit ein. Neu: setting-picker/setting-list/setting-swatch, nav-group (flyout in eingeklappter Sidebar), Sidebar z-index 30.

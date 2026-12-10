@@ -1,11 +1,11 @@
 {{--
     Milled – Item
 
-    Eine Zeile mit Überschrift, Hilfetext und einem Bedienelement am Ende. Mehrere Items in einer <x-milled::item-group>
+    Eine Zeile mit Überschrift, Hilfetext und einem Bedienelement am Ende. Mehrere Items in einer <milled:item-group>
     ergeben Einstellungsseiten, Kontodetails oder Listen von Personen und Verbindungen. Ein einzelnes Item zeichnet
     dieselbe Fläche wie eine Gruppe.
 
-    Aufbau: <x-milled::item-media>, <x-milled::item-heading>, <x-milled::item-subheading>, <x-milled::item-actions>.
+    Aufbau: <milled:item-media>, <milled:item-heading>, <milled:item-subheading>, <milled:item-actions>.
     Bei schmaler Breite rutschen beschriftete Buttons unter den Text (die Breite des Items zählt, nicht die des Bildschirms).
 
     Props:

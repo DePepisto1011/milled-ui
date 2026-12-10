@@ -24,7 +24,7 @@
     role="{{ in_array($variant, ['warning', 'danger'], true) ? 'alert' : 'status' }}"
     {{ $attributes->class(['milled-alert', "milled-alert--{$variant}"]) }}
 >
-    <x-milled::icon :name="$icon" class="milled-alert__icon" />
+    <milled:icon :name="$icon" class="milled-alert__icon" />
     <div class="milled-alert__body">
         @if ($title)<p class="milled-alert__title">{{ $title }}</p>@endif
         @if ($slot->isNotEmpty())<div class="milled-alert__text">{{ $slot }}</div>@endif
@@ -32,7 +32,7 @@
     </div>
     @if ($dismissible)
         <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm milled-btn--icon" aria-label="Hinweis schließen" x-on:click="shown = false">
-            <x-milled::icon name="x-mark" class="size-4" />
+            <milled:icon name="x-mark" class="size-4" />
         </button>
     @endif
 </div>

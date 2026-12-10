@@ -114,7 +114,7 @@
     flex-direction: column;
 }
 
-/* ---------- Gruppen: <x-milled::checkbox-group> / <x-milled::radio-group> ---------- */
+/* ---------- Gruppen: <milled:checkbox-group> / <milled:radio-group> ---------- */
 .milled-choices {
     display: grid;
     align-content: start; /* in höheren Rasterzellen nicht über die Höhe verteilen */

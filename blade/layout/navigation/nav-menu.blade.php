@@ -1,7 +1,7 @@
 {{--
     Milled – Nav-Menü (Menüpunkt mit Aufklapp-Panel: Dropdown oder Mega-Menü)
 
-    Für die Navigation einer Website, z. B. im <x-milled::site-header> oder in der <x-milled::navbar>.
+    Für die Navigation einer Website, z. B. im <milled:site-header> oder in der <milled:navbar>.
     Bedienung: Klick oder Enter öffnet, mit der Maus auch Überfahren (mit kurzer Verzögerung); Pfeil nach unten springt
     zum ersten Link, Esc schließt und setzt den Fokus zurück. Es ist immer nur ein Panel offen.
 
@@ -43,9 +43,9 @@
         x-on:keydown.arrow-down.prevent="firstLink()"
         @if ($current) data-current @endif
     >
-        @if ($icon)<x-milled::icon :name="$icon" class="milled-nav-item__icon" />@endif
+        @if ($icon)<milled:icon :name="$icon" class="milled-nav-item__icon" />@endif
         <span class="milled-nav-item__label">{{ $label }}</span>
-        <x-milled::icon name="chevron-down" class="milled-nav-menu__chevron" />
+        <milled:icon name="chevron-down" class="milled-nav-menu__chevron" />
     </button>
 
     <div

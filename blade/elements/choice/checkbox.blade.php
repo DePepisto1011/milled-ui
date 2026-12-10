@@ -1,7 +1,7 @@
 {{--
     Milled – Checkbox
 
-    Einzeln oder in einer <x-milled::checkbox-group>; die Gruppe bestimmt das Aussehen (Liste, Karten, Pills, Buttons, Kacheln).
+    Einzeln oder in einer <milled:checkbox-group>; die Gruppe bestimmt das Aussehen (Liste, Karten, Pills, Buttons, Kacheln).
 
     Props:
       label        Beschriftung (alternativ Slot)
@@ -22,7 +22,7 @@
         <span class="milled-check__media" aria-hidden="true">@isset($media){{ $media }}@else<img src="{{ $image }}" alt="" loading="lazy" />@endisset</span>
     @endif
     @if ($icon)
-        <span class="milled-check__icon" aria-hidden="true"><x-milled::icon :name="$icon" class="size-5" /></span>
+        <span class="milled-check__icon" aria-hidden="true"><milled:icon :name="$icon" class="size-5" /></span>
     @endif
     @if ($label || $description || $eyebrow || $slot->isNotEmpty())
         <span class="milled-check__text">

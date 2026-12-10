@@ -1,7 +1,7 @@
 {{--
     Milled – Topbar (Leiste über dem Hauptbereich)
 
-    Was: Schmale Leiste oben im Hauptbereich eines <x-milled::layout>: links der Sidebar-Knopf, ein Trennstrich und z. B.
+    Was: Schmale Leiste oben im Hauptbereich eines <milled:layout>: links der Sidebar-Knopf, ein Trennstrich und z. B.
          Brotkrumen, rechts Aktionen oder ein Status. Gehört in den Slot "topbar" des Layouts.
     Warum: Der Knopf klappt die Sidebar am Desktop ein und aus (bei collapsible) und öffnet auf kleinen Bildschirmen
            das Mobil-Menü; die eigene Leiste für Mobilgeräte entfällt dann.
@@ -11,7 +11,7 @@
       toggle  false = ohne Sidebar-Knopf (z. B. Layout ohne Sidebar)
       sticky  false = scrollt mit (Standard: bleibt oben stehen)
     Slots:
-      default  Links neben dem Knopf, z. B. <x-milled::breadcrumbs>
+      default  Links neben dem Knopf, z. B. <milled:breadcrumbs>
       actions  Rechts, z. B. Status, Suche oder Benutzermenü
 --}}
 @props(['label' => 'Sidebar ein-/ausklappen', 'toggle' => true, 'sticky' => true])

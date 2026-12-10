@@ -50,9 +50,9 @@
             @disabled($locked)
             x-on:click="toggle()"
         >
-            <span class="milled-flag milled-flag--xs" aria-hidden="true" x-bind:class="selected() ? 'milled-flag--' + country.toLowerCase() : ''"><x-milled::icon name="globe-alt" class="milled-flag__globe" x-show="!selected()" /></span>
+            <span class="milled-flag milled-flag--xs" aria-hidden="true" x-bind:class="selected() ? 'milled-flag--' + country.toLowerCase() : ''"><milled:icon name="globe-alt" class="milled-flag__globe" x-show="!selected()" /></span>
             <span class="milled-phone__dial" x-show="selected()" x-text="selected() ? '+' + selected().dial : ''" x-cloak></span>
-            <x-milled::icon name="chevron-down" class="milled-phone__caret" />
+            <milled:icon name="chevron-down" class="milled-phone__caret" />
         </button>
         <input
             x-ref="input"

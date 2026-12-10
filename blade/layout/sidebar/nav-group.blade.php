@@ -1,8 +1,8 @@
 {{--
     Milled – Navigationsgruppe (Eintrag mit Unterpunkten)
 
-    Ein Navigationseintrag, der seine Unterpunkte (<x-milled::nav-item>) auf- und zuklappt. Ist ein Unterpunkt die
-    aktuelle Seite, ist die Gruppe beim Laden offen. In einer eingeklappten Sidebar (<x-milled::layout collapsible>)
+    Ein Navigationseintrag, der seine Unterpunkte (<milled:nav-item>) auf- und zuklappt. Ist ein Unterpunkt die
+    aktuelle Seite, ist die Gruppe beim Laden offen. In einer eingeklappten Sidebar (<milled:layout collapsible>)
     erscheinen die Unterpunkte als Liste neben dem Symbol; Esc oder ein Klick daneben schließt sie.
 
     Props:
@@ -37,10 +37,10 @@
         x-bind:aria-expanded="expanded() ? 'true' : 'false'"
         x-on:click="toggle()"
     >
-        @if ($icon)<x-milled::icon :name="$icon" class="milled-nav-item__icon" />@endif
+        @if ($icon)<milled:icon :name="$icon" class="milled-nav-item__icon" />@endif
         <span class="milled-nav-item__label">{{ $label }}</span>
         @if ($badge !== null)<span class="milled-nav-item__badge">{{ $badge }}</span>@endif
-        <x-milled::icon name="chevron-right" class="milled-nav-group__chevron" />
+        <milled:icon name="chevron-right" class="milled-nav-group__chevron" />
     </button>
     <div id="{{ $itemsId }}" class="milled-nav-group__items" x-on:click="$event.target.closest('a') && closeFlyout()">
         <span class="milled-nav-group__title" aria-hidden="true">{{ $label }}</span>

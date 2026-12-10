@@ -2,7 +2,7 @@
     Milled – Drawer (Slide-over, fährt vom Rand herein)
 
     Sieht aus wie die Sidebar: getönter Hintergrund, Einträge als Pillen, Gruppen mit kleiner Überschrift,
-    Fußbereich unten. Darin passen <x-milled::sidebar-group> und <x-milled::nav-item> genauso wie Formulare.
+    Fußbereich unten. Darin passen <milled:sidebar-group> und <milled:nav-item> genauso wie Formulare.
     Öffnen/Schließen wie beim Modal (Ereignisse "milled-modal-open"/"milled-modal-close" mit dem Namen).
 
     Props:
@@ -54,14 +54,14 @@
         >
             <div class="milled-dialog__header">
                 <div class="milled-dialog__heading">
-                    @if ($icon && ! $hideTitle)<span class="milled-dialog__mark"><x-milled::icon :name="$icon" class="size-4" /></span>@endif
+                    @if ($icon && ! $hideTitle)<span class="milled-dialog__mark"><milled:icon :name="$icon" class="size-4" /></span>@endif
                     <div>
                         @if ($title)<h2 id="{{ $titleId }}" @class(['milled-dialog__title', 'milled-sr-only' => $hideTitle])>{{ $title }}</h2>@endif
                         @if ($description)<p id="{{ $titleId }}-desc" class="milled-dialog__description">{{ $description }}</p>@endif
                     </div>
                 </div>
                 <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm milled-btn--icon" aria-label="Schließen" x-on:click="hide()">
-                    <x-milled::icon name="x-mark" class="size-4" />
+                    <milled:icon name="x-mark" class="size-4" />
                 </button>
             </div>
             <div class="milled-dialog__body">{{ $slot }}</div>

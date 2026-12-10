@@ -223,7 +223,7 @@
     margin-left: -1px;
 }
 
-/* Buttons in einer Hülle (z. B. <x-milled::tooltip>) gehören genauso zur Gruppe */
+/* Buttons in einer Hülle (z. B. <milled:tooltip>) gehören genauso zur Gruppe */
 .milled-btn-group > :not(.milled-btn) > .milled-btn {
     border-radius: 0;
 }

@@ -3,7 +3,7 @@
 
     Setzt Grundton, Akzent, Radius, Dichte und Schriften eines Presets für die ganze Seite oder einen Bereich.
     Den Code erzeugt die Preset-Seite (z. B. "m1003100"; mit eigener Akzentfarbe z. B. "m10z3100b45309"). Am besten im <head> einbinden:
-        <x-milled::preset code="m1203100" />
+        <milled:preset code="m1203100" />
     Die Schriften kommen von Bunny Fonts (DSGVO-freundlich). Ungültige Codes fallen auf das Standard-Preset zurück.
     Die Werte stehen in milled/src/presets.json (dieselbe Datei nutzt auch der Baukasten im Browser).
 

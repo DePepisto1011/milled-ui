@@ -2,7 +2,7 @@
     Milled – Button (Blade-Komponente)
 
     Was: Dünne Hülle um die CSS-Klassen .milled-btn.
-    Warum: Man schreibt <x-milled::button variant="danger"> statt Klassen von Hand zu setzen.
+    Warum: Man schreibt <milled:button variant="danger"> statt Klassen von Hand zu setzen.
            Unbekannte Werte fallen auf den Standard zurück, damit nie kaputte Klassen entstehen.
 
     Props:
