@@ -13,6 +13,7 @@
       label   Kurzbeschreibung für Screenreader
       legend  false = Legende bei mehreren Reihen ausblenden
       unit    Einheit, die an Werte im Tooltip gehängt wird (z. B. "€")
+      Sparkline-Breite: Standard 7rem (passt in eine Textzeile); über eine Karte mit style="--milled-sparkline-width: 100%"
 --}}
 @props(['type' => 'line', 'data' => [], 'labels' => [], 'height' => 220, 'label' => 'Diagramm', 'legend' => true, 'unit' => ''])
 
@@ -161,15 +162,18 @@
             </figcaption>
         @endif
 
-        {{-- Daten als Tabelle für Screenreader --}}
-        <table class="milled-sr-only">
-            <caption>{{ $label }}</caption>
-            <thead><tr><th>Position</th>@foreach ($names as $name)<th>{{ $name }}</th>@endforeach</tr></thead>
-            <tbody>
-                @for ($i = 0; $i < $count; $i++)
-                    <tr><th>{{ $labels[$i] ?? $i + 1 }}</th>@foreach ($series as $values)<td>{{ isset($values[$i]) ? $format($values[$i]).$unit : '' }}</td>@endforeach</tr>
-                @endfor
-            </tbody>
-        </table>
+        {{-- Daten als Tabelle für Screenreader. In einem versteckten div: Tabellen ignorieren eine Breite von 1 px
+             und würden sonst unsichtbar über den Rand ragen (waagerechter Scrollbalken auf der Seite). --}}
+        <div class="milled-sr-only">
+            <table>
+                <caption>{{ $label }}</caption>
+                <thead><tr><th>Position</th>@foreach ($names as $name)<th>{{ $name }}</th>@endforeach</tr></thead>
+                <tbody>
+                    @for ($i = 0; $i < $count; $i++)
+                        <tr><th>{{ $labels[$i] ?? $i + 1 }}</th>@foreach ($series as $values)<td>{{ isset($values[$i]) ? $format($values[$i]).$unit : '' }}</td>@endforeach</tr>
+                    @endfor
+                </tbody>
+            </table>
+        </div>
     </figure>
 @endif

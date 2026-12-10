@@ -502,6 +502,18 @@
             "label": "Inter Tight",
             "family": "'Inter Tight', ui-sans-serif, system-ui, sans-serif",
             "bunny": "inter-tight:400,500,600,700"
+        },
+        {
+            "id": "roboto",
+            "label": "Roboto",
+            "family": "'Roboto', ui-sans-serif, system-ui, sans-serif",
+            "bunny": "roboto:400,500,600,700"
+        },
+        {
+            "id": "roboto-condensed",
+            "label": "Roboto Condensed",
+            "family": "'Roboto Condensed', ui-sans-serif, system-ui, sans-serif",
+            "bunny": "roboto-condensed:400,500,600,700"
         }
     ],
     "heading": [
@@ -546,6 +558,18 @@
             "label": "Inter Tight",
             "family": "'Inter Tight', ui-sans-serif, system-ui, sans-serif",
             "bunny": "inter-tight:500,600,700"
+        },
+        {
+            "id": "roboto",
+            "label": "Roboto",
+            "family": "'Roboto', ui-sans-serif, system-ui, sans-serif",
+            "bunny": "roboto:500,600,700"
+        },
+        {
+            "id": "roboto-condensed",
+            "label": "Roboto Condensed",
+            "family": "'Roboto Condensed', ui-sans-serif, system-ui, sans-serif",
+            "bunny": "roboto-condensed:500,600,700"
         }
     ]
 }

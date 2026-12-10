@@ -2,6 +2,7 @@
 
 /* ---------- Chart ---------- */
 .milled-chart {
+    position: relative; /* hält die versteckte Datentabelle beim Diagramm */
     /* Farbpalette der Reihen: erst der Akzent, dann ruhige, gut unterscheidbare Farben */
     --milled-chart-1: var(--color-milled-accent);
     --milled-chart-2: #14b8a6;
@@ -111,7 +112,8 @@
 /* Sparkline: klein, ohne Achsen, passt in eine Textzeile oder Tabellenzelle */
 .milled-chart--sparkline {
     display: inline-block;
-    width: 7rem;
+    /* Standard: passt in eine Textzeile; per style="--milled-sparkline-width: 100%" über die ganze Breite einer Karte */
+    width: var(--milled-sparkline-width, 7rem);
 }
 
 /* Die Zeichenfläche passt sich der Breite an, die Höhe bleibt fest: Strichstärke und Punkt dürfen nicht mitgestreckt werden */
