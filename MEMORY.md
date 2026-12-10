@@ -3,6 +3,46 @@
 > Zentrale Status-Datei. Wird nach **jedem** Arbeitsschritt aktualisiert, damit ein neues Kontextfenster nahtlos weiterarbeiten kann.
 
 ## 0. AKTUELLER STAND (zuerst lesen)
+
+### Stand 10.12.2026 (Ende des Tages), Version 0.4.0, nichts gepusht
+Letzte Commits: Paket `6e5f531`, Host `d1e5408`. Tests: Pest 287 grün (2 übersprungen), JS 101 grün.
+Heute erledigt (alles committet):
+- Kurzschreibweise `<milled:button>` überall (register.php mit Vorverarbeiter); Sprachen de/en (`lang/`, `__('milled::milled.…')`,
+  JS-Texte über `src/lib/i18n.js`, App auf `APP_LOCALE=de` + `lang/de.json`).
+- Docs-Übersicht als Karten mit Mini-Vorschau je Komponente (`resources/views/docs/previews/*.blade.php`, Baustein `x-preview-card`,
+  Zoom `x-docs.preview-zoom`); Startseite mit Vorteils-Karten, Galerie-Ausschnitt und Premium-Kennzahlen (`site/home-stats`,
+  Zähler `siteCounter` in `resources/js/app.js`).
+- Website-Kopfzeile mit Datum, Uhrzeit, Version (`partials/app-status`); Hell/Dunkel als ein Icon-Knopf (Gegenteil, bei Gleichstand
+  mit dem System zurück auf System; `window.milledToggleAppearance`).
+- Preset-Optionen neu: Schatten (aus/soft/raised, Tokens `--shadow-milled-surface` und `--shadow-milled-control`, Code-Anhang `s`)
+  und Icons (heroicons/tabler/lucide, Code-Anhang `i`). Anhänge stehen nur bei Abweichung vom Standard im Code.
+- Icons: SVG-Dateien in `icons/` (Heroicons komplett 324 × outline/solid/mini/micro; Tabler/Lucide-Gegenstücke laut `icons/map.json`),
+  Klasse `blade/Icons.php` (`Milled\Icons`), `<milled:icon name variant set stroke>`, Präfix `tabler:`/`lucide:` (auch aus
+  node_modules der App), `Icons::presetUsing()` im AppServiceProvider (Installer trägt es ein). Docs-Seite Icons mit Suche.
+- Charts animiert (`src/components/chart.js`, Prop `animate`, ohne JS/bei reduzierter Bewegung sofort fertig).
+
+### Plan für morgen (vom Nutzer)
+1. **Nutzer prüft jede Komponente** in verschiedenen Browsern und Geräten und meldet Funde → einzeln beheben, je mit Test/Commit.
+2. **Überlegen: PHP-Klassen**, damit Komponenten direkt aus PHP nutzbar sind (Nutzer nannte Data Tables, Toast, Autocomplete,
+   Pagination, Filter, Alert). Erste Überlegungen (noch nicht abgestimmt, Vorschlag morgen vorstellen):
+   - **Toast:** `Milled\Toast::success('Gespeichert')` aus Controllern (Session-Flash, der `<milled:toast-container>` beim nächsten
+     Laden zeigt) und aus Livewire (`$this->dispatch('milled-toast', …)` als Trait `WithToasts`). Größter Nutzen, wenig Aufwand.
+   - **Alert / Flash-Meldungen:** gleiche Mechanik wie Toast, aber als `<milled:flash />` an fester Stelle (Erfolg/Fehler nach Formularen,
+     auch Validierungsfehler zusammengefasst).
+   - **Data Table:** Klasse `Milled\Table` (Spalten, sortierbar, durchsuchbar, Filter, Formatierer für Datum/€/Badges) aus einem
+     Eloquent-Query oder einer Collection; Ausgabe über `<milled:table :table="$table" />`; serverseitig sortieren/filtern/blättern
+     per Query-String, mit Livewire-Variante (Trait `WithMilledTable`). Größter Brocken, vorher Umfang abstimmen.
+   - **Pagination:** `<milled:pagination>` kann schon Laravel-Paginator; evtl. `->links('milled::pagination')` als View registrieren,
+     damit `$users->links()` direkt Milled nutzt.
+   - **Filter (table-filter):** Filterdefinitionen in PHP (Select, Datum von/bis, Suche), die auf ein Query angewendet werden
+     (`$filters->apply($query)`), gekoppelt an Data Table.
+   - **Autocomplete:** Server-Quelle als kleine Schnittstelle (`Milled\Autocomplete\Source` mit `search(string $q): array`), Route
+     oder Livewire-Methode; heute schon `filter=server` mit Livewire-Demo (`components/docs/⚡ort-suche.blade.php`).
+   - Wo die Klassen liegen: Paket ist ein npm-Paket mit Blade-Ordner; PHP-Klassen wie `blade/Icons.php` per `require_once` aus
+     register.php laden, oder (sauberer) ein kleines Composer-Paket bzw. PSR-4 über die App → morgen entscheiden.
+3. Offen von früher: voller axe-Lauf über alle Docs-Seiten; nach `view:clear` bricht der erste Aufruf schwerer Seiten (Startseite,
+   Docs-Übersicht) manchmal ab (nur lokal beim ersten Kompilieren).
+
 **Für später (vom Nutzer zurückgestellt):**
 - **Farben als OKLCH statt Hex** (wie die Standardpalette von Tailwind v4). Stand: Milled nutzt überall Hex (`theme.css`, `presets.json`);
   Hex ist in Tailwind v4 weiter voll erlaubt. Die Kontrastprüfung, die eigene Akzentfarbe und `readableAccent()` rechnen mit Hex,
