@@ -142,7 +142,7 @@
     font-size: 0.75rem;
     font-weight: 500;
     white-space: nowrap;
-    color: #fff;
+    color: var(--color-milled-surface);
     background: var(--color-milled-ink);
     border-radius: var(--radius-milled-small);
     opacity: 0;

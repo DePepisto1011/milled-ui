@@ -221,7 +221,7 @@
     justify-content: space-between;
     gap: 1.5rem;
     padding: 2.5rem;
-    color: #fff;
+    color: var(--color-milled-accent-contrast);
     background: linear-gradient(135deg, var(--color-milled-accent), var(--color-milled-accent-hover));
     border-radius: var(--radius-milled-card);
 }
@@ -758,10 +758,9 @@
 .milled-timeline__item--done .milled-timeline__dot {
     background: var(--color-milled-accent);
     border-color: var(--color-milled-accent);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l2.5 2.5 5-5.5'/%3E%3C/svg%3E");
-    background-size: 0.75rem;
-    background-position: center;
-    background-repeat: no-repeat;
+    /* Häkchen in der Kontrastfarbe des Akzents (Maske statt fest weißem Bild) */
+    display: grid;
+    place-content: center;
 }
 
 .milled-timeline__item--active .milled-timeline__dot {
@@ -1041,7 +1040,7 @@
 }
 
 .milled-stepper__item--done .milled-stepper__marker {
-    color: #fff;
+    color: var(--color-milled-accent-contrast);
     background: var(--color-milled-accent);
     border-color: var(--color-milled-accent);
 }
@@ -1052,7 +1051,7 @@
 }
 
 .milled-stepper__item--current .milled-stepper__marker {
-    color: #fff;
+    color: var(--color-milled-surface);
     background: var(--color-milled-ink);
     border-color: var(--color-milled-ink);
 }
@@ -1285,4 +1284,13 @@ a.milled-media:focus-visible {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+}
+
+.milled-timeline__item--done .milled-timeline__dot::after {
+    width: 0.75rem;
+    height: 0.75rem;
+    content: '';
+    background: var(--color-milled-accent-contrast);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l2.5 2.5 5-5.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l2.5 2.5 5-5.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
