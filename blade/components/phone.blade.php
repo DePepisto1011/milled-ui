@@ -11,7 +11,7 @@
       countries     Liste der wählbaren Länder (ISO-Codes); schränkt eingegebene Nummern nicht ein
       country-order  Länder, die oben in der Auswahl stehen (ISO-Codes)
       placeholder   Hinweis im leeren Feld
-      size          base | sm | xs (Standard: base)
+      size          xs | sm | md | lg (Standard: md; base = md) – Höhe 24/32/40/48 px wie Buttons und Eingabefelder
       variant       outline | filled (Standard: outline)
       disabled      true = Länderwahl und Feld gesperrt
       readonly      true = Wert bleibt, ist aber nicht änderbar
@@ -21,7 +21,8 @@
 @props(['value' => '', 'country' => '', 'countries' => null, 'countryOrder' => [], 'placeholder' => null, 'size' => 'base', 'variant' => 'outline', 'disabled' => false, 'readonly' => false, 'invalid' => false, 'id' => null])
 
 @php
-    $size = in_array($size, ['base', 'sm', 'xs'], true) ? $size : 'base';
+    // md ist der Standard; base bleibt als älterer Name dafür erlaubt
+    $size = match ($size) { 'xs', 'sm', 'lg' => $size, default => 'base' };
     $variant = $variant === 'filled' ? 'filled' : 'outline';
     $listId = 'milled-phone-'.substr(md5(uniqid('', true)), 0, 8);
     $locked = $disabled || $readonly;

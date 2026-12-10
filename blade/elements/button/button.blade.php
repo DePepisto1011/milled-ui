@@ -7,7 +7,7 @@
 
     Props:
       variant  primary | secondary | outline | outline-danger | ghost | danger   (Standard: primary)
-      size     sm | md | lg                            (Standard: md)
+      size     xs | sm | md | lg (Standard: md) – Höhe 24/32/40/48 px, gleich wie Eingabefelder derselben Größe
       icon     true = quadratischer Icon-Button (Inhalt ist z. B. ein SVG)
       loading  true = zeigt Ladering, blockiert Klicks
       href     wenn gesetzt, wird ein <a> statt <button> erzeugt
@@ -26,7 +26,7 @@
 
 @php
     $variant = in_array($variant, ['primary', 'secondary', 'outline', 'outline-danger', 'ghost', 'danger'], true) ? $variant : 'primary';
-    $size = in_array($size, ['sm', 'md', 'lg'], true) ? $size : 'md';
+    $size = in_array($size, ['xs', 'sm', 'md', 'lg'], true) ? $size : 'md';
     $disabled = $attributes->has('disabled') && $attributes->get('disabled') !== false;
 
     $classes = \Illuminate\Support\Arr::toCssClasses([

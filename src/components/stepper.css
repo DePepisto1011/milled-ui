@@ -64,3 +64,6 @@
     background: var(--color-milled-ink);
     border-color: var(--color-milled-ink);
 }
+
+/* Viele Schritte auf schmalen Bildschirmen: die Leiste scrollt seitlich */
+.milled-stepper { max-width: 100%; overflow-x: auto; scrollbar-width: thin; }

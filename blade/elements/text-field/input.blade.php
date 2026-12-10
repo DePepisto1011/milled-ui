@@ -3,7 +3,7 @@
 
     Props:
       type     text | email | password | number | … (Standard: text)
-      size     sm | md | lg (Standard: md)
+      size     xs | sm | md | lg (Standard: md) – Höhe 24/32/40/48 px, gleich wie Buttons derselben Größe
       variant  filled | outline (Standard: filled = getönte Fläche; outline = weiße Fläche mit Rahmen)
       invalid  true = roter Rahmen und aria-invalid
     Schreibgeschützt (readonly) und deaktiviert (disabled) werden als normale Attribute gesetzt und sehen eigenständig aus.
@@ -12,7 +12,7 @@
 @props(['type' => 'text', 'size' => 'md', 'variant' => 'filled', 'invalid' => false])
 
 @php
-    $size = in_array($size, ['sm', 'md', 'lg'], true) ? $size : 'md';
+    $size = in_array($size, ['xs', 'sm', 'md', 'lg'], true) ? $size : 'md';
     $variant = $variant === 'outline' ? 'outline' : 'filled';
 @endphp
 

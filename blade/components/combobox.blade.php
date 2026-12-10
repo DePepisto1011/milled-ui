@@ -5,11 +5,12 @@
       options      Liste aus ['value' => …, 'label' => …] oder ein einfaches Array [wert => label]
       value        vorausgewählter Wert
       placeholder  Platzhalter im Suchfeld
+      size         xs | sm | md | lg (Standard: md) – Höhe 24/32/40/48 px, gleich wie Buttons derselben Größe
       invalid      true = roter Rahmen
       id           ID des sichtbaren Eingabefelds (damit ein Label per for darauf zeigen kann)
     Der gewählte Wert steht in einem versteckten Feld (name, wire:model … gehören dorthin).
 --}}
-@props(['options' => [], 'value' => '', 'placeholder' => 'Suchen oder auswählen …', 'invalid' => false, 'id' => null])
+@props(['options' => [], 'value' => '', 'size' => 'md', 'placeholder' => 'Suchen oder auswählen …', 'invalid' => false, 'id' => null])
 
 @php
     $listId = 'milled-combobox-'.substr(md5(uniqid('', true)), 0, 8);
@@ -40,7 +41,7 @@
         aria-autocomplete="list"
         x-bind:aria-expanded="open ? 'true' : 'false'"
         placeholder="{{ $placeholder }}"
-        class="milled-input"
+        class="milled-input @if ($size !== 'md') milled-input--{{ $size }} @endif"
         @if ($invalid) aria-invalid="true" @endif
         x-model="query"
         x-on:focus="show()"

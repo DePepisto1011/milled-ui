@@ -1,0 +1,74 @@
+/**
+ * Milled – reine Hilfsfunktionen für das Select Menu (eigene Selectbox)
+ *
+ * Was: Filtern nach Suchtext, Weiterspringen mit den Pfeiltasten und Springen per Tippen (ohne DOM, testbar).
+ * Optionen: { value, label, disabled?, group? }
+ */
+
+/** Text für den Vergleich: klein, ohne Akzente, ß als ss. */
+function normalize(text) {
+    return String(text ?? '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .replace(/ß/g, 'ss')
+        .trim();
+}
+
+/**
+ * Nummern der Optionen, die zum Suchtext passen (Beschriftung oder Gruppe enthält ihn). Leerer Suchtext = alle.
+ *
+ * @param {{label: string, group?: string|null}[]} options
+ * @returns {number[]}
+ */
+export function visibleOptions(options, query = '') {
+    const term = normalize(query);
+    return options
+        .map((option, index) => ({ option, index }))
+        .filter(({ option }) => term === '' || normalize(`${option.label} ${option.group ?? ''}`).includes(term))
+        .map(({ index }) => index);
+}
+
+/**
+ * Nächste wählbare Option in Richtung delta (+1/-1) unter den sichtbaren; gesperrte werden übersprungen,
+ * am Ende geht es vorne weiter.
+ *
+ * @returns {number} Nummer der Option oder -1, wenn keine wählbar ist
+ */
+export function moveActive(options, visible, current, delta) {
+    const enabled = visible.filter((index) => !options[index]?.disabled);
+    if (!enabled.length) {
+        return -1;
+    }
+    const position = enabled.indexOf(current);
+    if (position === -1) {
+        return delta > 0 ? enabled[0] : enabled[enabled.length - 1];
+    }
+    return enabled[(position + delta + enabled.length) % enabled.length];
+}
+
+/** Erste bzw. letzte wählbare sichtbare Option (Home/Ende). */
+export function edgeActive(options, visible, last = false) {
+    const enabled = visible.filter((index) => !options[index]?.disabled);
+    if (!enabled.length) {
+        return -1;
+    }
+    return last ? enabled[enabled.length - 1] : enabled[0];
+}
+
+/**
+ * Springen per Tippen: nächste wählbare Option, deren Beschriftung mit dem getippten Text beginnt
+ * (Suche startet hinter der aktuellen Option).
+ *
+ * @returns {number} Nummer der Option oder -1
+ */
+export function typeahead(options, visible, current, typed) {
+    const term = normalize(typed);
+    if (term === '') {
+        return -1;
+    }
+    const enabled = visible.filter((index) => !options[index]?.disabled);
+    const start = enabled.indexOf(current);
+    const ordered = [...enabled.slice(start + 1), ...enabled.slice(0, start + 1)];
+    return ordered.find((index) => normalize(options[index].label).startsWith(term)) ?? -1;
+}

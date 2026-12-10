@@ -7,6 +7,9 @@
 }
 
 .milled-otp__cell {
+    /* Schrumpft auf schmalen Bildschirmen bis 2rem, sonst 2.75rem */
+    flex: 0 1 2.75rem;
+    min-width: 2rem;
     width: 2.75rem;
     height: 3.25rem;
     padding: 0;

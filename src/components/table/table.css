@@ -9,6 +9,8 @@
 
 /* Nur die Tabelle scrollt seitlich, die Leiste darüber bleibt stehen */
 .milled-table-scroll {
+    /* position: relative hält absolut positionierte Inhalte (z. B. milled-sr-only) im Scrollbereich */
+    position: relative;
     overflow-x: auto;
 }
 

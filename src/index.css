@@ -19,6 +19,7 @@
 @import "./elements/slider.css";
 @import "./components/otp.css";
 @import "./components/combobox.css";
+@import "./components/select-menu.css";
 @import "./components/datetime/date-picker.css";
 @import "./components/calendar/calendar.css";
 @import "./components/datetime/time-picker.css";

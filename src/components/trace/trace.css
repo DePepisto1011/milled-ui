@@ -86,3 +86,8 @@ a.milled-trace__line:hover { color: var(--color-milled-ink); background: var(--c
     .milled-trace__item--running .milled-trace__title { animation: none; }
     .milled-trace__item--running .milled-trace__title { color: var(--color-milled-ink); background: none; }
 }
+
+/* Schmale Bildschirme: Zeilen werden gekürzt (…), statt über den Rand zu ragen */
+.milled-trace, .milled-trace__item { min-width: 0; }
+.milled-trace__line { min-width: 0; max-width: calc(100% + 0.75rem); }
+.milled-trace__description { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

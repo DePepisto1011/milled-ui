@@ -43,11 +43,15 @@
     .milled-shell__mobilebar { display: none; }
 }
 
-/* Main */
+/* Main: auf dem Handy schmaler Rand (mehr Platz für den Inhalt), ab sm 1.5rem, ab lg 2rem */
 .milled-main {
     flex: 1;
     min-width: 0;
-    padding: 1.5rem;
+    padding: 1rem;
+}
+
+@media (min-width: 40rem) {
+    .milled-main { padding: 1.5rem; }
 }
 
 .milled-main__container {

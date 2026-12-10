@@ -49,8 +49,17 @@
     /* ---------- Formen ---------- */
     --radius-milled-pill: 999px; /* Buttons, Badges, Tabs: voll rund */
     --radius-milled-card: 20px; /* Karten, Modals */
-    --radius-milled-input: 12px; /* Eingabefelder, Selects */
+    --radius-milled-input: 12px; /* Flächen in Feld-Größe: Menüs, Hinweise, Textareas, Code */
+    --radius-milled-control: 999px; /* einzeilige Bedienelemente: Input, Select, Picker, Toggle – wie Buttons (bei Preset "Rund" voll rund) */
     --radius-milled-small: 8px; /* kleine Elemente: Checkbox (anteilig), Icon-Knöpfe in Feldern, Farbfelder, Toasts */
+
+    /* ---------- Höhen der Bedienelemente ----------
+     * Gilt für Buttons, Eingabefelder, Selects, Combobox, Picker, Phone, Color Picker und Toggles, damit sie
+     * nebeneinander immer gleich hoch sind. Die Dichte des Presets (--milled-density) wird jeweils dazugerechnet. */
+    --milled-control-xs: 1.5rem; /* 24px */
+    --milled-control-sm: 2rem; /* 32px */
+    --milled-control-md: 2.5rem; /* 40px */
+    --milled-control-lg: 3rem; /* 48px */
 
     /* ---------- Schatten (weich, leicht bläulich) ---------- */
     /* Bewusst ohne negativen Spread-Wert: manche Renderer zeichnen die Karte damit fehlerhaft. */

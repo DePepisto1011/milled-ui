@@ -45,3 +45,7 @@
     font-size: 0.875rem;
     color: var(--color-milled-muted);
 }
+
+/* Lange Wörter umbrechen statt über den Rand zu ragen */
+.milled-alert-card { min-width: 0; }
+.milled-alert-card > * { min-width: 0; overflow-wrap: anywhere; }

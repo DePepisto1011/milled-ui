@@ -4,11 +4,12 @@
 .milled-features {
     display: grid;
     gap: 1.5rem;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
 }
 
-.milled-features--2 { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
-.milled-features--4 { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+/* min(…, 100%): auf schmalen Bildschirmen nie breiter als der Platz */
+.milled-features--2 { grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); }
+.milled-features--4 { grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); }
 
 .milled-feature {
     display: flex;

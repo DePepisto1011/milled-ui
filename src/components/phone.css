@@ -9,19 +9,21 @@
 .milled-phone__field {
     display: flex;
     align-items: stretch;
-    height: 2.5rem;
+    /* Höhe aus der gemeinsamen Skala, gleich hoch wie Buttons und Eingabefelder */
+    height: calc(var(--milled-control-md) * var(--milled-density, 1));
     overflow: hidden;
     font-size: 0.875rem;
     color: var(--color-milled-ink);
     background: var(--color-milled-surface);
     border: 1px solid var(--color-milled-line-strong);
-    border-radius: var(--radius-milled-input);
+    border-radius: var(--radius-milled-control);
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .milled-phone--filled .milled-phone__field { background: var(--color-milled-sunken); border-color: transparent; }
-.milled-phone--sm .milled-phone__field { height: 2rem; font-size: 0.8125rem; }
-.milled-phone--xs .milled-phone__field { height: 1.5rem; font-size: 0.75rem; }
+.milled-phone--lg .milled-phone__field { height: calc(var(--milled-control-lg) * var(--milled-density, 1)); font-size: 1rem; }
+.milled-phone--sm .milled-phone__field { height: calc(var(--milled-control-sm) * var(--milled-density, 1)); font-size: 0.8125rem; }
+.milled-phone--xs .milled-phone__field { height: calc(var(--milled-control-xs) * var(--milled-density, 1)); font-size: 0.75rem; }
 
 .milled-phone__field:focus-within {
     border-color: var(--color-milled-accent);

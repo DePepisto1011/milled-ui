@@ -25,6 +25,7 @@ import { kanban } from './components/kanban/kanban.js';
 import { copy } from './components/code-block.js';
 import { otp } from './components/otp.js';
 import { combobox } from './components/combobox.js';
+import { selectMenu } from './components/select-menu.js';
 import { phone } from './components/phone.js';
 import { colorPicker } from './components/color-picker.js';
 import { calendar } from './components/calendar/calendar.js';
@@ -50,6 +51,7 @@ export default function milled(Alpine) {
     Alpine.data('milledSlider', slider);
     Alpine.data('milledOtp', otp);
     Alpine.data('milledCombobox', combobox);
+    Alpine.data('milledSelectMenu', selectMenu);
 
     Alpine.data('milledCopy', copy);
 

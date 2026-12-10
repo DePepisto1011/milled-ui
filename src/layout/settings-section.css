@@ -42,3 +42,6 @@
     justify-content: flex-end;
     gap: 0.5rem;
 }
+
+/* Spalten dürfen schmaler werden als ihr Inhalt (sonst ragen Felder am Handy über den Rand) */
+.milled-settings > * { min-width: 0; }

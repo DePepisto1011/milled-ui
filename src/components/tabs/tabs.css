@@ -73,3 +73,8 @@
     font-size: 0.9375rem;
     color: var(--color-milled-ink);
 }
+
+/* Viele Reiter auf schmalen Bildschirmen: die Leiste scrollt seitlich (ohne sichtbaren Balken) */
+.milled-tablist { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.milled-tablist::-webkit-scrollbar { display: none; }
+.milled-tablist > .milled-tab { flex: none; }

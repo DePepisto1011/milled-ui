@@ -43,6 +43,18 @@
     transform: translate(-50%, 0);
 }
 
+/* Versteckte Blasen ganz aus dem Layout nehmen: sie zählen sonst zur Seitenbreite (Scrollbalken am Handy).
+   Beim Einblenden startet die Animation dank @starting-style trotzdem. */
+.milled-tooltip:not(:hover, :focus-within) .milled-tooltip__bubble { display: none; }
+
+@starting-style {
+    .milled-tooltip:hover .milled-tooltip__bubble,
+    .milled-tooltip:focus-within .milled-tooltip__bubble {
+        opacity: 0;
+        transform: translate(-50%, 0.25rem);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .milled-tooltip__bubble {
         transition: none;

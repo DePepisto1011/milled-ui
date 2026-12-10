@@ -2,6 +2,11 @@
 
 /* ===== Vergleichstabelle ===== */
 .milled-compare {
+    /* Nie breiter als der Platz; die Tabelle scrollt dann in sich. position: relative hält auch unsichtbare,
+       absolut positionierte Texte (milled-sr-only) im Scrollbereich, sonst verbreitern sie die ganze Seite */
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
     overflow-x: auto;
     background: var(--color-milled-surface);
     border: 1px solid var(--color-milled-line);

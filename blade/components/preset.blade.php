@@ -118,6 +118,7 @@
             '--radius-milled-card' => $radius['card'],
             '--radius-milled-input' => $radius['input'],
             '--radius-milled-small' => $radius['small'],
+            '--radius-milled-control' => $radius['control'] ?? $radius['pill'],
             '--milled-density' => $option('density')['value'],
             '--font-milled-sans' => $font['family'],
             '--font-milled-heading' => $heading['family'] ?? 'var(--font-milled-sans)',

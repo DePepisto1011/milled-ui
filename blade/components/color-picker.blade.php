@@ -10,7 +10,7 @@
       format       hex | hexa | rgb | rgba | hsl | hsla (Standard: hex); Formate mit a bekommen einen Transparenz-Regler
       type         input | button: Eingabefeld zum Tippen oder Button, der den Wert zeigt (Standard: input)
       placeholder  Platzhalter des Eingabefelds (Standard: passend zum Format)
-      size         base | sm | xs (Standard: base)
+      size         xs | sm | md | lg (Standard: md; base = md) – Höhe 24/32/40/48 px wie Buttons und Eingabefelder
       swatches     Eigene Farbfelder als Liste ['#ef4444', ['#22c55e', 'Grün']]; false = keine Felder
       dropper      true = Pipette zum Aufnehmen einer Farbe vom Bildschirm (nur wo der Browser es kann)
       clearable    true = Löschen-Knopf, wenn ein Wert gesetzt ist
@@ -22,7 +22,8 @@
 @props(['value' => '', 'format' => 'hex', 'type' => 'input', 'placeholder' => null, 'size' => 'base', 'swatches' => null, 'dropper' => false, 'clearable' => false, 'copyable' => false, 'disabled' => false, 'invalid' => false, 'id' => null])
 
 @php
-    $size = in_array($size, ['base', 'sm', 'xs'], true) ? $size : 'base';
+    // md ist der Standard; base bleibt als älterer Name dafür erlaubt
+    $size = match ($size) { 'xs', 'sm', 'lg' => $size, default => 'base' };
     $type = $type === 'button' ? 'button' : 'input';
     $format = in_array($format, ['hex', 'hexa', 'rgb', 'rgba', 'hsl', 'hsla'], true) ? $format : 'hex';
     $panelId = 'milled-color-'.substr(md5(uniqid('', true)), 0, 8);

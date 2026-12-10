@@ -12,7 +12,7 @@
       label     Beschriftung in beiden Zuständen (alternativ der Slot)
       on-label   Beschriftung im eingeschalteten Zustand
       off-label  Beschriftung im ausgeschalteten Zustand
-      size      base | sm | xs (Standard: base)
+      size      xs | sm | md | lg (Standard: md; base = md) – Höhe 24/32/40/48 px wie Buttons und Eingabefelder
       variant   outline | filled | ghost | subtle (Standard: outline)
       color     Farbe des aktiven Zustands als CSS-Farbe oder Token (Standard: Akzent)
       tooltip   Tooltip-Text; dient bei reinen Icon-Toggles auch als zugänglicher Name
@@ -24,7 +24,8 @@
 @props(['icon' => null, 'onIcon' => null, 'offIcon' => null, 'label' => null, 'onLabel' => null, 'offLabel' => null, 'size' => 'base', 'variant' => 'outline', 'color' => null, 'tooltip' => null, 'checked' => false, 'disabled' => false])
 
 @php
-    $size = in_array($size, ['base', 'sm', 'xs'], true) ? $size : 'base';
+    // md ist der Standard; base bleibt als älterer Name dafür erlaubt
+    $size = match ($size) { 'xs', 'sm', 'lg' => $size, default => 'base' };
     $variant = in_array($variant, ['outline', 'filled', 'ghost', 'subtle'], true) ? $variant : 'outline';
     $offIconName = $offIcon ?? $icon;
     $onIconName = $onIcon ?? $icon;

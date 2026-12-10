@@ -13,13 +13,14 @@
       mode         list = eine Liste aller Zeiten (Standard) | columns = Stunden- und Minutenspalte
       clearable    true = zeigt "Löschen" unter der Liste
       placeholder  Platzhalter
+      size         xs | sm | md | lg (Standard: md) – Höhe 24/32/40/48 px, gleich wie Buttons derselben Größe
       invalid      true = roter Rahmen
       id           ID des sichtbaren Eingabefelds (damit ein Label per for darauf zeigen kann)
 --}}
 @php
     $panelId = 'milled-picker-'.substr(md5(uniqid('', true)), 0, 8);
 @endphp
-@props(['value' => '', 'step' => 30, 'min' => '00:00', 'max' => '23:59', 'mode' => 'list', 'clearable' => false, 'placeholder' => 'Uhrzeit wählen', 'invalid' => false, 'id' => null])
+@props(['value' => '', 'step' => 30, 'size' => 'md', 'min' => '00:00', 'max' => '23:59', 'mode' => 'list', 'clearable' => false, 'placeholder' => 'Uhrzeit wählen', 'invalid' => false, 'id' => null])
 
 @php
     $mode = $mode === 'columns' ? 'columns' : 'list';
@@ -36,7 +37,7 @@
         type="text"
         readonly
         @if ($id) id="{{ $id }}" @endif
-        class="milled-input"
+        class="milled-input @if ($size !== 'md') milled-input--{{ $size }} @endif"
         placeholder="{{ $placeholder }}"
         role="combobox"
         aria-haspopup="dialog"

@@ -5,7 +5,8 @@
 .milled-textarea,
 .milled-select {
     width: 100%;
-    height: calc(2.5rem * var(--milled-density, 1));
+    /* Höhe aus der gemeinsamen Skala, gleich hoch wie Buttons derselben Größe */
+    height: calc(var(--milled-control-md) * var(--milled-density, 1));
     padding: 0 0.875rem;
     font-family: var(--font-milled-sans);
     font-size: 0.875rem;
@@ -45,6 +46,13 @@
     background-color: var(--color-milled-surface);
     border-color: var(--color-milled-accent);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-milled-accent) 20%, transparent);
+}
+
+/* Einzeilige Felder (Input, Select) haben den Radius der Bedienelemente, gleich wie Buttons daneben;
+   die Textarea behält den Flächen-Radius (mehrzeilig sähe voll rund falsch aus) */
+.milled-input,
+.milled-select {
+    border-radius: var(--radius-milled-control);
 }
 
 /* Ungültig: roter Rahmen (gesetzt über aria-invalid="true") */
@@ -101,24 +109,35 @@
     outline-offset: 2px;
 }
 
-/* Größen */
+/* Größen (Höhen wie bei Buttons: xs 24, sm 32, md 40, lg 48 px) */
+.milled-input--xs,
+.milled-select--xs {
+    height: calc(var(--milled-control-xs) * var(--milled-density, 1));
+    padding-inline: 0.5rem;
+    font-size: 0.75rem;
+}
+
 .milled-input--sm,
 .milled-select--sm {
-    height: calc(2rem * var(--milled-density, 1));
+    height: calc(var(--milled-control-sm) * var(--milled-density, 1));
+    padding-inline: 0.75rem;
     font-size: 0.8125rem;
 }
 
 .milled-input--lg,
 .milled-select--lg {
-    height: calc(3rem * var(--milled-density, 1));
+    height: calc(var(--milled-control-lg) * var(--milled-density, 1));
     font-size: 1rem;
 }
 
 /* Select: natives Element ohne Browser-Pfeil; der Pfeil ist ein SVG im Rahmen (.milled-select-wrap).
-   Höhe über Innenabstand und Zeilenhöhe statt fester Höhe, damit der Text in jedem Browser senkrecht mittig steht. */
+   Höhe über Innenabstand und Zeilenhöhe statt fester Höhe: nur so steht der Text in jedem Browser (auch WebKit/Safari)
+   senkrecht mittig. Der Innenabstand wird aus der Höhen-Skala berechnet, deshalb ist der Select gleich hoch wie das Input. */
 .milled-select-wrap {
     position: relative;
     display: block;
+    /* Nie höher als das Feld: in einer Flex-Zeile würde die Hülle sonst gestreckt und der Pfeil (top: 50%) rutscht nach unten */
+    height: fit-content;
 }
 
 .milled-select-wrap__icon {
@@ -133,15 +152,20 @@
 }
 
 .milled-select {
+    --milled-select-height: var(--milled-control-md);
+    --milled-select-line: 1.25rem;
     height: auto;
-    padding: calc(0.5625rem * var(--milled-density, 1)) 2.25rem calc(0.5625rem * var(--milled-density, 1)) 0.875rem;
-    line-height: 1.25rem;
+    padding-block: calc((var(--milled-select-height) * var(--milled-density, 1) - var(--milled-select-line) - 2px) / 2);
+    padding-right: 2.25rem;
+    line-height: var(--milled-select-line);
     appearance: none;
     cursor: pointer;
 }
 
-.milled-select--sm { padding-top: calc(0.3125rem * var(--milled-density, 1)); padding-bottom: calc(0.3125rem * var(--milled-density, 1)); line-height: 1.25rem; }
-.milled-select--lg { padding-top: calc(0.8125rem * var(--milled-density, 1)); padding-bottom: calc(0.8125rem * var(--milled-density, 1)); line-height: 1.25rem; }
+.milled-select--xs { --milled-select-height: var(--milled-control-xs); --milled-select-line: 1rem; height: auto; padding-right: 1.75rem; }
+.milled-select--sm { --milled-select-height: var(--milled-control-sm); height: auto; }
+.milled-select--lg { --milled-select-height: var(--milled-control-lg); height: auto; }
+.milled-select--xs + .milled-select-wrap__icon { right: 0.375rem; width: 0.875rem; height: 0.875rem; }
 /* Variante outline wie beim Input */
 .milled-select--outline {
     background-color: var(--color-milled-surface);

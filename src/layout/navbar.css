@@ -100,3 +100,9 @@
     align-items: center;
     gap: 0.5rem;
 }
+
+/* Ohne collapsible: auf schmalen Bildschirmen in mehrere Zeilen umbrechen */
+@media (max-width: 47.99rem) {
+    .milled-navbar:not(.milled-navbar--collapsible):not(.milled-navbar--vertical) { flex-wrap: wrap; row-gap: 0.5rem; }
+    .milled-navbar:not(.milled-navbar--collapsible):not(.milled-navbar--vertical) .milled-navbar__nav { flex-wrap: wrap; }
+}

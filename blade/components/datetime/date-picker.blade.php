@@ -5,6 +5,7 @@
     Props:
       value, min, max, locale, week-start  wie beim Kalender
       placeholder                          Platzhalter im Feld
+      size                                 xs | sm | md | lg (Standard: md) – Höhe 24/32/40/48 px, gleich wie Buttons derselben Größe
       invalid                              true = roter Rahmen
       id                                   ID des sichtbaren Eingabefelds (damit ein Label per for darauf zeigen kann)
       clearable                            true = zeigt "Löschen" im Kalender
@@ -12,7 +13,7 @@
 @php
     $panelId = 'milled-picker-'.substr(md5(uniqid('', true)), 0, 8);
 @endphp
-@props(['value' => '', 'min' => '', 'max' => '', 'locale' => 'de-DE', 'weekStart' => 1, 'placeholder' => 'Datum wählen', 'invalid' => false, 'id' => null, 'clearable' => true])
+@props(['value' => '', 'min' => '', 'max' => '', 'size' => 'md', 'locale' => 'de-DE', 'weekStart' => 1, 'placeholder' => 'Datum wählen', 'invalid' => false, 'id' => null, 'clearable' => true])
 
 <div
     class="milled-picker"
@@ -24,7 +25,7 @@
         type="text"
         readonly
         @if ($id) id="{{ $id }}" @endif
-        class="milled-input"
+        class="milled-input @if ($size !== 'md') milled-input--{{ $size }} @endif"
         placeholder="{{ $placeholder }}"
         role="combobox"
         aria-haspopup="dialog"

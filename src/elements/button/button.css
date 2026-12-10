@@ -16,9 +16,9 @@
     --milled-btn-fg: var(--color-milled-ink);
     --milled-btn-border: var(--color-milled-line);
     --milled-btn-bg-hover: var(--color-milled-sunken);
-    /* Innenabstand folgt der Schriftgröße: oben/unten 1em, links/rechts ca. 1,71em (z. B. 0.875rem / 1.5rem bei 0.875rem Schrift) */
+    /* Höhe aus der gemeinsamen Skala (--milled-control-*), damit Buttons neben Eingabefeldern gleich hoch sind */
+    --milled-btn-height: var(--milled-control-md);
     --milled-btn-font-size: 0.875rem;
-    --milled-btn-pad-y: 0.875rem;
     --milled-btn-pad-x: 1.5rem;
 
     position: relative;
@@ -27,7 +27,8 @@
     justify-content: center;
     gap: 0.5rem;
     /* --milled-density (Preset: kompakt/normal/luftig) skaliert die Abstände */
-    padding: calc(var(--milled-btn-pad-y) * var(--milled-density, 1)) calc(var(--milled-btn-pad-x) * var(--milled-density, 1));
+    height: calc(var(--milled-btn-height) * var(--milled-density, 1));
+    padding: 0 calc(var(--milled-btn-pad-x) * var(--milled-density, 1));
     font-family: var(--font-milled-sans);
     font-size: var(--milled-btn-font-size);
     font-weight: 500;
@@ -117,29 +118,34 @@
 }
 
 /* ---------- Größen ---------- */
+.milled-btn--xs {
+    --milled-btn-height: var(--milled-control-xs);
+    --milled-btn-font-size: 0.75rem;
+    --milled-btn-pad-x: 0.625rem;
+}
+
 .milled-btn--sm {
+    --milled-btn-height: var(--milled-control-sm);
     --milled-btn-font-size: 0.8125rem;
-    --milled-btn-pad-y: 0.8125rem;
-    --milled-btn-pad-x: 1.375rem;
+    --milled-btn-pad-x: 1rem;
 }
 
 .milled-btn--md {
+    --milled-btn-height: var(--milled-control-md);
     --milled-btn-font-size: 0.875rem;
-    --milled-btn-pad-y: 0.875rem;
     --milled-btn-pad-x: 1.5rem;
 }
 
 .milled-btn--lg {
+    --milled-btn-height: var(--milled-control-lg);
     --milled-btn-font-size: 1rem;
-    --milled-btn-pad-y: 1rem;
     --milled-btn-pad-x: 1.75rem;
 }
 
 /* Icon-Button: quadratisch (Breite = Höhe), ohne seitlichen Innenabstand. */
 .milled-btn--icon {
-    /* Quadrat: Schrifthöhe + doppelter Abstand oben/unten + Rahmen */
-    width: calc(var(--milled-btn-font-size) + 2 * var(--milled-btn-pad-y) * var(--milled-density, 1) + 2px);
-    height: calc(var(--milled-btn-font-size) + 2 * var(--milled-btn-pad-y) * var(--milled-density, 1) + 2px);
+    /* Quadrat: so breit wie hoch */
+    width: calc(var(--milled-btn-height) * var(--milled-density, 1));
     padding: 0;
 }
 
