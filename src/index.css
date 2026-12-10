@@ -36,6 +36,7 @@
 @import "./components/popover.css";
 @import "./elements/separator.css";
 @import "./layout/shell/shell.css";
+@import "./layout/topbar.css";
 @import "./elements/badge.css";
 @import "./elements/alert.css";
 @import "./components/toast.css";

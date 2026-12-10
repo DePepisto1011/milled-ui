@@ -21,6 +21,8 @@
       title        Titel im Kopf des Mobil-Menüs (Standard: Menü)
     Slots:
       sidebar  Sidebar (Desktop) und Inhalt des Mobil-Menüs
+      topbar   Leiste über dem Hauptbereich (<x-milled::topbar>: Sidebar-Knopf, Brotkrumen, Status); ersetzt die Leiste
+               für Mobilgeräte, ihr Knopf öffnet dort das Mobil-Menü
       header   Kopfzeile über dem Hauptbereich
       mobile   Rechts in der schmalen Leiste auf kleinen Bildschirmen (z. B. Benutzermenü)
       default  Inhalt des Hauptbereichs
@@ -28,12 +30,13 @@
 @props(['inset' => false, 'container' => false, 'collapsible' => false, 'name' => 'milled-menu', 'title' => 'Menü'])
 
 @php
-    $hasSidebar = isset($sidebar) && $sidebar->isNotEmpty();
+    $hasSidebar = isset($sidebar) && trim((string) $sidebar) !== '';
+    $hasTopbar = isset($topbar) && trim((string) $topbar) !== '';
 @endphp
 
 <div
     {{ $attributes->class(['milled-shell', 'milled-shell--inset' => $inset, 'milled-shell--has-sidebar' => $hasSidebar]) }}
-    x-data="milledShell({ collapsible: @js((bool) $collapsible) })"
+    x-data="milledShell({ collapsible: @js((bool) $collapsible), name: @js($name) })"
     x-bind:data-collapsed="collapsed ? 'true' : 'false'"
     data-collapsed="false"
     x-on:milled-sidebar-collapse.window="toggle()"
@@ -47,7 +50,9 @@
     @endif
 
     <div class="milled-shell__body">
-        @if ($hasSidebar)
+        @if ($hasTopbar)
+            {{ $topbar }}
+        @elseif ($hasSidebar)
             <div class="milled-shell__mobilebar">
                 <x-milled::button :icon="true" variant="ghost" label="Menü öffnen" x-data x-on:click="$dispatch('milled-modal-open', '{{ $name }}')">
                     <x-milled::icon name="bars-3" class="size-5" />

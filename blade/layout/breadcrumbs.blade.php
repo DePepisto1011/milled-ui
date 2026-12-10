@@ -15,7 +15,7 @@
                 @if (! $isLast && ! empty($item['href']))
                     <a href="{{ $item['href'] }}">{{ $item['label'] }}</a>
                 @else
-                    <span @if ($isLast) aria-current="page" @endif>{{ $item['label'] }}</span>
+                    <span @if ($isLast)aria-current="page"@endif>{{ $item['label'] }}</span>
                 @endif
                 @unless ($isLast)
                     <x-milled::icon name="chevron-right" class="milled-breadcrumbs__sep" />

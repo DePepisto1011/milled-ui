@@ -1,0 +1,38 @@
+{{--
+    Milled – Topbar (Leiste über dem Hauptbereich)
+
+    Was: Schmale Leiste oben im Hauptbereich eines <x-milled::layout>: links der Sidebar-Knopf, ein Trennstrich und z. B.
+         Brotkrumen, rechts Aktionen oder ein Status. Gehört in den Slot "topbar" des Layouts.
+    Warum: Der Knopf klappt die Sidebar am Desktop ein und aus (bei collapsible) und öffnet auf kleinen Bildschirmen
+           das Mobil-Menü; die eigene Leiste für Mobilgeräte entfällt dann.
+
+    Props:
+      label   Zugänglicher Name des Sidebar-Knopfs (Standard: Sidebar ein-/ausklappen)
+      toggle  false = ohne Sidebar-Knopf (z. B. Layout ohne Sidebar)
+      sticky  false = scrollt mit (Standard: bleibt oben stehen)
+    Slots:
+      default  Links neben dem Knopf, z. B. <x-milled::breadcrumbs>
+      actions  Rechts, z. B. Status, Suche oder Benutzermenü
+--}}
+@props(['label' => 'Sidebar ein-/ausklappen', 'toggle' => true, 'sticky' => true])
+
+<header {{ $attributes->class(['milled-topbar', 'milled-topbar--sticky' => $sticky]) }}>
+    @if ($toggle)
+        <button
+            type="button"
+            class="milled-topbar__toggle"
+            aria-label="{{ $label }}"
+            title="{{ $label }}"
+            x-bind:aria-expanded="typeof collapsed === 'undefined' ? null : (collapsed ? 'false' : 'true')"
+            x-on:click="typeof toggleSidebar === 'function' ? toggleSidebar() : $dispatch('milled-sidebar-collapse')"
+        >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                <path d="M9 4v16" />
+            </svg>
+        </button>
+        <span class="milled-topbar__separator" aria-hidden="true"></span>
+    @endif
+    <div class="milled-topbar__start">{{ $slot }}</div>
+    @isset($actions)<div class="milled-topbar__end">{{ $actions }}</div>@endisset
+</header>
