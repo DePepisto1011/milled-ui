@@ -4,7 +4,10 @@
  * Was: Hält die Auswahl (Grundton, Akzent, Radius, Dichte, Schriften), wendet sie live auf einen Vorschau-Bereich an,
  *      lädt die Schriften und schreibt den Code in die Adresse (?preset=…), damit man die Einstellung teilen kann.
  */
-import { CUSTOM_ACCENT, PRESET_KEYS, PRESET_OPTIONS, accentContrastReport, decodePreset, encodePreset, normalizeHex, presetCss, presetFontUrl } from '../lib/preset.js';
+import {
+    CUSTOM_ACCENT, PRESET_KEYS, PRESET_OPTIONS, accentContrastReport, decodePreset, encodePreset, matchStyle, normalizeHex,
+    presetCss, presetFontUrl, presetFromInput, presetFromJson, presetStyles, presetToJson,
+} from '../lib/preset.js';
 
 export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]' } = {}) {
     return {
@@ -100,6 +103,75 @@ export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]
         reportOk() {
             return this.report().every((r) => r.ok);
         },
+        // ----- Styles (fertige Presets) -----
+        styles: presetStyles(),
+        currentStyle() {
+            return this.styles.find((s) => s.id === matchStyle(this.preset)) ?? null;
+        },
+        applyStyle(id) {
+            const style = this.styles.find((s) => s.id === id);
+            if (style) {
+                this.preset = { ...style.preset };
+                this.notice = `Style ${style.label} geladen.`;
+            }
+        },
+
+        // ----- Code laden (Code oder geteilter Link) -----
+        notice: '',
+        codeInput: '',
+        codeError: '',
+        loadCode() {
+            const preset = presetFromInput(this.codeInput);
+            if (!preset) {
+                this.codeError = 'Kein gültiger Preset-Code. Erwartet wird z. B. m1003100 oder ein geteilter Link.';
+                return false;
+            }
+            this.preset = preset;
+            this.codeError = '';
+            this.codeInput = '';
+            this.notice = 'Preset geladen.';
+            return true;
+        },
+
+        // ----- JSON exportieren und importieren -----
+        presetName: '',
+        importText: '',
+        importError: '',
+        json() {
+            return presetToJson(this.preset, this.presetName || this.currentStyle()?.label || '');
+        },
+        downloadJson() {
+            const blob = new Blob([this.json()], { type: 'application/json' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `milled-preset-${this.code()}.json`;
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        },
+        importJson(text = this.importText) {
+            try {
+                const { preset, name } = presetFromJson(text);
+                this.preset = preset;
+                this.presetName = name;
+                this.importError = '';
+                this.importText = '';
+                this.notice = name ? `Preset ${name} importiert.` : 'Preset importiert.';
+                return true;
+            } catch (error) {
+                this.importError = error.message;
+                return false;
+            }
+        },
+        async importFile(event) {
+            const file = event.target.files?.[0];
+            if (file) {
+                this.importText = await file.text();
+                event.target.value = '';
+                return this.importJson();
+            }
+            return false;
+        },
+
         // Zufälliges Preset (wie "Shuffle" bei shadcn/create)
         shuffle() {
             const next = {};

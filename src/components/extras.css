@@ -821,7 +821,8 @@ a.milled-trace__line:hover { color: var(--color-milled-ink); background: var(--c
 .milled-setting__footer { padding: 0 1rem 0.75rem; }
 
 /* Kleine Vorschauen (Farbstreifen, Farbpunkt, Ecke, Icon, Schrift) */
-.milled-swatch { flex: none; }
+/* inline-block: Breite/Höhe wirken sonst bei <span> nicht (Punkt und Ecke wären nur ein Strich) */
+.milled-swatch { flex: none; display: inline-block; }
 .milled-swatch--strip { display: flex; width: 2.25rem; height: 1.25rem; overflow: hidden; border: 1px solid rgb(0 0 0 / 0.1); border-radius: var(--radius-milled-small); }
 .milled-swatch--strip > span { flex: 1; }
 .milled-swatch--dot { width: 1.25rem; height: 1.25rem; border: 1px solid rgb(0 0 0 / 0.1); border-radius: 50%; }

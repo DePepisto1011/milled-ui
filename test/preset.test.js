@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { accentContrastReport, contrastRatio, customAccentValues, decodePreset, defaultPreset, encodePreset, presetCss, presetFontUrl, presetVariables } from '../src/lib/preset.js';
+import { matchStyle, presetFromInput, presetFromJson, presetStyles, presetToJson, accentContrastReport, contrastRatio, customAccentValues, decodePreset, defaultPreset, encodePreset, presetCss, presetFontUrl, presetVariables } from '../src/lib/preset.js';
 
 test('Standard-Preset hat einen festen Code und lässt sich zurücklesen', () => {
     assert.equal(encodePreset(defaultPreset()), 'm1003100');
@@ -70,4 +70,35 @@ test('Kontrastprüfung meldet zu helle Farben', () => {
 test('Radius setzt auch kleine Rundungen (Checkbox, Icon-Knöpfe)', () => {
     assert.equal(presetVariables({ radius: 'eckig' }).shared['--radius-milled-small'], '0px');
     assert.equal(presetVariables({ radius: 'rund' }).shared['--radius-milled-small'], '8px');
+});
+test('Styles: jeder Style hat ein gültiges Preset und wird wiedererkannt', () => {
+    assert.ok(presetStyles().length >= 4);
+    for (const style of presetStyles()) {
+        assert.equal(matchStyle(style.preset), style.id);
+    }
+    assert.equal(matchStyle(defaultPreset()), 'eisblau');
+    assert.equal(matchStyle({ ...defaultPreset(), accent: 'rose' }), null);
+});
+
+test('Code-Eingabe: Code oder geteilter Link, ungültiges wird abgelehnt', () => {
+    assert.equal(presetFromInput('m1361021').base, 'stein');
+    assert.equal(presetFromInput('  M1361021 ').accent, 'rose');
+    assert.equal(presetFromInput('http://app.test/dashboard/presets?preset=m13z3100b45309').customAccent, '#b45309');
+    assert.equal(presetFromInput('hallo'), null);
+    assert.equal(presetFromInput('m19z9999'), null);
+});
+
+test('JSON: Export und Import ergeben dasselbe Preset', () => {
+    const preset = { base: 'stein', accent: 'eigen', customAccent: '#b45309', radius: 'klein', density: 'kompakt', font: 'geist', heading: 'source-serif' };
+    const json = presetToJson(preset, 'Mein Style');
+    assert.match(json, /"\$type": "milled-preset"/);
+    assert.match(json, /"code": "m13z1021b45309"/);
+    assert.deepEqual(presetFromJson(json), { preset, name: 'Mein Style' });
+});
+
+test('JSON: einfache Objekte und reine Codes gehen auch, Fehler werden verständlich gemeldet', () => {
+    assert.equal(presetFromJson('{"base":"zink","accent":"schwarz"}').preset.base, 'zink');
+    assert.equal(presetFromJson('{"code":"m1361021"}').preset.accent, 'rose');
+    assert.throws(() => presetFromJson('kein json'), /kein gültiges JSON/);
+    assert.throws(() => presetFromJson('{"foo":1}'), /kein Preset gefunden/);
 });

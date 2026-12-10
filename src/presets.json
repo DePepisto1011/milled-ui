@@ -1,6 +1,14 @@
 {
     "version": 1,
     "defaults": { "base": "eisblau", "accent": "blau", "radius": "rund", "density": "normal", "font": "inter", "heading": "gleich" },
+    "styles": [
+        { "id": "eisblau", "label": "Eisblau", "description": "Hell und kühl, runde Formen. Der Standard.", "preset": { "base": "eisblau", "accent": "blau", "radius": "rund", "density": "normal", "font": "inter", "heading": "gleich" } },
+        { "id": "studio", "label": "Studio", "description": "Neutral und sachlich mit schwarzem Akzent.", "preset": { "base": "zink", "accent": "schwarz", "radius": "mittel", "density": "normal", "font": "geist", "heading": "gleich" } },
+        { "id": "editorial", "label": "Editorial", "description": "Warm, eckig, Serifen-Überschriften wie im Druck.", "preset": { "base": "stein", "accent": "schwarz", "radius": "eckig", "density": "luftig", "font": "inter", "heading": "source-serif" } },
+        { "id": "kompakt", "label": "Kompakt", "description": "Dichte Oberflächen für Werkzeuge und Tabellen.", "preset": { "base": "schiefer", "accent": "indigo", "radius": "klein", "density": "kompakt", "font": "ibm-plex-sans", "heading": "gleich" } },
+        { "id": "natur", "label": "Natur", "description": "Warmer Grundton mit grünem Akzent.", "preset": { "base": "stein", "accent": "gruen", "radius": "mittel", "density": "normal", "font": "figtree", "heading": "gleich" } },
+        { "id": "sonne", "label": "Sonne", "description": "Freundlich und luftig mit orangem Akzent.", "preset": { "base": "neutral", "accent": "orange", "radius": "rund", "density": "luftig", "font": "dm-sans", "heading": "dm-sans" } }
+    ],
     "base": [
         {
             "id": "eisblau", "label": "Eisblau",

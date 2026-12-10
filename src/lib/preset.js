@@ -215,3 +215,70 @@ export function presetFontUrl(preset) {
     const families = [option('font', p.font).bunny, option('heading', p.heading).bunny].filter(Boolean);
     return families.length ? `https://fonts.bunny.net/css?family=${[...new Set(families)].join('|')}&display=swap` : null;
 }
+
+/** Benannte Styles (fertige Presets), z. B. "Studio" oder "Editorial". */
+export function presetStyles() {
+    return data.styles ?? [];
+}
+
+/** Id des Styles, dem das Preset genau entspricht, sonst null (= eigene Einstellung). */
+export function matchStyle(preset) {
+    const code = encodePreset(preset);
+    return presetStyles().find((style) => encodePreset(style.preset) === code)?.id ?? null;
+}
+
+/**
+ * Liest einen Preset-Code aus einer Eingabe: der Code selbst ("m1003100") oder ein geteilter Link mit ?preset=…
+ *
+ * @returns {object|null} Preset oder null, wenn kein gültiger Code gefunden wurde
+ */
+export function presetFromInput(text) {
+    const value = String(text ?? '').trim();
+    const fromUrl = value.match(/[?&]preset=([0-9a-z]+)/i);
+    const code = (fromUrl ? fromUrl[1] : value).toLowerCase();
+    if (!/^m1[0-9a-z]{6}([0-9a-f]{6})?$/.test(code)) {
+        return null;
+    }
+    const preset = decodePreset(code);
+    // Ein Code, der beim Zurücklesen anders herauskommt, enthielt ungültige Stellen
+    return encodePreset(preset) === code ? preset : null;
+}
+
+/** Preset als JSON-Text (zum Speichern, Teilen oder Versionieren). */
+export function presetToJson(preset, name = '') {
+    const p = normalizePreset(preset);
+    const body = { $type: 'milled-preset', version: data.version, name: name || undefined, code: encodePreset(p), preset: p };
+    return JSON.stringify(body, null, 4);
+}
+
+/**
+ * Liest ein Preset aus JSON. Akzeptiert das Format von presetToJson (Felder "preset" oder "code") und auch
+ * ein reines Objekt { base, accent, … }.
+ *
+ * @returns {{preset: object, name: string}}
+ * @throws {Error} mit verständlicher Meldung, wenn der Text kein gültiges Preset ist
+ */
+export function presetFromJson(text) {
+    let json;
+    try {
+        json = JSON.parse(String(text ?? ''));
+    } catch {
+        throw new Error('Das ist kein gültiges JSON.');
+    }
+    if (!json || typeof json !== 'object') {
+        throw new Error('Das JSON enthält kein Preset.');
+    }
+    const name = typeof json.name === 'string' ? json.name : '';
+    const source = json.preset && typeof json.preset === 'object' ? json.preset : json;
+    const known = PRESET_KEYS.some((key) => key in source) || 'customAccent' in source;
+    if (known) {
+        return { preset: normalizePreset(source), name };
+    }
+    if (typeof json.code === 'string') {
+        const preset = presetFromInput(json.code);
+        if (preset) {
+            return { preset, name };
+        }
+    }
+    throw new Error('Im JSON wurde kein Preset gefunden (erwartet: "preset" oder "code").');
+}
