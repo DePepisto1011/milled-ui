@@ -8,6 +8,8 @@ export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]
     return {
         options: PRESET_OPTIONS,
         preset: decodePreset(code),
+        // Icon-Set beim Laden der Seite (ein Wechsel lädt die Seite neu, siehe init)
+        iconSet: null,
         copied: '',
         // Eingabe der eigenen Akzentfarbe (Hex); wird erst übernommen, wenn sie gültig ist
         customInput: decodePreset(code).customAccent ?? '#b45309',
@@ -18,9 +20,15 @@ export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]
             this.apply();
             this.history = [this.code()];
             window.addEventListener('keydown', (event) => this.onShortcut(event));
+            this.iconSet = this.preset.icons;
             this.$watch('preset', () => {
                 this.apply();
                 this.remember();
+                // Icons rendert der Server (<milled:icon>): bei einem anderen Icon-Set die Seite mit dem neuen Code neu laden
+                if (this.preset.icons !== this.iconSet) {
+                    this.iconSet = this.preset.icons;
+                    window.location.assign(this.shareUrl());
+                }
             }, { deep: true });
         },
 

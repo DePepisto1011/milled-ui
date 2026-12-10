@@ -13,7 +13,6 @@
  *         Blade::anonymousComponentPath($path, 'milled');
  *     }
  *
- * Der Ordner elements/icon/ wird bewusst nicht registriert: Icons heißen <milled:icon.name>.
  */
 $paths = [];
 

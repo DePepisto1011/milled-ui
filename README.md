@@ -183,7 +183,7 @@ Die PHP-Tests der Blade-Komponenten liegen im Host-Projekt unter `tests/Feature/
 | `src/lib/*.js` | Reine Hilfsfunktionen (mit Tests in `test/`) |
 | `src/index.css`, `src/index.js` | Einstiegspunkte (CSS und Alpine-Plugin) |
 | `blade/elements/`, `blade/components/`, `blade/layout/` | Blade-Komponenten, gleich sortiert wie `src/`; zusammengehörige Teile in einem Unterordner (z. B. `components/table/`). Die Namen bleiben kurz: `<milled:table-filter>` |
-| `blade/elements/icon/` | Icons (`<milled:icon name="…">`) |
+| `icons/` | Icons als SVG: Heroicons komplett, Tabler- und Lucide-Gegenstücke (`<milled:icon name="…">`) |
 | `blade/register.php` | Registrierung in der App: Komponenten und kurze Schreibweise `<milled:…>` |
 | `blade/paths.php` | Liste aller Komponenten-Ordner (nutzt `register.php`) |
 | `tools/build-icons.mjs` | Erzeugt die Icon-Komponenten |

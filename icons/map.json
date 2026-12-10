@@ -1,0 +1,1622 @@
+{
+  "academic-cap": {
+    "tabler": "school",
+    "tablerFilled": "school",
+    "lucide": "graduation-cap"
+  },
+  "adjustments-horizontal": {
+    "tabler": "adjustments-horizontal",
+    "tablerFilled": "adjustments-horizontal",
+    "lucide": "sliders-horizontal"
+  },
+  "adjustments-vertical": {
+    "tabler": "adjustments",
+    "tablerFilled": "adjustments",
+    "lucide": "sliders-vertical"
+  },
+  "archive-box-arrow-down": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": "archive-arrow-down"
+  },
+  "archive-box-x-mark": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": "archive-x"
+  },
+  "archive-box": {
+    "tabler": "archive",
+    "tablerFilled": "archive",
+    "lucide": "archive"
+  },
+  "arrow-down-circle": {
+    "tabler": "circle-arrow-down",
+    "tablerFilled": "circle-arrow-down",
+    "lucide": "circle-arrow-down"
+  },
+  "arrow-down-left": {
+    "tabler": "arrow-down-left",
+    "tablerFilled": null,
+    "lucide": "arrow-down-left"
+  },
+  "arrow-down-on-square-stack": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": null
+  },
+  "arrow-down-on-square": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": "import"
+  },
+  "arrow-down-right": {
+    "tabler": "arrow-down-right",
+    "tablerFilled": null,
+    "lucide": "arrow-down-right"
+  },
+  "arrow-down-tray": {
+    "tabler": "download",
+    "tablerFilled": "download",
+    "lucide": "download"
+  },
+  "arrow-down": {
+    "tabler": "arrow-down",
+    "tablerFilled": null,
+    "lucide": "arrow-down"
+  },
+  "arrow-left-circle": {
+    "tabler": "circle-arrow-left",
+    "tablerFilled": "circle-arrow-left",
+    "lucide": "circle-arrow-left"
+  },
+  "arrow-left-end-on-rectangle": {
+    "tabler": "login",
+    "tablerFilled": null,
+    "lucide": "log-in"
+  },
+  "arrow-left-on-rectangle": {
+    "tabler": "login",
+    "tablerFilled": null,
+    "lucide": "log-in"
+  },
+  "arrow-left-start-on-rectangle": {
+    "tabler": "logout-2",
+    "tablerFilled": null,
+    "lucide": "log-out"
+  },
+  "arrow-left": {
+    "tabler": "arrow-left",
+    "tablerFilled": null,
+    "lucide": "arrow-left"
+  },
+  "arrow-long-down": {
+    "tabler": "arrow-narrow-down",
+    "tablerFilled": null,
+    "lucide": "move-down"
+  },
+  "arrow-long-left": {
+    "tabler": "arrow-narrow-left",
+    "tablerFilled": null,
+    "lucide": "move-left"
+  },
+  "arrow-long-right": {
+    "tabler": "arrow-narrow-right",
+    "tablerFilled": null,
+    "lucide": "move-right"
+  },
+  "arrow-long-up": {
+    "tabler": "arrow-narrow-up",
+    "tablerFilled": null,
+    "lucide": "move-up"
+  },
+  "arrow-path-rounded-square": {
+    "tabler": "repeat",
+    "tablerFilled": null,
+    "lucide": "repeat"
+  },
+  "arrow-path": {
+    "tabler": "refresh",
+    "tablerFilled": null,
+    "lucide": "refresh-cw"
+  },
+  "arrow-right-circle": {
+    "tabler": "circle-arrow-right",
+    "tablerFilled": "circle-arrow-right",
+    "lucide": "circle-arrow-right"
+  },
+  "arrow-right-end-on-rectangle": {
+    "tabler": "login-2",
+    "tablerFilled": null,
+    "lucide": "log-in"
+  },
+  "arrow-right-on-rectangle": {
+    "tabler": "logout",
+    "tablerFilled": null,
+    "lucide": "log-out"
+  },
+  "arrow-right-start-on-rectangle": {
+    "tabler": "logout",
+    "tablerFilled": null,
+    "lucide": "log-out"
+  },
+  "arrow-right": {
+    "tabler": "arrow-right",
+    "tablerFilled": null,
+    "lucide": "arrow-right"
+  },
+  "arrow-small-down": {
+    "tabler": "arrow-down",
+    "tablerFilled": null,
+    "lucide": "arrow-down"
+  },
+  "arrow-small-left": {
+    "tabler": "arrow-left",
+    "tablerFilled": null,
+    "lucide": "arrow-left"
+  },
+  "arrow-small-right": {
+    "tabler": "arrow-right",
+    "tablerFilled": null,
+    "lucide": "arrow-right"
+  },
+  "arrow-small-up": {
+    "tabler": "arrow-up",
+    "tablerFilled": null,
+    "lucide": "arrow-up"
+  },
+  "arrow-top-right-on-square": {
+    "tabler": "external-link",
+    "tablerFilled": "external-link",
+    "lucide": "external-link"
+  },
+  "arrow-trending-down": {
+    "tabler": "trending-down",
+    "tablerFilled": null,
+    "lucide": "trending-down"
+  },
+  "arrow-trending-up": {
+    "tabler": "trending-up",
+    "tablerFilled": null,
+    "lucide": "trending-up"
+  },
+  "arrow-turn-down-left": {
+    "tabler": "corner-down-left",
+    "tablerFilled": null,
+    "lucide": "corner-down-left"
+  },
+  "arrow-turn-down-right": {
+    "tabler": "corner-down-right",
+    "tablerFilled": null,
+    "lucide": "corner-down-right"
+  },
+  "arrow-turn-left-down": {
+    "tabler": "corner-left-down",
+    "tablerFilled": null,
+    "lucide": "corner-left-down"
+  },
+  "arrow-turn-left-up": {
+    "tabler": "corner-left-up",
+    "tablerFilled": null,
+    "lucide": "corner-left-up"
+  },
+  "arrow-turn-right-down": {
+    "tabler": "corner-right-down",
+    "tablerFilled": null,
+    "lucide": "corner-right-down"
+  },
+  "arrow-turn-right-up": {
+    "tabler": "corner-right-up",
+    "tablerFilled": null,
+    "lucide": "corner-right-up"
+  },
+  "arrow-turn-up-left": {
+    "tabler": "corner-up-left",
+    "tablerFilled": null,
+    "lucide": "corner-up-left"
+  },
+  "arrow-turn-up-right": {
+    "tabler": "corner-up-right",
+    "tablerFilled": null,
+    "lucide": "corner-up-right"
+  },
+  "arrow-up-circle": {
+    "tabler": "circle-arrow-up",
+    "tablerFilled": "circle-arrow-up",
+    "lucide": "circle-arrow-up"
+  },
+  "arrow-up-left": {
+    "tabler": "arrow-up-left",
+    "tablerFilled": null,
+    "lucide": "arrow-up-left"
+  },
+  "arrow-up-on-square-stack": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": null
+  },
+  "arrow-up-on-square": {
+    "tabler": "share-2",
+    "tablerFilled": null,
+    "lucide": "share"
+  },
+  "arrow-up-right": {
+    "tabler": "arrow-up-right",
+    "tablerFilled": null,
+    "lucide": "arrow-up-right"
+  },
+  "arrow-up-tray": {
+    "tabler": "upload",
+    "tablerFilled": null,
+    "lucide": "upload"
+  },
+  "arrow-up": {
+    "tabler": "arrow-up",
+    "tablerFilled": null,
+    "lucide": "arrow-up"
+  },
+  "arrow-uturn-down": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": null
+  },
+  "arrow-uturn-left": {
+    "tabler": "arrow-back-up",
+    "tablerFilled": null,
+    "lucide": "undo-2"
+  },
+  "arrow-uturn-right": {
+    "tabler": "arrow-forward-up",
+    "tablerFilled": null,
+    "lucide": "redo-2"
+  },
+  "arrow-uturn-up": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": null
+  },
+  "arrows-pointing-in": {
+    "tabler": "arrows-minimize",
+    "tablerFilled": null,
+    "lucide": "shrink"
+  },
+  "arrows-pointing-out": {
+    "tabler": "arrows-maximize",
+    "tablerFilled": null,
+    "lucide": "expand"
+  },
+  "arrows-right-left": {
+    "tabler": "arrows-exchange",
+    "tablerFilled": null,
+    "lucide": "arrow-right-left"
+  },
+  "arrows-up-down": {
+    "tabler": "arrows-sort",
+    "tablerFilled": null,
+    "lucide": "arrow-up-down"
+  },
+  "at-symbol": {
+    "tabler": "at",
+    "tablerFilled": null,
+    "lucide": "at-sign"
+  },
+  "backspace": {
+    "tabler": "backspace",
+    "tablerFilled": "backspace",
+    "lucide": "delete"
+  },
+  "backward": {
+    "tabler": "player-track-prev",
+    "tablerFilled": "player-track-prev",
+    "lucide": "rewind"
+  },
+  "banknotes": {
+    "tabler": "cash",
+    "tablerFilled": null,
+    "lucide": "banknote"
+  },
+  "bars-2": {
+    "tabler": "menu",
+    "tablerFilled": null,
+    "lucide": null
+  },
+  "bars-3-bottom-left": {
+    "tabler": "align-left",
+    "tablerFilled": null,
+    "lucide": "text-align-start"
+  },
+  "bars-3-bottom-right": {
+    "tabler": "align-right",
+    "tablerFilled": null,
+    "lucide": "text-align-end"
+  },
+  "bars-3-center-left": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": null
+  },
+  "bars-3": {
+    "tabler": "menu-2",
+    "tablerFilled": "menu-2",
+    "lucide": "menu"
+  },
+  "bars-4": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": "text-align-justify"
+  },
+  "bars-arrow-down": {
+    "tabler": "sort-descending",
+    "tablerFilled": null,
+    "lucide": "arrow-down-wide-narrow"
+  },
+  "bars-arrow-up": {
+    "tabler": "sort-ascending",
+    "tablerFilled": null,
+    "lucide": "arrow-up-narrow-wide"
+  },
+  "battery-0": {
+    "tabler": "battery",
+    "tablerFilled": "battery",
+    "lucide": "battery"
+  },
+  "battery-100": {
+    "tabler": "battery-4",
+    "tablerFilled": "battery-4",
+    "lucide": "battery-full"
+  },
+  "battery-50": {
+    "tabler": "battery-2",
+    "tablerFilled": "battery-2",
+    "lucide": "battery-medium"
+  },
+  "beaker": {
+    "tabler": "flask",
+    "tablerFilled": "flask",
+    "lucide": "flask-conical"
+  },
+  "bell-alert": {
+    "tabler": "bell-ringing",
+    "tablerFilled": "bell-ringing",
+    "lucide": "bell-ring"
+  },
+  "bell-slash": {
+    "tabler": "bell-off",
+    "tablerFilled": null,
+    "lucide": "bell-off"
+  },
+  "bell-snooze": {
+    "tabler": "bell-z",
+    "tablerFilled": "bell-z",
+    "lucide": null
+  },
+  "bell": {
+    "tabler": "bell",
+    "tablerFilled": "bell",
+    "lucide": "bell"
+  },
+  "bold": {
+    "tabler": "bold",
+    "tablerFilled": null,
+    "lucide": "bold"
+  },
+  "bolt-slash": {
+    "tabler": "bolt-off",
+    "tablerFilled": null,
+    "lucide": "zap-off"
+  },
+  "bolt": {
+    "tabler": "bolt",
+    "tablerFilled": "bolt",
+    "lucide": "zap"
+  },
+  "book-open": {
+    "tabler": "book",
+    "tablerFilled": "book",
+    "lucide": "book-open"
+  },
+  "bookmark-slash": {
+    "tabler": "bookmark-off",
+    "tablerFilled": null,
+    "lucide": "bookmark-off"
+  },
+  "bookmark-square": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": "square-bookmark"
+  },
+  "bookmark": {
+    "tabler": "bookmark",
+    "tablerFilled": "bookmark",
+    "lucide": "bookmark"
+  },
+  "briefcase": {
+    "tabler": "briefcase",
+    "tablerFilled": "briefcase",
+    "lucide": "briefcase"
+  },
+  "bug-ant": {
+    "tabler": "bug",
+    "tablerFilled": "bug",
+    "lucide": "bug"
+  },
+  "building-library": {
+    "tabler": "building-bank",
+    "tablerFilled": null,
+    "lucide": "landmark"
+  },
+  "building-office-2": {
+    "tabler": "buildings",
+    "tablerFilled": null,
+    "lucide": "building-2"
+  },
+  "building-office": {
+    "tabler": "building",
+    "tablerFilled": null,
+    "lucide": "building"
+  },
+  "building-storefront": {
+    "tabler": "building-store",
+    "tablerFilled": null,
+    "lucide": "store"
+  },
+  "cake": {
+    "tabler": "cake",
+    "tablerFilled": null,
+    "lucide": "cake"
+  },
+  "calculator": {
+    "tabler": "calculator",
+    "tablerFilled": "calculator",
+    "lucide": "calculator"
+  },
+  "calendar-date-range": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": "calendar-range"
+  },
+  "calendar-days": {
+    "tabler": "calendar-week",
+    "tablerFilled": "calendar-week",
+    "lucide": "calendar-days"
+  },
+  "calendar": {
+    "tabler": "calendar",
+    "tablerFilled": "calendar",
+    "lucide": "calendar"
+  },
+  "camera": {
+    "tabler": "camera",
+    "tablerFilled": "camera",
+    "lucide": "camera"
+  },
+  "chart-bar-square": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": null
+  },
+  "chart-bar": {
+    "tabler": "chart-bar",
+    "tablerFilled": null,
+    "lucide": "chart-column"
+  },
+  "chart-pie": {
+    "tabler": "chart-pie",
+    "tablerFilled": "chart-pie",
+    "lucide": "chart-pie"
+  },
+  "chat-bubble-bottom-center-text": {
+    "tabler": "message",
+    "tablerFilled": "message",
+    "lucide": "message-square-text"
+  },
+  "chat-bubble-bottom-center": {
+    "tabler": "message-2",
+    "tablerFilled": "message-2",
+    "lucide": "message-square"
+  },
+  "chat-bubble-left-ellipsis": {
+    "tabler": "message-dots",
+    "tablerFilled": "message-dots",
+    "lucide": "message-square-more"
+  },
+  "chat-bubble-left-right": {
+    "tabler": "messages",
+    "tablerFilled": "messages",
+    "lucide": "messages-square"
+  },
+  "chat-bubble-left": {
+    "tabler": "message-2",
+    "tablerFilled": "message-2",
+    "lucide": "message-square"
+  },
+  "chat-bubble-oval-left-ellipsis": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": "message-circle-more"
+  },
+  "chat-bubble-oval-left": {
+    "tabler": "message-circle",
+    "tablerFilled": "message-circle",
+    "lucide": "message-circle"
+  },
+  "check-badge": {
+    "tabler": "rosette-discount-check",
+    "tablerFilled": "rosette-discount-check",
+    "lucide": "badge-check"
+  },
+  "check-circle": {
+    "tabler": "circle-check",
+    "tablerFilled": "circle-check",
+    "lucide": "circle-check"
+  },
+  "check": {
+    "tabler": "check",
+    "tablerFilled": "check",
+    "lucide": "check"
+  },
+  "chevron-double-down": {
+    "tabler": "chevrons-down",
+    "tablerFilled": null,
+    "lucide": "chevrons-down"
+  },
+  "chevron-double-left": {
+    "tabler": "chevrons-left",
+    "tablerFilled": null,
+    "lucide": "chevrons-left"
+  },
+  "chevron-double-right": {
+    "tabler": "chevrons-right",
+    "tablerFilled": null,
+    "lucide": "chevrons-right"
+  },
+  "chevron-double-up": {
+    "tabler": "chevrons-up",
+    "tablerFilled": null,
+    "lucide": "chevrons-up"
+  },
+  "chevron-down": {
+    "tabler": "chevron-down",
+    "tablerFilled": "chevron-down",
+    "lucide": "chevron-down"
+  },
+  "chevron-left": {
+    "tabler": "chevron-left",
+    "tablerFilled": null,
+    "lucide": "chevron-left"
+  },
+  "chevron-right": {
+    "tabler": "chevron-right",
+    "tablerFilled": "chevron-right",
+    "lucide": "chevron-right"
+  },
+  "chevron-up-down": {
+    "tabler": "selector",
+    "tablerFilled": null,
+    "lucide": "chevrons-up-down"
+  },
+  "chevron-up": {
+    "tabler": "chevron-up",
+    "tablerFilled": null,
+    "lucide": "chevron-up"
+  },
+  "circle-stack": {
+    "tabler": "database",
+    "tablerFilled": "database",
+    "lucide": "database"
+  },
+  "clipboard-document-check": {
+    "tabler": "clipboard-check",
+    "tablerFilled": "clipboard-check",
+    "lucide": "clipboard-check"
+  },
+  "clipboard-document-list": {
+    "tabler": "clipboard-list",
+    "tablerFilled": "clipboard-list",
+    "lucide": "clipboard-list"
+  },
+  "clipboard-document": {
+    "tabler": "clipboard-text",
+    "tablerFilled": "clipboard-text",
+    "lucide": null
+  },
+  "clipboard": {
+    "tabler": "clipboard",
+    "tablerFilled": "clipboard",
+    "lucide": "clipboard"
+  },
+  "clock": {
+    "tabler": "clock",
+    "tablerFilled": "clock",
+    "lucide": "clock"
+  },
+  "cloud-arrow-down": {
+    "tabler": "cloud-download",
+    "tablerFilled": null,
+    "lucide": "cloud-download"
+  },
+  "cloud-arrow-up": {
+    "tabler": "cloud-upload",
+    "tablerFilled": null,
+    "lucide": "cloud-upload"
+  },
+  "cloud": {
+    "tabler": "cloud",
+    "tablerFilled": "cloud",
+    "lucide": "cloud"
+  },
+  "code-bracket-square": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": "square-code"
+  },
+  "code-bracket": {
+    "tabler": "code",
+    "tablerFilled": null,
+    "lucide": "code"
+  },
+  "cog-6-tooth": {
+    "tabler": "settings",
+    "tablerFilled": "settings",
+    "lucide": "settings"
+  },
+  "cog-8-tooth": {
+    "tabler": "settings",
+    "tablerFilled": "settings",
+    "lucide": "cog"
+  },
+  "cog": {
+    "tabler": "settings",
+    "tablerFilled": "settings",
+    "lucide": "cog"
+  },
+  "command-line": {
+    "tabler": "terminal-2",
+    "tablerFilled": "terminal-2",
+    "lucide": "square-terminal"
+  },
+  "computer-desktop": {
+    "tabler": "device-desktop",
+    "tablerFilled": "device-desktop",
+    "lucide": "monitor"
+  },
+  "cpu-chip": {
+    "tabler": "cpu",
+    "tablerFilled": null,
+    "lucide": "cpu"
+  },
+  "credit-card": {
+    "tabler": "credit-card",
+    "tablerFilled": "credit-card",
+    "lucide": "credit-card"
+  },
+  "cube-transparent": {
+    "tabler": "cube-3d-sphere",
+    "tablerFilled": null,
+    "lucide": null
+  },
+  "cube": {
+    "tabler": "cube",
+    "tablerFilled": null,
+    "lucide": "box"
+  },
+  "currency-bangladeshi": {
+    "tabler": "currency-taka",
+    "tablerFilled": null,
+    "lucide": null
+  },
+  "currency-dollar": {
+    "tabler": "currency-dollar",
+    "tablerFilled": null,
+    "lucide": "circle-dollar-sign"
+  },
+  "currency-euro": {
+    "tabler": "currency-euro",
+    "tablerFilled": null,
+    "lucide": "euro"
+  },
+  "currency-pound": {
+    "tabler": "currency-pound",
+    "tablerFilled": null,
+    "lucide": "pound-sterling"
+  },
+  "currency-rupee": {
+    "tabler": "currency-rupee",
+    "tablerFilled": null,
+    "lucide": "indian-rupee"
+  },
+  "currency-yen": {
+    "tabler": "currency-yen",
+    "tablerFilled": null,
+    "lucide": "japanese-yen"
+  },
+  "cursor-arrow-rays": {
+    "tabler": "click",
+    "tablerFilled": "click",
+    "lucide": "mouse-pointer-click"
+  },
+  "cursor-arrow-ripple": {
+    "tabler": "pointer",
+    "tablerFilled": "pointer",
+    "lucide": "mouse-pointer"
+  },
+  "device-phone-mobile": {
+    "tabler": "device-mobile",
+    "tablerFilled": "device-mobile",
+    "lucide": "smartphone"
+  },
+  "device-tablet": {
+    "tabler": "device-tablet",
+    "tablerFilled": "device-tablet",
+    "lucide": "tablet"
+  },
+  "divide": {
+    "tabler": "divide",
+    "tablerFilled": null,
+    "lucide": "divide"
+  },
+  "document-arrow-down": {
+    "tabler": "file-download",
+    "tablerFilled": "file-download",
+    "lucide": "file-down"
+  },
+  "document-arrow-up": {
+    "tabler": "file-upload",
+    "tablerFilled": "file-upload",
+    "lucide": "file-up"
+  },
+  "document-chart-bar": {
+    "tabler": "file-analytics",
+    "tablerFilled": "file-analytics",
+    "lucide": "file-chart-column"
+  },
+  "document-check": {
+    "tabler": "file-check",
+    "tablerFilled": "file-check",
+    "lucide": "file-check"
+  },
+  "document-currency-bangladeshi": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": null
+  },
+  "document-currency-dollar": {
+    "tabler": "file-dollar",
+    "tablerFilled": "file-dollar",
+    "lucide": null
+  },
+  "document-currency-euro": {
+    "tabler": "file-euro",
+    "tablerFilled": "file-euro",
+    "lucide": null
+  },
+  "document-currency-pound": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": null
+  },
+  "document-currency-rupee": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": null
+  },
+  "document-currency-yen": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": null
+  },
+  "document-duplicate": {
+    "tabler": "files",
+    "tablerFilled": "files",
+    "lucide": "files"
+  },
+  "document-magnifying-glass": {
+    "tabler": "file-search",
+    "tablerFilled": null,
+    "lucide": "file-search"
+  },
+  "document-minus": {
+    "tabler": "file-minus",
+    "tablerFilled": "file-minus",
+    "lucide": "file-minus"
+  },
+  "document-plus": {
+    "tabler": "file-plus",
+    "tablerFilled": "file-plus",
+    "lucide": "file-plus"
+  },
+  "document-text": {
+    "tabler": "file-text",
+    "tablerFilled": "file-text",
+    "lucide": "file-text"
+  },
+  "document": {
+    "tabler": "file",
+    "tablerFilled": "file",
+    "lucide": "file"
+  },
+  "ellipsis-horizontal-circle": {
+    "tabler": "dots-circle-horizontal",
+    "tablerFilled": "dots-circle-horizontal",
+    "lucide": "circle-ellipsis"
+  },
+  "ellipsis-horizontal": {
+    "tabler": "dots",
+    "tablerFilled": "dots",
+    "lucide": "ellipsis"
+  },
+  "ellipsis-vertical": {
+    "tabler": "dots-vertical",
+    "tablerFilled": "dots-vertical",
+    "lucide": "ellipsis-vertical"
+  },
+  "envelope-open": {
+    "tabler": "mail-opened",
+    "tablerFilled": "mail-opened",
+    "lucide": "mail-open"
+  },
+  "envelope": {
+    "tabler": "mail",
+    "tablerFilled": "mail",
+    "lucide": "mail"
+  },
+  "equals": {
+    "tabler": "equal",
+    "tablerFilled": null,
+    "lucide": "equal"
+  },
+  "exclamation-circle": {
+    "tabler": "alert-circle",
+    "tablerFilled": "alert-circle",
+    "lucide": "circle-alert"
+  },
+  "exclamation-triangle": {
+    "tabler": "alert-triangle",
+    "tablerFilled": "alert-triangle",
+    "lucide": "triangle-alert"
+  },
+  "eye-dropper": {
+    "tabler": "color-picker",
+    "tablerFilled": null,
+    "lucide": "pipette"
+  },
+  "eye-slash": {
+    "tabler": "eye-off",
+    "tablerFilled": null,
+    "lucide": "eye-off"
+  },
+  "eye": {
+    "tabler": "eye",
+    "tablerFilled": "eye",
+    "lucide": "eye"
+  },
+  "face-frown": {
+    "tabler": "mood-sad",
+    "tablerFilled": "mood-sad",
+    "lucide": "frown"
+  },
+  "face-smile": {
+    "tabler": "mood-smile",
+    "tablerFilled": "mood-smile",
+    "lucide": "smile"
+  },
+  "film": {
+    "tabler": "movie",
+    "tablerFilled": "movie",
+    "lucide": "film"
+  },
+  "finger-print": {
+    "tabler": "fingerprint",
+    "tablerFilled": null,
+    "lucide": "fingerprint"
+  },
+  "fire": {
+    "tabler": "flame",
+    "tablerFilled": "flame",
+    "lucide": "flame"
+  },
+  "flag": {
+    "tabler": "flag",
+    "tablerFilled": "flag",
+    "lucide": "flag"
+  },
+  "folder-arrow-down": {
+    "tabler": "folder-down",
+    "tablerFilled": null,
+    "lucide": "folder-down"
+  },
+  "folder-minus": {
+    "tabler": "folder-minus",
+    "tablerFilled": null,
+    "lucide": "folder-minus"
+  },
+  "folder-open": {
+    "tabler": "folder-open",
+    "tablerFilled": "folder-open",
+    "lucide": "folder-open"
+  },
+  "folder-plus": {
+    "tabler": "folder-plus",
+    "tablerFilled": null,
+    "lucide": "folder-plus"
+  },
+  "folder": {
+    "tabler": "folder",
+    "tablerFilled": "folder",
+    "lucide": "folder"
+  },
+  "forward": {
+    "tabler": "player-track-next",
+    "tablerFilled": "player-track-next",
+    "lucide": "fast-forward"
+  },
+  "funnel": {
+    "tabler": "filter",
+    "tablerFilled": "filter",
+    "lucide": "funnel"
+  },
+  "gif": {
+    "tabler": "gif",
+    "tablerFilled": null,
+    "lucide": null
+  },
+  "gift-top": {
+    "tabler": "gift",
+    "tablerFilled": "gift",
+    "lucide": "gift"
+  },
+  "gift": {
+    "tabler": "gift",
+    "tablerFilled": "gift",
+    "lucide": "gift"
+  },
+  "globe-alt": {
+    "tabler": "world",
+    "tablerFilled": "world",
+    "lucide": "globe"
+  },
+  "globe-americas": {
+    "tabler": "world",
+    "tablerFilled": "world",
+    "lucide": "earth"
+  },
+  "globe-asia-australia": {
+    "tabler": "world",
+    "tablerFilled": "world",
+    "lucide": "earth"
+  },
+  "globe-europe-africa": {
+    "tabler": "world",
+    "tablerFilled": "world",
+    "lucide": "earth"
+  },
+  "h1": {
+    "tabler": "h-1",
+    "tablerFilled": null,
+    "lucide": "heading-1"
+  },
+  "h2": {
+    "tabler": "h-2",
+    "tablerFilled": null,
+    "lucide": "heading-2"
+  },
+  "h3": {
+    "tabler": "h-3",
+    "tablerFilled": null,
+    "lucide": "heading-3"
+  },
+  "hand-raised": {
+    "tabler": "hand-stop",
+    "tablerFilled": null,
+    "lucide": "hand"
+  },
+  "hand-thumb-down": {
+    "tabler": "thumb-down",
+    "tablerFilled": "thumb-down",
+    "lucide": "thumbs-down"
+  },
+  "hand-thumb-up": {
+    "tabler": "thumb-up",
+    "tablerFilled": "thumb-up",
+    "lucide": "thumbs-up"
+  },
+  "hashtag": {
+    "tabler": "hash",
+    "tablerFilled": null,
+    "lucide": "hash"
+  },
+  "heart": {
+    "tabler": "heart",
+    "tablerFilled": "heart",
+    "lucide": "heart"
+  },
+  "home-modern": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": null
+  },
+  "home": {
+    "tabler": "home",
+    "tablerFilled": "home",
+    "lucide": "house"
+  },
+  "identification": {
+    "tabler": "id",
+    "tablerFilled": "id",
+    "lucide": "id-card"
+  },
+  "inbox-arrow-down": {
+    "tabler": "inbox",
+    "tablerFilled": "inbox",
+    "lucide": null
+  },
+  "inbox-stack": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": null
+  },
+  "inbox": {
+    "tabler": "inbox",
+    "tablerFilled": "inbox",
+    "lucide": "inbox"
+  },
+  "information-circle": {
+    "tabler": "info-circle",
+    "tablerFilled": "info-circle",
+    "lucide": "info"
+  },
+  "italic": {
+    "tabler": "italic",
+    "tablerFilled": null,
+    "lucide": "italic"
+  },
+  "key": {
+    "tabler": "key",
+    "tablerFilled": "key",
+    "lucide": "key"
+  },
+  "language": {
+    "tabler": "language",
+    "tablerFilled": null,
+    "lucide": "languages"
+  },
+  "lifebuoy": {
+    "tabler": "lifebuoy",
+    "tablerFilled": "lifebuoy",
+    "lucide": "life-buoy"
+  },
+  "light-bulb": {
+    "tabler": "bulb",
+    "tablerFilled": "bulb",
+    "lucide": "lightbulb"
+  },
+  "link-slash": {
+    "tabler": "link-off",
+    "tablerFilled": null,
+    "lucide": "link-2-off"
+  },
+  "link": {
+    "tabler": "link",
+    "tablerFilled": "link",
+    "lucide": "link"
+  },
+  "list-bullet": {
+    "tabler": "list",
+    "tablerFilled": "list",
+    "lucide": "list"
+  },
+  "lock-closed": {
+    "tabler": "lock",
+    "tablerFilled": "lock",
+    "lucide": "lock"
+  },
+  "lock-open": {
+    "tabler": "lock-open",
+    "tablerFilled": null,
+    "lucide": "lock-open"
+  },
+  "magnifying-glass-circle": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": null
+  },
+  "magnifying-glass-minus": {
+    "tabler": "zoom-out",
+    "tablerFilled": "zoom-out",
+    "lucide": "zoom-out"
+  },
+  "magnifying-glass-plus": {
+    "tabler": "zoom-in",
+    "tablerFilled": "zoom-in",
+    "lucide": "zoom-in"
+  },
+  "magnifying-glass": {
+    "tabler": "search",
+    "tablerFilled": "search",
+    "lucide": "search"
+  },
+  "map-pin": {
+    "tabler": "map-pin",
+    "tablerFilled": "map-pin",
+    "lucide": "map-pin"
+  },
+  "map": {
+    "tabler": "map",
+    "tablerFilled": "map",
+    "lucide": "map"
+  },
+  "megaphone": {
+    "tabler": "speakerphone",
+    "tablerFilled": null,
+    "lucide": "megaphone"
+  },
+  "microphone": {
+    "tabler": "microphone",
+    "tablerFilled": "microphone",
+    "lucide": "mic"
+  },
+  "minus-circle": {
+    "tabler": "circle-minus",
+    "tablerFilled": "circle-minus",
+    "lucide": "circle-minus"
+  },
+  "minus-small": {
+    "tabler": "minus",
+    "tablerFilled": null,
+    "lucide": "minus"
+  },
+  "minus": {
+    "tabler": "minus",
+    "tablerFilled": null,
+    "lucide": "minus"
+  },
+  "moon": {
+    "tabler": "moon",
+    "tablerFilled": "moon",
+    "lucide": "moon"
+  },
+  "musical-note": {
+    "tabler": "music",
+    "tablerFilled": null,
+    "lucide": "music"
+  },
+  "newspaper": {
+    "tabler": "news",
+    "tablerFilled": null,
+    "lucide": "newspaper"
+  },
+  "no-symbol": {
+    "tabler": "ban",
+    "tablerFilled": "ban",
+    "lucide": "ban"
+  },
+  "numbered-list": {
+    "tabler": "list-numbers",
+    "tablerFilled": null,
+    "lucide": "list-ordered"
+  },
+  "paint-brush": {
+    "tabler": "brush",
+    "tablerFilled": null,
+    "lucide": "paintbrush"
+  },
+  "paper-airplane": {
+    "tabler": "send",
+    "tablerFilled": "send",
+    "lucide": "send"
+  },
+  "paper-clip": {
+    "tabler": "paperclip",
+    "tablerFilled": null,
+    "lucide": "paperclip"
+  },
+  "pause-circle": {
+    "tabler": "circle-pause",
+    "tablerFilled": "circle-pause",
+    "lucide": "circle-pause"
+  },
+  "pause": {
+    "tabler": "player-pause",
+    "tablerFilled": "player-pause",
+    "lucide": "pause"
+  },
+  "pencil-square": {
+    "tabler": "edit",
+    "tablerFilled": "edit",
+    "lucide": "square-pen"
+  },
+  "pencil": {
+    "tabler": "pencil",
+    "tablerFilled": "pencil",
+    "lucide": "pencil"
+  },
+  "percent-badge": {
+    "tabler": "rosette-discount",
+    "tablerFilled": "rosette-discount",
+    "lucide": "badge-percent"
+  },
+  "phone-arrow-down-left": {
+    "tabler": "phone-incoming",
+    "tablerFilled": null,
+    "lucide": "phone-incoming"
+  },
+  "phone-arrow-up-right": {
+    "tabler": "phone-outgoing",
+    "tablerFilled": null,
+    "lucide": "phone-outgoing"
+  },
+  "phone-x-mark": {
+    "tabler": "phone-x",
+    "tablerFilled": "phone-x",
+    "lucide": null
+  },
+  "phone": {
+    "tabler": "phone",
+    "tablerFilled": "phone",
+    "lucide": "phone"
+  },
+  "photo": {
+    "tabler": "photo",
+    "tablerFilled": "photo",
+    "lucide": "image"
+  },
+  "play-circle": {
+    "tabler": "circle-play",
+    "tablerFilled": "circle-play",
+    "lucide": "circle-play"
+  },
+  "play-pause": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": null
+  },
+  "play": {
+    "tabler": "player-play",
+    "tablerFilled": "player-play",
+    "lucide": "play"
+  },
+  "plus-circle": {
+    "tabler": "circle-plus",
+    "tablerFilled": "circle-plus",
+    "lucide": "circle-plus"
+  },
+  "plus-small": {
+    "tabler": "plus",
+    "tablerFilled": "plus",
+    "lucide": "plus"
+  },
+  "plus": {
+    "tabler": "plus",
+    "tablerFilled": "plus",
+    "lucide": "plus"
+  },
+  "power": {
+    "tabler": "power",
+    "tablerFilled": null,
+    "lucide": "power"
+  },
+  "presentation-chart-bar": {
+    "tabler": "presentation-analytics",
+    "tablerFilled": "presentation-analytics",
+    "lucide": "presentation"
+  },
+  "presentation-chart-line": {
+    "tabler": "presentation",
+    "tablerFilled": "presentation",
+    "lucide": "presentation"
+  },
+  "printer": {
+    "tabler": "printer",
+    "tablerFilled": null,
+    "lucide": "printer"
+  },
+  "puzzle-piece": {
+    "tabler": "puzzle",
+    "tablerFilled": "puzzle",
+    "lucide": "puzzle"
+  },
+  "qr-code": {
+    "tabler": "qrcode",
+    "tablerFilled": null,
+    "lucide": "qr-code"
+  },
+  "question-mark-circle": {
+    "tabler": "help-circle",
+    "tablerFilled": "help-circle",
+    "lucide": "circle-question-mark"
+  },
+  "queue-list": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": null
+  },
+  "radio": {
+    "tabler": "radio",
+    "tablerFilled": null,
+    "lucide": "radio-receiver"
+  },
+  "receipt-percent": {
+    "tabler": "receipt-tax",
+    "tablerFilled": null,
+    "lucide": null
+  },
+  "receipt-refund": {
+    "tabler": "receipt-refund",
+    "tablerFilled": "receipt-refund",
+    "lucide": null
+  },
+  "rectangle-group": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": null
+  },
+  "rectangle-stack": {
+    "tabler": null,
+    "tablerFilled": null,
+    "lucide": "gallery-vertical-end"
+  },
+  "rocket-launch": {
+    "tabler": "rocket",
+    "tablerFilled": null,
+    "lucide": "rocket"
+  },
+  "rss": {
+    "tabler": "rss",
+    "tablerFilled": null,
+    "lucide": "rss"
+  },
+  "scale": {
+    "tabler": "scale",
+    "tablerFilled": "scale",
+    "lucide": "scale"
+  },
+  "scissors": {
+    "tabler": "scissors",
+    "tablerFilled": null,
+    "lucide": "scissors"
+  },
+  "server-stack": {
+    "tabler": "server-2",
+    "tablerFilled": "server-2",
+    "lucide": "server"
+  },
+  "server": {
+    "tabler": "server",
+    "tablerFilled": "server",
+    "lucide": "server"
+  },
+  "share": {
+    "tabler": "share",
+    "tablerFilled": null,
+    "lucide": "share-2"
+  },
+  "shield-check": {
+    "tabler": "shield-check",
+    "tablerFilled": "shield-check",
+    "lucide": "shield-check"
+  },
+  "shield-exclamation": {
+    "tabler": "shield-exclamation",
+    "tablerFilled": null,
+    "lucide": "shield-alert"
+  },
+  "shopping-bag": {
+    "tabler": "shopping-bag",
+    "tablerFilled": null,
+    "lucide": "shopping-bag"
+  },
+  "shopping-cart": {
+    "tabler": "shopping-cart",
+    "tablerFilled": "shopping-cart",
+    "lucide": "shopping-cart"
+  },
+  "signal-slash": {
+    "tabler": "broadcast-off",
+    "tablerFilled": null,
+    "lucide": null
+  },
+  "signal": {
+    "tabler": "broadcast",
+    "tablerFilled": null,
+    "lucide": "radio"
+  },
+  "slash": {
+    "tabler": "slash",
+    "tablerFilled": null,
+    "lucide": "slash"
+  },
+  "sparkles": {
+    "tabler": "sparkles",
+    "tablerFilled": "sparkles",
+    "lucide": "sparkles"
+  },
+  "speaker-wave": {
+    "tabler": "volume",
+    "tablerFilled": null,
+    "lucide": "volume-2"
+  },
+  "speaker-x-mark": {
+    "tabler": "volume-3",
+    "tablerFilled": null,
+    "lucide": "volume-x"
+  },
+  "square-2-stack": {
+    "tabler": "copy",
+    "tablerFilled": "copy",
+    "lucide": "copy"
+  },
+  "square-3-stack-3d": {
+    "tabler": "stack-2",
+    "tablerFilled": "stack-2",
+    "lucide": "layers"
+  },
+  "squares-2x2": {
+    "tabler": "layout-grid",
+    "tablerFilled": "layout-grid",
+    "lucide": "layout-grid"
+  },
+  "squares-plus": {
+    "tabler": "layout-grid-add",
+    "tablerFilled": null,
+    "lucide": "grid-2x2-plus"
+  },
+  "star": {
+    "tabler": "star",
+    "tablerFilled": "star",
+    "lucide": "star"
+  },
+  "stop-circle": {
+    "tabler": "circle-stop",
+    "tablerFilled": "circle-stop",
+    "lucide": "circle-stop"
+  },
+  "stop": {
+    "tabler": "player-stop",
+    "tablerFilled": "player-stop",
+    "lucide": "square"
+  },
+  "strikethrough": {
+    "tabler": "strikethrough",
+    "tablerFilled": null,
+    "lucide": "strikethrough"
+  },
+  "sun": {
+    "tabler": "sun",
+    "tablerFilled": "sun",
+    "lucide": "sun"
+  },
+  "swatch": {
+    "tabler": "color-swatch",
+    "tablerFilled": null,
+    "lucide": "swatch-book"
+  },
+  "table-cells": {
+    "tabler": "table",
+    "tablerFilled": "table",
+    "lucide": "table"
+  },
+  "tag": {
+    "tabler": "tag",
+    "tablerFilled": "tag",
+    "lucide": "tag"
+  },
+  "ticket": {
+    "tabler": "ticket",
+    "tablerFilled": "ticket",
+    "lucide": "ticket"
+  },
+  "trash": {
+    "tabler": "trash",
+    "tablerFilled": "trash",
+    "lucide": "trash-2"
+  },
+  "trophy": {
+    "tabler": "trophy",
+    "tablerFilled": "trophy",
+    "lucide": "trophy"
+  },
+  "truck": {
+    "tabler": "truck",
+    "tablerFilled": "truck",
+    "lucide": "truck"
+  },
+  "tv": {
+    "tabler": "device-tv",
+    "tablerFilled": "device-tv",
+    "lucide": "tv"
+  },
+  "underline": {
+    "tabler": "underline",
+    "tablerFilled": null,
+    "lucide": "underline"
+  },
+  "user-circle": {
+    "tabler": "user-circle",
+    "tablerFilled": null,
+    "lucide": "circle-user"
+  },
+  "user-group": {
+    "tabler": "users-group",
+    "tablerFilled": null,
+    "lucide": "users"
+  },
+  "user-minus": {
+    "tabler": "user-minus",
+    "tablerFilled": null,
+    "lucide": "user-minus"
+  },
+  "user-plus": {
+    "tabler": "user-plus",
+    "tablerFilled": null,
+    "lucide": "user-plus"
+  },
+  "user": {
+    "tabler": "user",
+    "tablerFilled": "user",
+    "lucide": "user"
+  },
+  "users": {
+    "tabler": "users",
+    "tablerFilled": null,
+    "lucide": "users"
+  },
+  "variable": {
+    "tabler": "variable",
+    "tablerFilled": null,
+    "lucide": "variable"
+  },
+  "video-camera-slash": {
+    "tabler": "video-off",
+    "tablerFilled": null,
+    "lucide": "video-off"
+  },
+  "video-camera": {
+    "tabler": "video",
+    "tablerFilled": "video",
+    "lucide": "video"
+  },
+  "view-columns": {
+    "tabler": "layout-columns",
+    "tablerFilled": "layout-columns",
+    "lucide": "columns-3"
+  },
+  "viewfinder-circle": {
+    "tabler": "focus-centered",
+    "tablerFilled": null,
+    "lucide": "focus"
+  },
+  "wallet": {
+    "tabler": "wallet",
+    "tablerFilled": null,
+    "lucide": "wallet"
+  },
+  "wifi": {
+    "tabler": "wifi",
+    "tablerFilled": null,
+    "lucide": "wifi"
+  },
+  "window": {
+    "tabler": "app-window",
+    "tablerFilled": "app-window",
+    "lucide": "app-window"
+  },
+  "wrench-screwdriver": {
+    "tabler": "tools",
+    "tablerFilled": null,
+    "lucide": "wrench"
+  },
+  "wrench": {
+    "tabler": "tool",
+    "tablerFilled": "tool",
+    "lucide": "wrench"
+  },
+  "x-circle": {
+    "tabler": "circle-x",
+    "tablerFilled": "circle-x",
+    "lucide": "circle-x"
+  },
+  "x-mark": {
+    "tabler": "x",
+    "tablerFilled": "x",
+    "lucide": "x"
+  }
+}

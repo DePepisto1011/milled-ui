@@ -17,6 +17,7 @@
     "files": [
         "src",
         "blade",
+        "icons",
         "bin",
         "README.md",
         "THIRD-PARTY-LICENSES.md"

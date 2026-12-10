@@ -15,10 +15,14 @@
  *      keine Komponenten. Außerhalb davon Code-Beispiele maskiert schreiben (&lt;milled:…).
  *   3. Texte (Deutsch und Englisch) unter __('milled::milled.…') anmelden; die Sprache folgt der App (app.locale).
  *      Eigene Anpassungen: lang/vendor/milled/{de,en}/milled.php in der App (nur die geänderten Schlüssel).
+ *   4. Icons (Klasse Milled\Icons) laden. Damit die Preset-Option "Icons" greift, der App sagen, woher der Preset-Code kommt:
+ *          \Milled\Icons::presetUsing(fn () => request()->cookie('milled_preset'));
  */
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Lang;
+
+require_once __DIR__.'/Icons.php';
 
 Lang::addNamespace('milled', dirname(__DIR__).'/lang');
 

@@ -33,7 +33,7 @@
         $customAccent = null;
         $text = strtolower(trim((string) $code));
         // Anhänge wie s2 (Schatten) nur bei Abweichung vom Standard; gleiche Regeln wie decodePreset() in src/lib/preset.js
-        $suffixes = ['shadow' => 's'];
+        $suffixes = ['shadow' => 's', 'icons' => 'i'];
         foreach (array_keys($suffixes) as $key) {
             $preset[$key] ??= $data['defaults'][$key] ?? $data[$key][0]['id'];
         }

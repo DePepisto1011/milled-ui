@@ -13,6 +13,8 @@
  *              z. B. "m10z3100b45309".
  *              Schatten der Flächen: nur wenn er vom Standard (soft) abweicht, am Ende "s" + Index, z. B. "m1583106s0"
  *              (aus) oder "m1583106s2" (raised). So bleiben alle älteren Codes gültig und unverändert.
+ *              Icon-Set genauso mit "i" + Index (i1 = Tabler, i2 = Lucide), z. B. "m1583106s0i1"; es wirkt serverseitig
+ *              (<milled:icon> liest den Code über Milled\Icons::presetUsing), nicht über CSS-Variablen.
  */
 import data from '../presets.json' with { type: 'json' };
 import { formatColor, hslToRgb, parseColor, rgbToHsl } from './color.js';
@@ -25,7 +27,7 @@ export const CUSTOM_ACCENT = 'eigen';
 export const PRESET_KEYS = ['base', 'accent', 'radius', 'density', 'font', 'heading'];
 
 /** Einstellungen, die nur als Anhang im Code stehen, wenn sie vom Standard abweichen: Schlüssel => Kennbuchstabe. */
-export const PRESET_SUFFIXES = { shadow: 's' };
+export const PRESET_SUFFIXES = { shadow: 's', icons: 'i' };
 
 /** Alle einstellbaren Bestandteile (für Auswahllisten, Zufall und Prüfung). */
 export const PRESET_ALL_KEYS = [...PRESET_KEYS, ...Object.keys(PRESET_SUFFIXES)];
@@ -288,7 +290,7 @@ export function presetFromInput(text) {
     const value = String(text ?? '').trim();
     const fromUrl = value.match(/[?&]preset=([0-9a-z]+)/i);
     const code = (fromUrl ? fromUrl[1] : value).toLowerCase();
-    if (!/^m1[0-9a-z]{6}([0-9a-f]{6})?(s[0-9a-z])?$/.test(code)) {
+    if (!/^m1[0-9a-z]{6}([0-9a-f]{6})?(s[0-9a-z])?(i[0-9a-z])?$/.test(code)) {
         return null;
     }
     const preset = decodePreset(code);
