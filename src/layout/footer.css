@@ -10,7 +10,8 @@
 .milled-footer__grid {
     display: grid;
     gap: 2rem;
-    max-width: 72rem;
+    /* Breite des Inhalts; in der App über --milled-site-max änderbar (gleicher Wert für Kopf, Inhalt und Fuß) */
+    max-width: var(--milled-site-max, 72rem);
     margin: 0 auto;
     grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
 }
@@ -51,7 +52,8 @@
 }
 
 .milled-footer__bottom {
-    max-width: 72rem;
+    /* Breite des Inhalts; in der App über --milled-site-max änderbar (gleicher Wert für Kopf, Inhalt und Fuß) */
+    max-width: var(--milled-site-max, 72rem);
     margin: 2rem auto 0;
     padding-top: 1.5rem;
     font-size: 0.8125rem;

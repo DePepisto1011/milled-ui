@@ -16,7 +16,7 @@
         @if ($slot->isNotEmpty())<div class="milled-footer__brand">{{ $slot }}</div>@endif
         @foreach ($columns as $column)
             <nav aria-label="{{ $column['title'] }}">
-                <h3 class="milled-footer__title">{{ $column['title'] }}</h3>
+                <h2 class="milled-footer__title">{{ $column['title'] }}</h2>
                 <ul class="milled-footer__links">
                     @foreach ($column['links'] as $link)
                         <li><a href="{{ $link['href'] }}">{{ $link['label'] }}</a></li>

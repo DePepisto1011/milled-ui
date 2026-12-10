@@ -18,7 +18,8 @@
     display: flex;
     align-items: center;
     gap: 1.5rem;
-    max-width: 72rem;
+    /* Breite des Inhalts; in der App über --milled-site-max änderbar (gleicher Wert für Kopf, Inhalt und Fuß) */
+    max-width: var(--milled-site-max, 72rem);
     margin: 0 auto;
     padding: 0.875rem 1.5rem;
 }

@@ -11,17 +11,22 @@
       features      Liste von Leistungen (Texte)
       featured      true = hervorgehoben mit Badge
       badge         Text des Badges (Standard: "Beliebt")
+      level         Ebene der Überschrift (Name des Plans) 2–6 (Standard: 3)
     Slot "action" = Button am Ende der Karte.
 
     Slots:
       action  Button am Ende der Karte
 --}}
-@props(['name', 'price', 'yearlyPrice' => null, 'currency' => '€', 'period' => '/ Monat', 'description' => null, 'features' => [], 'featured' => false, 'badge' => 'Beliebt'])
+@props(['name', 'price', 'yearlyPrice' => null, 'currency' => '€', 'period' => '/ Monat', 'description' => null, 'features' => [], 'featured' => false, 'badge' => 'Beliebt', 'level' => 3])
+@php
+    // Überschrift h2–h6; ungültige Werte werden auf diesen Bereich begrenzt
+    $heading = min(6, max(2, (int) $level));
+@endphp
 
 <div {{ $attributes->class(['milled-plan', 'milled-plan--featured' => $featured]) }}>
     @if ($featured)<x-milled::badge variant="accent" :solid="true" class="milled-plan__badge">{{ $badge }}</x-milled::badge>@endif
     <div>
-        <h3 class="milled-plan__name">{{ $name }}</h3>
+        <h{{ $heading }} class="milled-plan__name">{{ $name }}</h{{ $heading }}>
         @if ($description)<p class="milled-plan__description">{{ $description }}</p>@endif
     </div>
     <div class="milled-plan__price">
