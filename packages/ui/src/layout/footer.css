@@ -59,4 +59,10 @@
     font-size: 0.8125rem;
     color: var(--color-milled-muted);
     border-top: 1px solid var(--color-milled-line);
+    /* Copyright links, Slot "bottom" gegenüber rechts (bricht auf kleinen Bildschirmen um) */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
 }

@@ -8,6 +8,7 @@
 
     Slots:
       default  Marke und Kurzbeschreibung links
+      bottom   Inhalt in der untersten Zeile, gegenüber vom Copyright (z. B. Statusangabe)
 --}}
 @props(['columns' => [], 'copyright' => null])
 
@@ -25,5 +26,10 @@
             </nav>
         @endforeach
     </div>
-    @if ($copyright)<div class="milled-footer__bottom">{{ $copyright }}</div>@endif
+    @if ($copyright || (isset($bottom) && $bottom->isNotEmpty()))
+        <div class="milled-footer__bottom">
+            <span>{{ $copyright }}</span>
+            @isset($bottom){{ $bottom }}@endisset
+        </div>
+    @endif
 </footer>
