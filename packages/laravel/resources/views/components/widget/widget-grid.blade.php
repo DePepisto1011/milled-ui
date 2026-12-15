@@ -6,11 +6,8 @@
          kann man die Breite selbst ändern. Auf kleinen Bildschirmen steht jedes Widget in ganzer Breite.
     Warum: Ein Dashboard braucht überall denselben Abstand und dieselben Spalten; so ist die Breite pro Widget nur eine Zahl.
 
-    Props:
-      equal  true = Höhe angleichen: Widgets einer Reihe sind gleich hoch, die Inhaltsfläche wächst mit (Standard: false = jedes so hoch wie sein Inhalt)
+    Höhe: Jedes Widget entscheidet selbst mit equal (oder hinter dem Stift), ob es sich an die Höhe der Reihe angleicht.
     Slots:
       default  die <milled:widget>-Einträge (andere Elemente belegen die ganze Breite)
 --}}
-@props(['equal' => false])
-
-<div {{ $attributes->class(['milled-widget-grid', 'milled-widget-grid--equal' => filter_var($equal, FILTER_VALIDATE_BOOLEAN)]) }}>{{ $slot }}</div>
+<div {{ $attributes->class('milled-widget-grid') }}>{{ $slot }}</div>

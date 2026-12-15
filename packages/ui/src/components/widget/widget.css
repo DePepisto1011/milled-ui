@@ -51,17 +51,14 @@
     }
 }
 
-/* Höhe angleichen (equal): Widgets einer Reihe gleich hoch, die Inhaltsfläche füllt den Rest */
-.milled-widget-grid--equal {
-    align-items: stretch;
-}
-
-.milled-widget-grid--equal > .milled-widget {
+/* Höhe angleichen (equal): so hoch wie das höchste Widget der Reihe, die Inhaltsfläche füllt den Rest */
+.milled-widget-grid > .milled-widget[data-equal='on'] {
     display: flex;
     flex-direction: column;
+    align-self: stretch;
 }
 
-.milled-widget-grid--equal > .milled-widget > .milled-widget__content {
+.milled-widget[data-equal='on'] > .milled-widget__content {
     flex: 1;
 }
 
@@ -172,6 +169,56 @@
     color: var(--color-milled-primary-contrast);
     background: var(--color-milled-primary);
     border-color: transparent;
+}
+
+/* Schalter "Höhe angleichen" */
+.milled-widget__edit-switch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.5rem 0.25rem 0;
+    font-size: 0.8125rem;
+    color: inherit;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--color-milled-line);
+}
+
+.milled-widget__edit-track {
+    position: relative;
+    flex: none;
+    width: 2rem;
+    height: 1.125rem;
+    background: var(--color-milled-line-strong);
+    border-radius: 999px;
+    transition: background-color 0.15s ease;
+}
+
+.milled-widget__edit-track::after {
+    position: absolute;
+    top: 0.125rem;
+    left: 0.125rem;
+    width: 0.875rem;
+    height: 0.875rem;
+    content: '';
+    background: var(--color-milled-surface);
+    border-radius: 999px;
+    transition: transform 0.15s ease;
+}
+
+.milled-widget__edit-switch[aria-checked='true'] .milled-widget__edit-track {
+    background: var(--color-milled-primary);
+}
+
+.milled-widget__edit-switch[aria-checked='true'] .milled-widget__edit-track::after {
+    transform: translateX(0.875rem);
+}
+
+.milled-widget__edit-switch:focus-visible {
+    outline: 2px solid var(--color-milled-primary);
+    outline-offset: 1px;
 }
 
 .milled-widget__edit-options button:focus-visible {

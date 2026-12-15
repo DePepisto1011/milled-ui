@@ -5,7 +5,8 @@
 ## 0. AKTUELLER STAND (zuerst lesen)
 
 - **Widget-Raster:** <milled:widget-grid> (12 Spalten) + Widget-Optionen span, esizable (Stift öffnet Breitenauswahl 3/4/6/8/9/12, Leiste zeigt belegten Platz), 
-ame (merkt die Breite in localStorage), spans. Dashboard nutzt es (Verlauf 8, Geräte 4, Seiten 6, Herkunft 6).
+ame (merkt die Breite in localStorage), spans. Dashboard nutzt es (Verlauf 8, Geräte 4, Seiten 6, Herkunft 6). Höhe angleichen je Widget: Prop equal und Schalter hinter dem Stift (wird mit 
+ame gemerkt).
 
 - **Stand 15.12. (Feierabend), morgen weiter:** Alles committet (Host 88a6e0c, Paket-Repo aktuell), nichts gepusht. Pest 462 grün (2 übersprungen, 4 risky); JS-Tests (
 ode --test test/ in packages/ui) in dieser Sitzung nicht mehr ausgeführt, morgen als Erstes laufen lassen.
