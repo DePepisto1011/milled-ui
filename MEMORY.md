@@ -33,7 +33,15 @@ Heute erledigt (alles committet):
 
 ### Plan für morgen (vom Nutzer)
 1. **Nutzer prüft jede Komponente** in verschiedenen Browsern und Geräten und meldet Funde → einzeln beheben, je mit Test/Commit.
-2. **Milled als Composer-Paket (Nutzer fragte, Empfehlung: ja, wie Flux; vor den PHP-Klassen umsetzen):**
+2. **Architektur-Entscheidung (15.12., mit Nutzer erörtert, noch NICHT beschlossen; Nutzer: Vue/React/Next "vielleicht irgendwann", Vertrieb später kommerziell/mit Lizenz):**
+   Empfehlung: **ein Repository, Ordner getrennt** `packages/ui` (CSS, Tokens, Presets, Icons, Alpine; kennt kein PHP) und `packages/laravel`
+   (Blade, lang, PHP-Klassen, ServiceProvider, Installer). **Ausgeliefert wird für Laravel ein einziges Composer-Paket** (Build-Schritt kopiert den
+   fertigen Kern hinein; Lizenzprüfung über Composer wie bei Flux Pro; privates npm für Käufer vermeiden). Später kann aus `packages/ui` ein
+   eigenes npm-Paket für Vue/React entstehen; Komponenten müssten dort trotzdem neu geschrieben werden (Kern spart nur Design/Verhalten).
+   Verworfen: reine Spaltung "Blade im npm, PHP-Funktionen im Composer" (Blade ist selbst PHP, Laravel-Nutzer müssten zwei Pakete installieren)
+   und ein reines Composer-Paket ohne Ordnertrennung (erschwert späteres Vue/React). Aufwand Umbau ca. 0,5 bis 1 Tag; vor Beginn Nutzer bestätigen lassen.
+   Details zum Composer-Teil siehe nächster Punkt.
+2b. **Milled als Composer-Paket (Nutzer fragte, Empfehlung: ja, wie Flux; vor den PHP-Klassen umsetzen):**
    - ServiceProvider mit Package Discovery statt `require …/register.php` (Komponenten, Kurzschreibweise, Sprachen, Icons);
      `config/milled.php` als eine Quelle für Preset-Code und Icon-Set (ersetzt `Icons::presetUsing`-Zeile und doppelten Code im <head>).
    - `php artisan milled:install` / `milled:status` statt `npx milled` (Logik und Tests aus `bin/lib/patch.mjs` übertragen).
