@@ -4,6 +4,9 @@
 
 ## 0. AKTUELLER STAND (zuerst lesen)
 
+- **Widget-Raster:** <milled:widget-grid> (12 Spalten) + Widget-Optionen span, esizable (Stift öffnet Breitenauswahl 3/4/6/8/9/12, Leiste zeigt belegten Platz), 
+ame (merkt die Breite in localStorage), spans. Dashboard nutzt es (Verlauf 8, Geräte 4, Seiten 6, Herkunft 6).
+
 - **Stand 15.12. (Feierabend), morgen weiter:** Alles committet (Host 88a6e0c, Paket-Repo aktuell), nichts gepusht. Pest 462 grün (2 übersprungen, 4 risky); JS-Tests (
 ode --test test/ in packages/ui) in dieser Sitzung nicht mehr ausgeführt, morgen als Erstes laufen lassen.
   - Offen/Ideen: (1) Handy-Ansicht von Galerie-Menü, Drilldown der Website und Kaufen-Leiste im Browser prüfen; (2) alle Galerie-Beispiele auf Handarbeit statt Elemente durchsehen (z. B. Link-Kachel Produktberater in der Kategorieübersicht) und fehlende Elemente anlegen; (3) gleiche Höhen in allen Galerie-Beispielen prüfen; (4) data-bleed (Vollbild-Kopf) ggf. auch für Seiten ohne Kopf; (5) Links in Karten standardmäßig in Textfarbe (aktuell ariant=subtle`); (6) Hinweisleiste ink ist im Dunkelmodus hell (Absicht, ggf. fest dunkel anbieten); (7) alter JSON-Import ccent als Primärfarbe, Docs Loader/Link erwähnen ccent noch nicht; (8) Dashboard auf <milled:widget> umgestellt (Verlauf mit Legende und Schimmer, Geräte, Seiten, Herkunft); im echten Browser mit Login ansehen; (9) Nutzer prüft ab 16.12. jede Komponente und notiert Funde: danach erster Korrekturlauf.
