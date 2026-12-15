@@ -381,6 +381,13 @@
 .milled-mobile-nav__split .milled-mobile-nav__row { flex: 1; width: auto; }
 .milled-mobile-nav__split:hover { color: var(--color-milled-primary-contrast); background: var(--color-milled-primary); }
 
+/* Über dem Plus/Minus färbt sich die ganze Zeile: auch der Titel (Link) übernimmt die Schriftfarbe */
+.milled-mobile-nav__split:hover .milled-mobile-nav__row,
+.milled-mobile-nav__split:hover .milled-mobile-nav__description,
+.milled-mobile-nav__split:hover .milled-mobile-nav__icon { color: inherit; }
+
+.milled-mobile-nav__split:hover .milled-mobile-nav__row { background: transparent; }
+
 .milled-mobile-nav__toggle {
     display: grid;
     flex: none;
