@@ -119,20 +119,19 @@
     color: var(--color-milled-muted);
 }
 
-/* Die Karte füllt die Höhe der Spalten, ihr Inhalt steht unten am Ende */
+/* Die Karte hat ihre eigene Höhe und sitzt unten am Ende der Spalte */
 .milled-nav-menu__featured {
     display: grid;
-    align-content: stretch;
+    align-content: end;
 }
 
 /* Wechselndes Widget im Mega-Menü (nav-feature): Kachel wie auf der Startseite (glow-card.css), hier nur Inhalt und Anordnung */
 .milled-nav-feature {
-    height: 100%;
+    display: grid;
 }
 
 .milled-nav-feature__item {
     display: block;
-    height: 100%;
     color: var(--color-milled-ink);
     text-decoration: none;
     transition: border-color 0.15s ease;
