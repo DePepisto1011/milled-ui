@@ -648,8 +648,10 @@ button.milled-chat-source {
     display: flex;
     gap: 0.5rem;
     align-items: center;
-    padding-right: calc(var(--milled-agent-inset) * 0.75);
 }
+
+/* Der Knopf füllt die Zeile bis zum Rand (sonst bliebe beim Hover rechts ein heller Streifen); nur eine Aktion daneben bekommt Abstand */
+.milled-agent__header > :not(.milled-agent__trigger) { margin-right: calc(var(--milled-agent-inset) * 0.75); }
 
 .milled-agent__trigger {
     display: flex;

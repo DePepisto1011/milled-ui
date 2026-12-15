@@ -17,7 +17,7 @@
       summary      eigener Text statt "3 von 5 erledigt"
       elapsed      Laufzeit, steht hinter der Zusammenfassung, z. B. "42 s"
       current      Name der aktuellen Aufgabe; erscheint in der zugeklappten Kopfzeile
-      status-label eigenes Statuswort statt "Fertig", "Gestoppt" usw. (bei running wird es nur vorgelesen, nicht gezeigt, außer es ist eigen)
+      status-label  eigenes Statuswort statt "Fertig", "Gestoppt" usw. (bei running wird es nur vorgelesen, nicht gezeigt, außer es ist eigen)
       variant      card | plain; plain = ohne Fläche und Rand, für eine Liste in einer Chat-Nachricht (Standard: card)
       size         md | sm; sm für schmale Spalten (Standard: md)
       open         true = aufgeklappt, false = zugeklappt (Standard: aufgeklappt, außer bei complete mit collapse-on-complete)
