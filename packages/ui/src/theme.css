@@ -99,6 +99,8 @@
  *      class="dark"  (Standard bei Tailwind/Laravel-Starterkits, z. B. am <html>)
  *      class="milled-dark"  oder  data-milled-theme="dark"  (nur für einen Bereich)
  * Hell erzwingen: class="milled-light" oder data-milled-theme="light" (z. B. eine helle Vorschau auf einer dunklen Seite).
+ * Ganze Seite fest hell: <html data-milled-theme="light">. Das gewinnt auf demselben Element auch gegen class="dark",
+ * ein Dunkelmodus-Skript (Starterkits) kann die Seite dann nicht mehr dunkel schalten.
  *
  * Hinweis: Die Werte im Hell-Block müssen mit @theme oben übereinstimmen (gleiche Quelle der Wahrheit: hier ändern, dort ändern).
  * Hinweis: Die Utility-Klassen shadow-milled-* haben ihre Werte fest eingebaut. Die Komponenten nutzen deshalb
@@ -140,8 +142,8 @@
     --shadow-milled-raised: 0 1px 2px rgb(16 24 39 / 0.06), 0 10px 28px rgb(16 24 39 / 0.14);
 }
 
-.dark,
-.milled-dark,
+.dark:not(.milled-light, [data-milled-theme='light']),
+.milled-dark:not(.milled-light, [data-milled-theme='light']),
 [data-milled-theme='dark'] {
     color-scheme: dark;
     --color-milled-bg: #111114; /* Graphit (Milled) */
