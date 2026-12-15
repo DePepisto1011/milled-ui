@@ -324,3 +324,9 @@ Ein Repository (GitHub `milled-ui`), zwei Pakete:
 - Die Website (Docs, Galerie, Statistik) ist das Host-Projekt `milled-nodepackage` in einem eigenen Repository ohne Remote; es bindet die Pakete per Pfad ein: `composer.json` Pfad-Repository `milled/packages/laravel` (Verknüpfung, Änderungen gelten sofort), `package.json` `"@milled/ui": "file:milled/packages/ui"`, `app.css` `@source '../../milled/packages/laravel/resources/views'`.
 - Der Umzug geschah mit Dateiumbenennungen (Historie über `git log --follow` erhalten), Zweig `umbau-pakete`.
 - Offen: `php artisan milled:install` (löst den alten Node-Installer `packages/ui/bin` ab), Release-Weg (Abbild von @milled/ui in `packages/laravel/ui` für Archive ohne node_modules, Packagist/privates Composer-Repository, npm-Veröffentlichung), danach PHP-Klassen (Toast zuerst, Table, Alert, Pagination, Autocomplete-Quelle).
+
+## Tabellen und Action Bar (erledigt 15.12.)
+
+- `<milled:table>` hat jetzt `selectable="multiple|single"` (Kästchen je Zeile via `<milled:tr key="…">`, im Kopf „Alle sichtbaren auswählen“ mit Zwischenzustand), `id`, `striped`, `header="gray"`, `sticky-header` mit `max-height` und den Slot `footer`. Die Auswahl meldet `milled-table-selection { id, keys, count }` an window, `milled-table-clear { id }` hebt sie auf. Reine Logik in `lib/table.js` (toggleSelection, selectionState, toggleVisible, stripePattern), getestet.
+- `<milled:action-bar for="tabellen-id">` (Fixiert am Fensterrand oder `placement="inline"`; Slots prefix/default/suffix; Ereignis `milled-action-bar { id, open }` für Handsteuerung; Beschriftungen mit Klasse `milled-action-bar__label` werden unter 640 px zu Icons). Docs-Seite „Action Bar“ in der Gruppe „Actions & Menüs“.
+- Noch offen aus dem Data-Grid-Vorbild: Spaltenbreite ziehen, Spalten fixieren per Option, Zeilen per Drag umsortieren (es gibt `sortable`), Baumzeilen, Endlos-Laden, Virtualisierung. Als Nächstes die PHP-Klasse für Tabellen aus Spalten-Definitionen.

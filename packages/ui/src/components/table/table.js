@@ -2,14 +2,20 @@
  * Milled – table (Alpine-Komponente)
  */
 import { matchesQuery, sortRows } from '../../lib/feedback.js';
-import { columnKey, hiddenColumnsCss, rowMatchesFilters, uniqueValues } from '../../lib/table.js';
+import { columnKey, hiddenColumnsCss, rowMatchesFilters, selectionState, stripePattern, toggleSelection, toggleVisible, uniqueValues } from '../../lib/table.js';
 
 /**
  * Tabelle: sortieren, suchen, filtern, Spalten ein-/ausblenden (arbeitet auf den vom Server gelieferten Zeilen).
  *
- * @param {{remember?: string|null}} options  remember = Schlüssel, unter dem die Spaltenauswahl im Browser gespeichert wird
+ * Zeilen auswählen (selectable = "multiple" oder "single"): Der Tabellenkopf bekommt ein Kästchen "Alle sichtbaren auswählen",
+ * jede Zeile (<milled:tr key="…">) ein eigenes. Jede Änderung meldet das Ereignis milled-table-selection { id, keys, count } an window,
+ * auf das z. B. <milled:action-bar for="…"> hört; milled-table-clear { id } hebt die Auswahl auf.
+ *
+ * @param {{remember?: string|null, selectable?: string, id?: string|null, striped?: boolean}} options
+ *   remember = Schlüssel, unter dem die Spaltenauswahl im Browser gespeichert wird; selectable = '' | 'single' | 'multiple';
+ *   id = Name der Tabelle in den Ereignissen; striped = jede zweite sichtbare Zeile bekommt data-stripe="odd"
  */
-export function table({ remember = null } = {}) {
+export function table({ remember = null, selectable = '', id = null, striped = false } = {}) {
     return {
         sortIndex: -1,
         direction: 'asc',
@@ -25,13 +31,19 @@ export function table({ remember = null } = {}) {
         canScrollEnd: false,
         // Zählt hoch, wenn sich die Zeilen ändern (damit automatische Filter-Optionen neu berechnet werden)
         revision: 0,
+        // Gewählte Zeilen (Schlüssel aus data-key)
+        selected: [],
         init() {
             this.readColumns();
+            this.assignKeys();
             this.visible = this.rows().length;
+            this.restripe();
             this.$nextTick(() => this.updateScroll());
-            // Neue oder ersetzte Zeilen (z. B. Livewire): Suche und Filter erneut anwenden
+            // Neue oder ersetzte Zeilen (z. B. Livewire): Suche und Filter erneut anwenden, Auswahl bereinigen
             new MutationObserver(() => {
                 this.revision++;
+                this.assignKeys();
+                this.pruneSelection();
                 this.filter();
             }).observe(this.$refs.body, { childList: true });
         },
@@ -151,6 +163,7 @@ export function table({ remember = null } = {}) {
             const keyed = this.rows().map((el) => ({ el, value: this.cellValue(el, index) }));
             // Zeilen in der neuen Reihenfolge wieder einhängen (verschiebt, statt neu zu erzeugen).
             sortRows(keyed, this.direction).forEach(({ el }) => this.$refs.body.appendChild(el));
+            this.restripe();
         },
         ariaSort(index) {
             if (this.sortIndex !== index) {
@@ -168,6 +181,80 @@ export function table({ remember = null } = {}) {
                 count += show ? 1 : 0;
             });
             this.visible = count;
+            this.restripe();
+        },
+
+        // ----- Zebra-Streifen -----
+        restripe() {
+            if (!striped) {
+                return;
+            }
+            const rows = this.rows();
+            stripePattern(rows.map((row) => row.hidden)).forEach((value, index) => {
+                if (value === null) {
+                    delete rows[index].dataset.stripe;
+                } else {
+                    rows[index].dataset.stripe = value;
+                }
+            });
+        },
+
+        // ----- Zeilen auswählen -----
+        get tableId() {
+            return id ?? this.uid;
+        },
+        get selectedCount() {
+            return this.selected.length;
+        },
+        /** Zeilen ohne eigenen Schlüssel bekommen einen aus ihrer Reihenfolge (besser: key am <milled:tr>). */
+        assignKeys() {
+            this.rows().forEach((row, index) => {
+                if (!row.dataset.key) {
+                    row.dataset.key = `r${index}`;
+                }
+            });
+        },
+        visibleKeys() {
+            return this.rows().filter((row) => !row.hidden).map((row) => row.dataset.key);
+        },
+        /** Zustand des Kopf-Kästchens: all | some | none (bezogen auf die sichtbaren Zeilen). */
+        get headState() {
+            return selectionState(this.visibleKeys(), this.selected);
+        },
+        isSelected(key) {
+            return this.selected.includes(key);
+        },
+        toggleRow(key) {
+            this.selected = toggleSelection(this.selected, key, selectable === 'single' ? 'single' : 'multiple');
+            this.announceSelection();
+        },
+        toggleAll() {
+            this.selected = toggleVisible(this.selected, this.visibleKeys());
+            this.announceSelection();
+        },
+        clearSelection() {
+            if (this.selected.length > 0) {
+                this.selected = [];
+                this.announceSelection();
+            }
+        },
+        /** Eine Aktionsleiste hat "Auswahl aufheben" gedrückt. */
+        onClear(detail) {
+            if (!detail?.id || detail.id === this.tableId) {
+                this.clearSelection();
+            }
+        },
+        /** Zeilen, die es nicht mehr gibt (z. B. nach dem Neuladen), fliegen aus der Auswahl. */
+        pruneSelection() {
+            const existing = new Set(this.rows().map((row) => row.dataset.key));
+            const next = this.selected.filter((key) => existing.has(key));
+            if (next.length !== this.selected.length) {
+                this.selected = next;
+                this.announceSelection();
+            }
+        },
+        announceSelection() {
+            this.$dispatch('milled-table-selection', { id: this.tableId, keys: [...this.selected], count: this.selected.length });
         },
     };
 }

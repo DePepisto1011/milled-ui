@@ -91,6 +91,14 @@ return [
         'columns' => 'Show columns',
         'show_all' => 'Show all',
         'clear' => 'Clear selection',
+        'select_all' => 'Select all visible rows',
+        'select_row' => 'Select row',
+        'selection' => 'Selection',
+    ],
+    'action_bar' => [
+        'label' => 'Actions',
+        'selected' => ':count selected',
+        'clear' => 'Clear selection',
     ],
     'date' => [
         'choose' => 'Choose date',

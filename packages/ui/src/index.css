@@ -44,6 +44,7 @@
 @import "./elements/tooltip.css";
 @import "./elements/avatar/avatar.css";
 @import "./components/table/table.css";
+@import "./components/action-bar/action-bar.css";
 @import "./elements/skeleton.css";
 @import "./elements/progress.css";
 @import "./components/chart.css";

@@ -86,3 +86,67 @@ export function floatingPosition(trigger, menu, viewport, placement = 'bottom-st
     top = Math.max(margin, Math.min(top, viewport.height - menu.height - margin));
     return { top: Math.round(top), left: Math.round(left) };
 }
+
+/**
+ * Auswahl einer Zeile umschalten.
+ *
+ * @param {string[]} selected  bisher gewählte Schlüssel
+ * @param {string} key         Schlüssel der Zeile
+ * @param {'multiple'|'single'} mode  single = höchstens eine Zeile, ein zweiter Klick hebt sie auf
+ * @returns {string[]}
+ */
+export function toggleSelection(selected, key, mode = 'multiple') {
+    const has = selected.includes(key);
+    if (mode === 'single') {
+        return has ? [] : [key];
+    }
+    return has ? selected.filter((item) => item !== key) : [...selected, key];
+}
+
+/**
+ * Zustand des Kopf-Kästchens "Alle auswählen", bezogen auf die gerade sichtbaren Zeilen (Suche und Filter blenden Zeilen aus).
+ *
+ * @param {string[]} visibleKeys  Schlüssel der sichtbaren Zeilen
+ * @param {string[]} selected     gewählte Schlüssel
+ * @returns {'all'|'some'|'none'}
+ */
+export function selectionState(visibleKeys, selected) {
+    const picked = visibleKeys.filter((key) => selected.includes(key)).length;
+    if (visibleKeys.length > 0 && picked === visibleKeys.length) {
+        return 'all';
+    }
+    return picked > 0 ? 'some' : 'none';
+}
+
+/**
+ * Kopf-Kästchen: sind alle sichtbaren Zeilen gewählt, werden sie abgewählt, sonst werden alle sichtbaren gewählt.
+ * Gewählte, aber gerade ausgeblendete Zeilen bleiben unverändert.
+ *
+ * @param {string[]} selected
+ * @param {string[]} visibleKeys
+ * @returns {string[]}
+ */
+export function toggleVisible(selected, visibleKeys) {
+    if (selectionState(visibleKeys, selected) === 'all') {
+        return selected.filter((key) => !visibleKeys.includes(key));
+    }
+    return [...selected, ...visibleKeys.filter((key) => !selected.includes(key))];
+}
+
+/**
+ * Zebra-Streifen: jede zweite sichtbare Zeile bekommt "odd". Ausgeblendete Zeilen zählen nicht mit,
+ * damit die Streifen nach Suche und Filter nicht durcheinandergeraten.
+ *
+ * @param {boolean[]} hidden  je Zeile: ist sie ausgeblendet?
+ * @returns {(null|'even'|'odd')[]}
+ */
+export function stripePattern(hidden) {
+    let position = 0;
+    return hidden.map((isHidden) => {
+        if (isHidden) {
+            return null;
+        }
+        position += 1;
+        return position % 2 === 0 ? 'odd' : 'even';
+    });
+}

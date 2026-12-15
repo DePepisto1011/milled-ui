@@ -91,6 +91,14 @@ return [
         'columns' => 'Spalten anzeigen',
         'show_all' => 'Alle anzeigen',
         'clear' => 'Auswahl aufheben',
+        'select_all' => 'Alle sichtbaren Zeilen auswählen',
+        'select_row' => 'Zeile auswählen',
+        'selection' => 'Auswahl',
+    ],
+    'action_bar' => [
+        'label' => 'Aktionen',
+        'selected' => ':count ausgewählt',
+        'clear' => 'Auswahl aufheben',
     ],
     'date' => [
         'choose' => 'Datum wählen',

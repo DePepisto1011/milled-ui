@@ -144,3 +144,57 @@
     font-size: 0.875rem;
     color: var(--color-milled-muted);
 }
+
+/* ---------- Auswahl, Zebra, grauer Kopf, fester Kopf, Fußzeile ---------- */
+.milled-table .milled-table__select {
+    width: 2.75rem;
+    padding-right: 0;
+}
+
+.milled-table tbody tr[data-selected='true'] {
+    background: color-mix(in srgb, var(--color-milled-accent) 9%, transparent);
+}
+
+.milled-table--striped tbody tr[data-stripe='odd'] {
+    background: color-mix(in srgb, var(--color-milled-ink) 4%, transparent);
+}
+
+/* Ausgewählt gewinnt gegen Zebra und Hover */
+.milled-table--striped tbody tr[data-selected='true'],
+.milled-table tbody tr[data-selected='true']:hover {
+    background: color-mix(in srgb, var(--color-milled-accent) 12%, transparent);
+}
+
+.milled-table--header-gray thead th {
+    background: var(--color-milled-sunken);
+}
+
+.milled-table--sticky-header thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--milled-table-bg);
+}
+
+.milled-table--sticky-header.milled-table--header-gray thead th {
+    background: var(--color-milled-sunken);
+}
+
+/* Fixierte Spalten mit Auswahl: das Kästchen und die erste Datenspalte bleiben stehen */
+.milled-table--selectable.milled-table--sticky-first tr > :nth-child(2) {
+    position: sticky;
+    left: 2.75rem;
+    z-index: 1;
+    background: var(--milled-table-bg);
+}
+
+.milled-table--sticky-first tbody tr[data-selected='true'] > :is(:first-child, :nth-child(2)) {
+    background: color-mix(in srgb, var(--color-milled-accent) 12%, var(--milled-table-bg));
+}
+
+.milled-table__footer {
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    color: var(--color-milled-muted);
+    border-top: 1px solid var(--color-milled-line);
+}
