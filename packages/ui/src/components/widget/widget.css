@@ -51,6 +51,20 @@
     }
 }
 
+/* Höhe angleichen (equal): Widgets einer Reihe gleich hoch, die Inhaltsfläche füllt den Rest */
+.milled-widget-grid--equal {
+    align-items: stretch;
+}
+
+.milled-widget-grid--equal > .milled-widget {
+    display: flex;
+    flex-direction: column;
+}
+
+.milled-widget-grid--equal > .milled-widget > .milled-widget__content {
+    flex: 1;
+}
+
 /* Bearbeiten-Symbol und Breitenauswahl */
 .milled-widget__edit {
     position: relative;
