@@ -185,10 +185,11 @@
     color: var(--color-milled-muted);
 }
 
+/* Link immer in Textfarbe: bleibt auch bei einer hellen Akzentfarbe (z. B. Gelb) gut lesbar */
 .milled-nav-feature__link {
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--milled-glow-text);
+    color: var(--color-milled-ink);
 }
 
 .milled-nav-feature__item:hover .milled-nav-feature__link {
