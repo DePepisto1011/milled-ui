@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { approval, autoCollapse } from '../src/components/ai/ai.js';
+import { approval, autoCollapse, conversation } from '../src/components/ai/ai.js';
 
 /** Kleine Nachbildung des Alpine-Kontexts: $el mit dataset, $dispatch sammelt Ereignisse, MutationObserver wird von Hand ausgelöst. */
 function mount(component) {
@@ -97,4 +97,48 @@ test('approval: Weiter ohne Auswahl ist erlaubt (einfache Freigabe), Schließen 
     second.instance.dismiss();
     assert.equal(second.instance.dismissed, true);
     assert.equal(second.events[0].name, 'milled-approval-dismiss');
+});
+
+/** Unterhaltung mit einem nachgebauten Verlauf: scrollHeight 1000, sichtbar 300 */
+function mountConversation(threshold = 64) {
+    const viewport = { scrollHeight: 1000, clientHeight: 300, scrollTop: 0, scrolls: [], scrollTo(options) { this.scrolls.push(options); this.scrollTop = options.top; } };
+    globalThis.MutationObserver = class { observe() {} disconnect() {} };
+    globalThis.ResizeObserver = class { observe() {} disconnect() {} };
+    globalThis.window = { matchMedia: () => ({ matches: false }) };
+    const instance = Object.assign(conversation({ threshold }), { $refs: { viewport, content: {} } });
+    instance.init();
+    return { instance, viewport };
+}
+
+test('conversation: startet unten und merkt sich, wenn der Nutzer nach oben scrollt', () => {
+    const { instance, viewport } = mountConversation();
+    assert.equal(instance.atBottom, true);
+    assert.equal(viewport.scrolls[0].behavior, 'auto');
+
+    instance.scrolling = false;
+    viewport.scrollTop = 100;
+    instance.onScroll();
+    assert.equal(instance.atBottom, false);
+
+    // wieder nahe am Ende (innerhalb der Schwelle) gilt als unten
+    viewport.scrollTop = 1000 - 300 - 40;
+    instance.onScroll();
+    assert.equal(instance.atBottom, true);
+});
+
+test('conversation: während des programmgesteuerten Scrollens ändert onScroll nichts; der Knopf scrollt weich', () => {
+    const { instance, viewport } = mountConversation();
+    instance.scrollToBottom(true);
+    assert.equal(viewport.scrolls.at(-1).behavior, 'smooth');
+    viewport.scrollTop = 200;
+    instance.onScroll();
+    assert.equal(instance.atBottom, true, 'Zwischenstände des weichen Scrollens zählen nicht als weggescrollt');
+    instance.destroy();
+});
+
+test('conversation: bei reduzierter Bewegung wird nie weich gescrollt', () => {
+    const { instance, viewport } = mountConversation();
+    globalThis.window = { matchMedia: () => ({ matches: true }) };
+    instance.scrollToBottom(true);
+    assert.equal(viewport.scrolls.at(-1).behavior, 'auto');
 });

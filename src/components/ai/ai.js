@@ -113,3 +113,64 @@ export function approval(questions = []) {
         },
     };
 }
+
+/**
+ * Unterhaltung mit "Stick to bottom": Neue Nachrichten und wachsende Antworten halten den Verlauf unten, solange der Nutzer
+ * nicht nach oben gescrollt hat. Scrollt er weg, erscheint ein Knopf "Nach unten". Auch von außen auslösbar:
+ * window.dispatchEvent(new CustomEvent('milled-conversation-scroll')), z. B. wenn der Nutzer eine Nachricht sendet.
+ *
+ * Refs: viewport (scrollender Bereich), content (Inhalt, wird auf Änderungen beobachtet).
+ *
+ * @param {{threshold?: number}} options  threshold: so nah (px) am Ende gilt der Verlauf als "unten"
+ */
+export function conversation({ threshold = 64 } = {}) {
+    return {
+        atBottom: true,
+        scrolling: false,
+        mutations: null,
+        resizes: null,
+        timer: null,
+
+        init() {
+            this.scrollToBottom(false);
+            const follow = () => {
+                if (this.atBottom) {
+                    this.scrollToBottom(false);
+                }
+            };
+            this.mutations = new MutationObserver(follow);
+            this.mutations.observe(this.$refs.content, { childList: true, subtree: true, characterData: true });
+            if (typeof ResizeObserver !== 'undefined') {
+                this.resizes = new ResizeObserver(follow);
+                this.resizes.observe(this.$refs.content);
+            }
+        },
+
+        onScroll() {
+            if (this.scrolling) {
+                return;
+            }
+            const el = this.$refs.viewport;
+            this.atBottom = el.scrollHeight - el.scrollTop - el.clientHeight <= threshold;
+        },
+
+        /** Nach unten springen; smooth = weich scrollen (bei "Bewegung reduzieren" immer sofort). */
+        scrollToBottom(smooth = true) {
+            const el = this.$refs.viewport;
+            const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+            this.atBottom = true;
+            this.scrolling = true;
+            el.scrollTo({ top: el.scrollHeight, behavior: smooth && !reduced ? 'smooth' : 'auto' });
+            clearTimeout(this.timer);
+            this.timer = setTimeout(() => {
+                this.scrolling = false;
+            }, smooth && !reduced ? 450 : 30);
+        },
+
+        destroy() {
+            this.mutations?.disconnect();
+            this.resizes?.disconnect();
+            clearTimeout(this.timer);
+        },
+    };
+}
