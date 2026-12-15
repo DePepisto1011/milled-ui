@@ -359,9 +359,16 @@
 
 .milled-mobile-nav--accordion .milled-mobile-nav__row:hover .milled-mobile-nav__description { opacity: 0.85; }
 
+/* Aktuelle Seite: gleiche Schrift wie alle Zeilen (einheitlich), nur ein schmaler Balken in der Primärfarbe am linken Rand */
 .milled-mobile-nav--accordion .milled-mobile-nav__row[aria-current='page'] {
-    color: var(--color-milled-primary-text);
-    background: var(--color-milled-sunken);
+    color: var(--color-milled-ink);
+    background: transparent;
+    box-shadow: inset 3px 0 0 var(--color-milled-primary);
+}
+
+.milled-mobile-nav--accordion .milled-mobile-nav__row[aria-current='page']:hover {
+    color: var(--color-milled-primary-contrast);
+    background: var(--color-milled-primary);
 }
 
 /* Geteilte Zeile: Titel als Link und daneben das Plus/Minus */
