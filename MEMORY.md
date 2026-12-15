@@ -25,7 +25,11 @@ Heute erledigt (alles committet):
 - Schritt 1 erledigt: Tooltip-Karte, Hilfslinie, zartes Raster, stroke/dots/tooltip-Props, Palette aus Preset-Akzent (relative Farben).
 - Schritt 2 erledigt: stacked (Balken/Fläche, Tooltip mit Summe), horizontal (Balken), chart-round für donut/pie/radial/gauge (Props center, caption, max, thickness); <milled:chart type=...> leitet dorthin weiter.
 - Schritt 3 erledigt: Kombi-Diagramm (type=composed, Prop types je Reihe bar/line/area) und Radar (chart-radar, Props max, levels, fill; Tooltip nach nächster Achse).
-- Offen: Schritt 4 Zahl in der Mitte zählt hoch, weicher Übergang bei neuen Daten (Livewire); Docs-Vorschau-Karte (previews/chart) evtl. mit Donut.
+- **Charts Schritt 4 (vom Nutzer: unbedingt festhalten, auch wenn er es selbst nicht nutzt; später umsetzen):**
+  (1) Zahl in der Mitte von Donut/Radial/Tacho zählt hoch (wie `siteCounter`; Screenreader/ohne JS/reduzierte Bewegung sofort Endwert);
+  (2) weicher Übergang bei neuen Daten mit Livewire (Balken/Ringe/Segmente gleiten von alter zu neuer Form, Linien nur bei gleicher Punktzahl;
+  größter Brocken); (3) Docs-Vorschau-Karte `previews/chart.blade.php` mit Donut oder Balken+Linie statt flacher Fläche (sehr klein).
+- Offen (alt): Schritt 4 Zahl in der Mitte zählt hoch, weicher Übergang bei neuen Daten (Livewire); Docs-Vorschau-Karte (previews/chart) evtl. mit Donut.
 
 ### Plan für morgen (vom Nutzer)
 1. **Nutzer prüft jede Komponente** in verschiedenen Browsern und Geräten und meldet Funde → einzeln beheben, je mit Test/Commit.
