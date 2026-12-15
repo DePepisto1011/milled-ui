@@ -44,7 +44,7 @@
     };
 @endphp
 
-<div {{ $attributes->class(['milled-attach', "milled-attach--{$surface}", "milled-attach--{$status}"]) }} data-attachment="{{ $name }}">
+<div {{ $attributes->class(['milled-attach', "milled-attach--{$surface}", "milled-attach--{$status}"]) }} data-attachment="{{ $name }}" x-data>
     <span class="milled-attach__preview" aria-hidden="true">
         @if ($isImage && $src)<img src="{{ $src }}" alt="" loading="lazy">@else<milled:icon :name="$icon" class="size-5" />@endif
     </span>

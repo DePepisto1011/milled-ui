@@ -4,6 +4,8 @@
  * autoCollapse: Auf-/Zuklappen mit Gedächtnis (Reasoning, Agent Progress, Chat Tool).
  * approval:     Freigabe-Karte, die Fragen nacheinander stellt (Approval Card).
  */
+import { formatFileSize, validateFiles } from '../../lib/calendar.js';
+import { t } from '../../lib/i18n.js';
 
 /**
  * Auf- und Zuklappen, das dem Status folgt.
@@ -171,6 +173,208 @@ export function conversation({ threshold = 64 } = {}) {
             this.mutations?.disconnect();
             this.resizes?.disconnect();
             clearTimeout(this.timer);
+        },
+    };
+}
+
+/**
+ * Eingabefeld für Chats: wachsende Textfläche, Senden mit Enter, Anhänge (Dateiwahl, Ziehen, Einfügen) und optional eine
+ * Warteschlange, solange eine Antwort läuft.
+ *
+ * Ereignisse (an window, mit detail):
+ *   milled-prompt-submit  { text, files, queued }   Nachricht senden (queued = aus der Warteschlange)
+ *   milled-prompt-queue   { text, files }           Nachricht in die Warteschlange gelegt (nur mit queue)
+ *   milled-prompt-stop    {}                        Stoppen gedrückt
+ * Von außen: milled-prompt { text } füllt das Feld (z. B. Vorschläge aus prompt-suggestion).
+ * Liegt das Eingabefeld in einem <form>, wird dieses zusätzlich abgeschickt (requestSubmit) und das Feld nicht selbst geleert:
+ * das entscheidet dann der Server (Livewire setzt die Eigenschaft zurück). Ohne Formular leert Milled das Feld selbst.
+ *
+ * Refs: field (textarea), picker (versteckte Dateiwahl).
+ *
+ * @param {{submitOnEnter?: boolean, maxRows?: number, accept?: string, maxFiles?: number, maxSize?: number, queue?: boolean}} options
+ */
+export function promptInput({ submitOnEnter = true, maxRows = 8, accept = '', maxFiles = 0, maxSize = 0, queue = false } = {}) {
+    return {
+        text: '',
+        files: [],
+        errors: [],
+        queued: [],
+        status: 'ready',
+        dragging: false,
+        observer: null,
+
+        init() {
+            this.status = this.$el.dataset.status || 'ready';
+            this.text = this.$refs.field.value;
+            this.$nextTick(() => this.resize());
+            // Der Server ändert nur data-status (ready | submitting | streaming); danach läuft eine wartende Nachricht von selbst los
+            this.observer = new MutationObserver(() => {
+                const before = this.status;
+                this.status = this.$el.dataset.status || 'ready';
+                if (before !== 'ready' && this.status === 'ready' && this.queued.length > 0) {
+                    const next = this.queued.shift();
+                    this.$dispatch('milled-prompt-submit', { text: next.text, files: next.files, queued: true });
+                }
+            });
+            this.observer.observe(this.$el, { attributes: true, attributeFilter: ['data-status'] });
+        },
+
+        get busy() {
+            return this.status === 'streaming' || this.status === 'submitting';
+        },
+
+        get hasContent() {
+            return this.text.trim() !== '' || this.files.length > 0;
+        },
+
+        /** Der Sendeknopf ist aktiv: Inhalt vorhanden und (nicht beschäftigt oder Warteschlange erlaubt). */
+        get canSend() {
+            return this.hasContent && (this.status === 'ready' || (queue && this.status === 'streaming'));
+        },
+
+        /** Statt Senden Stoppen zeigen: es läuft eine Antwort und es gibt nichts Neues zu senden. */
+        get showStop() {
+            return this.status === 'streaming' && !this.hasContent;
+        },
+
+        onInput() {
+            this.text = this.$refs.field.value;
+            this.resize();
+        },
+
+        /** Höhe an den Text anpassen, höchstens maxRows Zeilen. */
+        resize() {
+            const field = this.$refs.field;
+            field.style.height = 'auto';
+            const style = getComputedStyle(field);
+            const line = parseFloat(style.lineHeight) || 24;
+            const padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+            field.style.height = `${Math.min(field.scrollHeight, line * maxRows + padding)}px`;
+            field.style.overflowY = field.scrollHeight > line * maxRows + padding ? 'auto' : 'hidden';
+        },
+
+        onKeydown(event) {
+            if (event.key !== 'Enter' || event.isComposing) {
+                return;
+            }
+            const modifier = event.ctrlKey || event.metaKey;
+            if ((submitOnEnter && !event.shiftKey) || (!submitOnEnter && modifier)) {
+                event.preventDefault();
+                this.submit();
+            }
+        },
+
+        submit() {
+            if (!this.canSend) {
+                return;
+            }
+            const payload = { text: this.text.trim(), files: [...this.files] };
+            if (queue && this.status === 'streaming') {
+                this.queued.push(payload);
+                this.$dispatch('milled-prompt-queue', payload);
+                this.clear();
+                return;
+            }
+            this.$dispatch('milled-prompt-submit', { ...payload, queued: false });
+            const form = this.$el.closest('form');
+            if (form) {
+                form.requestSubmit();
+            } else {
+                this.clear();
+            }
+        },
+
+        stop() {
+            this.$dispatch('milled-prompt-stop', {});
+        },
+
+        clear() {
+            this.$refs.field.value = '';
+            this.text = '';
+            this.files = [];
+            this.syncPicker();
+            this.resize();
+            this.$refs.field.dispatchEvent(new Event('input', { bubbles: true }));
+        },
+
+        /** Text von außen einsetzen (z. B. angeklickter Vorschlag) und das Feld fokussieren. */
+        fill(text) {
+            this.$refs.field.value = text;
+            this.$refs.field.dispatchEvent(new Event('input', { bubbles: true }));
+            this.$refs.field.focus();
+            this.$refs.field.setSelectionRange(text.length, text.length);
+        },
+
+        removeQueued(index) {
+            this.queued.splice(index, 1);
+        },
+
+        // ----- Anhänge -----
+        openPicker() {
+            this.$refs.picker?.click();
+        },
+
+        addFiles(list) {
+            const incoming = Array.from(list ?? []);
+            if (incoming.length === 0) {
+                return;
+            }
+            const room = maxFiles > 0 ? Math.max(0, maxFiles - this.files.length) : 0;
+            if (maxFiles > 0 && room === 0) {
+                // Alle Plätze belegt: validateFiles versteht 0 als "unbegrenzt", deshalb hier direkt melden
+                this.errors = incoming.map((file) => t('upload.count', { file: file.name, max: maxFiles }));
+                return;
+            }
+            const { ok, errors } = validateFiles(incoming, { accept, maxSize, max: maxFiles > 0 ? room : 0 });
+            this.errors = errors;
+            this.files = [...this.files, ...ok];
+            this.syncPicker();
+        },
+
+        removeFile(index) {
+            const [removed] = this.files.splice(index, 1);
+            this.errors = [];
+            this.syncPicker();
+            this.$dispatch('milled-attachment-remove', { name: removed?.name });
+        },
+
+        /** Die echte Dateiwahl spiegelt die Liste, damit ein normales Formular die Dateien mitschickt. */
+        syncPicker() {
+            const picker = this.$refs.picker;
+            if (!picker || typeof DataTransfer === 'undefined') {
+                return;
+            }
+            const transfer = new DataTransfer();
+            this.files.forEach((file) => transfer.items.add(file));
+            picker.files = transfer.files;
+        },
+
+        onPick(event) {
+            // Die Wahl ersetzt die Liste nicht, sie ergänzt sie; deshalb zuerst die neuen Dateien merken
+            const chosen = Array.from(event.target.files ?? []);
+            event.target.value = '';
+            this.addFiles(chosen);
+        },
+
+        onDrop(event) {
+            this.dragging = false;
+            this.addFiles(event.dataTransfer?.files);
+        },
+
+        onPaste(event) {
+            const pasted = Array.from(event.clipboardData?.files ?? []);
+            if (pasted.length > 0) {
+                event.preventDefault();
+                this.addFiles(pasted);
+            }
+        },
+
+        fileSize(bytes) {
+            return formatFileSize(bytes);
+        },
+
+        destroy() {
+            this.observer?.disconnect();
         },
     };
 }

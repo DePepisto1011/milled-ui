@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { approval, autoCollapse, conversation } from '../src/components/ai/ai.js';
+import { approval, autoCollapse, conversation, promptInput } from '../src/components/ai/ai.js';
 
 /** Kleine Nachbildung des Alpine-Kontexts: $el mit dataset, $dispatch sammelt Ereignisse, MutationObserver wird von Hand ausgelöst. */
 function mount(component) {
@@ -141,4 +141,101 @@ test('conversation: bei reduzierter Bewegung wird nie weich gescrollt', () => {
     globalThis.window = { matchMedia: () => ({ matches: true }) };
     instance.scrollToBottom(true);
     assert.equal(viewport.scrolls.at(-1).behavior, 'auto');
+});
+
+/** Eingabefeld mit nachgebautem Textfeld; Ereignisse werden gesammelt */
+function mountPrompt(options = {}, { form = false } = {}) {
+    const events = [];
+    const field = { value: '', style: {}, scrollHeight: 40, focus() {}, setSelectionRange() {}, dispatchEvent() {} };
+    const el = { dataset: { status: 'ready' }, closest: () => (form ? { requestSubmit: () => events.push({ name: 'form-submit' }) } : null) };
+    let observe = null;
+    globalThis.MutationObserver = class { constructor(cb) { observe = cb; } observe() {} disconnect() {} };
+    globalThis.getComputedStyle = () => ({ lineHeight: '24px', paddingTop: '0', paddingBottom: '0' });
+    const instance = Object.assign(promptInput(options), { $el: el, $refs: { field, picker: null }, $nextTick: (fn) => fn(), $dispatch: (name, detail) => events.push({ name, detail }) });
+    instance.init();
+    const write = (text) => { field.value = text; instance.onInput(); };
+    return { instance, events, write, field, setStatus: (status) => { el.dataset.status = status; observe(); } };
+}
+
+test('promptInput: Senden erst mit Inhalt, Enter sendet, Umschalt+Enter und Texteingabe per IME nicht', () => {
+    const { instance, events, write, field } = mountPrompt();
+    assert.equal(instance.canSend, false);
+    write('Hallo');
+    assert.equal(instance.canSend, true);
+
+    const press = (opts) => { let prevented = false; instance.onKeydown({ key: 'Enter', preventDefault: () => (prevented = true), ...opts }); return prevented; };
+    assert.equal(press({ shiftKey: true }), false);
+    assert.equal(press({ isComposing: true }), false);
+    assert.equal(events.length, 0);
+    assert.equal(press({}), true);
+    assert.deepEqual(events.map((e) => e.name), ['milled-prompt-submit']);
+    assert.equal(events[0].detail.text, 'Hallo');
+    assert.equal(field.value, '', 'ohne Formular leert Milled das Feld selbst');
+});
+
+test('promptInput: ohne submitOnEnter sendet nur Strg/Cmd+Enter', () => {
+    const { instance, events, write } = mountPrompt({ submitOnEnter: false });
+    write('Text');
+    instance.onKeydown({ key: 'Enter', preventDefault() {} });
+    assert.equal(events.length, 0);
+    instance.onKeydown({ key: 'Enter', ctrlKey: true, preventDefault() {} });
+    assert.equal(events.length, 1);
+});
+
+test('promptInput: in einem Formular wird das Formular abgeschickt und das Feld nicht selbst geleert', () => {
+    const { instance, events, write, field } = mountPrompt({}, { form: true });
+    write('Frage');
+    instance.submit();
+    assert.deepEqual(events.map((e) => e.name), ['milled-prompt-submit', 'form-submit']);
+    assert.equal(field.value, 'Frage');
+});
+
+test('promptInput: während einer Antwort Stoppen statt Senden, mit queue wird vorgemerkt und danach automatisch gesendet', () => {
+    const { instance, events, write, setStatus } = mountPrompt({ queue: true });
+    setStatus('streaming');
+    assert.equal(instance.showStop, true);
+    assert.equal(instance.canSend, false);
+    instance.stop();
+    assert.equal(events.at(-1).name, 'milled-prompt-stop');
+
+    write('Danach der Bericht');
+    assert.equal(instance.showStop, false);
+    assert.equal(instance.canSend, true);
+    instance.submit();
+    assert.equal(events.at(-1).name, 'milled-prompt-queue');
+    assert.equal(instance.queued.length, 1);
+
+    setStatus('ready');
+    assert.equal(events.at(-1).name, 'milled-prompt-submit');
+    assert.deepEqual([events.at(-1).detail.text, events.at(-1).detail.queued], ['Danach der Bericht', true]);
+    assert.equal(instance.queued.length, 0);
+});
+
+test('promptInput: ohne queue kann während einer Antwort nichts gesendet werden', () => {
+    const { instance, events, write, setStatus } = mountPrompt();
+    setStatus('streaming');
+    write('Zu früh');
+    assert.equal(instance.canSend, false);
+    instance.submit();
+    assert.equal(events.length, 0);
+});
+
+test('promptInput: Anhänge werden geprüft, begrenzt und wieder entfernt', () => {
+    const { instance, events } = mountPrompt({ accept: 'image/*,.pdf', maxFiles: 2, maxSize: 1000 });
+    const file = (name, type, size = 10) => ({ name, type, size });
+
+    instance.addFiles([file('a.pdf', 'application/pdf'), file('b.exe', 'application/x-msdownload'), file('c.png', 'image/png', 5000)]);
+    assert.deepEqual(instance.files.map((f) => f.name), ['a.pdf']);
+    assert.equal(instance.errors.length, 2, 'falscher Typ und zu groß');
+
+    instance.addFiles([file('d.png', 'image/png')]);
+    assert.equal(instance.files.length, 2);
+    instance.addFiles([file('e.png', 'image/png')]);
+    assert.equal(instance.files.length, 2, 'Limit erreicht');
+    assert.match(instance.errors[0], /e\.png/);
+
+    assert.equal(instance.hasContent, true);
+    instance.removeFile(0);
+    assert.deepEqual(instance.files.map((f) => f.name), ['d.png']);
+    assert.deepEqual(events.at(-1), { name: 'milled-attachment-remove', detail: { name: 'a.pdf' } });
 });
