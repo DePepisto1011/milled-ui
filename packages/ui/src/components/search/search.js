@@ -7,9 +7,9 @@ import { cleanResults, filterResults, groupResults, moveIndex } from '../../lib/
  * Such-Overlay: Eingabe, Treffer aus einer festen Liste (items) oder von einer Adresse (source), Auswahl per Pfeiltasten
  * und Enter, Escape schließt. Ohne gewählten Treffer schickt Enter das Formular ab (falls es eine action hat).
  *
- * @param {{ items?: object[], source?: string|null, min?: number, limit?: number, name?: string|null, shortcut?: string|false, texts?: object, uid?: string }} [options]
+ * @param {{ items?: object[], source?: string|null, min?: number, limit?: number, name?: string|null, shortcut?: string|string[]|false, texts?: object, uid?: string }} [options]
  *   source: Adresse, die mit ?q=… eine JSON-Liste [{label, href, description?, group?}] liefert;
- *   shortcut: "/" (Taste außerhalb von Eingabefeldern) oder "mod+k" (Strg/Cmd + Taste); false = keiner
+ *   shortcut: "/" (Taste außerhalb von Eingabefeldern) oder "mod+k" (Strg/Cmd + Taste), auch als Liste oder mit Komma getrennt; false = keiner
  */
 export function search({ items = [], source = null, min = 1, limit = 8, name = null, shortcut = false, texts = {}, uid = 'milled-search' } = {}) {
     return {
@@ -30,21 +30,24 @@ export function search({ items = [], source = null, min = 1, limit = 8, name = n
             return detail === name;
         },
 
-        /** Kurzbefehl: "/" außerhalb von Eingabefeldern, "mod+k" mit Strg oder Cmd. */
+        /** Kurzbefehle: "/" außerhalb von Eingabefeldern, "mod+k" mit Strg oder Cmd (auch mehrere, z. B. ["/", "mod+k"]). */
         onKey(event) {
             if (!shortcut || this.open || event.defaultPrevented) {
                 return;
             }
-            const mod = typeof shortcut === 'string' && shortcut.startsWith('mod+');
-            const key = (mod ? shortcut.slice(4) : shortcut).toLowerCase();
-            if (event.key.toLowerCase() !== key) {
-                return;
+            const list = Array.isArray(shortcut) ? shortcut : String(shortcut).split(',');
+            const hit = list.map((entry) => String(entry).trim()).filter(Boolean).some((entry) => {
+                const mod = entry.startsWith('mod+');
+                const key = (mod ? entry.slice(4) : entry).toLowerCase();
+                if (event.key.toLowerCase() !== key) {
+                    return false;
+                }
+                return mod ? event.ctrlKey || event.metaKey : !(event.ctrlKey || event.metaKey || event.altKey || this.isTyping(event.target));
+            });
+            if (hit) {
+                event.preventDefault();
+                this.show();
             }
-            if (mod ? !(event.ctrlKey || event.metaKey) : event.ctrlKey || event.metaKey || event.altKey || this.isTyping(event.target)) {
-                return;
-            }
-            event.preventDefault();
-            this.show();
         },
         isTyping(el) {
             return !!el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable);

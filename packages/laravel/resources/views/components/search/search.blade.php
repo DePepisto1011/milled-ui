@@ -23,7 +23,8 @@
       min          kleinste Länge der Eingabe, ab der gesucht wird (Standard: 1 bei items, 2 bei source)
       limit        höchste Zahl angezeigter Treffer (Standard: 8)
       name         Name, falls mehrere Suchen auf einer Seite sind: öffnet dann nur bei $dispatch('milled-search-open', 'name')
-      shortcut     Kurzbefehl: "/" (außerhalb von Eingabefeldern) oder "mod+k" (Strg/Cmd + Taste); false = keiner (Standard: false)
+      shortcut     Kurzbefehl: "/" (außerhalb von Eingabefeldern) oder "mod+k" (Strg/Cmd + Taste); mehrere als Liste ['/', 'mod+k'] oder mit
+                   Komma ("/,mod+k"); false = keiner (Standard: false)
       placeholder  Platzhalter im Suchfeld
       label        Zugänglicher Name des Dialogs (Standard: Suche)
     Slots:
