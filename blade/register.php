@@ -23,6 +23,7 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Lang;
 
 require_once __DIR__.'/Icons.php';
+require_once __DIR__.'/Markdown.php';
 
 Lang::addNamespace('milled', dirname(__DIR__).'/lang');
 
