@@ -29,6 +29,7 @@
 @import "./components/dialog/dialog.css";
 @import "./layout/card.css";
 @import "./components/tabs/tabs.css";
+@import "./components/toc/toc.css";
 @import "./components/accordion/accordion.css";
 @import "./layout/breadcrumbs.css";
 @import "./layout/sidebar/sidebar.css";

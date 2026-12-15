@@ -10,7 +10,8 @@
 
     Props:
       code         Der Code als Text (alternativ als Slot, dann am besten in @verbatim … @endverbatim)
-      language     Hinweis für Screenreader/Styling, z. B. css, html, js, bash (die Einfärbung ist sprachübergreifend)
+      language     Sprache für die Einfärbung und als Hinweis für Screenreader: html (auch Blade), css, js, ts, php, json oder bash;
+                   bei anderen Angaben gilt die allgemeine Einfärbung (Kommentare, Strings, @-Regeln)
       title        Titel in einer Kopfzeile, z. B. ein Dateiname oder "Terminal"
       icon         Icon-Name vor dem Titel (optional)
       copyable     true = Kopieren-Knopf (Standard), false = nur Anzeige ohne Knopf
@@ -27,7 +28,9 @@
       actions  Eigene Knöpfe in der Kopfzeile (vor dem Kopieren-Knopf)
       footer   Zeile unter dem Code, z. B. für einen "Mehr anzeigen"-Knopf
 
-    Einfärbung: Kommentare grau, Strings und @-Regeln türkis, alles andere blau.
+    Einfärbung: Kommentare grau, Strings türkis, Schlüsselwörter und @-Regeln violett, Tags und Klassen rot, Attribute und
+    Eigenschaften blau/bernstein, Zahlen orange, Funktionen blau, Variablen cyan; alles andere in der Textfarbe.
+    Sie entsteht auf dem Server (Milled\Highlighter), im Browser wird nichts nachgeladen.
 --}}
 @props(['code' => null, 'language' => 'text', 'title' => null, 'icon' => null, 'copyable' => true, 'lineNumbers' => false, 'startLine' => 1, 'wrap' => false, 'wrapToggle' => false, 'highlight' => '', 'diff' => false, 'maxHeight' => null, 'size' => 'default', 'variant' => 'default'])
 
@@ -59,21 +62,7 @@
     }
 
     // Einfärben: erst den ganzen Text in Abschnitte zerlegen (Kommentare und Strings zuerst), dann in Zeilen aufteilen
-    $pattern = '~(?<comment>/\*.*?\*/|<!--.*?-->|\{\{--.*?--\}\}|(?<![:\w])//[^\n]*)'
-        .'|(?<string>"(?:\\\\.|[^"\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\n])*\')'
-        .'|(?<rule>@[a-zA-Z][\w-]*)~su';
-
-    $segments = [];
-    $offset = 0;
-    preg_match_all($pattern, $source, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
-    foreach ($matches as $match) {
-        [$text, $position] = $match[0];
-        $segments[] = [null, substr($source, $offset, $position - $offset)];
-        $type = ! empty($match['comment'][0]) ? 'comment' : (! empty($match['string'][0]) ? 'string' : 'rule');
-        $segments[] = [$type, $text];
-        $offset = $position + strlen($text);
-    }
-    $segments[] = [null, substr($source, $offset)];
+    $segments = \Milled\Highlighter::segments($source, (string) $language);
 
     $lines = [''];
     foreach ($segments as [$type, $text]) {

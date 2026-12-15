@@ -20,6 +20,7 @@ return [
         'open_navigation' => 'Navigation öffnen',
         'close_navigation' => 'Navigation schließen',
         'breadcrumbs' => 'Brotkrumen',
+        'on_this_page' => 'Auf dieser Seite',
         'progress' => 'Fortschritt',
         'required' => 'Pflicht',
         'yes' => 'Ja',

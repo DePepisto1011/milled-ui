@@ -18,6 +18,7 @@ import { command } from './components/command/command.js';
 import { overlay } from './components/dialog/dialog.js';
 import { popover } from './components/popover.js';
 import { tabs } from './components/tabs/tabs.js';
+import { toc } from './components/toc/toc.js';
 import { accordion } from './components/accordion/accordion.js';
 import { carousel, carouselControls } from './components/carousel/carousel.js';
 import { actionBar } from './components/action-bar/action-bar.js';
@@ -80,6 +81,7 @@ export default function milled(Alpine) {
     // M5: Layout & Navigation
     Alpine.data('milledOverlay', overlay);
     Alpine.data('milledTabs', tabs);
+    Alpine.data('milledToc', toc);
     Alpine.data('milledAccordion', accordion);
     Alpine.data('milledPopover', popover);
     Alpine.data('milledShell', shell);

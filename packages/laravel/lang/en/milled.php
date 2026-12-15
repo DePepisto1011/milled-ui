@@ -20,6 +20,7 @@ return [
         'open_navigation' => 'Open navigation',
         'close_navigation' => 'Close navigation',
         'breadcrumbs' => 'Breadcrumbs',
+        'on_this_page' => 'On this page',
         'progress' => 'Progress',
         'required' => 'Required',
         'yes' => 'Yes',
