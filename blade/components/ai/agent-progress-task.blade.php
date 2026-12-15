@@ -9,6 +9,8 @@
     Props:
       title         Titel der Aufgabe (Pflicht)
       active-label  Text statt des Titels, solange die Aufgabe läuft, z. B. "Prüft Rechnungen …"
+      loader        Ladeanimation, solange die Aufgabe läuft: eine der Varianten von <milled:loader>, z. B. scan beim Lesen, grid beim
+                    Analysieren, shuffle beim Ordnen, wave beim Zuhören (Standard: der einfache Ladekreis)
       description   Zusatztext unter dem Titel oder der Grund eines Fehlers
       status        pending | active | complete | error | skipped | requires-action (Standard: pending; running gilt wie active)
       elapsed       Dauer rechts, z. B. "12 s"
@@ -17,7 +19,7 @@
       actions  Knöpfe zur Aufgabe, z. B. "Wiederholen" oder "Überspringen"
       detail   weiterer Inhalt, z. B. <milled:chat-tool> oder Code
 --}}
-@props(['title', 'activeLabel' => null, 'description' => null, 'status' => 'pending', 'elapsed' => null, 'meta' => null])
+@props(['title', 'activeLabel' => null, 'loader' => null, 'description' => null, 'status' => 'pending', 'elapsed' => null, 'meta' => null])
 
 @php
     $status = $status === 'running' ? 'active' : $status;
@@ -30,7 +32,9 @@
 <li {{ $attributes->class(['milled-agent__task', "milled-agent__task--{$status}"]) }} data-status="{{ $status }}" data-title="{{ $shownTitle }}" data-label="{{ $label }}">
     <span class="milled-agent__mark" aria-hidden="true">
         @if ($status === 'active')
-            <span class="milled-agent__mark-live"><span class="milled-cot__spinner"></span></span>
+            <span class="milled-agent__mark-live">
+                @if ($loader)<milled:loader :variant="$loader" size="sm" />@else<span class="milled-cot__spinner"></span>@endif
+            </span>
             <span class="milled-agent__mark-paused"><milled:icon name="pause-circle" variant="mini" class="size-5" /></span>
         @elseif ($status === 'complete')
             <milled:icon name="check-circle" variant="mini" class="size-5" />

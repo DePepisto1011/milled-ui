@@ -20,6 +20,7 @@
       status-label  eigenes Statuswort statt "Fertig", "Gestoppt" usw. (bei running wird es nur vorgelesen, nicht gezeigt, außer es ist eigen)
       variant      card | plain; plain = ohne Fläche und Rand, für eine Liste in einer Chat-Nachricht (Standard: card)
       size         md | sm; sm für schmale Spalten (Standard: md)
+      loader       Ladeanimation der Kopfzeile, solange der Plan läuft: eine der Varianten von <milled:loader>, z. B. grid, wave, shuffle (Standard: sparkle)
       open         true = aufgeklappt, false = zugeklappt (Standard: aufgeklappt, außer bei complete mit collapse-on-complete)
       collapse-on-complete  false = bei complete nicht zuklappen (Standard: true)
     Slots:
@@ -27,7 +28,7 @@
       action   Aktion neben der Kopfzeile, z. B. ein Knopf "Wiederholen" (nur sichere, wiederholbare Aktionen)
       footer   Fußzeile, bleibt auch zugeklappt sichtbar, z. B. "Fertig in 42 s"
 --}}
-@props(['title' => null, 'status' => 'running', 'done' => null, 'total' => null, 'summary' => null, 'elapsed' => null, 'current' => null, 'statusLabel' => null, 'variant' => 'card', 'size' => 'md', 'open' => null, 'collapseOnComplete' => true])
+@props(['title' => null, 'status' => 'running', 'done' => null, 'total' => null, 'summary' => null, 'elapsed' => null, 'current' => null, 'statusLabel' => null, 'variant' => 'card', 'size' => 'md', 'loader' => 'sparkle', 'open' => null, 'collapseOnComplete' => true])
 
 @php
     $status = in_array($status, ['planning', 'running', 'awaiting-input', 'complete', 'stopped', 'error'], true) ? $status : 'running';
@@ -40,7 +41,7 @@
     // Das Statuswort eines laufenden Plans wird nur vorgelesen, außer man gibt ein eigenes an
     $wordHidden = $status === 'running' && $statusLabel === null;
     $detail = collect([$summary ?? (($done !== null && $total !== null) ? __('milled::milled.ai.agent_summary', ['done' => $done, 'total' => $total]) : null), $elapsed])->filter()->implode(' · ');
-    $marks = ['planning' => 'ellipsis-horizontal-circle', 'awaiting-input' => 'hand-raised', 'complete' => 'check-circle', 'error' => 'exclamation-circle', 'stopped' => 'pause-circle'];
+    $marks = ['awaiting-input' => 'hand-raised', 'complete' => 'check-circle', 'error' => 'exclamation-circle', 'stopped' => 'pause-circle'];
 @endphp
 
 <section {{ $attributes->class(['milled-agent', "milled-agent--{$status}", "milled-agent--{$variant}", 'milled-agent--sm' => $size === 'sm']) }} aria-label="{{ $title ?? __('milled::milled.ai.agent_progress') }}" data-status="{{ $status }}" x-data="milledAgentProgress(@js(['open' => (bool) $isOpen, 'status' => $status, 'collapseOn' => $collapseOnComplete ? ['complete'] : [], 'openOn' => ['running', 'awaiting-input', 'error']]))">
@@ -48,7 +49,9 @@
         <button type="button" class="milled-agent__trigger" aria-controls="{{ $id }}" aria-expanded="{{ $isOpen ? 'true' : 'false' }}" x-bind:aria-expanded="open ? 'true' : 'false'" x-on:click="toggle()">
             <span class="milled-agent__mark" aria-hidden="true">
                 @if ($status === 'running')
-                    <milled:loader variant="sparkle" size="sm" />
+                    <milled:loader :variant="$loader" size="sm" />
+                @elseif ($status === 'planning')
+                    <milled:loader variant="dots" size="sm" />
                 @else
                     <milled:icon :name="$marks[$status]" variant="mini" class="size-5" />
                 @endif
