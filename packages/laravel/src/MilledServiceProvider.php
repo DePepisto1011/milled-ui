@@ -2,8 +2,12 @@
 
 namespace Milled;
 
+use Closure;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
+use Milled\Autocomplete\Source;
 use Milled\Console\InstallCommand;
 
 /**
@@ -18,7 +22,8 @@ use Milled\Console\InstallCommand;
  *   3. Texte (Deutsch und Englisch) unter __('milled::milled.…') anmelden; die Sprache folgt der App (app.locale).
  *      Eigene Anpassungen: lang/vendor/milled/{de,en}/milled.php in der App (nur die geänderten Schlüssel);
  *      mit "php artisan vendor:publish --tag=milled-lang" legt Laravel eine Kopie dorthin.
- *   4. Den Befehl php artisan milled:install anmelden (richtet CSS, JavaScript, Icon-Preset, Preset im <head> und Toasts ein).
+ *   4. Die Ansichten milled::paginator und milled::paginator-simple für Laravels links() anmelden.
+ *   5. Den Befehl php artisan milled:install anmelden (richtet CSS, JavaScript, Icon-Preset, Preset im <head> und Toasts ein).
  *
  * Damit die Preset-Option "Icons" greift, sagt die App, woher der Preset-Code kommt (z. B. in AppServiceProvider::boot):
  *     \Milled\Icons::presetUsing(fn () => request()->cookie('milled_preset'));
@@ -27,11 +32,24 @@ class MilledServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
+        // Route::milledAutocomplete('/orte', $quelle): JSON-Vorschläge für <milled:autocomplete filter="remote" url="/orte">
+        Router::macro('milledAutocomplete', function (string $uri, Source|Closure $source, int $minChars = 1) {
+            return $this->get($uri, function (Request $request) use ($source, $minChars) {
+                $text = mb_substr(trim((string) $request->query('q', '')), 0, 100);
+                $quelle = $source instanceof Closure ? Source::using($source) : $source;
+
+                return response()->json(mb_strlen($text) < $minChars ? [] : $quelle->options($text));
+            });
+        });
+
         if ($this->app->runningInConsole()) {
             $this->commands([InstallCommand::class]);
         }
 
         $this->loadTranslationsFrom(dirname(__DIR__).'/lang', 'milled');
+
+        // Seitenzahlen für $paginator->links('milled::paginator') (eigener Ordner, damit kein Name mit einer Komponente kollidiert)
+        $this->loadViewsFrom(dirname(__DIR__).'/resources/pagination', 'milled');
 
         $this->publishes([dirname(__DIR__).'/lang' => $this->app->langPath('vendor/milled')], 'milled-lang');
 

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { t } from '../src/lib/i18n.js';
-import { checkAllState, fillDigits, filterOptions, matchesSearch, normalizeSearch, sliderPercent } from '../src/lib/forms.js';
+import { checkAllState, fillDigits, filterOptions, matchesSearch, normalizeSearch, sliderPercent, normalizeSuggestions, suggestionUrl } from '../src/lib/forms.js';
+import { autocomplete } from '../src/components/autocomplete.js';
 
 test('fillDigits: einzelne Ziffer wird gesetzt und Fokus rückt vor', () => {
     const r = fillDigits(['', '', '', ''], 0, '7');
@@ -63,3 +64,59 @@ test('i18n: Texte auf Deutsch und Englisch mit Platzhaltern, unbekannte Sprache 
     assert.equal(t('preset.loaded', {}, 'fr'), 'Preset geladen.', 'ohne eigene Übersetzung gilt Deutsch als Rückfall');
     assert.equal(t('gibt.es.nicht', {}, 'en'), 'gibt.es.nicht');
 });
+
+test('normalizeSuggestions: Texte und Objekte, ohne leere und doppelte Werte; Unsinn ergibt eine leere Liste', () => {
+    assert.deepEqual(normalizeSuggestions(['Berlin', ' ', null, { label: 'Bonn', description: 'NRW' }, { name: 'Köln', value: 'k' }, { title: 'Essen' }, { label: 'Zweimal', value: 'Berlin' }, 7]), [
+        { label: 'Berlin', description: null, value: 'Berlin' },
+        { label: 'Bonn', description: 'NRW', value: 'Bonn' },
+        { label: 'Köln', description: null, value: 'k' },
+        { label: 'Essen', description: null, value: 'Essen' },
+        { label: '7', description: null, value: '7' },
+    ]);
+    assert.deepEqual(normalizeSuggestions({ nicht: 'liste' }), []);
+    assert.deepEqual(normalizeSuggestions(null), []);
+});
+
+test('suggestionUrl: hängt den Suchtext mit ? oder & an und kodiert ihn', () => {
+    assert.equal(suggestionUrl('/orte', 'q', 'Düs'), '/orte?q=D%C3%BCs');
+    assert.equal(suggestionUrl('/orte?land=de', 'suche', 'a b&c'), '/orte?land=de&suche=a%20b%26c');
+});
+
+test('autocomplete remote: wartet die Pause ab, holt die Vorschläge und verwirft eine veraltete Anfrage', async () => {
+    const rendered = [];
+    const fetched = [];
+    globalThis.MutationObserver = class { observe() {} disconnect() {} };
+    globalThis.fetch = (url, options) => {
+        fetched.push(url);
+        return new Promise((resolve, reject) => {
+            options.signal.addEventListener('abort', () => reject(Object.assign(new Error('abgebrochen'), { name: 'AbortError' })));
+            setTimeout(() => resolve({ ok: true, json: async () => [{ label: url }] }), 5);
+        });
+    };
+    const field = { value: '', setAttribute() {} };
+    const instance = Object.assign(autocomplete({ filter: 'remote', url: '/orte', minChars: 2, debounce: 10 }), {
+        $refs: { input: field, list: { querySelectorAll: () => [], querySelector: () => null } },
+        render: (items) => rendered.push(items),
+        count() {},
+    });
+
+    instance.load('b');
+    assert.deepEqual(rendered.at(-1), [], 'zu kurz: nichts holen, Liste leeren');
+    assert.equal(instance.loading, false);
+
+    instance.load('be');
+    instance.load('ber');
+    assert.equal(instance.loading, true);
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    assert.deepEqual(fetched, ['/orte?q=ber'], 'nur die letzte Eingabe wird abgeschickt');
+    assert.deepEqual(rendered.at(-1), [{ label: '/orte?q=ber', description: null, value: '/orte?q=ber' }]);
+    assert.equal(instance.loading, false);
+
+    // Serverfehler: leere Liste statt eines Fehlers
+    globalThis.fetch = () => Promise.resolve({ ok: false, json: async () => [] });
+    instance.load('ber');
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    assert.deepEqual(rendered.at(-1), []);
+    delete globalThis.fetch;
+});
+

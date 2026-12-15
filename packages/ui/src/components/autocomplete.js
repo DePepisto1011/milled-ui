@@ -7,16 +7,22 @@
  *
  * Die Vorschläge stehen als <li role="option"> im HTML. So kann Livewire sie neu zeichnen (filter="server"),
  * ohne dass die Komponente davon wissen muss; bei filter="client" blendet sie unpassende Einträge selbst aus.
+ * Mit filter="remote" und url holt die Komponente die Vorschläge selbst (GET url?q=Text, Antwort: Liste aus Texten oder Objekten mit
+ * label, description, value), mit kurzer Pause und Abbruch veralteter Anfragen. Das passt zu Route::milledAutocomplete() auf dem Server.
  * Muster: ARIA "Combobox mit Liste" (aria-activedescendant, der Fokus bleibt im Eingabefeld).
  */
-import { matchesSearch } from '../lib/forms.js';
+import { matchesSearch, normalizeSuggestions, suggestionUrl } from '../lib/forms.js';
 
-export function autocomplete({ filter = 'client', minChars = 1 } = {}) {
+export function autocomplete({ filter = 'client', minChars = 1, url = null, param = 'q', debounce = 250 } = {}) {
     return {
         open: false,
         active: -1,
         picking: false,
         visibleCount: 0,
+        // Vom Server holen (filter="remote"): läuft gerade eine Anfrage?
+        loading: false,
+        timer: null,
+        controller: null,
 
         init() {
             // Liste neu zählen, sobald sich die Vorschläge ändern (Filter im Browser oder neue Treffer von Livewire)
@@ -28,6 +34,8 @@ export function autocomplete({ filter = 'client', minChars = 1 } = {}) {
 
         destroy() {
             this.observer?.disconnect();
+            clearTimeout(this.timer);
+            this.controller?.abort();
         },
 
         input() {
@@ -54,6 +62,74 @@ export function autocomplete({ filter = 'client', minChars = 1 } = {}) {
             this.setActive(-1);
             this.count();
             this.open = query.trim().length >= minChars;
+            if (filter === 'remote' && url) {
+                this.load(query);
+            }
+        },
+
+        // ----- Vorschläge vom Server (filter="remote", ohne Livewire) -----
+        /** Nach kurzer Pause die Vorschläge holen; eine neuere Eingabe bricht die ältere Anfrage ab. */
+        load(query) {
+            clearTimeout(this.timer);
+            this.controller?.abort();
+            if (query.trim().length < minChars) {
+                this.loading = false;
+                this.render([]);
+                return;
+            }
+            this.loading = true;
+            this.timer = setTimeout(async () => {
+                this.controller = new AbortController();
+                try {
+                    const response = await fetch(suggestionUrl(url, param, query.trim()), {
+                        headers: { Accept: 'application/json' },
+                        credentials: 'same-origin',
+                        signal: this.controller.signal,
+                    });
+                    this.render(response.ok ? normalizeSuggestions(await response.json()) : []);
+                    this.loading = false;
+                } catch (error) {
+                    if (error?.name !== 'AbortError') {
+                        this.render([]);
+                        this.loading = false;
+                    }
+                }
+            }, debounce);
+        },
+
+        /** Die Einträge der Liste durch neue ersetzen (Text immer als Text, nie als HTML). */
+        render(items) {
+            const list = this.$refs.list;
+            list.querySelectorAll('[role="option"]').forEach((node) => node.remove());
+            const anchor = list.querySelector('.milled-autocomplete__empty');
+            const base = `${list.id}-`;
+            items.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.id = `${base}${index}`;
+                li.setAttribute('role', 'option');
+                li.setAttribute('aria-selected', 'false');
+                li.className = 'milled-autocomplete__option';
+                li.dataset.value = item.value;
+                li.dataset.search = `${item.label} ${item.description ?? ''}`;
+                li.addEventListener('mousedown', (event) => {
+                    event.preventDefault();
+                    this.pick(li);
+                });
+                const label = document.createElement('span');
+                label.className = 'milled-autocomplete__label';
+                label.textContent = item.label;
+                li.append(label);
+                if (item.description) {
+                    const description = document.createElement('span');
+                    description.className = 'milled-autocomplete__description';
+                    description.textContent = item.description;
+                    li.append(description);
+                }
+                list.insertBefore(li, anchor);
+            });
+            this.active = -1;
+            this.input().setAttribute('aria-activedescendant', '');
+            this.count();
         },
 
         move(delta) {

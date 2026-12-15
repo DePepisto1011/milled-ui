@@ -85,3 +85,38 @@ export function matchesSearch(text, query) {
         .filter(Boolean)
         .every((word) => haystack.includes(word));
 }
+
+/**
+ * Vorschläge vom Server vereinheitlichen: Texte oder Objekte mit label (oder name/title), optional description und value.
+ * Einträge ohne Text fallen weg, doppelte Werte zählen einmal.
+ *
+ * @param {unknown} items  Antwort des Servers (Liste)
+ * @returns {{label: string, description: string|null, value: string}[]}
+ */
+export function normalizeSuggestions(items) {
+    if (!Array.isArray(items)) {
+        return [];
+    }
+    const seen = new Set();
+    const out = [];
+    for (const item of items) {
+        const object = item !== null && typeof item === 'object' ? item : null;
+        const label = String(object ? (object.label ?? object.name ?? object.title ?? '') : (item ?? '')).trim();
+        if (label === '') {
+            continue;
+        }
+        const value = String(object?.value ?? label);
+        if (seen.has(value)) {
+            continue;
+        }
+        seen.add(value);
+        const description = object?.description ? String(object.description) : null;
+        out.push({ label, description, value });
+    }
+    return out;
+}
+
+/** Adresse für die Suche: hängt den Suchtext als Parameter an (mit ? oder &, je nachdem, ob die Adresse schon Parameter hat). */
+export function suggestionUrl(url, param, query) {
+    return `${url}${url.includes('?') ? '&' : '?'}${encodeURIComponent(param)}=${encodeURIComponent(query)}`;
+}

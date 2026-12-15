@@ -8,6 +8,8 @@
                Esc schließt die Liste, ein zweites Esc leert das Feld. Jede Übernahme löst "milled-picked" aus.
     Vom Server (Livewire): filter="server" und wire:model.live am Feld; die Komponente zeigt dann genau die Vorschläge,
                die der Server liefert, und filtert nicht selbst.
+    Vom Server (ohne Livewire): filter="remote" und url="/orte": die Komponente holt die Vorschläge selbst (GET /orte?q=Text, JSON-Liste)
+               mit kurzer Pause und bricht veraltete Anfragen ab. Die Gegenstelle: Route::milledAutocomplete('/orte', ListSource::make([…]))
 
     Vorschläge: Liste von Texten ['Berlin', 'Bremen'] oder von Arrays mit label und optional description und value
                 (value = Text, der ins Feld übernommen wird; Standard: label).
@@ -16,7 +18,11 @@
       options      Vorschläge (siehe oben)
       value        Startwert des Feldes
       placeholder  Platzhalter
-      filter       client | server (Standard: client): client = beim Tippen im Browser filtern, server = Liste kommt fertig vom Server
+      filter       client | server | remote (Standard: client): client = beim Tippen im Browser filtern, server = Liste kommt fertig von Livewire,
+                   remote = die Komponente holt sie selbst von url
+      url          Adresse für filter="remote"; der Suchtext hängt als Parameter an
+      param        Name dieses Parameters (Standard: q)
+      debounce     Pause in Millisekunden nach dem letzten Tastendruck, bevor gesucht wird (Standard: 250)
       min-chars    Zeichen, ab denen Vorschläge erscheinen (Standard: 1)
       empty        Hinweis, wenn nichts passt (Standard: Keine Vorschläge, deine Eingabe wird übernommen.)
       size         xs | sm | md | lg (Standard: md) – Höhe 24/32/40/48 px, gleich wie Buttons und Eingabefelder
@@ -30,6 +36,9 @@
     'value' => '',
     'placeholder' => null,
     'filter' => 'client',
+    'url' => null,
+    'param' => 'q',
+    'debounce' => 250,
     'minChars' => 1,
     'empty' => __('milled::milled.autocomplete.empty'),
     'size' => 'md',
@@ -39,7 +48,9 @@
 ])
 
 @php
-    $filter = $filter === 'server' ? 'server' : 'client';
+    $filter = in_array($filter, ['server', 'remote'], true) ? $filter : 'client';
+    // ohne Adresse gibt es nichts zu holen
+    $filter = $filter === 'remote' && ! $url ? 'client' : $filter;
     $listId = 'milled-autocomplete-'.substr(md5(uniqid('', true)), 0, 8);
 
     // Vorschläge vereinheitlichen: Text, [schlüssel => text] oder ['label' => …, 'description' => …, 'value' => …]
@@ -51,7 +62,7 @@
 
 <div
     class="milled-autocomplete"
-    x-data="milledAutocomplete({ filter: @js($filter), minChars: {{ max(0, (int) $minChars) }} })"
+    x-data="milledAutocomplete({ filter: @js($filter), minChars: {{ max(0, (int) $minChars) }}, url: @js($url), param: @js($param), debounce: {{ max(0, (int) $debounce) }} })"
     x-on:click.outside="open && close()"
 >
     <input
@@ -91,6 +102,6 @@
                 @if ($vorschlag['description'])<span class="milled-autocomplete__description">{{ $vorschlag['description'] }}</span>@endif
             </li>
         @endforeach
-        <li role="presentation" class="milled-autocomplete__empty" x-show="visibleCount === 0">{{ $empty }}</li>
+        <li role="presentation" class="milled-autocomplete__empty" x-show="visibleCount === 0 && !loading">{{ $empty }}</li>
     </ul>
 </div>

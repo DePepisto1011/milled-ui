@@ -95,6 +95,9 @@ return [
         'select_row' => 'Select row',
         'selection' => 'Selection',
     ],
+    'flash' => [
+        'errors' => 'Please check your input',
+    ],
     'action_bar' => [
         'label' => 'Actions',
         'selected' => ':count selected',

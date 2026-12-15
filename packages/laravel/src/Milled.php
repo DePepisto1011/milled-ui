@@ -21,6 +21,9 @@ class Milled
     /** Schlüssel in der Session für vorgemerkte Meldungen. */
     public const TOAST_SESSION_KEY = 'milled_toasts';
 
+    /** Schlüssel in der Session für vorgemerkte Hinweise (Flash). */
+    public const ALERT_SESSION_KEY = 'milled_alerts';
+
     /**
      * Eine Meldung zeigen.
      *
@@ -53,6 +56,57 @@ class Milled
         if (function_exists('session') && app()->bound('session')) {
             session()->push(self::TOAST_SESSION_KEY, $payload);
         }
+    }
+
+    /**
+     * Einen Hinweis an fester Stelle vormerken; <milled:flash /> zeigt ihn beim Rendern der nächsten Seite einmal.
+     *
+     * Anders als ein Toast bleibt der Hinweis stehen, bis man ihn schließt (z. B. "Dein Konto wurde angelegt" nach dem Formular).
+     *
+     *     Milled::alert('Das Passwort wurde geändert.', title: 'Gespeichert', variant: 'success');
+     *     return redirect()->route('profile');
+     *
+     * @param  string  $message  Text des Hinweises
+     * @param  string|null  $title  Überschrift
+     * @param  string  $variant  info | success | warning | danger (Unbekanntes wird zu info)
+     * @param  bool  $dismissible  true = mit Schließen-Knopf
+     */
+    public static function alert(string $message, ?string $title = null, string $variant = 'info', bool $dismissible = true): void
+    {
+        if (! function_exists('session') || ! app()->bound('session')) {
+            return;
+        }
+
+        session()->push(self::ALERT_SESSION_KEY, array_filter([
+            'title' => $title,
+            'message' => $message,
+            'variant' => in_array($variant, self::TOAST_VARIANTS, true) ? $variant : 'info',
+            'dismissible' => $dismissible,
+        ], fn ($value) => $value !== null));
+    }
+
+    /**
+     * Vorgemerkte Hinweise abholen (und aus der Session entfernen). Das macht <milled:flash /> selbst.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function pullAlerts(): array
+    {
+        if (! function_exists('session') || ! app()->bound('session')) {
+            return [];
+        }
+
+        return array_values((array) session()->pull(self::ALERT_SESSION_KEY, []));
+    }
+
+    /**
+     * Laravels Seitenzahlen ($users->links()) in Milled darstellen (einmal im AppServiceProvider::boot()).
+     * Ohne diesen Aufruf geht es pro Aufruf: $users->links('milled::paginator') bzw. 'milled::paginator-simple'.
+     */
+    public static function usePagination(): void
+    {
+        \Illuminate\Pagination\Paginator::defaultView('milled::paginator');
+        \Illuminate\Pagination\Paginator::defaultSimpleView('milled::paginator-simple');
     }
 
     /**

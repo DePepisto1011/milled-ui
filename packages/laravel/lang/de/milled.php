@@ -95,6 +95,9 @@ return [
         'select_row' => 'Zeile auswählen',
         'selection' => 'Auswahl',
     ],
+    'flash' => [
+        'errors' => 'Bitte prüfe deine Eingaben',
+    ],
     'action_bar' => [
         'label' => 'Aktionen',
         'selected' => ':count ausgewählt',
