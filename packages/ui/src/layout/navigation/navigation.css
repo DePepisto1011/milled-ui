@@ -90,6 +90,13 @@
     }
 }
 
+/* Ab vier Spalten steht die hervorgehobene Karte unter den Spalten (volle Breite), damit alle vier nebeneinander Platz haben */
+@media (min-width: 1024px) {
+    .milled-nav-menu--mega .milled-nav-menu__inner:has(.milled-nav-menu__column:nth-child(4)) {
+        grid-template-columns: 1fr;
+    }
+}
+
 .milled-nav-menu--mega .milled-nav-menu__content {
     grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
     gap: 1.5rem;
@@ -205,7 +212,7 @@
 .milled-nav-link {
     display: flex;
     gap: 0.75rem;
-    align-items: flex-start;
+    align-items: center;
     padding: 0.625rem 0.75rem;
     color: var(--color-milled-ink);
     text-decoration: none;
@@ -213,7 +220,9 @@
     transition: background-color 0.15s ease;
 }
 
+/* Alle Zeilen gleich hoch: mit Icon 2,5 rem Inhalt (auch ohne Zusatzzeile mittig), ohne Icon mindestens ebenso hoch */
 .milled-nav-link--plain {
+    min-height: 2.5rem;
     padding-block: 0.5rem;
 }
 
@@ -250,6 +259,7 @@
 .milled-nav-link__text {
     display: grid;
     gap: 0.125rem;
+    min-width: 0;
 }
 
 .milled-nav-link__title {
@@ -261,8 +271,12 @@
 }
 
 .milled-nav-link__description {
+    max-width: 100%;
+    overflow: hidden;
     font-size: 0.8125rem;
     line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     color: var(--color-milled-muted);
 }
 
