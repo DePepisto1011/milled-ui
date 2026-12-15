@@ -34,7 +34,10 @@ export function autoCollapse({ open = false, status = '', collapseOn = [], openO
                     return;
                 }
                 if (collapseOn.includes(next)) {
-                    this.open = false;
+                    // Liegt der Fokus gerade im Inhalt, bleibt er offen, damit der Fokus nie verschwindet
+                    if (!this.focusInside()) {
+                        this.open = false;
+                    }
                 } else if (openOn.includes(next)) {
                     this.open = true;
                 }
@@ -47,8 +50,76 @@ export function autoCollapse({ open = false, status = '', collapseOn = [], openO
             this.open = !this.open;
         },
 
+        /** Steckt der Fokus in einem aufklappbaren Inhalt dieser Komponente? */
+        focusInside() {
+            if (typeof document === 'undefined') {
+                return false;
+            }
+            const active = document.activeElement;
+            return !!active && this.$el.contains(active) && !!active.closest('.milled-agent__content, .milled-reasoning__content, .milled-tool__content');
+        },
+
         destroy() {
             this.observer?.disconnect();
+        },
+    };
+}
+
+/**
+ * Welche Aufgabe ist die aktuelle? Die früheste laufende oder auf Freigabe wartende; eine laufende Aufgabe in einem gestoppten
+ * oder fehlgeschlagenen Plan gilt als unterbrochen und zählt nicht.
+ *
+ * @param {string[]} statuses Zustände der Aufgaben in Reihenfolge
+ * @param {string} runStatus Zustand des Plans
+ * @returns {number} Index oder -1
+ */
+export function currentTaskIndex(statuses, runStatus) {
+    const interrupted = runStatus === 'stopped' || runStatus === 'error';
+    return statuses.findIndex((status) => status === 'requires-action' || (status === 'active' && !interrupted));
+}
+
+/**
+ * Agent Progress: wie autoCollapse, dazu markiert er die aktuelle Aufgabe (aria-current="step") und sagt jede
+ * Zustandsänderung einer Aufgabe einmal an ("Rechnungen prüfen: erledigt"). Das erste Rendern bleibt still.
+ */
+export function agentProgress(options = {}) {
+    const base = autoCollapse(options);
+    return {
+        ...base,
+        announcement: '',
+        taskObserver: null,
+
+        init() {
+            base.init.call(this);
+            this.markCurrent();
+            this.taskObserver = new MutationObserver((records) => this.onChange(records));
+            this.taskObserver.observe(this.$el, { subtree: true, attributes: true, attributeFilter: ['data-status'], attributeOldValue: true });
+        },
+
+        tasks() {
+            return Array.from(this.$el.querySelectorAll('.milled-agent__task'));
+        },
+
+        markCurrent() {
+            const tasks = this.tasks();
+            const index = currentTaskIndex(tasks.map((task) => task.dataset.status), this.$el.dataset.status ?? '');
+            tasks.forEach((task, i) => (i === index ? task.setAttribute('aria-current', 'step') : task.removeAttribute('aria-current')));
+        },
+
+        onChange(records) {
+            this.markCurrent();
+            for (const record of records) {
+                const task = record.target;
+                if (task === this.$el || !task.classList?.contains('milled-agent__task') || record.oldValue === task.dataset.status) {
+                    continue;
+                }
+                this.announcement = `${task.dataset.title}: ${task.dataset.label}`;
+            }
+        },
+
+        destroy() {
+            base.destroy.call(this);
+            this.taskObserver?.disconnect();
         },
     };
 }

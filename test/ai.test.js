@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { approval, autoCollapse, conversation, modelSelector, promptInput } from '../src/components/ai/ai.js';
+import { agentProgress, approval, autoCollapse, conversation, currentTaskIndex, modelSelector, promptInput } from '../src/components/ai/ai.js';
 
 /** Kleine Nachbildung des Alpine-Kontexts: $el mit dataset, $dispatch sammelt Ereignisse, MutationObserver wird von Hand ausgelöst. */
 function mount(component) {
@@ -303,4 +303,42 @@ test('modelSelector: ohne Standardstufe gilt die mittlere; open/close merken sic
     assert.equal(instance.effortName, 'B');
     instance.close();
     assert.equal(instance.open, false);
+});
+
+test('currentTaskIndex: früheste laufende oder wartende Aufgabe, unterbrochene zählen nicht', () => {
+    assert.equal(currentTaskIndex(['complete', 'active', 'pending'], 'running'), 1);
+    assert.equal(currentTaskIndex(['complete', 'requires-action', 'active'], 'awaiting-input'), 1);
+    assert.equal(currentTaskIndex(['complete', 'active', 'pending'], 'stopped'), -1);
+    assert.equal(currentTaskIndex(['complete', 'active', 'pending'], 'error'), -1);
+    assert.equal(currentTaskIndex(['complete', 'complete'], 'complete'), -1);
+});
+
+test('agentProgress: markiert die aktuelle Aufgabe und sagt Zustandswechsel einmal an', () => {
+    const attrs = new Map();
+    const task = (status, title, label) => ({
+        dataset: { status, title, label },
+        classList: { contains: (name) => name === 'milled-agent__task' },
+        setAttribute(name, value) { attrs.set(`${title}:${name}`, value); },
+        removeAttribute(name) { attrs.delete(`${title}:${name}`); },
+    });
+    const tasks = [task('complete', 'A', 'erledigt'), task('active', 'B', 'läuft'), task('pending', 'C', 'offen')];
+    const root = { dataset: { status: 'running' }, querySelectorAll: () => tasks, contains: () => false };
+    globalThis.MutationObserver = class { constructor(cb) { this.cb = cb; } observe() {} disconnect() {} };
+    const instance = Object.assign(agentProgress({ open: true, status: 'running' }), { $el: root });
+    instance.init();
+    assert.equal(attrs.get('B:aria-current'), 'step');
+    assert.equal(instance.announcement, '', 'das erste Rendern bleibt still');
+
+    tasks[1].dataset.status = 'complete';
+    tasks[1].dataset.label = 'erledigt';
+    tasks[2].dataset.status = 'active';
+    tasks[2].dataset.label = 'läuft';
+    instance.onChange([{ target: tasks[1], oldValue: 'active' }, { target: tasks[2], oldValue: 'pending' }, { target: tasks[0], oldValue: 'complete' }]);
+    assert.equal(attrs.has('B:aria-current'), false);
+    assert.equal(attrs.get('C:aria-current'), 'step');
+    assert.equal(instance.announcement, 'C: läuft', 'letzte Änderung zählt; unveränderte Aufgabe schweigt');
+
+    root.dataset.status = 'stopped';
+    instance.markCurrent();
+    assert.equal(attrs.has('C:aria-current'), false, 'unterbrochen: keine aktuelle Aufgabe');
 });

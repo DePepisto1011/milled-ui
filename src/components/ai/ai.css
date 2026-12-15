@@ -627,6 +627,8 @@ button.milled-chat-source {
 
 /* ---------- Agent Progress ---------- */
 .milled-agent {
+    --milled-agent-mark: 1.25rem;
+    --milled-agent-inset: 1rem;
     font-family: var(--font-milled-sans);
     font-size: 0.875rem;
     background: var(--color-milled-surface);
@@ -635,11 +637,18 @@ button.milled-chat-source {
     box-shadow: var(--shadow-milled-surface);
 }
 
+.milled-agent--sm { --milled-agent-mark: 1rem; --milled-agent-inset: 0.75rem; font-size: 0.8125rem; }
+
+/* plain: keine Fläche, kein Rand, kein seitlicher Abstand, für eine Liste mitten in einer Chat-Nachricht */
+.milled-agent--plain { --milled-agent-inset: 0rem; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.milled-agent--plain .milled-agent__content { border-top: 0; }
+.milled-agent--plain .milled-agent__footer { border-top: 0; }
+
 .milled-agent__header {
     display: flex;
     gap: 0.5rem;
     align-items: center;
-    padding-right: 0.75rem;
+    padding-right: calc(var(--milled-agent-inset) * 0.75);
 }
 
 .milled-agent__trigger {
@@ -648,7 +657,7 @@ button.milled-chat-source {
     gap: 0.625rem;
     align-items: center;
     min-width: 0;
-    padding: 0.75rem 0.75rem 0.75rem 1rem;
+    padding: 0.75rem calc(var(--milled-agent-inset) * 0.75) 0.75rem var(--milled-agent-inset);
     font: inherit;
     color: var(--color-milled-ink);
     text-align: left;
@@ -658,33 +667,57 @@ button.milled-chat-source {
     border-radius: var(--radius-milled-card);
 }
 
+.milled-agent__trigger:hover { background: var(--color-milled-sunken); }
+/* Aufgeklappt schließt die Liste direkt an: nur oben runden, damit der Streifen bündig mit der Karte abschließt */
+.milled-agent:not(.milled-agent--plain) .milled-agent__trigger { border-radius: calc(var(--radius-milled-card) - 1px) calc(var(--radius-milled-card) - 1px) 0 0; }
+.milled-agent:not(.milled-agent--plain) .milled-agent__trigger[aria-expanded='false'] { border-radius: calc(var(--radius-milled-card) - 1px); }
+.milled-agent--plain .milled-agent__trigger { border-radius: var(--radius-milled-input); }
+
 .milled-agent__trigger:focus-visible {
     outline: 2px solid var(--color-milled-accent);
     outline-offset: -2px;
 }
 
-.milled-agent__title { font-weight: 600; }
+.milled-agent__title { flex: none; font-weight: 600; }
 
 .milled-agent__summary {
-    margin-left: auto;
+    display: flex;
+    flex: 1;
+    gap: 0.375rem;
+    align-items: baseline;
+    min-width: 0;
+    justify-content: flex-end;
     font-size: 0.8125rem;
     color: var(--color-milled-muted);
+    white-space: nowrap;
 }
+
+.milled-agent__summary-status { flex: none; font-weight: 500; color: var(--color-milled-ink); }
+.milled-agent__summary-detail,
+.milled-agent__summary-current { overflow: hidden; text-overflow: ellipsis; }
+.milled-agent__summary-status:not(.milled-sr-only) + .milled-agent__summary-detail::before,
+.milled-agent__summary-detail + .milled-agent__summary-current::before { content: '· '; }
+.milled-agent__summary[data-status='complete'] .milled-agent__summary-status { color: var(--color-milled-accent-text); }
+.milled-agent__summary[data-status='error'] .milled-agent__summary-status { color: var(--color-milled-danger-text); }
+.milled-agent__summary[data-status='awaiting-input'] .milled-agent__summary-status { color: var(--color-milled-warning-text); }
 
 .milled-agent__mark {
     display: grid;
     flex: none;
     place-items: center;
-    width: 1.25rem;
-    height: 1.25rem;
+    width: var(--milled-agent-mark);
+    height: var(--milled-agent-mark);
     color: var(--color-milled-muted);
 }
 
+.milled-agent__mark > svg { width: 100%; height: 100%; }
+
 .milled-agent--complete > .milled-agent__header .milled-agent__mark { color: var(--color-milled-accent-text); }
 .milled-agent--error > .milled-agent__header .milled-agent__mark { color: var(--color-milled-danger-text); }
+.milled-agent--awaiting-input > .milled-agent__header .milled-agent__mark { color: var(--color-milled-warning-text); }
 
 .milled-agent__content {
-    padding: 0.25rem 1rem 0.5rem;
+    padding: 0.5rem var(--milled-agent-inset) 0.5rem;
     border-top: 1px solid var(--color-milled-line);
 }
 
@@ -695,14 +728,28 @@ button.milled-chat-source {
     list-style: none;
 }
 
+/* Zeitleiste: jede Aufgabe zieht eine Linie unter ihrer Marke bis zur nächsten; fertige sind durchgezogen, offene gestrichelt */
 .milled-agent__task {
+    position: relative;
     display: grid;
-    grid-template-columns: 1.25rem 1fr auto;
+    grid-template-columns: var(--milled-agent-mark) 1fr auto;
     gap: 0.125rem 0.75rem;
     padding: 0.5rem 0;
 }
 
-.milled-agent__task + .milled-agent__task { border-top: 1px dashed var(--color-milled-line); }
+.milled-agent__task:not(:last-child)::after {
+    position: absolute;
+    top: calc(0.5rem + var(--milled-agent-mark) + 0.125rem);
+    bottom: -0.375rem;
+    left: calc(var(--milled-agent-mark) / 2 - 0.5px);
+    content: '';
+    border-left: 1px dashed var(--color-milled-line-strong);
+}
+
+.milled-agent__task--complete:not(:last-child)::after,
+.milled-agent__task--skipped:not(:last-child)::after {
+    border-left-style: solid;
+}
 
 .milled-agent__task-body { display: grid; min-width: 0; }
 .milled-agent__task-title { font-weight: 500; color: var(--color-milled-ink); }
@@ -710,6 +757,7 @@ button.milled-chat-source {
 .milled-agent__task--skipped .milled-agent__task-title { font-weight: 400; color: var(--color-milled-muted); }
 .milled-agent__task--skipped .milled-agent__task-title { text-decoration: line-through; }
 .milled-agent__task-description { color: var(--color-milled-muted); }
+.milled-agent__task--error .milled-agent__task-description { color: var(--color-milled-danger-text); }
 
 .milled-agent__task-meta {
     font-size: 0.8125rem;
@@ -719,6 +767,17 @@ button.milled-chat-source {
 
 .milled-agent__task--complete .milled-agent__mark { color: var(--color-milled-accent-text); }
 .milled-agent__task--error .milled-agent__mark { color: var(--color-milled-danger-text); }
+.milled-agent__task--requires-action .milled-agent__mark { color: var(--color-milled-warning-text); }
+
+/* Läuft der Plan nicht mehr, ist eine laufende Aufgabe unterbrochen: Pausenzeichen statt Ladekreis, anderer Lesetext */
+.milled-agent__mark-live { display: grid; place-items: center; width: 100%; height: 100%; }
+.milled-agent__mark-paused,
+.milled-agent__st-paused { display: none; }
+:is(.milled-agent--stopped, .milled-agent--error) .milled-agent__mark-live,
+:is(.milled-agent--stopped, .milled-agent--error) .milled-agent__st-live { display: none; }
+:is(.milled-agent--stopped, .milled-agent--error) .milled-agent__mark-paused { display: grid; width: 100%; height: 100%; }
+:is(.milled-agent--stopped, .milled-agent--error) .milled-agent__st-paused { display: inline; }
+:is(.milled-agent--stopped, .milled-agent--error) .milled-agent__task--active .milled-agent__task-title { font-weight: 400; color: var(--color-milled-muted); }
 
 .milled-agent__actions,
 .milled-agent__detail {
@@ -729,7 +788,7 @@ button.milled-chat-source {
 .milled-agent__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 .milled-agent__footer {
-    padding: 0.625rem 1rem;
+    padding: 0.625rem var(--milled-agent-inset);
     font-size: 0.8125rem;
     color: var(--color-milled-muted);
     border-top: 1px solid var(--color-milled-line);
@@ -1347,6 +1406,7 @@ button.milled-chat-source {
 /* Aufklappbare Bereiche gleiten beim Öffnen ein (die Animation startet, sobald display wieder sichtbar wird) */
 .milled-reasoning__content,
 .milled-agent__content,
+.milled-agent__actions,
 .milled-tool__content {
     animation: milled-ai-expand 0.22s ease-out both;
 }
@@ -1375,6 +1435,7 @@ button.milled-chat-source {
     .milled-chat-list__item,
     .milled-reasoning__content,
     .milled-agent__content,
+    .milled-agent__actions,
     .milled-tool__content,
     .milled-agent__mark > svg,
     .milled-cot__mark > svg,

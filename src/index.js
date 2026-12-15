@@ -25,7 +25,7 @@ import { toastStore } from './components/toast.js';
 import { kanban } from './components/kanban/kanban.js';
 import { copy } from './components/code-block.js';
 import { chart } from './components/chart.js';
-import { approval, autoCollapse, conversation, modelSelector, promptInput } from './components/ai/ai.js';
+import { agentProgress, approval, autoCollapse, conversation, modelSelector, promptInput } from './components/ai/ai.js';
 import { otp } from './components/otp.js';
 import { autocomplete } from './components/autocomplete.js';
 import { selectMenu } from './components/select-menu.js';
@@ -98,6 +98,7 @@ export default function milled(Alpine) {
     Alpine.data('milledChart', chart);
     // KI-Bausteine: automatisches Einklappen (Reasoning, Agent, Werkzeug) und Freigabe-Karte
     Alpine.data('milledAutoCollapse', autoCollapse);
+    Alpine.data('milledAgentProgress', agentProgress);
     Alpine.data('milledApproval', approval);
     Alpine.data('milledConversation', conversation);
     Alpine.data('milledPromptInput', promptInput);
