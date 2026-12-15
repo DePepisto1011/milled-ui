@@ -343,7 +343,12 @@
     padding: 0.5rem 1rem;
     font-weight: 600;
     border-radius: 0;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+/* Ruhiger Hover: Zeile, Titel, Beschreibung, Icon und Plus/Minus wechseln gleichzeitig und gleich schnell */
+.milled-mobile-nav--accordion :is(.milled-mobile-nav__description, .milled-mobile-nav__icon, .milled-mobile-nav__toggle) {
+    transition: color 0.12s ease;
 }
 
 /* Zeile: Hover farbig (Primärfarbe mit passender Schrift), die geöffnete Gruppe liegt auf einer eingelassenen Fläche */
@@ -359,11 +364,16 @@
 
 .milled-mobile-nav--accordion .milled-mobile-nav__row:hover .milled-mobile-nav__description { opacity: 0.85; }
 
-/* Aktuelle Seite: gleiche Schrift wie alle Zeilen (einheitlich), nur ein schmaler Balken in der Primärfarbe am linken Rand */
+/* Aktive Seite (aria-current): gut sichtbar, aber einheitlich auf jeder Ebene: gleiche Schrift wie alle Zeilen, dazu ein
+   kräftiger Balken am linken Rand und eine zarte Tönung in der Primärfarbe. Beim Überfahren gilt der normale Hover. */
 .milled-mobile-nav--accordion .milled-mobile-nav__row[aria-current='page'] {
     color: var(--color-milled-ink);
-    background: transparent;
-    box-shadow: inset 3px 0 0 var(--color-milled-primary);
+    background: color-mix(in srgb, var(--color-milled-primary) 14%, transparent);
+    box-shadow: inset 4px 0 0 var(--color-milled-primary);
+}
+
+.milled-mobile-nav--accordion .milled-mobile-nav__sub .milled-mobile-nav__row[aria-current='page'] {
+    background: color-mix(in srgb, var(--color-milled-primary) 18%, var(--color-milled-sunken));
 }
 
 .milled-mobile-nav--accordion .milled-mobile-nav__row[aria-current='page']:hover {
@@ -375,8 +385,12 @@
 .milled-mobile-nav__split {
     display: flex;
     align-items: stretch;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: background-color 0.12s ease, color 0.12s ease;
 }
+
+.milled-mobile-nav__split .milled-mobile-nav__row,
+.milled-mobile-nav__split .milled-mobile-nav__row:hover,
+.milled-mobile-nav__split .milled-mobile-nav__row:active { background: transparent; }
 
 .milled-mobile-nav__split[data-open='true'] { color: var(--color-milled-primary-contrast); background: var(--color-milled-primary); }
 
@@ -419,7 +433,7 @@ button.milled-mobile-nav__toggle:focus-visible { outline: 2px solid var(--color-
 }
 
 .milled-mobile-nav__sub[data-open='true'] { grid-template-rows: 1fr; }
-.milled-mobile-nav__sub-inner { display: grid; gap: 2px; min-height: 0; padding-top: 2px; overflow: hidden; }
+.milled-mobile-nav__sub-inner { display: grid; min-height: 0; overflow: hidden; }
 .milled-mobile-nav__sub[data-open='false'] .milled-mobile-nav__sub-inner { visibility: hidden; transition: visibility 0s 0.25s; }
 .milled-mobile-nav__sub .milled-mobile-nav__row {
     min-height: 3rem;
@@ -427,6 +441,9 @@ button.milled-mobile-nav__toggle:focus-visible { outline: 2px solid var(--color-
     font-size: 1rem;
     font-weight: 400;
     background: var(--color-milled-sunken);
+    /* 2 px Abstand als Rand in der Hintergrundfarbe: bleibt Teil der Zeile, der Hover reißt beim Darüberfahren nicht ab */
+    border-top: 2px solid var(--milled-mobile-nav-bg);
+    background-clip: padding-box;
 }
 
 .milled-mobile-nav__sub .milled-mobile-nav__row:hover { background: var(--color-milled-primary); }
