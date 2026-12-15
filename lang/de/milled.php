@@ -246,6 +246,7 @@ return [
         'approval_done' => 'Antworten gesendet',
         'approval_approve' => 'Genehmigen',
         'approval_deny' => 'Ablehnen',
+        'approval_skipped' => ':count übersprungen',
         'approval_label' => 'Rückfrage des Assistenten',
         'message_user' => 'Deine Nachricht',
         'message_assistant' => 'Antwort des Assistenten',

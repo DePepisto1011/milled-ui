@@ -913,7 +913,14 @@ button.milled-chat-source {
 .milled-approval__title { margin: 0; font-size: 0.9375rem; font-weight: 600; }
 .milled-approval__description { margin: 0.25rem 0 0; color: var(--color-milled-muted); }
 
-.milled-approval__options { display: grid; gap: 0.5rem; padding: 0; margin: 0; border: 0; }
+.milled-approval__options { display: grid; gap: 0.5rem; max-height: 12rem; padding: 0; margin: 0; overflow-y: auto; border: 0; }
+/* Beim Weiterblättern blendet die neue Frage sanft ein */
+.milled-approval [data-question] { animation: milled-ai-expand 0.2s ease-out both; }
+.milled-approval__skipped { margin-right: auto; font-size: 0.8125rem; color: var(--color-milled-muted); }
+.milled-tool__approval { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.milled-tool__prefix { color: var(--color-milled-muted); }
+.milled-tool__meta { font-family: var(--font-milled-mono); font-size: 0.6875rem; color: var(--color-milled-muted); }
+.milled-chat-message__avatar-spacer { flex: none; width: 2rem; }
 
 .milled-approval__option {
     display: flex;
@@ -1438,6 +1445,7 @@ button.milled-chat-source {
     .milled-reasoning__content,
     .milled-agent__content,
     .milled-agent__actions,
+    .milled-approval [data-question],
     .milled-tool__content,
     .milled-agent__mark > svg,
     .milled-cot__mark > svg,

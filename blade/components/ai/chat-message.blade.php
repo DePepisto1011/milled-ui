@@ -11,6 +11,7 @@
       variant  default | card; nur Assistent: ganze Antwort auf einer Karte (Standard: default)
       avatar   Bildadresse für den Avatar des Assistenten (ohne Angabe: Kürzel aus name)
       name     Kürzel im Avatar bzw. Name über der Antwort, z. B. "KI" (Standard: „KI“ bzw. „AI“)
+      show-avatar  false = statt des Avatars leerer Platz gleicher Breite, für aufeinanderfolgende Antworten (Standard: true)
       time     Zeitangabe neben dem Namen, z. B. "14:05"
       label    Zugänglicher Name der Nachricht (Standard: „Deine Nachricht“ bzw. „Antwort des Assistenten“)
     Slots:
@@ -19,7 +20,7 @@
       actions  Aktionen unter der Antwort, z. B. <milled:chat-message-actions> (nur Assistent)
       footer   weitere Zeile unter der Antwort, z. B. Quellen (nur Assistent)
 --}}
-@props(['role' => 'assistant', 'variant' => 'default', 'avatar' => null, 'name' => null, 'time' => null, 'label' => null])
+@props(['role' => 'assistant', 'variant' => 'default', 'avatar' => null, 'name' => null, 'time' => null, 'label' => null, 'showAvatar' => true])
 
 @php
     $role = $role === 'user' ? 'user' : 'assistant';
@@ -35,7 +36,11 @@
     </article>
 @else
     <article {{ $attributes->class(['milled-chat-message', 'milled-chat-message--assistant', 'milled-chat-message--card' => $variant === 'card']) }} aria-label="{{ $label }}">
-        <milled:avatar :src="$avatar" :name="$name" size="sm" class="shrink-0" />
+        @if (filter_var($showAvatar, FILTER_VALIDATE_BOOLEAN))
+            <milled:avatar :src="$avatar" :name="$name" size="sm" class="shrink-0" />
+        @else
+            <span class="milled-chat-message__avatar-spacer" aria-hidden="true"></span>
+        @endif
         <div class="milled-chat-message__body">
             @if ($time)
                 <div class="milled-chat-message__name">{{ $name }}<span class="milled-chat-message__time">{{ $time }}</span></div>

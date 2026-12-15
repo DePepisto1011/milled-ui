@@ -1,4 +1,4 @@
-import test from 'node:test';
+import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { agentProgress, approval, autoCollapse, conversation, currentTaskIndex, modelSelector, promptInput } from '../src/components/ai/ai.js';
 
@@ -14,7 +14,7 @@ function mount(component) {
         observe() {}
         disconnect() {}
     };
-    const instance = Object.assign(component, { $el: el, $dispatch: (name, detail) => events.push({ name, detail }) });
+    const instance = Object.assign(component, { $el: el, $nextTick: (fn) => fn(), $dispatch: (name, detail) => events.push({ name, detail }) });
     instance.init();
     return { instance, el, events, change: (status) => { el.dataset.status = status; observe(); } };
 }
@@ -341,4 +341,96 @@ test('agentProgress: markiert die aktuelle Aufgabe und sagt Zustandswechsel einm
     root.dataset.status = 'stopped';
     instance.markCurrent();
     assert.equal(attrs.has('C:aria-current'), false, 'unterbrochen: keine aktuelle Aufgabe');
+});
+
+const frage = (extra) => ({ id: 'db', title: 'DB?', options: ['mysql', 'pgsql', 'sqlite'], choices: true, ...extra });
+
+test('approval: Weiter erst mit Antwort, eine Freigabe ohne Auswahl ist immer bestätigbar', () => {
+    const { instance } = mount(approval([frage({ id: 'a' }), frage({ id: 'b', multiple: true }), { id: 'ok', choices: false }]));
+    assert.equal(instance.canContinue, false);
+    instance.answers.a = 'mysql';
+    assert.equal(instance.canContinue, true);
+    instance.index = 1;
+    assert.equal(instance.canContinue, false);
+    instance.custom.b = '  eigene  ';
+    assert.equal(instance.canContinue, true, 'ein eigener Text zählt als Antwort');
+    instance.custom.b = '';
+    instance.answers.b = ['x'];
+    assert.equal(instance.canContinue, true);
+    instance.index = 2;
+    assert.equal(instance.canContinue, true);
+});
+
+test('approval: Überspringen lässt sich pro Frage sperren und die letzte Frage zählt die übrigen Unbeantworteten', () => {
+    const { instance } = mount(approval([frage({ id: 'a', skippable: false }), frage({ id: 'b' }), frage({ id: 'c' })]));
+    assert.equal(instance.skippable, false);
+    instance.index = 1;
+    assert.equal(instance.skippable, true);
+    instance.index = 2;
+    assert.equal(instance.skippedCount, 2, 'a und b sind noch unbeantwortet');
+    instance.answers.a = 'mysql';
+    assert.equal(instance.skippedCount, 1);
+});
+
+test('approval: Zifferntasten wählen Optionen, Enter und Strg+Enter sind Weiter, im Textfeld nicht', () => {
+    const { instance, events } = mount(approval([frage({ id: 'a' }), frage({ id: 'b', multiple: true }), frage({ id: 'c' })]));
+    const key = (event) => { let prevented = false; instance.onKey({ preventDefault: () => (prevented = true), target: { tagName: 'BODY' }, ...event }); return prevented; };
+
+    assert.equal(key({ key: '2' }), true);
+    assert.equal(instance.answers.a, 'pgsql');
+    assert.equal(key({ key: '9' }), false, 'gibt es nicht');
+    assert.equal(key({ key: '1', target: { tagName: 'INPUT', type: 'text' } }), false, 'im Textfeld wird getippt');
+    assert.equal(key({ key: '1', isComposing: true }), false);
+
+    assert.equal(key({ key: 'Enter', target: { tagName: 'INPUT', type: 'radio' } }), true);
+    assert.equal(instance.index, 1, 'Enter auf einer Option = Weiter, bei einer beantworteten Frage');
+    // Mehrfachauswahl schaltet um
+    key({ key: '1' }); key({ key: '3' }); key({ key: '1' });
+    assert.deepEqual(instance.answers.b, ['sqlite']);
+    // Strg+Enter in einem Textfeld = Weiter
+    assert.equal(key({ key: 'Enter', ctrlKey: true, target: { tagName: 'INPUT', type: 'text' } }), true);
+    assert.equal(instance.index, 2);
+    // Frage c ist unbeantwortet: Enter tut nichts
+    key({ key: 'Enter', target: { tagName: 'INPUT', type: 'radio' } });
+    assert.equal(instance.index, 2);
+    assert.equal(events.some((e) => e.name === 'milled-approval'), false);
+});
+
+test('autoCollapse: Zuklappen mit Verzögerung, nur wenn der Status so bleibt und der Fokus nicht im Inhalt liegt', () => {
+    mock.timers.enable({ apis: ['setTimeout'] });
+    try {
+        const { instance, change } = mount(autoCollapse({ open: true, status: 'streaming', collapseOn: ['complete'], openOn: ['streaming'], collapseDelay: 1000 }));
+        change('complete');
+        assert.equal(instance.open, true, 'noch offen, damit man das Ende sieht');
+        mock.timers.tick(999);
+        assert.equal(instance.open, true);
+        mock.timers.tick(2);
+        assert.equal(instance.open, false);
+
+        // Statuswechsel vor Ablauf bricht das Zuklappen ab
+        instance.open = true;
+        change('streaming');
+        change('complete');
+        change('streaming');
+        mock.timers.tick(2000);
+        assert.equal(instance.open, true);
+
+        // Fokus im Inhalt: warten bis er geht
+        change('complete');
+        instance.focusInside = () => true;
+        mock.timers.tick(1000);
+        assert.equal(instance.open, true);
+        assert.equal(instance.pendingCollapse, true);
+        instance.focusInside = () => false;
+        instance.onFocusOut();
+        assert.equal(instance.open, false);
+    } finally {
+        mock.timers.reset();
+    }
+});
+
+test('autoCollapse: collapseDelay -1 klappt nie von selbst zu', () => {
+    const { instance, change } = mount(autoCollapse({ open: true, status: 'streaming', collapseOn: ['complete'], collapseDelay: -1 }));
+    change('complete');
+    assert.equal(instance.open, true);
 });

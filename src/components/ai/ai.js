@@ -14,14 +14,19 @@ import { t } from '../../lib/i18n.js';
  * Block zu (der Lauf ist fertig, nur die Kopfzeile bleibt); wechselt er auf einen Wert aus openOn, klappt er auf.
  * Hat der Nutzer selbst auf- oder zugeklappt, bleibt seine Wahl bestehen: automatisch wird dann nichts mehr verändert.
  *
- * @param {{open?: boolean, status?: string, collapseOn?: string[], openOn?: string[]}} options
+ * Mit collapseDelay (Millisekunden) klappt er erst nach dieser Zeit zu, damit man das Ergebnis noch kurz sieht; -1 = nie von selbst.
+ * Liegt der Fokus gerade im Inhalt, wartet das Zuklappen, bis der Fokus ihn verlässt (focusout am Element: onFocusOut()).
+ *
+ * @param {{open?: boolean, status?: string, collapseOn?: string[], openOn?: string[], collapseDelay?: number}} options
  */
-export function autoCollapse({ open = false, status = '', collapseOn = [], openOn = [] } = {}) {
+export function autoCollapse({ open = false, status = '', collapseOn = [], openOn = [], collapseDelay = 0 } = {}) {
     return {
         open,
         status,
         userToggled: false,
         observer: null,
+        timer: null,
+        pendingCollapse: false,
 
         init() {
             this.observer = new MutationObserver(() => {
@@ -30,13 +35,18 @@ export function autoCollapse({ open = false, status = '', collapseOn = [], openO
                     return;
                 }
                 this.status = next;
+                this.cancelCollapse();
                 if (this.userToggled) {
                     return;
                 }
                 if (collapseOn.includes(next)) {
-                    // Liegt der Fokus gerade im Inhalt, bleibt er offen, damit der Fokus nie verschwindet
-                    if (!this.focusInside()) {
-                        this.open = false;
+                    if (collapseDelay < 0) {
+                        return;
+                    }
+                    if (collapseDelay > 0) {
+                        this.timer = setTimeout(() => this.tryCollapse(), collapseDelay);
+                    } else {
+                        this.tryCollapse();
                     }
                 } else if (openOn.includes(next)) {
                     this.open = true;
@@ -50,6 +60,32 @@ export function autoCollapse({ open = false, status = '', collapseOn = [], openO
             this.open = !this.open;
         },
 
+        /** Zuklappen, sofern es noch gilt; liegt der Fokus im Inhalt, wird gewartet, damit er nie verschwindet. */
+        tryCollapse() {
+            this.timer = null;
+            if (this.userToggled || !collapseOn.includes(this.status)) {
+                return;
+            }
+            if (this.focusInside()) {
+                this.pendingCollapse = true;
+                return;
+            }
+            this.open = false;
+        },
+
+        cancelCollapse() {
+            clearTimeout(this.timer);
+            this.timer = null;
+            this.pendingCollapse = false;
+        },
+
+        /** Der Fokus hat den Block verlassen: ein wartendes Zuklappen jetzt ausführen. */
+        onFocusOut() {
+            if (this.pendingCollapse) {
+                this.$nextTick(() => this.tryCollapse());
+            }
+        },
+
         /** Steckt der Fokus in einem aufklappbaren Inhalt dieser Komponente? */
         focusInside() {
             if (typeof document === 'undefined') {
@@ -61,6 +97,7 @@ export function autoCollapse({ open = false, status = '', collapseOn = [], openO
 
         destroy() {
             this.observer?.disconnect();
+            this.cancelCollapse();
         },
     };
 }
@@ -129,7 +166,11 @@ export function agentProgress(options = {}) {
  * "Weiter" ist immer möglich, "Überspringen" lässt die Frage unbeantwortet. Nach der letzten Frage meldet das Ereignis
  * milled-approval { answers: { id: { selected: [...], custom: '…'|null } }, skipped: [ids] }.
  *
- * @param {{id: string, multiple?: boolean}[]} questions
+ * Weiter ist erst möglich, wenn eine Frage mit Optionen oder eigener Antwort beantwortet ist (choices); eine Frage ohne
+ * Auswahl ist eine Freigabe und immer bestätigbar. Tastatur: 1 bis 9 wählt eine Option, Enter (auf einer Option oder im
+ * Textfeld) und Strg/Cmd+Enter überall in der Karte sind "Weiter". Nach dem Weiterblättern springt der Fokus zur nächsten Frage.
+ *
+ * @param {{id: string, multiple?: boolean, choices?: boolean, skippable?: boolean, options?: string[]}[]} questions
  */
 export function approval(questions = []) {
     return {
@@ -151,6 +192,33 @@ export function approval(questions = []) {
             return this.index >= questions.length - 1;
         },
 
+        get current() {
+            return questions[this.index] ?? {};
+        },
+
+        /** Darf die aktuelle Frage übersprungen werden? */
+        get skippable() {
+            return this.current.skippable !== false;
+        },
+
+        isAnswered(question) {
+            if (!question || question.choices === false) {
+                return true;
+            }
+            const picked = question.multiple ? (this.answers[question.id] ?? []).length > 0 : (this.answers[question.id] ?? '') !== '';
+            return picked || (this.custom[question.id] ?? '').trim() !== '';
+        },
+
+        /** Weiter ist möglich: die Frage ist beantwortet oder eine reine Freigabe. */
+        get canContinue() {
+            return this.isAnswered(this.current);
+        },
+
+        /** Wie viele andere Fragen sind (bei der letzten Frage) unbeantwortet geblieben? */
+        get skippedCount() {
+            return questions.filter((q, i) => i !== this.index && (this.skipped.includes(q.id) || (q.choices !== false && !this.isAnswered(q)))).length;
+        },
+
         /** Zur nächsten Frage; bei der letzten wird abgeschlossen. skip = Frage unbeantwortet lassen. */
         advance(skip = false) {
             const question = questions[this.index];
@@ -165,6 +233,48 @@ export function approval(questions = []) {
                 return;
             }
             this.index++;
+            this.$nextTick(() => this.focusCurrent());
+        },
+
+        /** Fokus auf die gewählte oder erste Option der gezeigten Frage. */
+        focusCurrent() {
+            const box = this.$el?.querySelector?.(`[data-question="${this.index}"]`);
+            (box?.querySelector('input:checked') ?? box?.querySelector('input'))?.focus();
+        },
+
+        /** Eine Option per Position wählen (1 = erste). Gibt zurück, ob es sie gab. */
+        pick(position) {
+            const question = this.current;
+            const value = (question.options ?? [])[position - 1];
+            if (value === undefined) {
+                return false;
+            }
+            if (question.multiple) {
+                const list = this.answers[question.id];
+                this.answers[question.id] = list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
+            } else {
+                this.answers[question.id] = value;
+            }
+            return true;
+        },
+
+        onKey(event) {
+            if (event.isComposing || event.defaultPrevented) {
+                return;
+            }
+            const target = event.target;
+            const typing = target?.tagName === 'TEXTAREA' || (target?.tagName === 'INPUT' && !['radio', 'checkbox'].includes(target.type));
+            if (event.key === 'Enter' && (event.ctrlKey || event.metaKey || target?.tagName === 'INPUT')) {
+                // Enter auf einer Option oder im Textfeld und Strg/Cmd+Enter überall: Weiter, sobald es möglich ist
+                event.preventDefault();
+                if (this.canContinue) {
+                    this.advance(false);
+                }
+                return;
+            }
+            if (!typing && /^[1-9]$/.test(event.key) && !event.ctrlKey && !event.metaKey && !event.altKey && this.pick(Number(event.key))) {
+                event.preventDefault();
+            }
         },
 
         dismiss() {

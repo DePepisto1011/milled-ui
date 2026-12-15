@@ -7,7 +7,10 @@
          passen die Knöpfe dazu (Weiter beantwortet mit leerer Auswahl, Überspringen lehnt ab).
     Warum: Nach der letzten Frage meldet das Ereignis milled-approval { answers: { id: { selected: [...], custom: '…'|null } }, skipped: [ids] };
            der Schließen-Knopf meldet milled-approval-dismiss. Livewire oder Alpine hören darauf, z. B.
-           x-on:milled-approval="$wire.answer($event.detail)". Weiter ist immer möglich; Überspringen lässt die Frage unbeantwortet.
+           x-on:milled-approval="$wire.answer($event.detail)". Eine Frage mit 'skippable' => false blendet Überspringen aus. Weiter ist erst möglich, wenn die Frage beantwortet ist (eine Freigabe ohne
+           Optionen immer); Überspringen lässt sie unbeantwortet. Bei der letzten Frage nennt die Fußzeile, wie viele andere unbeantwortet
+           blieben. Tastatur: 1 bis 9 wählt eine Option, Enter (auf einer Option oder im Textfeld) und Strg/Cmd+Enter sind "Weiter";
+           nach dem Weiterblättern springt der Fokus zur nächsten Frage. Die Karte nimmt sich selbst nie den Fokus.
 
     Props:
       questions       Liste der Fragen: [['id' => 'db', 'title' => 'Welche Datenbank?', 'description' => '…', 'multiple' => false, 'custom' => true,
@@ -26,6 +29,7 @@
         'description' => $q['description'] ?? null,
         'multiple' => (bool) ($q['multiple'] ?? false),
         'custom' => (bool) ($q['custom'] ?? false),
+        'skippable' => (bool) ($q['skippable'] ?? true),
         'options' => array_values($q['options'] ?? []),
     ])->all();
     $total = count($questions);
@@ -33,10 +37,10 @@
 @endphp
 
 @if ($total > 0)
-    <section {{ $attributes->class('milled-approval') }} aria-label="{{ $label ?? __('milled::milled.ai.approval_label') }}" x-data="milledApproval(@js(array_map(fn ($q) => ['id' => $q['id'], 'multiple' => $q['multiple']], $questions)))" x-show="!dismissed">
+    <section {{ $attributes->class('milled-approval') }} aria-label="{{ $label ?? __('milled::milled.ai.approval_label') }}" x-data="milledApproval(@js(array_map(fn ($q) => ['id' => $q['id'], 'multiple' => $q['multiple'], 'skippable' => $q['skippable'], 'choices' => count($q['options']) > 0 || $q['custom'], 'options' => array_map(fn ($o, $n) => (string) ($o['value'] ?? $n), $q['options'], array_keys($q['options']))], $questions)))" x-show="!dismissed" x-on:keydown="onKey($event)">
         <div x-show="!done" class="grid gap-3.5">
             @foreach ($questions as $i => $q)
-                <div class="grid gap-3.5" x-show="index === {{ $i }}" @if ($i > 0) style="display: none" @endif>
+                <div class="grid gap-3.5" data-question="{{ $i }}" x-show="index === {{ $i }}" @if ($i > 0) style="display: none" @endif>
                     <header class="milled-approval__header">
                         <div>
                             <h3 class="milled-approval__title">{{ $q['title'] }}</h3>
@@ -85,8 +89,9 @@
                     </div>
                 @endif
                 <div class="milled-approval__actions">
-                    <milled:button variant="ghost" size="sm" x-on:click="advance(true)">{{ $skipLabel ?? __('milled::milled.ai.approval_skip') }}</milled:button>
-                    <milled:button size="sm" x-on:click="advance(false)">
+                    <span class="milled-approval__skipped" x-show="last && skippedCount > 0" x-cloak style="display: none" x-text="@js(__('milled::milled.ai.approval_skipped')).replace(':count', skippedCount)"></span>
+                    <milled:button variant="ghost" size="sm" x-show="skippable" x-on:click="advance(true)">{{ $skipLabel ?? __('milled::milled.ai.approval_skip') }}</milled:button>
+                    <milled:button size="sm" x-bind:disabled="!canContinue" x-on:click="advance(false)">
                         <span x-text="last ? @js($continueLabel ?? __('milled::milled.ai.approval_finish')) : @js($continueLabel ?? __('milled::milled.ai.approval_continue'))">{{ $continueLabel ?? ($total > 1 ? __('milled::milled.ai.approval_continue') : __('milled::milled.ai.approval_finish')) }}</span>
                     </milled:button>
                 </div>

@@ -246,6 +246,7 @@ return [
         'approval_done' => 'Answers sent',
         'approval_approve' => 'Approve',
         'approval_deny' => 'Deny',
+        'approval_skipped' => ':count skipped',
         'approval_label' => 'Question from the assistant',
         'message_user' => 'Your message',
         'message_assistant' => 'Assistant reply',
