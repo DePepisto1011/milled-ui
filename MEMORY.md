@@ -4,6 +4,8 @@
 
 ## 0. AKTUELLER STAND (zuerst lesen)
 
+- **Morgen zuerst: Widget Höhe angleichen überarbeiten:** Aktuell nur Stretch (data-equal, Inhaltsfläche wächst). Gewünscht: auch der Inhalt soll sich mitbewegen/verteilen (z. B. Inhalt unten ausrichten, Diagramme und Listen füllen die Höhe, evtl. Übergang), nicht nur die Fläche strecken. Mit dem Nutzer klären, was sich bewegen soll.
+
 - **Widget-Raster:** <milled:widget-grid> (12 Spalten) + Widget-Optionen span, esizable (Stift öffnet Breitenauswahl 3/4/6/8/9/12, Leiste zeigt belegten Platz), 
 ame (merkt die Breite in localStorage), spans. Dashboard nutzt es (Verlauf 8, Geräte 4, Seiten 6, Herkunft 6). Höhe angleichen je Widget: Prop equal und Schalter hinter dem Stift (wird mit 
 ame gemerkt).
