@@ -20,6 +20,8 @@ return [
         'open_navigation' => 'Navigation öffnen',
         'close_navigation' => 'Navigation schließen',
         'breadcrumbs' => 'Brotkrumen',
+        'expand' => ':name aufklappen',
+        'collapse' => ':name zuklappen',
         'on_this_page' => 'Auf dieser Seite',
         'progress' => 'Fortschritt',
         'required' => 'Pflicht',

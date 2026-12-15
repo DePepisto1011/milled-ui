@@ -326,6 +326,103 @@
     color: var(--color-milled-muted);
 }
 
+/* ===== Handy-Menü als Akkordeon (variant="accordion") ===== */
+.milled-mobile-nav--accordion {
+    --milled-mobile-nav-bg: var(--color-milled-surface);
+    height: auto;
+    max-height: var(--milled-mobile-nav-height, min(36rem, calc(100dvh - 6rem)));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--milled-mobile-nav-bg);
+}
+
+.milled-mobile-nav--accordion .milled-mobile-nav__list { gap: 0; padding: 0; }
+
+.milled-mobile-nav--accordion .milled-mobile-nav__row {
+    min-height: 3.25rem;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    border-radius: 0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Zeile: Hover farbig (Primärfarbe mit passender Schrift), die geöffnete Gruppe liegt auf einer eingelassenen Fläche */
+.milled-mobile-nav--accordion .milled-mobile-nav__row:hover,
+.milled-mobile-nav--accordion .milled-mobile-nav__row:active {
+    color: var(--color-milled-primary-contrast);
+    background: var(--color-milled-primary);
+}
+
+.milled-mobile-nav--accordion .milled-mobile-nav__row:hover .milled-mobile-nav__description,
+.milled-mobile-nav--accordion .milled-mobile-nav__row:hover .milled-mobile-nav__icon,
+.milled-mobile-nav--accordion .milled-mobile-nav__row:hover .milled-mobile-nav__toggle { color: inherit; }
+
+.milled-mobile-nav--accordion .milled-mobile-nav__row:hover .milled-mobile-nav__description { opacity: 0.85; }
+
+.milled-mobile-nav--accordion .milled-mobile-nav__row[aria-current='page'] {
+    color: var(--color-milled-primary-text);
+    background: var(--color-milled-sunken);
+}
+
+/* Geteilte Zeile: Titel als Link und daneben das Plus/Minus */
+.milled-mobile-nav__split {
+    display: flex;
+    align-items: stretch;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.milled-mobile-nav__split[data-open='true'] { color: var(--color-milled-primary-contrast); background: var(--color-milled-primary); }
+
+.milled-mobile-nav__split[data-open='true'] .milled-mobile-nav__row,
+.milled-mobile-nav__split[data-open='true'] .milled-mobile-nav__toggle,
+.milled-mobile-nav__split[data-open='true'] .milled-mobile-nav__description { color: inherit; }
+
+.milled-mobile-nav__split[data-open='true'] .milled-mobile-nav__row:hover { background: transparent; }
+.milled-mobile-nav__split .milled-mobile-nav__row { flex: 1; width: auto; }
+.milled-mobile-nav__split:hover { color: var(--color-milled-primary-contrast); background: var(--color-milled-primary); }
+
+.milled-mobile-nav__toggle {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.25rem;
+    padding: 0;
+    color: var(--color-milled-muted);
+    cursor: pointer;
+    background: none;
+    border: 0;
+}
+
+span.milled-mobile-nav__toggle { width: 1.5rem; }
+button.milled-mobile-nav__toggle:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: -2px; }
+.milled-mobile-nav__split:hover .milled-mobile-nav__toggle { color: inherit; }
+
+/* Unterpunkte: klappen weich auf (Höhe 0 bis Inhalt), zu sind sie für Tastatur und Screenreader weg (inert) */
+.milled-mobile-nav__sub {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.25s ease;
+}
+
+.milled-mobile-nav__sub[data-open='true'] { grid-template-rows: 1fr; }
+.milled-mobile-nav__sub-inner { display: grid; gap: 2px; min-height: 0; padding-top: 2px; overflow: hidden; }
+.milled-mobile-nav__sub[data-open='false'] .milled-mobile-nav__sub-inner { visibility: hidden; transition: visibility 0s 0.25s; }
+.milled-mobile-nav__sub .milled-mobile-nav__row {
+    min-height: 3rem;
+    padding-left: 1.5rem;
+    font-size: 1rem;
+    font-weight: 400;
+    background: var(--color-milled-sunken);
+}
+
+.milled-mobile-nav__sub .milled-mobile-nav__row:hover { background: var(--color-milled-primary); }
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-mobile-nav__sub,
+    .milled-mobile-nav--accordion .milled-mobile-nav__row,
+    .milled-mobile-nav__split { transition: none; }
+}
+
 .milled-mobile-nav__head {
     position: sticky;
     top: 0;

@@ -20,6 +20,8 @@ return [
         'open_navigation' => 'Open navigation',
         'close_navigation' => 'Close navigation',
         'breadcrumbs' => 'Breadcrumbs',
+        'expand' => 'Expand :name',
+        'collapse' => 'Collapse :name',
         'on_this_page' => 'On this page',
         'progress' => 'Progress',
         'required' => 'Required',

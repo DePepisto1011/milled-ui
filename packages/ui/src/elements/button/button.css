@@ -52,6 +52,36 @@
     background-color: var(--milled-btn-bg-hover);
 }
 
+/* Hover-Effekt "fill" (hover="fill"): beim Überfahren schiebt sich die Hover-Farbe von links über den Button, statt dass er
+   sofort umfärbt. Die Fläche liegt hinter dem Inhalt (isolation + z-index -1). ::before, weil ::after der Ladering ist.
+   Deaktiviert oder ladend passiert nichts; wer weniger Bewegung wünscht, sieht die Farbe sofort. */
+.milled-btn--hover-fill {
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.milled-btn--hover-fill::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: -1;
+    width: 0;
+    content: '';
+    background: var(--milled-btn-bg-hover);
+    transition: width 0.3s ease;
+}
+
+.milled-btn--hover-fill:hover {
+    background-color: var(--milled-btn-bg);
+}
+
+.milled-btn--hover-fill:hover:not(:disabled):not([aria-disabled='true']):not([aria-busy='true'])::before {
+    width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-btn--hover-fill::before { transition: none; }
+}
+
 /* Beim Drücken leicht einsinken: gibt ein haptisches Gefühl. */
 .milled-btn:active {
     transform: translateY(1px);

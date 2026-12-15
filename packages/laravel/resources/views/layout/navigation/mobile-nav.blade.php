@@ -1,5 +1,5 @@
 {{--
-    Milled – Handy-Menü mit Unterebenen (Drill-down)
+    Milled – Handy-Menü als Drilldown-Menü oder als Akkordeon-Menü
 
     Große Tippflächen; Unterebenen (mobile-nav-group) gleiten seitlich herein und haben einen Zurück-Knopf.
     Gedacht für den Slot "mobile" des <milled:site-header>, funktioniert aber auch in einem Drawer.
@@ -8,21 +8,39 @@
     Höhe: fest, weil die Ebenen übereinander liegen. Im Site-Header füllt das Menü den Bildschirm, sonst höchstens 36rem;
     ändern mit style="--milled-mobile-nav-height: 24rem".
 
+    Variante accordion: eine Liste, in der sich Gruppen mit Plus/Minus aufklappen (wie bei vielen Shops): Zeilen mit Titel und
+    kleiner Beschreibung, Hover und geöffnete Gruppe in der Primärfarbe, Unterpunkte als helle, eingerückte Zeilen. Die Höhe richtet sich nach dem Inhalt (höchstens
+    --milled-mobile-nav-height), darüber scrollt die Liste.
+
     Props:
       label   Zugänglicher Name der Navigation (Standard: Hauptnavigation)
+      variant  drilldown | accordion: Drilldown-Menü (Unterebenen gleiten seitlich herein) oder Akkordeon-Menü (Gruppen klappen untereinander auf), Standard: drilldown
     Slots:
       default  Einträge (mobile-nav-item) und Unterebenen (mobile-nav-group)
       footer   Bereich unten, bleibt auf allen Ebenen sichtbar (z. B. Anmelden, Kontakt)
 --}}
-@props(['label' => __('milled::milled.common.main_navigation')])
+@props(['label' => __('milled::milled.common.main_navigation'), 'variant' => 'drilldown'])
 
-<nav x-data="milledMobileNav" aria-label="{{ $label }}" {{ $attributes->class('milled-mobile-nav') }}>
-    <div class="milled-mobile-nav__stage">
-        <div class="milled-mobile-nav__level milled-mobile-nav__level--root" x-bind:class="{ 'is-covered': stack.length > 0 }">
-            <div class="milled-mobile-nav__list">{{ $slot }}</div>
+@php
+    $variant = $variant === 'accordion' ? 'accordion' : 'drilldown';
+@endphp
+
+@if ($variant === 'accordion')
+    <nav aria-label="{{ $label }}" {{ $attributes->class(['milled-mobile-nav', 'milled-mobile-nav--accordion']) }}>
+        <div class="milled-mobile-nav__list">{{ $slot }}</div>
+        @isset($footer)
+            <div class="milled-mobile-nav__footer">{{ $footer }}</div>
+        @endisset
+    </nav>
+@else
+    <nav x-data="milledMobileNav" aria-label="{{ $label }}" {{ $attributes->class('milled-mobile-nav') }}>
+        <div class="milled-mobile-nav__stage">
+            <div class="milled-mobile-nav__level milled-mobile-nav__level--root" x-bind:class="{ 'is-covered': stack.length > 0 }">
+                <div class="milled-mobile-nav__list">{{ $slot }}</div>
+            </div>
         </div>
-    </div>
-    @isset($footer)
-        <div class="milled-mobile-nav__footer">{{ $footer }}</div>
-    @endisset
-</nav>
+        @isset($footer)
+            <div class="milled-mobile-nav__footer">{{ $footer }}</div>
+        @endisset
+    </nav>
+@endif

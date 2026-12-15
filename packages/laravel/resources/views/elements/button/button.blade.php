@@ -10,6 +10,8 @@
       size     xs | sm | md | lg (Standard: md) – Höhe 24/32/40/48 px, gleich wie Eingabefelder derselben Größe
       icon     true = quadratischer Icon-Button (Inhalt ist z. B. ein SVG)
       loading  true = zeigt Ladering, blockiert Klicks
+      hover    default | fill: beim Überfahren färbt der Button sofort um (default) oder die Hover-Farbe schiebt sich von links
+               über den Button (fill); nur mit Maus, bei deaktiviert/ladend und bei "Bewegung reduzieren" ohne Effekt (Standard: default)
       href     wenn gesetzt, wird ein <a> statt <button> erzeugt
       type     button | submit | reset (nur für <button>)
       label    Zugänglicher Name (aria-label); Pflicht bei Icon-Buttons ohne sichtbaren Text
@@ -19,6 +21,7 @@
     'size' => 'md',
     'icon' => false,
     'loading' => false,
+    'hover' => 'default',
     'href' => null,
     'type' => 'button',
     'label' => null,
@@ -35,6 +38,7 @@
         "milled-btn--{$size}",
         'milled-btn--icon' => (bool) $icon,
         'milled-btn--loading' => (bool) $loading,
+        'milled-btn--hover-fill' => $hover === 'fill',
     ]);
 @endphp
 
