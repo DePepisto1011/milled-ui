@@ -378,3 +378,120 @@ export function promptInput({ submitOnEnter = true, maxRows = 8, accept = '', ma
         },
     };
 }
+
+/**
+ * Modellwähler: Liste der Modelle (nach Anbieter gruppiert, durchsuchbar) und je Modell ein Aufwand-Regler.
+ *
+ * Wechselt man das Modell, gilt dessen Standard-Aufwand; kehrt man zurück, wird die frühere Wahl wiederhergestellt.
+ * Hat ein Modell weniger als zwei Aufwand-Stufen, entfällt der Regler. Meldet milled-model-change { model, effort }.
+ *
+ * Refs: modelInput, effortInput (versteckte Felder für Formulare und wire:model), trigger.
+ *
+ * @param {{models: {id: string, name: string, provider?: string, efforts?: string[], defaultEffort?: string}[], value?: string, effort?: string}} options
+ */
+export function modelSelector({ models = [], value = '', effort = '' } = {}) {
+    return {
+        open: false,
+        query: '',
+        selected: value || models[0]?.id || '',
+        /** gemerkte Aufwand-Wahl je Modell */
+        levels: {},
+
+        init() {
+            if (effort && this.selected) {
+                this.levels[this.selected] = effort;
+            }
+        },
+
+        get current() {
+            return models.find((model) => model.id === this.selected) ?? null;
+        },
+
+        get efforts() {
+            return this.current?.efforts ?? [];
+        },
+
+        /** Gewählte Stufe des aktuellen Modells (gemerkte Wahl, sonst Standard, sonst die mittlere). */
+        get level() {
+            const efforts = this.efforts;
+            const wanted = this.levels[this.selected] ?? this.current?.defaultEffort;
+            const index = efforts.indexOf(wanted);
+            return index >= 0 ? index : Math.floor((efforts.length - 1) / 2);
+        },
+
+        get effortName() {
+            return this.efforts[this.level] ?? '';
+        },
+
+        /** Passt das Modell zur Suche (Name oder Anbieter, ohne Groß-/Kleinschreibung)? */
+        matches(model) {
+            const q = this.query.trim().toLowerCase();
+            return q === '' || `${model.name} ${model.provider ?? ''}`.toLowerCase().includes(q);
+        },
+
+        /** Gibt es in der Gruppe noch Treffer? */
+        groupHasMatches(provider) {
+            return models.some((model) => (model.provider ?? '') === provider && this.matches(model));
+        },
+
+        get noMatches() {
+            return !models.some((model) => this.matches(model));
+        },
+
+        toggle() {
+            this.open ? this.close(true) : this.show();
+        },
+
+        show() {
+            this.open = true;
+            this.query = '';
+            this.$nextTick(() => (this.$refs.search ?? this.$refs.list?.querySelector('[role=option]'))?.focus());
+        },
+
+        close(returnFocus = false) {
+            this.open = false;
+            if (returnFocus) {
+                this.$refs.trigger?.focus();
+            }
+        },
+
+        select(id) {
+            this.selected = id;
+            this.announce();
+            this.close(true);
+        },
+
+        setEffort(index) {
+            const name = this.efforts[index];
+            if (name === undefined) {
+                return;
+            }
+            this.levels[this.selected] = name;
+            this.announce();
+        },
+
+        /** Enter im Suchfeld wählt den ersten Treffer. */
+        pickFirst() {
+            Array.from(this.$refs.list.querySelectorAll('[role=option]')).find((item) => item.offsetParent !== null)?.click();
+        },
+
+        /** Pfeiltasten in der Liste: zum nächsten sichtbaren Eintrag. */
+        move(direction) {
+            const items = Array.from(this.$refs.list.querySelectorAll('[role=option]')).filter((item) => item.offsetParent !== null);
+            if (items.length === 0) {
+                return;
+            }
+            const index = items.indexOf(document.activeElement);
+            const next = index < 0 ? (direction > 0 ? 0 : items.length - 1) : (index + direction + items.length) % items.length;
+            items[next].focus();
+        },
+
+        /** Versteckte Felder nachziehen (für Formulare und wire:model) und das Ereignis senden. */
+        announce() {
+            this.$nextTick(() => {
+                [this.$refs.modelInput, this.$refs.effortInput].forEach((input) => input?.dispatchEvent(new Event('input', { bubbles: true })));
+            });
+            this.$dispatch('milled-model-change', { model: this.selected, effort: this.effortName || null });
+        },
+    };
+}

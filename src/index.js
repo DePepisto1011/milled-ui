@@ -25,7 +25,7 @@ import { toastStore } from './components/toast.js';
 import { kanban } from './components/kanban/kanban.js';
 import { copy } from './components/code-block.js';
 import { chart } from './components/chart.js';
-import { approval, autoCollapse, conversation, promptInput } from './components/ai/ai.js';
+import { approval, autoCollapse, conversation, modelSelector, promptInput } from './components/ai/ai.js';
 import { otp } from './components/otp.js';
 import { autocomplete } from './components/autocomplete.js';
 import { selectMenu } from './components/select-menu.js';
@@ -101,6 +101,7 @@ export default function milled(Alpine) {
     Alpine.data('milledApproval', approval);
     Alpine.data('milledConversation', conversation);
     Alpine.data('milledPromptInput', promptInput);
+    Alpine.data('milledModelSelector', modelSelector);
     Alpine.data('milledCarouselControls', carouselControls);
     Alpine.data('milledPhone', phone);
     Alpine.data('milledColorPicker', colorPicker);

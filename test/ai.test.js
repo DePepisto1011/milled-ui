@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { approval, autoCollapse, conversation, promptInput } from '../src/components/ai/ai.js';
+import { approval, autoCollapse, conversation, modelSelector, promptInput } from '../src/components/ai/ai.js';
 
 /** Kleine Nachbildung des Alpine-Kontexts: $el mit dataset, $dispatch sammelt Ereignisse, MutationObserver wird von Hand ausgelöst. */
 function mount(component) {
@@ -238,4 +238,69 @@ test('promptInput: Anhänge werden geprüft, begrenzt und wieder entfernt', () =
     instance.removeFile(0);
     assert.deepEqual(instance.files.map((f) => f.name), ['d.png']);
     assert.deepEqual(events.at(-1), { name: 'milled-attachment-remove', detail: { name: 'a.pdf' } });
+});
+
+const models = [
+    { id: 'schnell', name: 'Aurora Schnell', provider: 'Aurora', efforts: ['Niedrig', 'Mittel'], defaultEffort: 'Niedrig' },
+    { id: 'pro', name: 'Aurora Pro', provider: 'Aurora', efforts: ['Niedrig', 'Mittel', 'Hoch', 'Maximal'], defaultEffort: 'Mittel' },
+    { id: 'mini', name: 'Polaris Mini', provider: 'Polaris', efforts: [] },
+];
+
+function mountModels(options = {}) {
+    const events = [];
+    const instance = Object.assign(modelSelector({ models, ...options }), {
+        $refs: { modelInput: { dispatchEvent() {} }, effortInput: { dispatchEvent() {} } },
+        $nextTick: (fn) => fn(),
+        $dispatch: (name, detail) => events.push({ name, detail }),
+    });
+    instance.init();
+    return { instance, events };
+}
+
+test('modelSelector: Standardmodell und Standard-Aufwand, Gruppen und Suche', () => {
+    const { instance } = mountModels();
+    assert.equal(instance.current.id, 'schnell');
+    assert.equal(instance.effortName, 'Niedrig');
+
+    instance.query = 'polar';
+    assert.deepEqual(models.filter((m) => instance.matches(m)).map((m) => m.id), ['mini']);
+    assert.equal(instance.groupHasMatches('Aurora'), false);
+    assert.equal(instance.groupHasMatches('Polaris'), true);
+    // Groß-/Kleinschreibung ist egal, gesucht wird in Name und Anbieter
+    instance.query = 'AURORA pro';
+    assert.deepEqual(models.filter((m) => instance.matches(m)).map((m) => m.id), ['pro']);
+    instance.query = 'pro';
+    assert.deepEqual(models.filter((m) => instance.matches(m)).map((m) => m.id), ['pro']);
+    instance.query = 'gibtsnicht';
+    assert.equal(instance.noMatches, true);
+});
+
+test('modelSelector: Wechsel nimmt den Standard des Modells, Zurückkehren stellt die Wahl wieder her', () => {
+    const { instance, events } = mountModels({ value: 'pro', effort: 'Hoch' });
+    assert.equal(instance.effortName, 'Hoch');
+    instance.setEffort(3);
+    assert.equal(instance.effortName, 'Maximal');
+
+    instance.select('schnell');
+    assert.equal(instance.effortName, 'Niedrig', 'Standard des anderen Modells');
+    instance.select('pro');
+    assert.equal(instance.effortName, 'Maximal', 'frühere Wahl kommt zurück');
+    assert.deepEqual(events.at(-1), { name: 'milled-model-change', detail: { model: 'pro', effort: 'Maximal' } });
+});
+
+test('modelSelector: ohne Stufen kein Regler und kein Aufwand im Ereignis; unbekannte Stufe wird ignoriert', () => {
+    const { instance, events } = mountModels({ value: 'mini' });
+    assert.equal(instance.efforts.length, 0);
+    assert.equal(instance.effortName, '');
+    instance.setEffort(2);
+    assert.equal(events.length, 0);
+    instance.select('mini');
+    assert.deepEqual(events.at(-1).detail, { model: 'mini', effort: null });
+});
+
+test('modelSelector: ohne Standardstufe gilt die mittlere; open/close merken sich den Zustand', () => {
+    const { instance } = mountModels({ models: [{ id: 'x', name: 'X', efforts: ['A', 'B', 'C'] }], value: 'x' });
+    assert.equal(instance.effortName, 'B');
+    instance.close();
+    assert.equal(instance.open, false);
 });
