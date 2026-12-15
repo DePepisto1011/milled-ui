@@ -5,6 +5,9 @@
     oder in Alpine:                 $dispatch('milled-toast', { title: 'Hallo' })
     Varianten: info | success | warning | danger. Mit timeout: 0 bleibt die Meldung stehen.
     Aus Livewire:                   $this->dispatch('milled-toast', title: 'Gespeichert', variant: 'success');
+    Aus PHP (Livewire-Aktion, Controller, vor einer Weiterleitung):
+                                    \Milled\Milled::toast('Deine Änderungen wurden übernommen.', title: 'Gespeichert', variant: 'success');
+                                    In einer Livewire-Aktion erscheint sie sofort, sonst beim nächsten Rendern dieses Containers (einmal).
 
     Props:
       position  bottom-right | bottom-left | top-right | top-left (Standard: bottom-right)
@@ -13,10 +16,13 @@
 
 @php
     $position = in_array($position, ['bottom-right', 'bottom-left', 'top-right', 'top-left'], true) ? $position : 'bottom-right';
+    // Vom Server vorgemerkte Meldungen (Milled::toast() außerhalb von Livewire), werden hier einmal abgeholt
+    $queued = \Milled\Milled::pullToasts();
 @endphp
 
 <div
     x-data
+    @if ($queued !== []) x-init="@js($queued).forEach((toast) => $store.milledToast.push(toast))" @endif
     x-on:milled-toast.window="$store.milledToast.push($event.detail ?? {})"
     class="milled-toasts milled-toasts--{{ $position }}"
     aria-live="polite"
