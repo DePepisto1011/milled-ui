@@ -1,10 +1,5 @@
 /* Milled – dropdown */
 
-/* x-cloak versteckt Elemente, bis Alpine fertig geladen ist (verhindert kurzes Aufblitzen). */
-[x-cloak] {
-    display: none !important;
-}
-
 .milled-dropdown {
     position: relative;
     display: inline-block;

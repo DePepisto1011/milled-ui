@@ -7,11 +7,15 @@
     Warum: Der Menü-Knopf der Kopfzeile ist ein eigenes Element, damit er auch außerhalb des Site-Headers dasselbe Verhalten
            und denselben Zustand hat (Drawer, Sidebar, eigene Menüs).
 
-    Aufbau:
+    Aufbau (Disclosure-Muster: Knopf mit aria-expanded und aria-controls, das Menü ist eine beschriftete Navigation):
       <div x-data="{ offen: false }">
           <milled:menu-toggle icon="two-lines" x-model="offen" controls="mein-menue" />
-          <nav id="mein-menue" x-show="offen">…</nav>
+          <template x-teleport="body">
+              <nav id="mein-menue" aria-label="Hauptmenü" x-show="offen" x-cloak class="fixed inset-x-4 top-20 z-50">…</nav>
+          </template>
       </div>
+    Ein Menü, das über anderen Inhalten liegt, gehört mit x-teleport ans Ende des body: so wirken weder overflow noch z-index
+    der Umgebung auf es. Der Knopf schließt mit Esc (auch wenn der Fokus im Menü liegt) und holt den Fokus zurück.
 
     Props:
       icon      three-lines | two-lines | dots: Symbol des Knopfs (Standard: three-lines)
@@ -38,6 +42,7 @@
     x-data="{ milledOpen: @js($open) }"
     x-modelable="milledOpen"
     x-on:click="milledOpen = !milledOpen"
+    x-on:keydown.escape.window="if (milledOpen) { milledOpen = false; $el.focus() }"
     x-bind:aria-expanded="milledOpen ? 'true' : 'false'"
     x-bind:aria-label="milledOpen ? @js($labelOpen) : @js($label)"
     x-bind:data-open="milledOpen ? 'true' : 'false'"

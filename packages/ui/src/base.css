@@ -7,6 +7,13 @@
  *        ":where" hat die Spezifität 0, deshalb überschreibt jede Komponentenregel diese Vorgabe.
  */
 
+/* x-cloak: Elemente mit diesem Attribut bleiben unsichtbar, bis Alpine sie startet (kein Aufblitzen von Menüs, Dialogen und
+   Overlays beim Laden). Gehört zu Milled, damit es auch ohne Livewire gilt, das dieselbe Regel nur mitbringt, wenn es geladen ist.
+   Auch Inhalt in x-teleport und x-if wird so geschützt, bis er an seinem Platz ist. */
+[x-cloak] {
+    display: none !important;
+}
+
 /* Fokus-Rahmen für alle Elemente, deren Klasse mit "milled-" beginnt oder dieses Wort enthält */
 :where([class^='milled-'], [class*=' milled-']):focus-visible {
     outline: 2px solid var(--color-milled-primary);
