@@ -5,3 +5,4 @@ npm-debug.log
 Thumbs.db
 vendor
 composer.lock
+packages/laravel/ui

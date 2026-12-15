@@ -89,8 +89,7 @@ wird vor dem Kompilieren umgeschrieben; Code-Beispiele außerhalb von `@php`/`@v
 
 Für Meldungen einmal im Layout einbauen: `<milled:toast-container />`.
 
-> Ein Artisan-Befehl für die Einrichtung (`php artisan milled:install`) ist in Arbeit; der bisherige Node-Befehl `npx milled`
-> kennt die neue Aufteilung noch nicht.
+> `php artisan milled:install` zeigt den Status und trägt nur Fehlendes ein (`--preset=`, `--dry-run`, `--force`).
 
 > Die Komponenten funktionieren auch ohne Blade: Die CSS-Klassen (`milled-btn`, `milled-input` …) lassen sich direkt auf HTML-Elemente setzen.
 
@@ -198,14 +197,20 @@ Die PHP-Tests der Blade-Komponenten liegen im Demo-Projekt (Website) unter `test
 | `packages/ui/src/index.css`, `index.js` | Einstiegspunkte (CSS und Alpine-Plugin) |
 | `packages/ui/src/presets.json` | Werte des Preset-Baukastens (auch vom PHP-Teil gelesen) |
 | `packages/ui/icons/` | Icons als SVG: Heroicons komplett, Tabler- und Lucide-Gegenstücke (`<milled:icon name="…">`) |
-| `packages/ui/tools/`, `playground/`, `bin/` | Werkzeuge (Icons erzeugen), einfache Testseite ohne Laravel, bisheriger Node-Installer |
+| `packages/ui/tools/`, `playground/` | Werkzeuge (Icons erzeugen), einfache Testseite ohne Laravel |
 | `packages/laravel/resources/views/{elements,components,layout}/` | Blade-Komponenten, gleich sortiert wie `src/`; zusammengehörige Teile in einem Unterordner (z. B. `components/table/`). Die Namen bleiben kurz: `<milled:table-filter>` |
 | `packages/laravel/lang/{de,en}/` | Texte aller Komponenten (`__('milled::milled.…')`) |
 | `packages/laravel/src/MilledServiceProvider.php` | Meldet Komponenten, kurze Schreibweise `<milled:…>` und Texte an |
 | `packages/laravel/src/Components.php` | Liste aller Komponenten-Ordner |
 | `packages/laravel/src/Ui.php` | Findet den Ordner von `@milled/ui` (Icons, Presets) |
 | `packages/laravel/src/Icons.php`, `Markdown.php` | PHP-Klassen: Icons mit Sets, sicheres Markdown |
+| `tools/` | Release: `node tools/sync-ui-image.mjs` legt ein Abbild von `@milled/ui` in `packages/laravel/ui` (siehe unten) |
 | `doc/` | Entwürfe und Phasenplan |
+
+## Release
+
+- **Abbild für Composer-Archive:** `node tools/sync-ui-image.mjs` kopiert `package.json`, `src/` und `icons/` von `@milled/ui` nach `packages/laravel/ui/` (nicht im Git). Dort findet `Milled\Ui` Icons und Presets auch ohne `node_modules`.
+- **Vertrieb:** privates Composer-Repository (`milled/laravel`) und privates npm-Registry (`@milled/ui`), Zugang per Token für Käufer; der Quellcode ist nicht öffentlich.
 
 ## Lizenzen
 

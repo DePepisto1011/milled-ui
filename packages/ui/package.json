@@ -13,13 +13,9 @@
         "./icons/*": "./icons/*",
         "./package.json": "./package.json"
     },
-    "bin": {
-        "milled": "bin/milled.mjs"
-    },
     "files": [
         "src",
         "icons",
-        "bin",
         "README.md"
     ],
     "scripts": {
