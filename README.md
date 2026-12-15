@@ -196,6 +196,7 @@ Die PHP-Tests der Blade-Komponenten liegen im Demo-Projekt (Website) unter `test
 | `packages/ui/src/lib/*.js` | Reine Hilfsfunktionen (mit Tests in `packages/ui/test/`) |
 | `packages/ui/src/index.css`, `index.js` | Einstiegspunkte (CSS und Alpine-Plugin) |
 | `packages/ui/src/presets.json` | Werte des Preset-Baukastens (auch vom PHP-Teil gelesen) |
+| `packages/ui/maps/` | Länderumrisse für `<milled:map>` (Natural Earth, gemeinfrei) als SVG-Pfade; neu erzeugen mit `node tools/build-maps.mjs` |
 | `packages/ui/icons/` | Icons als SVG: Heroicons komplett, Tabler- und Lucide-Gegenstücke (`<milled:icon name="…">`) |
 | `packages/ui/tools/`, `playground/` | Werkzeuge (Icons erzeugen), einfache Testseite ohne Laravel |
 | `packages/laravel/resources/views/{elements,components,layout}/` | Blade-Komponenten, gleich sortiert wie `src/`; zusammengehörige Teile in einem Unterordner (z. B. `components/table/`). Die Namen bleiben kurz: `<milled:table-filter>` |
@@ -203,7 +204,8 @@ Die PHP-Tests der Blade-Komponenten liegen im Demo-Projekt (Website) unter `test
 | `packages/laravel/src/MilledServiceProvider.php` | Meldet Komponenten, kurze Schreibweise `<milled:…>` und Texte an |
 | `packages/laravel/src/Components.php` | Liste aller Komponenten-Ordner |
 | `packages/laravel/src/Ui.php` | Findet den Ordner von `@milled/ui` (Icons, Presets) |
-| `packages/laravel/src/Icons.php`, `Markdown.php` | PHP-Klassen: Icons mit Sets, sicheres Markdown |
+| `packages/laravel/src/Icons.php`, `Markdown.php`, `Milled.php` | PHP-Klassen: Icons mit Sets, sicheres Markdown, Toast und Flash aus PHP |
+| `packages/laravel/src/Table/`, `Autocomplete/`, `Map/` | Spalten für die Data Table, Quellen für das Autocomplete, Projektion und Atlas der Karte |
 | `tools/` | Release: `node tools/sync-ui-image.mjs` legt ein Abbild von `@milled/ui` in `packages/laravel/ui` (siehe unten) |
 | `doc/` | Entwürfe und Phasenplan |
 

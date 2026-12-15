@@ -1,14 +1,18 @@
 /* Milled – chart */
 
 /* ---------- Chart ---------- */
-.milled-chart {
-    position: relative; /* hält die versteckte Datentabelle beim Diagramm */
-    /* Farbpalette der Reihen: erst der Akzent, dann ruhige, gut unterscheidbare Farben (unten aus dem Akzent abgeleitet) */
+/* Farbpalette der Reihen: erst der Akzent, dann ruhige, gut unterscheidbare Farben (unten aus dem Akzent abgeleitet).
+   Gilt auch im Widget, damit dessen Legende (milled-widget-legend-item) dieselben Farben nennen kann. */
+:is(.milled-chart, .milled-widget) {
     --milled-chart-1: var(--color-milled-accent);
     --milled-chart-2: #14b8a6;
     --milled-chart-3: #f59e0b;
     --milled-chart-4: #8b5cf6;
     --milled-chart-5: #ef4444;
+}
+
+.milled-chart {
+    position: relative; /* hält die versteckte Datentabelle beim Diagramm */
     margin: 0;
     font-family: var(--font-milled-sans);
 }
@@ -16,7 +20,7 @@
 /* Reihen 2 bis 5 aus dem Akzent des Presets: gleiche Helligkeit und Sättigung, Farbton verschoben, damit jedes Preset
    ein stimmiges Diagramm ergibt (Browser ohne relative Farben behalten die festen Werte oben) */
 @supports (color: oklch(from red l c h)) {
-    .milled-chart {
+    :is(.milled-chart, .milled-widget) {
         --milled-chart-2: oklch(from var(--color-milled-accent) l c calc(h + 150));
         --milled-chart-3: oklch(from var(--color-milled-accent) l c calc(h + 70));
         --milled-chart-4: oklch(from var(--color-milled-accent) l c calc(h + 220));

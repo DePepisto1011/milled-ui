@@ -16,7 +16,7 @@ if (!existsSync(join(source, 'package.json'))) {
 rmSync(target, { recursive: true, force: true });
 mkdirSync(target, { recursive: true });
 // Nur, was der PHP-Teil liest: Manifest, Quellen (Presets, CSS für Prüfungen) und Icons
-for (const entry of ['package.json', 'src', 'icons']) {
+for (const entry of ['package.json', 'src', 'icons', 'maps']) {
     cpSync(join(source, entry), join(target, entry), { recursive: true });
 }
 console.log('Abbild von @milled/ui liegt in packages/laravel/ui');

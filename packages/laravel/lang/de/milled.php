@@ -95,6 +95,16 @@ return [
         'select_row' => 'Zeile auswählen',
         'selection' => 'Auswahl',
     ],
+    'map' => [
+        'label' => 'Karte',
+        'role' => 'Karte',
+        'place' => 'Ort',
+        'zoom_in' => 'Vergrößern',
+        'zoom_out' => 'Verkleinern',
+        'reset' => 'Ansicht zurücksetzen',
+        'fullscreen' => 'Vollbild',
+        'close' => 'Fenster schließen',
+    ],
     'flash' => [
         'errors' => 'Bitte prüfe deine Eingaben',
     ],

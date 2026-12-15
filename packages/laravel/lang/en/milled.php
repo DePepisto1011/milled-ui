@@ -95,6 +95,16 @@ return [
         'select_row' => 'Select row',
         'selection' => 'Selection',
     ],
+    'map' => [
+        'label' => 'Map',
+        'role' => 'map',
+        'place' => 'Place',
+        'zoom_in' => 'Zoom in',
+        'zoom_out' => 'Zoom out',
+        'reset' => 'Reset view',
+        'fullscreen' => 'Fullscreen',
+        'close' => 'Close window',
+    ],
     'flash' => [
         'errors' => 'Please check your input',
     ],

@@ -45,6 +45,8 @@
 @import "./elements/avatar/avatar.css";
 @import "./components/table/table.css";
 @import "./components/action-bar/action-bar.css";
+@import "./components/widget/widget.css";
+@import "./components/map/map.css";
 @import "./elements/skeleton.css";
 @import "./elements/progress.css";
 @import "./components/chart.css";

@@ -21,6 +21,7 @@ import { tabs } from './components/tabs/tabs.js';
 import { accordion } from './components/accordion/accordion.js';
 import { carousel, carouselControls } from './components/carousel/carousel.js';
 import { actionBar } from './components/action-bar/action-bar.js';
+import { map } from './components/map/map.js';
 import { table } from './components/table/table.js';
 import { toastStore } from './components/toast.js';
 import { kanban } from './components/kanban/kanban.js';
@@ -72,6 +73,7 @@ export default function milled(Alpine) {
     Alpine.store('milledToast', toastStore());
     Alpine.data('milledTable', table);
     Alpine.data('milledActionBar', actionBar);
+    Alpine.data('milledMap', map);
     // Kurzform zum Auslösen einer Meldung aus beliebigem JavaScript
     window.milledToast = (options) => Alpine.store('milledToast').push(options);
 
