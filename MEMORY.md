@@ -35,6 +35,7 @@ Heute erledigt (alles committet):
 Gewünscht: Agent Progress, Approval Card, Chain of Thought, Chat Attachment, Chat Conversation, Chat List View, Chat Loader, Chat Message,
 Chat Message Actions, Chat Source, Chat Tool, Code Block, Loader, Markdown, Model Selector, Prompt Input, Prompt Suggestion, Reasoning, Text Shimmer.
 **Phase 1 erledigt (15.12.): text-shimmer, loader, chat-loader, chat-message + chat-message-actions, chat-source + chat-sources, prompt-suggestion(+item), chat-list-view(+item); Ordner blade/components/ai/, src/components/ai/ai.css; Docs-Gruppe KI; Avatar zeigt Großbuchstaben-Kürzel (KI) ganz. Vorhanden und wiederverwendbar: trace (Schritte mit Status) für Chain of Thought.**
+**Phase 2 erledigt (15.12.): reasoning + chain-of-thought(+step), agent-progress(+task), chat-tool(+group), approval-card; JS src/components/ai/ai.js (autoCollapse beobachtet data-status, approval); Ereignisse milled-approval, milled-approval-dismiss, milled-chat-action, milled-prompt. Offen: Phase 3 (prompt-input, chat-attachment, model-selector, chat-conversation), Galerie-Bildschirm KI-Chat, Phase 4 Markdown.**
 Geplante Phasen (Blade + Alpine, Zustand kommt per Prop `status` vom Server/Livewire; Streaming per Livewire `wire:stream`; a11y: aria-busy,
 role=log/aria-live polite, reduzierte Bewegung, de/en-Texte):
 1. Basis: text-shimmer, loader (sparkle/dots/pulse/infinity), chat-loader, chat-message (+ chat-message-actions), chat-source(s), prompt-suggestion, chat-list-view.
