@@ -31,6 +31,17 @@ Heute erledigt (alles committet):
   größter Brocken); (3) Docs-Vorschau-Karte `previews/chart.blade.php` mit Donut oder Balken+Linie statt flacher Fläche (sehr klein).
 - Offen (alt): Schritt 4 Zahl in der Mitte zählt hoch, weicher Übergang bei neuen Daten (Livewire); Docs-Vorschau-Karte (previews/chart) evtl. mit Donut.
 
+### Neue Docs-Gruppe "KI" (Nutzer 15.12., Vorbild HeroUI Pro AI-Komponenten; nur Beschreibungen als Vorbild, eigener Code und eigene Optik)
+Gewünscht: Agent Progress, Approval Card, Chain of Thought, Chat Attachment, Chat Conversation, Chat List View, Chat Loader, Chat Message,
+Chat Message Actions, Chat Source, Chat Tool, Code Block, Loader, Markdown, Model Selector, Prompt Input, Prompt Suggestion, Reasoning, Text Shimmer.
+Geplante Phasen (Blade + Alpine, Zustand kommt per Prop `status` vom Server/Livewire; Streaming per Livewire `wire:stream`; a11y: aria-busy,
+role=log/aria-live polite, reduzierte Bewegung, de/en-Texte):
+1. Basis: text-shimmer, loader (sparkle/dots/pulse/infinity), chat-loader, chat-message (+ chat-message-actions), chat-source(s), prompt-suggestion, chat-list-view.
+2. Denken/Agent: reasoning + chain-of-thought, agent-progress, chat-tool (+ Gruppe), approval-card.
+3. Eingabe: prompt-input (Textarea wächst, Senden-Zustände, Toolbar, Anhänge, Warteschlange, Drag&Drop) + chat-attachment (+ Gruppe), model-selector, chat-conversation (Stick-to-bottom, Scroll-Knopf).
+4. Markdown (serverseitig z. B. Str::markdown + Prose-CSS; Streaming über Livewire) und Code-Block-Ausbau (Kopieren, Sprache): braucht PHP-Klasse, besser nach dem Umbau.
+Dazu: Gruppe "KI" in config/milled-docs.php (Familien), Mini-Vorschauen, Galerie-Bildschirm "KI-Chat", Tests. Existiert schon: code-block, avatar, badge, skeleton, kbd, accordion, popover, select-menu.
+
 ### Plan für morgen (vom Nutzer)
 1. **Nutzer prüft jede Komponente** in verschiedenen Browsern und Geräten und meldet Funde → einzeln beheben, je mit Test/Commit.
 2. **Architektur-Entscheidung (15.12., mit Nutzer erörtert, noch NICHT beschlossen; Nutzer: Vue/React/Next "vielleicht irgendwann", Vertrieb später kommerziell/mit Lizenz):**
