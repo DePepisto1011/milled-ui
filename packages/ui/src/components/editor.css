@@ -12,8 +12,8 @@
 }
 
 .milled-editor:focus-within {
-    border-color: var(--color-milled-accent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-milled-accent) 20%, transparent);
+    border-color: var(--color-milled-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-milled-primary) 20%, transparent);
 }
 
 .milled-editor__toolbar {
@@ -45,8 +45,8 @@
 }
 
 .milled-editor__btn[aria-pressed='true'] {
-    color: var(--color-milled-accent-contrast);
-    background: var(--color-milled-accent);
+    color: var(--color-milled-primary-contrast);
+    background: var(--color-milled-primary);
 }
 
 .milled-editor__sep {
@@ -98,6 +98,6 @@
 }
 
 .milled-editor__content a {
-    color: var(--color-milled-accent-hover);
+    color: var(--color-milled-primary-hover);
     text-decoration: underline;
 }

@@ -59,16 +59,16 @@
 
 /* Sichtbarer Fokus nur bei Tastaturbedienung (nicht bei Mausklick). */
 .milled-btn:focus-visible {
-    outline: 2px solid var(--color-milled-accent);
+    outline: 2px solid var(--color-milled-primary);
     outline-offset: 2px;
 }
 
 /* ---------- Varianten ---------- */
 .milled-btn--primary {
-    --milled-btn-bg: var(--color-milled-accent);
-    --milled-btn-fg: var(--color-milled-accent-contrast);
+    --milled-btn-bg: var(--color-milled-primary);
+    --milled-btn-fg: var(--color-milled-primary-contrast);
     --milled-btn-border: transparent;
-    --milled-btn-bg-hover: var(--color-milled-accent-hover);
+    --milled-btn-bg-hover: var(--color-milled-primary-hover);
 }
 
 .milled-btn--secondary {
@@ -79,12 +79,12 @@
     --milled-btn-bg-hover: var(--color-milled-sunken);
 }
 
-/* Outline: nur Rahmen und Text in Akzentfarbe, Fläche bleibt durchsichtig. */
+/* Outline: nur Rahmen und Text in Primärfarbe, Fläche bleibt durchsichtig. */
 .milled-btn--outline {
     --milled-btn-bg: transparent;
-    --milled-btn-fg: var(--color-milled-accent-text);
-    --milled-btn-border: var(--color-milled-accent);
-    --milled-btn-bg-hover: color-mix(in srgb, var(--color-milled-accent) 10%, transparent);
+    --milled-btn-fg: var(--color-milled-primary-text);
+    --milled-btn-border: var(--color-milled-primary);
+    --milled-btn-bg-hover: color-mix(in srgb, var(--color-milled-primary) 10%, transparent);
 }
 
 /* Outline in Gefahr-Farbe, z. B. für "Konto löschen" */

@@ -13,7 +13,7 @@
       heading      h2 | h3 | h4: Ebene der Überschrift (Standard: h3)
     Slots:
       default  der Inhalt: Diagramm, Tabelle, Kennzahlen …
-      legend   Legende rechts oben, z. B. <milled:widget-legend-item color="var(--color-milled-accent)">Besucher</milled:widget-legend-item>
+      legend   Legende rechts oben, z. B. <milled:widget-legend-item color="var(--color-milled-primary)">Besucher</milled:widget-legend-item>
       actions  Aktionen rechts oben, z. B. ein Zeitraum-Auswahlfeld oder ein Menü
       footer   Zeile unter der Inhaltsfläche, z. B. "Zuletzt aktualisiert vor 5 Minuten"
 --}}

@@ -26,8 +26,8 @@
 }
 
 .milled-plan--featured {
-    border-color: var(--color-milled-accent);
-    box-shadow: 0 0 0 1px var(--color-milled-accent), var(--shadow-milled-raised);
+    border-color: var(--color-milled-primary);
+    box-shadow: 0 0 0 1px var(--color-milled-primary), var(--shadow-milled-raised);
 }
 
 .milled-plan__badge {

@@ -30,7 +30,7 @@
 }
 
 .milled-accordion__trigger:focus-visible {
-    outline: 2px solid var(--color-milled-accent);
+    outline: 2px solid var(--color-milled-primary);
     outline-offset: -2px;
     border-radius: var(--radius-milled-card);
 }

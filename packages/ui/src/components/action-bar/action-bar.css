@@ -59,8 +59,8 @@
     font-size: 0.75rem;
     line-height: 1.5rem;
     text-align: center;
-    color: var(--color-milled-accent-text);
-    background: color-mix(in srgb, var(--color-milled-accent) 12%, transparent);
+    color: var(--color-milled-primary-text);
+    background: color-mix(in srgb, var(--color-milled-primary) 12%, transparent);
     border-radius: 999px;
 }
 

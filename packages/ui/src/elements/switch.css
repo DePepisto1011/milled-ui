@@ -31,7 +31,7 @@
 }
 
 .milled-switch:checked {
-    background-color: var(--color-milled-accent);
+    background-color: var(--color-milled-primary);
 }
 
 .milled-switch:checked::after {

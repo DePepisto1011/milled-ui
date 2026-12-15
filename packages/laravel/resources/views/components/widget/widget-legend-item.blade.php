@@ -2,7 +2,7 @@
     Milled - Widget Legend Item (ein Eintrag der Legende: Farbpunkt und Beschriftung)
 
     Props:
-      color  Farbe des Punktes als CSS-Wert, z. B. "var(--color-milled-accent)" oder "#2f8f83" (Pflicht)
+      color  Farbe des Punktes als CSS-Wert, z. B. "var(--color-milled-primary)" oder "#2f8f83" (Pflicht)
     Slots:
       default  die Beschriftung
 --}}

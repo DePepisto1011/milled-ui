@@ -39,8 +39,8 @@
     font-family: var(--font-milled-mono);
     font-size: 0.6875rem;
     line-height: 1.25rem;
-    color: var(--color-milled-accent-text);
-    background: color-mix(in srgb, var(--color-milled-accent) 12%, transparent);
+    color: var(--color-milled-primary-text);
+    background: color-mix(in srgb, var(--color-milled-primary) 12%, transparent);
     border-radius: 999px;
 }
 
@@ -152,7 +152,7 @@
 }
 
 .milled-table tbody tr[data-selected='true'] {
-    background: color-mix(in srgb, var(--color-milled-accent) 9%, transparent);
+    background: color-mix(in srgb, var(--color-milled-primary) 9%, transparent);
 }
 
 .milled-table--striped tbody tr[data-stripe='odd'] {
@@ -162,7 +162,7 @@
 /* Ausgewählt gewinnt gegen Zebra und Hover */
 .milled-table--striped tbody tr[data-selected='true'],
 .milled-table tbody tr[data-selected='true']:hover {
-    background: color-mix(in srgb, var(--color-milled-accent) 12%, transparent);
+    background: color-mix(in srgb, var(--color-milled-primary) 12%, transparent);
 }
 
 .milled-table--header-gray thead th {
@@ -189,7 +189,7 @@
 }
 
 .milled-table--sticky-first tbody tr[data-selected='true'] > :is(:first-child, :nth-child(2)) {
-    background: color-mix(in srgb, var(--color-milled-accent) 12%, var(--milled-table-bg));
+    background: color-mix(in srgb, var(--color-milled-primary) 12%, var(--milled-table-bg));
 }
 
 .milled-table__footer {

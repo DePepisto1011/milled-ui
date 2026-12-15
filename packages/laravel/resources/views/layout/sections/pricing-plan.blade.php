@@ -24,7 +24,7 @@
 @endphp
 
 <div {{ $attributes->class(['milled-plan', 'milled-plan--featured' => $featured]) }}>
-    @if ($featured)<milled:badge variant="accent" :solid="true" class="milled-plan__badge">{{ $badge }}</milled:badge>@endif
+    @if ($featured)<milled:badge variant="primary" :solid="true" class="milled-plan__badge">{{ $badge }}</milled:badge>@endif
     <div>
         <h{{ $heading }} class="milled-plan__name">{{ $name }}</h{{ $heading }}>
         @if ($description)<p class="milled-plan__description">{{ $description }}</p>@endif

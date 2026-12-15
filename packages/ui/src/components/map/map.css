@@ -4,8 +4,8 @@
     --milled-map-water: var(--color-milled-sunken);
     --milled-map-land: var(--color-milled-surface);
     --milled-map-border: var(--color-milled-line-strong);
-    --milled-map-pin: var(--color-milled-accent);
-    --milled-map-line: var(--color-milled-accent);
+    --milled-map-pin: var(--color-milled-primary);
+    --milled-map-line: var(--color-milled-primary);
     position: relative;
     width: 100%;
     aspect-ratio: var(--milled-map-ratio, 16 / 9);
@@ -22,7 +22,7 @@
 
 .milled-map--static { cursor: default; touch-action: auto; }
 .milled-map[data-dragging='true'] { cursor: grabbing; }
-.milled-map:focus-visible { outline: 2px solid var(--color-milled-accent); outline-offset: 2px; }
+.milled-map:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; }
 
 /* Vollbild: bleibt im Seitenverhältnis des Ausschnitts, damit Markierungen am richtigen Ort bleiben */
 .milled-map:fullscreen {
@@ -51,8 +51,8 @@
 }
 
 .milled-map__country--on {
-    fill: color-mix(in srgb, var(--color-milled-accent) 24%, var(--milled-map-land));
-    stroke: var(--color-milled-accent);
+    fill: color-mix(in srgb, var(--color-milled-primary) 24%, var(--milled-map-land));
+    stroke: var(--color-milled-primary);
 }
 
 .milled-map__line {
@@ -97,7 +97,7 @@
     transform: translate(-50%, -50%);
 }
 
-.milled-map__pin:focus-visible { outline: 2px solid var(--color-milled-accent); outline-offset: 1px; }
+.milled-map__pin:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 1px; }
 
 .milled-map__dot {
     width: 0.875rem;
@@ -242,7 +242,7 @@
 
 .milled-map__control + .milled-map__control { border-top: 1px solid var(--color-milled-line); }
 .milled-map__control:hover:not(:disabled) { background: var(--color-milled-sunken); }
-.milled-map__control:focus-visible { outline: 2px solid var(--color-milled-accent); outline-offset: -2px; }
+.milled-map__control:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: -2px; }
 .milled-map__control:disabled { color: var(--color-milled-muted); cursor: default; opacity: 0.5; }
 
 @media (prefers-reduced-motion: reduce) {

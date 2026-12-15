@@ -177,7 +177,7 @@
 }
 
 .milled-nav-link:focus-visible {
-    outline: 2px solid var(--color-milled-accent);
+    outline: 2px solid var(--color-milled-primary);
     outline-offset: -2px;
 }
 
@@ -197,7 +197,7 @@
 }
 
 .milled-nav-link:hover .milled-nav-link__icon {
-    color: var(--color-milled-accent-text);
+    color: var(--color-milled-primary-text);
     background: var(--color-milled-surface);
 }
 
@@ -286,13 +286,13 @@
 }
 
 .milled-mobile-nav__row[aria-current='page'] {
-    color: var(--color-milled-accent-text);
+    color: var(--color-milled-primary-text);
     background: var(--color-milled-sunken);
 }
 
 .milled-mobile-nav__row:focus-visible,
 .milled-mobile-nav__back:focus-visible {
-    outline: 2px solid var(--color-milled-accent);
+    outline: 2px solid var(--color-milled-primary);
     outline-offset: -2px;
 }
 
@@ -348,7 +348,7 @@
     font: inherit;
     font-size: 0.9375rem;
     font-weight: 500;
-    color: var(--color-milled-accent-text);
+    color: var(--color-milled-primary-text);
     cursor: pointer;
     background: none;
     border: 0;

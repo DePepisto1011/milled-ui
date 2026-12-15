@@ -2,7 +2,7 @@
 
 /* ===== Callout ===== */
 .milled-callout {
-    --milled-callout-color: var(--color-milled-accent);
+    --milled-callout-color: var(--color-milled-primary);
     display: flex;
     gap: 0.875rem;
     padding: 1rem 1.25rem;

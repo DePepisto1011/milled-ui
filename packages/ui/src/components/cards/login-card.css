@@ -43,7 +43,7 @@
 }
 
 .milled-auth__foot a {
-    color: var(--color-milled-accent-hover);
+    color: var(--color-milled-primary-hover);
     text-decoration: none;
 }
 

@@ -3,7 +3,7 @@
 
     Was: Zeigt ein Icon anhand seines Namens, z. B. <milled:icon name="trash" />.
     Warum: Die Icons liegen als SVG-Dateien im Paket (Ordner icons/), es ist keine zusätzliche Bibliothek nötig.
-           Größe und Farbe kommen über Klassen/currentColor: <milled:icon name="check" class="size-4 text-milled-accent-text" />
+           Größe und Farbe kommen über Klassen/currentColor: <milled:icon name="check" class="size-4 text-milled-primary-text" />
            Ohne Präfix gilt das Icon-Set des Presets (Heroicons, Tabler oder Lucide); fehlt dort ein Motiv, kommt das Heroicon.
 
     Props:

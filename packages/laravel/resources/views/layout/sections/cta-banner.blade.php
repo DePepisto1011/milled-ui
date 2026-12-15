@@ -1,7 +1,7 @@
 {{--
     Milled – CTA-Banner (Handlungsaufforderung)
 
-    Auf dem Akzent-Hintergrund passt die Button-Variante secondary gut.
+    Auf dem Primär-Hintergrund passt die Button-Variante secondary gut.
 
     Props:
       title  Überschrift

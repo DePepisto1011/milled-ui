@@ -19,8 +19,8 @@
 }
 
 .milled-tablist--line .milled-tab[aria-selected='true'] {
-    color: var(--color-milled-accent-text);
-    border-bottom-color: var(--color-milled-accent);
+    color: var(--color-milled-primary-text);
+    border-bottom-color: var(--color-milled-primary);
 }
 
 /* Variante "pills": runde Pille für den aktiven Reiter, eingelassener Hintergrund */
@@ -58,7 +58,7 @@
 }
 
 .milled-tab:focus-visible {
-    outline: 2px solid var(--color-milled-accent);
+    outline: 2px solid var(--color-milled-primary);
     outline-offset: 2px;
 }
 

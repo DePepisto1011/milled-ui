@@ -20,5 +20,5 @@
         <span>{{ $slot }}</span>
         @if ($description)<span class="milled-mobile-nav__description">{{ $description }}</span>@endif
     </span>
-    @if ($badge)<milled:badge variant="accent" size="sm">{{ $badge }}</milled:badge>@endif
+    @if ($badge)<milled:badge variant="primary" size="sm">{{ $badge }}</milled:badge>@endif
 </a>

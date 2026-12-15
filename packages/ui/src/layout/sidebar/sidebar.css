@@ -60,7 +60,7 @@
 }
 
 .milled-sidebar__group-toggle:hover { color: var(--color-milled-ink); }
-.milled-sidebar__group-toggle:focus-visible { outline: 2px solid var(--color-milled-accent); outline-offset: 2px; border-radius: var(--radius-milled-input); }
+.milled-sidebar__group-toggle:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; border-radius: var(--radius-milled-input); }
 
 .milled-sidebar__group-caret {
     width: 0.875rem;
@@ -98,7 +98,7 @@
 }
 
 .milled-nav-item:focus-visible {
-    outline: 2px solid var(--color-milled-accent);
+    outline: 2px solid var(--color-milled-primary);
     outline-offset: 2px;
 }
 
@@ -157,8 +157,8 @@ button.milled-nav-item:hover {
     font-family: var(--font-milled-mono);
     font-size: 0.6875rem;
     text-align: center;
-    color: var(--color-milled-accent-hover);
-    background: color-mix(in srgb, var(--color-milled-accent) 14%, transparent);
+    color: var(--color-milled-primary-hover);
+    background: color-mix(in srgb, var(--color-milled-primary) 14%, transparent);
     border-radius: var(--radius-milled-pill);
 }
 

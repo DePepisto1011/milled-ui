@@ -7,7 +7,7 @@
 
     Props:
       coordinates  Orte als Liste von [Länge, Breite]: [[13.4, 52.5], [11.6, 48.1]] (Pflicht)
-      color        Farbe als CSS-Wert (Standard: Akzentfarbe)
+      color        Farbe als CSS-Wert (Standard: Primärfarbe)
       width        Strichstärke in Pixeln (Standard: 2.5)
       opacity      Deckkraft von 0 bis 1 (Standard: 0.9)
       dashed       true = gestrichelt (Standard: false)

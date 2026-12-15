@@ -65,7 +65,7 @@
 }
 
 .milled-menu-item:focus-visible {
-    outline: 2px solid var(--color-milled-accent);
+    outline: 2px solid var(--color-milled-primary);
     outline-offset: -2px;
 }
 
@@ -77,13 +77,13 @@
     justify-content: center;
     width: 1.125rem;
     height: 1.125rem;
-    color: var(--color-milled-accent-contrast);
+    color: var(--color-milled-primary-contrast);
     border: 1px solid var(--color-milled-line-strong);
     border-radius: var(--radius-milled-small);
 }
 
 .milled-menu-check > * { visibility: hidden; width: 0.875rem; height: 0.875rem; }
-[aria-checked='true'] > .milled-menu-check { background: var(--color-milled-accent); border-color: var(--color-milled-accent); }
+[aria-checked='true'] > .milled-menu-check { background: var(--color-milled-primary); border-color: var(--color-milled-primary); }
 [aria-checked='true'] > .milled-menu-check > * { visibility: visible; }
 
 .milled-menu-item[disabled],

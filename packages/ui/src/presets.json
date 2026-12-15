@@ -2,7 +2,7 @@
     "version": 1,
     "defaults": {
         "base": "graphit",
-        "accent": "milled",
+        "primary": "milled",
         "radius": "rund",
         "density": "normal",
         "font": "inter",
@@ -17,7 +17,7 @@
             "description": "Die Hausfarben von milled ui: Graphit, Span und Petrol. Der Standard.",
             "preset": {
                 "base": "graphit",
-                "accent": "milled",
+                "primary": "milled",
                 "radius": "rund",
                 "density": "normal",
                 "font": "inter",
@@ -30,7 +30,7 @@
             "description": "Hell und kühl, runde Formen, blauer Akzent.",
             "preset": {
                 "base": "eisblau",
-                "accent": "blau",
+                "primary": "blau",
                 "radius": "rund",
                 "density": "normal",
                 "font": "inter",
@@ -43,7 +43,7 @@
             "description": "Neutral und sachlich mit schwarzem Akzent.",
             "preset": {
                 "base": "zink",
-                "accent": "schwarz",
+                "primary": "schwarz",
                 "radius": "mittel",
                 "density": "normal",
                 "font": "geist",
@@ -56,7 +56,7 @@
             "description": "Warm, eckig, Serifen-Überschriften wie im Druck.",
             "preset": {
                 "base": "stein",
-                "accent": "schwarz",
+                "primary": "schwarz",
                 "radius": "eckig",
                 "density": "luftig",
                 "font": "inter",
@@ -69,7 +69,7 @@
             "description": "Dichte Oberflächen für Werkzeuge und Tabellen.",
             "preset": {
                 "base": "schiefer",
-                "accent": "indigo",
+                "primary": "indigo",
                 "radius": "klein",
                 "density": "kompakt",
                 "font": "ibm-plex-sans",
@@ -82,7 +82,7 @@
             "description": "Warmer Grundton mit grünem Akzent.",
             "preset": {
                 "base": "stein",
-                "accent": "gruen",
+                "primary": "gruen",
                 "radius": "mittel",
                 "density": "normal",
                 "font": "figtree",
@@ -95,7 +95,7 @@
             "description": "Freundlich und luftig mit orangem Akzent.",
             "preset": {
                 "base": "neutral",
-                "accent": "orange",
+                "primary": "orange",
                 "radius": "rund",
                 "density": "luftig",
                 "font": "dm-sans",
@@ -261,131 +261,131 @@
             }
         }
     ],
-    "accent": [
+    "primary": [
         {
             "id": "blau",
             "label": "Blau",
             "light": {
-                "accent": "#2563eb",
-                "accent-hover": "#1d4ed8",
-                "accent-contrast": "#ffffff"
+                "primary": "#2563eb",
+                "primary-hover": "#1d4ed8",
+                "primary-contrast": "#ffffff"
             },
             "dark": {
-                "accent": "#5b9bff",
-                "accent-hover": "#7db0ff",
-                "accent-contrast": "#0b1220"
+                "primary": "#5b9bff",
+                "primary-hover": "#7db0ff",
+                "primary-contrast": "#0b1220"
             }
         },
         {
             "id": "indigo",
             "label": "Indigo",
             "light": {
-                "accent": "#4f46e5",
-                "accent-hover": "#4338ca",
-                "accent-contrast": "#ffffff"
+                "primary": "#4f46e5",
+                "primary-hover": "#4338ca",
+                "primary-contrast": "#ffffff"
             },
             "dark": {
-                "accent": "#818cf8",
-                "accent-hover": "#a5b4fc",
-                "accent-contrast": "#0e0b24"
+                "primary": "#818cf8",
+                "primary-hover": "#a5b4fc",
+                "primary-contrast": "#0e0b24"
             }
         },
         {
             "id": "violett",
             "label": "Violett",
             "light": {
-                "accent": "#7c3aed",
-                "accent-hover": "#6d28d9",
-                "accent-contrast": "#ffffff"
+                "primary": "#7c3aed",
+                "primary-hover": "#6d28d9",
+                "primary-contrast": "#ffffff"
             },
             "dark": {
-                "accent": "#a78bfa",
-                "accent-hover": "#c4b5fd",
-                "accent-contrast": "#150b26"
+                "primary": "#a78bfa",
+                "primary-hover": "#c4b5fd",
+                "primary-contrast": "#150b26"
             }
         },
         {
             "id": "petrol",
             "label": "Petrol",
             "light": {
-                "accent": "#0f766e",
-                "accent-hover": "#115e59",
-                "accent-contrast": "#ffffff"
+                "primary": "#0f766e",
+                "primary-hover": "#115e59",
+                "primary-contrast": "#ffffff"
             },
             "dark": {
-                "accent": "#2dd4bf",
-                "accent-hover": "#5eead4",
-                "accent-contrast": "#03130f"
+                "primary": "#2dd4bf",
+                "primary-hover": "#5eead4",
+                "primary-contrast": "#03130f"
             }
         },
         {
             "id": "gruen",
             "label": "Grün",
             "light": {
-                "accent": "#15803d",
-                "accent-hover": "#166534",
-                "accent-contrast": "#ffffff"
+                "primary": "#15803d",
+                "primary-hover": "#166534",
+                "primary-contrast": "#ffffff"
             },
             "dark": {
-                "accent": "#4ade80",
-                "accent-hover": "#86efac",
-                "accent-contrast": "#06140b"
+                "primary": "#4ade80",
+                "primary-hover": "#86efac",
+                "primary-contrast": "#06140b"
             }
         },
         {
             "id": "orange",
             "label": "Orange",
             "light": {
-                "accent": "#c2410c",
-                "accent-hover": "#9a3412",
-                "accent-contrast": "#ffffff"
+                "primary": "#c2410c",
+                "primary-hover": "#9a3412",
+                "primary-contrast": "#ffffff"
             },
             "dark": {
-                "accent": "#fb923c",
-                "accent-hover": "#fdba74",
-                "accent-contrast": "#1a0c03"
+                "primary": "#fb923c",
+                "primary-hover": "#fdba74",
+                "primary-contrast": "#1a0c03"
             }
         },
         {
             "id": "rose",
             "label": "Rose",
             "light": {
-                "accent": "#e11d48",
-                "accent-hover": "#be123c",
-                "accent-contrast": "#ffffff"
+                "primary": "#e11d48",
+                "primary-hover": "#be123c",
+                "primary-contrast": "#ffffff"
             },
             "dark": {
-                "accent": "#fb7185",
-                "accent-hover": "#fda4af",
-                "accent-contrast": "#1f070c"
+                "primary": "#fb7185",
+                "primary-hover": "#fda4af",
+                "primary-contrast": "#1f070c"
             }
         },
         {
             "id": "schwarz",
             "label": "Schwarz",
             "light": {
-                "accent": "#18181b",
-                "accent-hover": "#3f3f46",
-                "accent-contrast": "#ffffff"
+                "primary": "#18181b",
+                "primary-hover": "#3f3f46",
+                "primary-contrast": "#ffffff"
             },
             "dark": {
-                "accent": "#f4f4f5",
-                "accent-hover": "#ffffff",
-                "accent-contrast": "#18181b"
+                "primary": "#f4f4f5",
+                "primary-hover": "#ffffff",
+                "primary-contrast": "#18181b"
             }
         },
         {
             "id": "milled",
             "label": "Milled-Petrol",
             "light": {
-                "accent": "#2f7f73",
-                "accent-hover": "#276b61",
-                "accent-contrast": "#ffffff"
+                "primary": "#2f7f73",
+                "primary-hover": "#276b61",
+                "primary-contrast": "#ffffff"
             },
             "dark": {
-                "accent": "#5fb3a5",
-                "accent-hover": "#7cc4b8",
-                "accent-contrast": "#0b1513"
+                "primary": "#5fb3a5",
+                "primary-hover": "#7cc4b8",
+                "primary-contrast": "#0b1513"
             }
         }
     ],

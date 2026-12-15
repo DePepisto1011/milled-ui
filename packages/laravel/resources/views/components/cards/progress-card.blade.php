@@ -6,9 +6,9 @@
       value  Aktueller Wert
       max  Höchstwert (Standard: 100)
       hint  Hinweistext darunter
-      variant  accent | success | warning | danger
+      variant  primary | success | warning | danger
 --}}
-@props(['title', 'value' => 0, 'max' => 100, 'hint' => null, 'variant' => 'accent'])
+@props(['title', 'value' => 0, 'max' => 100, 'hint' => null, 'variant' => 'primary'])
 
 <div {{ $attributes->class('milled-stat-card') }}>
     <div class="flex items-center justify-between gap-3">

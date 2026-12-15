@@ -1,8 +1,8 @@
 {{--
     Milled – Preset anwenden
 
-    Setzt Grundton, Akzent, Radius, Dichte, Schatten und Schriften eines Presets für die ganze Seite oder einen Bereich.
-    Den Code erzeugt die Preset-Seite (z. B. "m1003100"; mit eigener Akzentfarbe z. B. "m10z3100b45309"). Am besten im <head> einbinden:
+    Setzt Grundton, Primärfarbe, Radius, Dichte, Schatten und Schriften eines Presets für die ganze Seite oder einen Bereich.
+    Den Code erzeugt die Preset-Seite (z. B. "m1003100"; mit eigener Primärfarbe z. B. "m10z3100b45309"). Am besten im <head> einbinden:
         <milled:preset code="m1203100" />
     Die Schriften kommen von Bunny Fonts (DSGVO-freundlich). Ungültige Codes fallen auf das Standard-Preset zurück.
     Die Werte stehen in @milled/ui (src/presets.json) (dieselbe Datei nutzt auch der Baukasten im Browser).
@@ -28,9 +28,9 @@
         }
         $data = json_decode(file_get_contents($presetFile), true);
 
-        $keys = ['base', 'accent', 'radius', 'density', 'font', 'heading'];
+        $keys = ['base', 'primary', 'radius', 'density', 'font', 'heading'];
         $preset = $data['defaults'];
-        $customAccent = null;
+        $customPrimary = null;
         $text = strtolower(trim((string) $code));
         // Anhänge wie s2 (Schatten) nur bei Abweichung vom Standard; gleiche Regeln wie decodePreset() in src/lib/preset.js
         $suffixes = ['shadow' => 's', 'icons' => 'i'];
@@ -49,11 +49,11 @@
             }
             foreach ($keys as $i => $key) {
                 $char = $digits[$i] ?? '';
-                // Eigene Akzentfarbe: "z" an der Akzent-Stelle, die Farbe folgt als 6 Hex-Zeichen am Ende
-                if ($key === 'accent' && $char === 'z') {
+                // Eigene Primärfarbe: "z" an der Primär-Stelle, die Farbe folgt als 6 Hex-Zeichen am Ende
+                if ($key === 'primary' && $char === 'z') {
                     $hex = substr($digits, count($keys), 6);
                     if (preg_match('/^[0-9a-f]{6}$/', $hex)) {
-                        $customAccent = '#'.$hex;
+                        $customPrimary = '#'.$hex;
                     }
 
                     continue;
@@ -67,7 +67,7 @@
         $option = fn ($key) => collect($data[$key])->firstWhere('id', $preset[$key]) ?? $data[$key][0];
 
         $base = $option('base');
-        // Eigene Akzentfarbe: gleiche Rechnung wie customAccentValues() in src/lib/preset.js
+        // Eigene Primärfarbe: gleiche Rechnung wie customPrimaryValues() in src/lib/preset.js
         $rgb = fn (string $hex) => array_map('hexdec', str_split(ltrim($hex, '#'), 2));
         $luminance = function (string $hex) use ($rgb) {
             $c = array_map(fn ($v) => ($s = $v / 255) <= 0.03928 ? $s / 12.92 : (($s + 0.055) / 1.055) ** 2.4, $rgb($hex));
@@ -102,26 +102,26 @@
         };
         $textOn = fn (string $hex) => $contrast('#ffffff', $hex) >= $contrast('#0b1220', $hex) ? '#ffffff' : '#0b1220';
 
-        if ($customAccent) {
-            $dark = $customAccent;
+        if ($customPrimary) {
+            $dark = $customPrimary;
             for ($i = 0; $i < 25 && $contrast($dark, $base['dark']['surface']) < 4.5; $i++) {
                 $dark = $shift($dark, 0.04);
             }
-            $accent = [
-                'light' => ['accent' => $customAccent, 'accent-hover' => $shift($customAccent, -0.08), 'accent-contrast' => $textOn($customAccent)],
-                'dark' => ['accent' => $dark, 'accent-hover' => $shift($dark, 0.08), 'accent-contrast' => $textOn($dark)],
+            $primary = [
+                'light' => ['primary' => $customPrimary, 'primary-hover' => $shift($customPrimary, -0.08), 'primary-contrast' => $textOn($customPrimary)],
+                'dark' => ['primary' => $dark, 'primary-hover' => $shift($dark, 0.08), 'primary-contrast' => $textOn($dark)],
             ];
         } else {
-            $accent = $option('accent');
+            $primary = $option('primary');
         }
         $radius = $option('radius')['values'];
         $font = $option('font');
         $heading = $option('heading');
         $shadow = $option('shadow');
 
-        // Akzent als Schrift: gleiche Rechnung wie readableAccent() in src/lib/preset.js (hell abdunkeln, dunkel aufhellen,
+        // Primärfarbe als Schrift: gleiche Rechnung wie readablePrimary() in src/lib/preset.js (hell abdunkeln, dunkel aufhellen,
         // bis 4,5 : 1 auf Hintergrund, Karte und eingelassener Fläche erreicht sind)
-        $readableAccent = function (string $hex, array $surfaces, string $mode) use ($contrast, $shift) {
+        $readablePrimary = function (string $hex, array $surfaces, string $mode) use ($contrast, $shift) {
             $lowest = fn (string $color) => min(array_map(fn (string $surface) => $contrast($color, $surface), $surfaces));
             for ($i = 0; $i < 40 && $lowest($hex) < 4.5; $i++) {
                 $hex = $shift($hex, $mode === 'light' ? -0.02 : 0.02);
@@ -130,13 +130,13 @@
             return $hex;
         };
 
-        $colors = function (string $mode) use ($base, $accent, $readableAccent, $shadow) {
+        $colors = function (string $mode) use ($base, $primary, $readablePrimary, $shadow) {
             $vars = [];
-            foreach (array_merge($base[$mode], $accent[$mode]) as $name => $value) {
+            foreach (array_merge($base[$mode], $primary[$mode]) as $name => $value) {
                 $vars['--color-milled-'.$name] = $value;
             }
-            $vars['--color-milled-accent-text'] = $readableAccent($accent[$mode]['accent'], [$base[$mode]['bg'], $base[$mode]['surface'], $base[$mode]['sunken']], $mode);
-            $vars['--color-milled-code-text'] = $accent[$mode]['accent-hover'];
+            $vars['--color-milled-primary-text'] = $readablePrimary($primary[$mode]['primary'], [$base[$mode]['bg'], $base[$mode]['surface'], $base[$mode]['sunken']], $mode);
+            $vars['--color-milled-code-text'] = $primary[$mode]['primary-hover'];
             // Schatten der Flächen (Karten, Kacheln …), hell und dunkel getrennt
             $vars['--shadow-milled-surface'] = $shadow[$mode];
             // Kleine Bedienelemente (aktive Navigationspunkte, Tabs-Pillen): bei "aus" ohne, sonst zart

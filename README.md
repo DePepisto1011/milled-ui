@@ -121,12 +121,12 @@ Tabler (MIT) und Lucide (ISC) die Gegenstücke zu allen Heroicons-Namen.
 ## Design anpassen
 
 Alle Werte stehen zentral in [`src/theme.css`](./src/theme.css) (Farben, Radien, Schatten, Schriften).
-Zum Beispiel eine andere Akzentfarbe in deiner `app.css`, nach dem Import von Milled:
+Zum Beispiel eine andere Primärfarbe in deiner `app.css`, nach dem Import von Milled:
 
 ```css
 @theme {
-    --color-milled-accent: #16a34a;
-    --color-milled-accent-hover: #15803d;
+    --color-milled-primary: #16a34a;
+    --color-milled-primary-hover: #15803d;
 }
 ```
 

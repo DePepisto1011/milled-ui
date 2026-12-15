@@ -44,8 +44,8 @@
 .milled-textarea:focus,
 .milled-select:focus {
     background-color: var(--color-milled-surface);
-    border-color: var(--color-milled-accent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-milled-accent) 20%, transparent);
+    border-color: var(--color-milled-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-milled-primary) 20%, transparent);
 }
 
 /* Einzeilige Felder (Input, Select) haben den Radius der Bedienelemente, gleich wie Buttons daneben;
@@ -105,7 +105,7 @@
     background-color: var(--color-milled-sunken);
     border-color: var(--color-milled-line-strong);
     box-shadow: none;
-    outline: 2px solid var(--color-milled-accent);
+    outline: 2px solid var(--color-milled-primary);
     outline-offset: 2px;
 }
 

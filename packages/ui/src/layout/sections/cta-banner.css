@@ -8,8 +8,8 @@
     justify-content: space-between;
     gap: 1.5rem;
     padding: 2.5rem;
-    color: var(--color-milled-accent-contrast);
-    background: linear-gradient(135deg, var(--color-milled-accent), var(--color-milled-accent-hover));
+    color: var(--color-milled-primary-contrast);
+    background: linear-gradient(135deg, var(--color-milled-primary), var(--color-milled-primary-hover));
     border-radius: var(--radius-milled-card);
 }
 

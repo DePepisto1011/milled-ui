@@ -40,7 +40,7 @@
 }
 
 .milled-toc__link:focus-visible {
-    outline: 2px solid var(--color-milled-accent);
+    outline: 2px solid var(--color-milled-primary);
     outline-offset: -2px;
     border-radius: var(--radius-milled-input);
 }
@@ -52,8 +52,8 @@
 
 .milled-toc__link--active,
 .milled-toc__link--active:hover {
-    border-left-color: var(--color-milled-accent);
-    color: var(--color-milled-accent-text);
+    border-left-color: var(--color-milled-primary);
+    color: var(--color-milled-primary-text);
     font-weight: 500;
 }
 

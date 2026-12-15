@@ -1,11 +1,11 @@
 {{--
     Milled – Link
 
-    Ein Textlink in der Akzentfarbe mit Unterstreichung beim Hovern und sichtbarem Fokus.
+    Ein Textlink in der Primärfarbe mit Unterstreichung beim Hovern und sichtbarem Fokus.
 
     Props:
       href      Ziel
-      variant   default | subtle: default in Akzentfarbe, subtle in der Textfarbe (Standard: default)
+      variant   default | subtle: default in Primärfarbe, subtle in der Textfarbe (Standard: default)
       external  true = öffnet in neuem Tab (target="_blank" mit rel="noopener")
     Slots:
       default  Linktext

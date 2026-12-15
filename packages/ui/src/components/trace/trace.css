@@ -31,7 +31,7 @@ button.milled-trace__line,
 a.milled-trace__line { cursor: pointer; }
 button.milled-trace__line:hover,
 a.milled-trace__line:hover { color: var(--color-milled-ink); background: var(--color-milled-sunken); }
-.milled-trace__line:focus-visible { outline: 2px solid var(--color-milled-accent); outline-offset: 1px; }
+.milled-trace__line:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 1px; }
 
 .milled-trace__icon {
     display: inline-flex;
@@ -57,7 +57,7 @@ a.milled-trace__line:hover { color: var(--color-milled-ink); background: var(--c
     width: 0.875rem;
     height: 0.875rem;
     border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
-    border-top-color: var(--color-milled-accent);
+    border-top-color: var(--color-milled-primary);
     border-radius: 50%;
     animation: milled-trace-spin 0.8s linear infinite;
 }

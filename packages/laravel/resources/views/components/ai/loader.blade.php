@@ -11,12 +11,12 @@
       variant  spinner (auch ring) | classic | dots | pulse | scan | grid | shuffle | wave | sparkle | atom | morph | helix | twist | infinity
                (Standard: spinner)
       size     sm (16 px) | md (20 px) | lg (24 px); infinity ist 1,5-mal so breit (Standard: md)
-      color    accent | current | success | warning | danger (Standard: accent; current übernimmt die Textfarbe)
+      color    primary | current | success | warning | danger (Standard: primary; current übernimmt die Textfarbe)
       label    Text neben dem Indikator, z. B. "Denkt nach …"
     Slots:
       default  eigener Inhalt statt label, z. B. <milled:text-shimmer>
 --}}
-@props(['variant' => 'spinner', 'size' => 'md', 'color' => 'accent', 'label' => null])
+@props(['variant' => 'spinner', 'size' => 'md', 'color' => 'primary', 'label' => null])
 
 @php
     $variant = $variant === 'ring' ? 'spinner' : $variant;
@@ -24,11 +24,11 @@
     // Wie viele kleine Teile eine Variante zeichnet (die übrigen brauchen keine)
     $parts = ['classic' => 8, 'scan' => 1, 'grid' => 9, 'shuffle' => 3, 'wave' => 5, 'morph' => 1, 'helix' => 5, 'twist' => 3][$variant] ?? 0;
     $size = in_array($size, ['sm', 'md', 'lg'], true) ? $size : 'md';
-    $color = in_array($color, ['accent', 'current', 'success', 'warning', 'danger'], true) ? $color : 'accent';
+    $color = in_array($color, ['primary', 'current', 'success', 'warning', 'danger'], true) ? $color : 'primary';
     $hasContent = $label !== null || trim((string) $slot) !== '';
 @endphp
 
-<span {{ $attributes->class(['milled-loader', "milled-loader--{$variant}", "milled-loader--{$size}" => $size !== 'md', "milled-loader--{$color}" => $color !== 'accent']) }} role="status" @unless ($hasContent) aria-label="{{ __('milled::milled.common.loading') }}" @endunless>
+<span {{ $attributes->class(['milled-loader', "milled-loader--{$variant}", "milled-loader--{$size}" => $size !== 'md', "milled-loader--{$color}" => $color !== 'primary']) }} role="status" @unless ($hasContent) aria-label="{{ __('milled::milled.common.loading') }}" @endunless>
     <span class="milled-loader__indicator" aria-hidden="true">
         @if ($parts > 0)
             @for ($n = 0; $n < $parts; $n++)<span style="--i: {{ $n }}; --d: {{ $n % 3 + intdiv($n, 3) }}"></span>@endfor

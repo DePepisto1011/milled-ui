@@ -108,8 +108,8 @@ html.milled-scroll-lock {
     place-items: center;
     width: 2rem;
     height: 2rem;
-    color: var(--color-milled-accent-contrast);
-    background: var(--color-milled-accent);
+    color: var(--color-milled-primary-contrast);
+    background: var(--color-milled-primary);
     border-radius: var(--radius-milled-input);
 }
 

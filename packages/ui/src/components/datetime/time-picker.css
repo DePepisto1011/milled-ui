@@ -68,8 +68,8 @@
 .milled-time__option--selected,
 .milled-time__option--selected:hover {
     font-weight: 600;
-    color: var(--color-milled-accent-contrast);
-    background: var(--color-milled-accent);
+    color: var(--color-milled-primary-contrast);
+    background: var(--color-milled-primary);
 }
 
 .milled-time__footer {

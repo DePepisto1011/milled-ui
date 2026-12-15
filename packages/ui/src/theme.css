@@ -2,7 +2,7 @@
  * Milled – Theme (Meilenstein M1, Stand: hell und kühl)
  *
  * Was: Zentrale Design-Tokens als Tailwind-v4-Variablen. Aus jedem Token entsteht
- *      automatisch eine Utility-Klasse, z. B. --color-milled-accent => bg-milled-accent.
+ *      automatisch eine Utility-Klasse, z. B. --color-milled-primary => bg-milled-primary.
  * Warum: Alle Werte stehen an einer einzigen Stelle. Wer die Optik ändern will,
  *        ändert hier einen Wert und das ganze Kit zieht mit.
  *        Der Präfix "milled" verhindert Kollisionen mit anderen Bibliotheken im selben Projekt.
@@ -24,13 +24,13 @@
     --color-milled-ink: #111114; /* Haupttext */
     --color-milled-muted: #65645d; /* Nebentext, Beschriftungen */
 
-    /* Akzent: Milled-Petrol (aus dem Logo). Zentral austauschbar, alles andere leitet sich davon ab. */
-    --color-milled-accent: #2f7f73;
-    --color-milled-accent-hover: #276b61;
-    --color-milled-accent-contrast: #ffffff; /* Textfarbe auf dem Akzent */
-    --color-milled-accent-text: #297166; /* Akzent als Schrift (Links, aktive Tabs): mindestens 4,5 : 1 auf allen Flächen */
+    /* Primärfarbe: Milled-Petrol (aus dem Logo). Zentral austauschbar, alles andere leitet sich davon ab. */
+    --color-milled-primary: #2f7f73;
+    --color-milled-primary-hover: #276b61;
+    --color-milled-primary-contrast: #ffffff; /* Textfarbe auf dem Primärfarbe */
+    --color-milled-primary-text: #297166; /* Primärfarbe als Schrift (Links, aktive Tabs): mindestens 4,5 : 1 auf allen Flächen */
 
-    /* Gefahr: für destruktive Aktionen (Löschen, Fehler). Eigener Wert, damit er nicht vom Akzent abhängt. */
+    /* Gefahr: für destruktive Aktionen (Löschen, Fehler). Eigener Wert, damit er nicht vom Primärfarbe abhängt. */
     --color-milled-danger: #dc2626;
     --color-milled-danger-hover: #b91c1c;
     --color-milled-danger-contrast: #ffffff;
@@ -41,7 +41,7 @@
     --color-milled-success-text: #166534;
     --color-milled-warning-text: #92400e;
 
-    /* Erfolg und Warnung: für Badges, Alerts, Toasts. (Info nutzt die Akzentfarbe.) */
+    /* Erfolg und Warnung: für Badges, Alerts, Toasts. (Info nutzt die Primärfarbe.) */
     --color-milled-success: #15803d;
     --color-milled-success-contrast: #ffffff;
     --color-milled-warning: #b45309;
@@ -110,10 +110,10 @@
     --color-milled-code-comment: #65645d;
     --color-milled-ink: #111114;
     --color-milled-muted: #65645d;
-    --color-milled-accent: #2f7f73;
-    --color-milled-accent-hover: #276b61;
-    --color-milled-accent-contrast: #ffffff;
-    --color-milled-accent-text: #297166;
+    --color-milled-primary: #2f7f73;
+    --color-milled-primary-hover: #276b61;
+    --color-milled-primary-contrast: #ffffff;
+    --color-milled-primary-text: #297166;
     --color-milled-danger: #dc2626;
     --color-milled-danger-hover: #b91c1c;
     --color-milled-danger-contrast: #ffffff;
@@ -147,10 +147,10 @@
     --color-milled-code-comment: #9a988f;
     --color-milled-ink: #f4f3ef;
     --color-milled-muted: #a3a199;
-    --color-milled-accent: #5fb3a5;
-    --color-milled-accent-hover: #7cc4b8;
-    --color-milled-accent-contrast: #0b1513;
-    --color-milled-accent-text: #5fb3a5;
+    --color-milled-primary: #5fb3a5;
+    --color-milled-primary-hover: #7cc4b8;
+    --color-milled-primary-contrast: #0b1513;
+    --color-milled-primary-text: #5fb3a5;
     --color-milled-danger: #f0625f;
     --color-milled-danger-hover: #f48280;
     --color-milled-danger-contrast: #1a0b0b;

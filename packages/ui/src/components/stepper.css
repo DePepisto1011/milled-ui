@@ -31,7 +31,7 @@
 }
 
 .milled-stepper__item--done:not(:last-child)::after {
-    background: var(--color-milled-accent);
+    background: var(--color-milled-primary);
 }
 
 .milled-stepper__marker {
@@ -49,9 +49,9 @@
 }
 
 .milled-stepper__item--done .milled-stepper__marker {
-    color: var(--color-milled-accent-contrast);
-    background: var(--color-milled-accent);
-    border-color: var(--color-milled-accent);
+    color: var(--color-milled-primary-contrast);
+    background: var(--color-milled-primary);
+    border-color: var(--color-milled-primary);
 }
 
 .milled-stepper__item--current {

@@ -22,11 +22,11 @@
     border: 1px solid transparent;
     border-radius: var(--radius-milled-input);
     outline: none;
-    caret-color: var(--color-milled-accent);
+    caret-color: var(--color-milled-primary);
 }
 
 .milled-otp__cell:focus {
     background-color: var(--color-milled-surface);
-    border-color: var(--color-milled-accent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-milled-accent) 20%, transparent);
+    border-color: var(--color-milled-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-milled-primary) 20%, transparent);
 }

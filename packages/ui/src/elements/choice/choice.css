@@ -28,8 +28,8 @@
     border-radius: 50%;
 }
 
-/* Häkchen und Strich als Maske: die Farbe kommt aus --color-milled-accent-contrast, damit sie auch auf hellen
-   (eigenen) Akzentfarben sichtbar bleibt. Die Ecken folgen über border-radius dem Radius-Preset. */
+/* Häkchen und Strich als Maske: die Farbe kommt aus --color-milled-primary-contrast, damit sie auch auf hellen
+   (eigenen) Primärfarben sichtbar bleibt. Die Ecken folgen über border-radius dem Radius-Preset. */
 .milled-checkbox {
     display: inline-grid;
     place-content: center;
@@ -39,7 +39,7 @@
     width: 0.75rem;
     height: 0.75rem;
     content: '';
-    background: var(--color-milled-accent-contrast);
+    background: var(--color-milled-primary-contrast);
     -webkit-mask: var(--milled-checkbox-mark) center / contain no-repeat;
     mask: var(--milled-checkbox-mark) center / contain no-repeat;
     transform: scale(0);
@@ -48,8 +48,8 @@
 
 .milled-checkbox:checked,
 .milled-checkbox:indeterminate {
-    background-color: var(--color-milled-accent);
-    border-color: var(--color-milled-accent);
+    background-color: var(--color-milled-primary);
+    border-color: var(--color-milled-primary);
 }
 
 .milled-checkbox:checked {
@@ -76,14 +76,14 @@
     .milled-checkbox:indeterminate::after { background: CanvasText; }
 }
 .milled-radio:checked {
-    border-color: var(--color-milled-accent);
-    background-image: radial-gradient(circle, var(--color-milled-accent) 0 38%, transparent 42%);
+    border-color: var(--color-milled-primary);
+    background-image: radial-gradient(circle, var(--color-milled-primary) 0 38%, transparent 42%);
 }
 
 .milled-checkbox:focus-visible,
 .milled-radio:focus-visible,
 .milled-switch:focus-visible {
-    outline: 2px solid var(--color-milled-accent);
+    outline: 2px solid var(--color-milled-primary);
     outline-offset: 2px;
 }
 
@@ -229,13 +229,13 @@
 
 .milled-choices--cards .milled-check:has(> input:checked),
 .milled-choices--tiles .milled-check:has(> input:checked) {
-    background: color-mix(in srgb, var(--color-milled-accent) 5%, var(--color-milled-surface));
-    border-color: var(--color-milled-accent);
-    box-shadow: 0 0 0 1px var(--color-milled-accent);
+    background: color-mix(in srgb, var(--color-milled-primary) 5%, var(--color-milled-surface));
+    border-color: var(--color-milled-primary);
+    box-shadow: 0 0 0 1px var(--color-milled-primary);
 }
 
 .milled-choices--cards .milled-check:has(> input:checked) .milled-check__icon {
-    color: var(--color-milled-accent-text);
+    color: var(--color-milled-primary-text);
 }
 
 /* ---------- Kacheln (tiles): Bild oben, Auswahl als Marke in der Ecke ---------- */
@@ -319,9 +319,9 @@
 }
 
 .milled-choices--pills .milled-check:has(> input:checked) {
-    color: var(--color-milled-accent-contrast);
-    background: var(--color-milled-accent);
-    border-color: var(--color-milled-accent);
+    color: var(--color-milled-primary-contrast);
+    background: var(--color-milled-primary);
+    border-color: var(--color-milled-primary);
 }
 
 /* ---------- Buttons: verbundene Knöpfe wie eine Werkzeugleiste ---------- */
@@ -364,9 +364,9 @@
 
 .milled-choices--buttons .milled-check:has(> input:checked) {
     z-index: 1;
-    color: var(--color-milled-accent-text);
-    background: color-mix(in srgb, var(--color-milled-accent) 10%, var(--color-milled-surface));
-    border-color: var(--color-milled-accent);
+    color: var(--color-milled-primary-text);
+    background: color-mix(in srgb, var(--color-milled-primary) 10%, var(--color-milled-surface));
+    border-color: var(--color-milled-primary);
 }
 
 .milled-choices--buttons .milled-check:has(> input:checked) .milled-check__icon {
@@ -379,7 +379,7 @@
 .milled-choices--pills .milled-check:has(> input:focus-visible),
 .milled-choices--buttons .milled-check:has(> input:focus-visible) {
     z-index: 2;
-    outline: 2px solid var(--color-milled-accent);
+    outline: 2px solid var(--color-milled-primary);
     outline-offset: 2px;
 }
 

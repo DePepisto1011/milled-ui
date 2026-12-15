@@ -27,7 +27,7 @@
 }
 
 .milled-timeline__item--done:not(:last-child)::before {
-    background: var(--color-milled-accent);
+    background: var(--color-milled-primary);
 }
 
 .milled-timeline__dot {
@@ -41,16 +41,16 @@
 }
 
 .milled-timeline__item--done .milled-timeline__dot {
-    background: var(--color-milled-accent);
-    border-color: var(--color-milled-accent);
-    /* Häkchen in der Kontrastfarbe des Akzents (Maske statt fest weißem Bild) */
+    background: var(--color-milled-primary);
+    border-color: var(--color-milled-primary);
+    /* Häkchen in der Kontrastfarbe des Primärfarbe (Maske statt fest weißem Bild) */
     display: grid;
     place-content: center;
 }
 
 .milled-timeline__item--active .milled-timeline__dot {
-    border-color: var(--color-milled-accent);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-milled-accent) 18%, transparent);
+    border-color: var(--color-milled-primary);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-milled-primary) 18%, transparent);
 }
 
 .milled-timeline__title {

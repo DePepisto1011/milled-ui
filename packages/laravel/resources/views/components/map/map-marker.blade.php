@@ -12,7 +12,7 @@
       label      Beschriftung neben dem Punkt, z. B. "Berlin"
       name       Zugänglicher Name des Punktes (Standard: label, sonst tooltip, sonst "Ort")
       tooltip    kurzer Text beim Darüberfahren und bei Tastaturfokus
-      color      Farbe des Punktes als CSS-Wert, z. B. "var(--color-milled-danger)" (Standard: Akzentfarbe)
+      color      Farbe des Punktes als CSS-Wert, z. B. "var(--color-milled-danger)" (Standard: Primärfarbe)
       pulse      true = pulsierender Ring, z. B. für "live" (Standard: false)
       open       true = Fenster ist anfangs offen (Standard: false)
     Slots:

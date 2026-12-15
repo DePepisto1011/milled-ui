@@ -7,7 +7,7 @@
     Props:
       from     Startort als [Länge, Breite] (Pflicht)
       to       Zielort als [Länge, Breite] (Pflicht)
-      color    Farbe als CSS-Wert (Standard: Akzentfarbe)
+      color    Farbe als CSS-Wert (Standard: Primärfarbe)
       width    Strichstärke in Pixeln (Standard: 2)
       curve    Stärke der Biegung, 0 = gerade, 0.3 = stark (Standard: 0.18); negativ biegt zur anderen Seite
       opacity  Deckkraft von 0 bis 1 (Standard: 0.8)

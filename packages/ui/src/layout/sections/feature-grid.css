@@ -23,8 +23,8 @@
     width: 2.5rem;
     height: 2.5rem;
     margin-bottom: 0.25rem;
-    color: var(--color-milled-accent-hover);
-    background: color-mix(in srgb, var(--color-milled-accent) 12%, transparent);
+    color: var(--color-milled-primary-hover);
+    background: color-mix(in srgb, var(--color-milled-primary) 12%, transparent);
     border-radius: var(--radius-milled-input);
 }
 

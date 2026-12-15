@@ -52,6 +52,6 @@
 /* Der aktuell per Pfeiltasten gewählte Eintrag */
 .milled-command [aria-selected='true'] {
     background: var(--color-milled-sunken);
-    outline: 2px solid var(--color-milled-accent);
+    outline: 2px solid var(--color-milled-primary);
     outline-offset: -2px;
 }

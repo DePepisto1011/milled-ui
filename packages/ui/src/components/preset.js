@@ -1,7 +1,7 @@
 /**
  * Milled – preset (Alpine-Komponente)
  */
-import { CUSTOM_ACCENT, PRESET_ALL_KEYS, PRESET_OPTIONS, accentContrastReport, decodePreset, encodePreset, matchStyle, normalizeHex, presetCss, presetFontUrl, presetFromInput, presetFromJson, presetStyles, presetToJson } from '../lib/preset.js';
+import { CUSTOM_PRIMARY, PRESET_ALL_KEYS, PRESET_OPTIONS, primaryContrastReport, decodePreset, encodePreset, matchStyle, normalizeHex, presetCss, presetFontUrl, presetFromInput, presetFromJson, presetStyles, presetToJson } from '../lib/preset.js';
 import { t } from '../lib/i18n.js';
 
 export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]' } = {}) {
@@ -11,8 +11,8 @@ export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]
         // Icon-Set beim Laden der Seite (ein Wechsel lädt die Seite neu, siehe init)
         iconSet: null,
         copied: '',
-        // Eingabe der eigenen Akzentfarbe (Hex); wird erst übernommen, wenn sie gültig ist
-        customInput: decodePreset(code).customAccent ?? '#b45309',
+        // Eingabe der eigenen Primärfarbe (Hex); wird erst übernommen, wenn sie gültig ist
+        customInput: decodePreset(code).customPrimary ?? '#b45309',
         init() {
             // Schriften der Auswahllisten laden, damit jede Option in ihrer eigenen Schrift erscheint
             this.loadAllFonts('font');
@@ -117,7 +117,7 @@ export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]
         // Vorschau-Stil und Schriften setzen, Adresse aktualisieren
         apply() {
             // "Eigene Farbe" gewählt, aber noch keine Farbe gesetzt: die zuletzt eingegebene übernehmen
-            if (this.preset.accent === CUSTOM_ACCENT && !this.preset.customAccent) {
+            if (this.preset.primary === CUSTOM_PRIMARY && !this.preset.customPrimary) {
                 this.setCustom(normalizeHex(this.customInput) ?? '#b45309');
                 return;
             }
@@ -152,23 +152,23 @@ export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]
                 document.head.appendChild(link);
             }
         },
-        // Eigene Akzentfarbe wählen (aus Farbfeld oder Hex-Eingabe)
+        // Eigene Primärfarbe wählen (aus Farbfeld oder Hex-Eingabe)
         setCustom(value) {
             this.customInput = value;
             const hex = normalizeHex(value);
             if (hex) {
-                this.preset = { ...this.preset, accent: CUSTOM_ACCENT, customAccent: hex };
+                this.preset = { ...this.preset, primary: CUSTOM_PRIMARY, customPrimary: hex };
             }
         },
         isCustom() {
-            return this.preset.accent === CUSTOM_ACCENT;
+            return this.preset.primary === CUSTOM_PRIMARY;
         },
         customValid() {
             return normalizeHex(this.customInput) !== null;
         },
         // Kontrastprüfung der eigenen Farbe gegen den gewählten Grundton
         report() {
-            return this.isCustom() ? accentContrastReport(this.preset.customAccent, this.preset.base) : [];
+            return this.isCustom() ? primaryContrastReport(this.preset.customPrimary, this.preset.base) : [];
         },
         reportOk() {
             return this.report().every((r) => r.ok);

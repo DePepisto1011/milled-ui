@@ -19,7 +19,7 @@
         <span class="milled-nav-link__icon" aria-hidden="true"><milled:icon :name="$icon" class="size-5" /></span>
     @endif
     <span class="milled-nav-link__text">
-        <span class="milled-nav-link__title">{{ $slot }}@if ($badge)<milled:badge variant="accent" size="sm">{{ $badge }}</milled:badge>@endif</span>
+        <span class="milled-nav-link__title">{{ $slot }}@if ($badge)<milled:badge variant="primary" size="sm">{{ $badge }}</milled:badge>@endif</span>
         @if ($description)<span class="milled-nav-link__description">{{ $description }}</span>@endif
     </span>
 </a>

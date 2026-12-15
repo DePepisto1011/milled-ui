@@ -26,8 +26,8 @@
 .milled-phone--xs .milled-phone__field { height: calc(var(--milled-control-xs) * var(--milled-density, 1)); font-size: 0.75rem; }
 
 .milled-phone__field:focus-within {
-    border-color: var(--color-milled-accent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-milled-accent) 20%, transparent);
+    border-color: var(--color-milled-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-milled-primary) 20%, transparent);
 }
 
 .milled-phone[data-invalid='true'] .milled-phone__field { border-color: var(--color-milled-danger); }
@@ -49,7 +49,7 @@
 
 .milled-phone__country:hover:not(:disabled) { background: var(--color-milled-sunken); }
 .milled-phone--filled .milled-phone__country:hover:not(:disabled) { background: color-mix(in srgb, var(--color-milled-ink) 6%, transparent); }
-.milled-phone__country:focus-visible { outline: 2px solid var(--color-milled-accent); outline-offset: -2px; }
+.milled-phone__country:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: -2px; }
 .milled-phone__country:disabled { cursor: inherit; }
 
 .milled-phone__flag { font-size: 1.125em; line-height: 1; }

@@ -6,7 +6,7 @@
 }
 
 .milled-toggle {
-    --milled-toggle-color: var(--color-milled-accent);
+    --milled-toggle-color: var(--color-milled-primary);
     display: inline-flex;
     gap: 0.5rem;
     align-items: center;
@@ -52,5 +52,5 @@
 .milled-toggle[aria-pressed='true'] .milled-toggle__icon { color: var(--milled-toggle-color); }
 .milled-toggle--outline[aria-pressed='true'] { border-color: color-mix(in srgb, var(--milled-toggle-color) 55%, var(--color-milled-line-strong)); }
 
-.milled-toggle:focus-visible { outline: 2px solid var(--color-milled-accent); outline-offset: 2px; }
+.milled-toggle:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; }
 .milled-toggle:disabled { opacity: 0.5; cursor: not-allowed; }

@@ -21,7 +21,7 @@
     <div class="milled-article__body">
         @if ($category || $date)
             <div class="milled-article__meta">
-                @if ($category)<milled:badge variant="accent" size="sm">{{ $category }}</milled:badge>@endif
+                @if ($category)<milled:badge variant="primary" size="sm">{{ $category }}</milled:badge>@endif
                 @if ($date)<span>{{ $date }}</span>@endif
             </div>
         @endif

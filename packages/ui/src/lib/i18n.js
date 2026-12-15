@@ -18,9 +18,9 @@ const TEXTE = {
         'preset.loaded': 'Preset geladen.',
         'preset.imported': 'Preset importiert.',
         'preset.imported_named': 'Preset :name importiert.',
-        'contrast.button': 'Text auf Akzent-Buttons',
-        'contrast.text': 'Akzent als Text/Link auf dem Hintergrund',
-        'contrast.ui': 'Akzent als Rahmen/Schalter auf dem Hintergrund',
+        'contrast.button': 'Text auf Primär-Buttons',
+        'contrast.text': 'Primärfarbe als Text/Link auf dem Hintergrund',
+        'contrast.ui': 'Primärfarbe als Rahmen/Schalter auf dem Hintergrund',
     },
     en: {
         'upload.type': ':file: file type not allowed.',
@@ -34,9 +34,9 @@ const TEXTE = {
         'preset.loaded': 'Preset loaded.',
         'preset.imported': 'Preset imported.',
         'preset.imported_named': 'Preset :name imported.',
-        'contrast.button': 'Text on accent buttons',
-        'contrast.text': 'Accent as text/link on the background',
-        'contrast.ui': 'Accent as border/control on the background',
+        'contrast.button': 'Text on primary buttons',
+        'contrast.text': 'Primary color as text/link on the background',
+        'contrast.ui': 'Primary color as border/control on the background',
     },
 };
 

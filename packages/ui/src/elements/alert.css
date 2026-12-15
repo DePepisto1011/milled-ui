@@ -2,7 +2,7 @@
 
 /* ---------- Alert ---------- */
 .milled-alert {
-    --milled-alert-color: var(--color-milled-accent);
+    --milled-alert-color: var(--color-milled-primary);
     display: flex;
     align-items: flex-start;
     gap: 0.75rem;
@@ -15,7 +15,7 @@
     border-radius: var(--radius-milled-input);
 }
 
-.milled-alert--info { --milled-alert-color: var(--color-milled-accent); }
+.milled-alert--info { --milled-alert-color: var(--color-milled-primary); }
 .milled-alert--success { --milled-alert-color: var(--color-milled-success); }
 .milled-alert--warning { --milled-alert-color: var(--color-milled-warning); }
 .milled-alert--danger { --milled-alert-color: var(--color-milled-danger); }

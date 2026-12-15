@@ -43,7 +43,7 @@
 }
 
 .milled-autocomplete__option[aria-selected='true'] {
-    outline: 2px solid var(--color-milled-accent);
+    outline: 2px solid var(--color-milled-primary);
     outline-offset: -2px;
 }
 

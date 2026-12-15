@@ -12,16 +12,16 @@
       current        true = aktuelle Seite (weiße Pille, aria-current); weglassen = automatisch erkennen
       active         Alte Schreibweise von current (gleiche Wirkung)
       badge          kleine Zahl oder Text rechts (optional)
-      badge-color    accent | neutral | success | warning | danger (Standard: accent)
+      badge-color    primary | neutral | success | warning | danger (Standard: primary)
       badge-variant  solid (getönte Fläche) | outline (nur Rahmen) (Standard: solid)
       disabled       true = nicht bedienbar
     Slots:
       default  Beschriftung
 --}}
-@props(['href' => null, 'icon' => null, 'iconTrailing' => null, 'current' => null, 'active' => null, 'badge' => null, 'badgeColor' => 'accent', 'badgeVariant' => 'solid', 'disabled' => false])
+@props(['href' => null, 'icon' => null, 'iconTrailing' => null, 'current' => null, 'active' => null, 'badge' => null, 'badgeColor' => 'primary', 'badgeVariant' => 'solid', 'disabled' => false])
 
 @php
-    $badgeColor = in_array($badgeColor, ['accent', 'neutral', 'success', 'warning', 'danger'], true) ? $badgeColor : 'accent';
+    $badgeColor = in_array($badgeColor, ['primary', 'neutral', 'success', 'warning', 'danger'], true) ? $badgeColor : 'primary';
     $badgeVariant = $badgeVariant === 'outline' ? 'outline' : 'solid';
 
     // Aktuell: ausdrücklich gesetzt (current/active) oder die Adresse des Eintrags entspricht der aufgerufenen Seite

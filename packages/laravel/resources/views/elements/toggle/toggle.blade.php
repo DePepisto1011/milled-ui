@@ -6,7 +6,7 @@
     der Zustand steht zusätzlich in einer versteckten Checkbox (name, wire:model … gehören dorthin).
 
     Props:
-      icon      Icon-Name; Linien-Icon wenn aus, Icon in der Akzentfarbe wenn an
+      icon      Icon-Name; Linien-Icon wenn aus, Icon in der Primärfarbe wenn an
       on-icon    Icon im eingeschalteten Zustand (überschreibt icon)
       off-icon   Icon im ausgeschalteten Zustand (überschreibt icon)
       label     Beschriftung in beiden Zuständen (alternativ der Slot)
@@ -14,7 +14,7 @@
       off-label  Beschriftung im ausgeschalteten Zustand
       size      xs | sm | md | lg (Standard: md; base = md) – Höhe 24/32/40/48 px wie Buttons und Eingabefelder
       variant   outline | filled | ghost | subtle (Standard: outline)
-      color     Farbe des aktiven Zustands als CSS-Farbe oder Token (Standard: Akzent)
+      color     Farbe des aktiven Zustands als CSS-Farbe oder Token (Standard: Primärfarbe)
       tooltip   Tooltip-Text; dient bei reinen Icon-Toggles auch als zugänglicher Name
       checked   true = Startzustand an
       disabled  true = nicht bedienbar
