@@ -2,7 +2,7 @@
     Milled – Badge (kleine Status-Markierung)
 
     Props:
-      variant  neutral | primary | success | warning | danger (Standard: neutral)
+      variant  neutral | primary | accent | success | warning | danger (Standard: neutral)
       size     sm | md (Standard: md)
       solid    true = gefüllte Farbfläche mit weißem Text
       dot      true = kleiner Punkt vor dem Text
@@ -10,7 +10,7 @@
 @props(['variant' => 'neutral', 'size' => 'md', 'solid' => false, 'dot' => false])
 
 @php
-    $variant = in_array($variant, ['neutral', 'primary', 'success', 'warning', 'danger'], true) ? $variant : 'neutral';
+    $variant = in_array($variant, ['neutral', 'primary', 'accent', 'success', 'warning', 'danger'], true) ? $variant : 'neutral';
 @endphp
 
 <span {{ $attributes->class(['milled-badge', "milled-badge--{$variant}", 'milled-badge--sm' => $size === 'sm', 'milled-badge--solid' => $solid]) }}>

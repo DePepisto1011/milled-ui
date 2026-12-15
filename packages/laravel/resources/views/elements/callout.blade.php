@@ -2,7 +2,7 @@
     Milled – Callout (Hinweisbox in Texten und Dokumentation)
 
     Props:
-      variant  note | tip | warning | danger (Standard: note)
+      variant  note | accent | tip | warning | danger (Standard: note; accent = Akzentfarbe)
       title  Überschrift (optional)
     Slots:
       default  Der Text
@@ -10,8 +10,8 @@
 @props(['variant' => 'note', 'title' => null])
 
 @php
-    $variant = in_array($variant, ['note', 'tip', 'warning', 'danger'], true) ? $variant : 'note';
-    $icon = ['note' => 'information-circle', 'tip' => 'sparkles', 'warning' => 'exclamation-triangle', 'danger' => 'exclamation-circle'][$variant];
+    $variant = in_array($variant, ['note', 'accent', 'tip', 'warning', 'danger'], true) ? $variant : 'note';
+    $icon = ['note' => 'information-circle', 'accent' => 'megaphone', 'tip' => 'sparkles', 'warning' => 'exclamation-triangle', 'danger' => 'exclamation-circle'][$variant];
 @endphp
 
 <aside {{ $attributes->class(['milled-callout', "milled-callout--{$variant}"]) }}>

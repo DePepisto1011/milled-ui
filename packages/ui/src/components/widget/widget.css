@@ -10,6 +10,20 @@
     border-radius: calc(var(--radius-milled-card) + 0.375rem);
 }
 
+/* Getönter Rahmen (tone="primary" oder "accent"); die Inhaltsfläche darin bleibt hell und behält die normale Schriftfarbe */
+.milled-widget--primary { color: var(--color-milled-primary-contrast); background: var(--color-milled-primary); }
+.milled-widget--accent { color: var(--color-milled-accent-contrast); background: var(--color-milled-accent); }
+
+.milled-widget--primary .milled-widget__description,
+.milled-widget--primary .milled-widget__legend-item,
+.milled-widget--primary .milled-widget__footer,
+.milled-widget--accent .milled-widget__description,
+.milled-widget--accent .milled-widget__legend-item,
+.milled-widget--accent .milled-widget__footer { color: color-mix(in srgb, currentColor 88%, transparent); }
+
+.milled-widget--primary .milled-widget__content,
+.milled-widget--accent .milled-widget__content { color: var(--color-milled-ink); }
+
 .milled-widget__header {
     display: flex;
     flex-wrap: wrap;

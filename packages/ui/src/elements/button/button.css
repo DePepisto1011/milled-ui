@@ -71,6 +71,14 @@
     --milled-btn-bg-hover: var(--color-milled-primary-hover);
 }
 
+/* Akzentfarbe: sparsam für eine einzelne Hervorhebung (Standard: sieht aus wie primary) */
+.milled-btn--accent {
+    --milled-btn-bg: var(--color-milled-accent);
+    --milled-btn-fg: var(--color-milled-accent-contrast);
+    --milled-btn-border: transparent;
+    --milled-btn-bg-hover: var(--color-milled-accent-hover);
+}
+
 .milled-btn--secondary {
     /* entspricht den Standardwerten oben, steht hier nur der Klarheit halber */
     --milled-btn-bg: var(--color-milled-surface);

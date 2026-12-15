@@ -10,6 +10,20 @@
     box-shadow: var(--shadow-milled-surface);
 }
 
+/* Getönte Karte (tone="primary" oder "accent"): volle Farbfläche mit der passenden Schriftfarbe. Beschreibung und Fußzeile
+   leiten ihre Töne von der Schriftfarbe ab, damit sie auf jeder Preset-Farbe lesbar bleiben. */
+.milled-card--primary { color: var(--color-milled-primary-contrast); background: var(--color-milled-primary); border-color: transparent; }
+.milled-card--accent { color: var(--color-milled-accent-contrast); background: var(--color-milled-accent); border-color: transparent; }
+
+.milled-card--primary .milled-card__description,
+.milled-card--accent .milled-card__description { color: color-mix(in srgb, currentColor 88%, transparent); }
+
+.milled-card--primary .milled-card__footer,
+.milled-card--accent .milled-card__footer {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    border-top-color: color-mix(in srgb, currentColor 22%, transparent);
+}
+
 .milled-card__header {
     padding: 1.25rem 1.5rem 0;
 }

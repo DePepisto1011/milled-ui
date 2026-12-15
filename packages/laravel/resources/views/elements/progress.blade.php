@@ -4,7 +4,7 @@
     Props:
       value          aktueller Wert
       max            Höchstwert (Standard: 100)
-      variant        primary | success | warning | danger (Standard: primary)
+      variant        primary | accent | success | warning | danger (Standard: primary)
       size           md | lg
       indeterminate  true = unbestimmt (läuft hin und her)
       label          true = zeigt die Prozentzahl rechts neben dem Balken
@@ -13,7 +13,7 @@
 @props(['value' => 0, 'max' => 100, 'variant' => 'primary', 'size' => 'md', 'indeterminate' => false, 'label' => false, 'name' => __('milled::milled.common.progress')])
 
 @php
-    $variant = in_array($variant, ['primary', 'success', 'warning', 'danger'], true) ? $variant : 'primary';
+    $variant = in_array($variant, ['primary', 'accent', 'success', 'warning', 'danger'], true) ? $variant : 'primary';
     $max = max(1, (float) $max);
     $percent = (int) round(min(100, max(0, ((float) $value / $max) * 100)));
 @endphp

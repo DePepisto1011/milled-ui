@@ -11,22 +11,24 @@
       description  Beschreibung neben oder unter dem Titel
       flush        true = Inhaltsfläche ohne Innenabstand, z. B. für eine Tabelle (Standard: false)
       heading      h2 | h3 | h4: Ebene der Überschrift (Standard: h3)
+      tone         default | primary | accent: Rahmen in der Primär- oder Akzentfarbe, die Inhaltsfläche bleibt hell (Standard: default)
     Slots:
       default  der Inhalt: Diagramm, Tabelle, Kennzahlen …
       legend   Legende rechts oben, z. B. <milled:widget-legend-item color="var(--color-milled-primary)">Besucher</milled:widget-legend-item>
       actions  Aktionen rechts oben, z. B. ein Zeitraum-Auswahlfeld oder ein Menü
       footer   Zeile unter der Inhaltsfläche, z. B. "Zuletzt aktualisiert vor 5 Minuten"
 --}}
-@props(['title' => null, 'description' => null, 'flush' => false, 'heading' => 'h3'])
+@props(['title' => null, 'description' => null, 'flush' => false, 'heading' => 'h3', 'tone' => 'default'])
 
 @php
     $heading = in_array($heading, ['h2', 'h3', 'h4'], true) ? $heading : 'h3';
+    $tone = in_array($tone, ['primary', 'accent'], true) ? $tone : 'default';
     $flush = filter_var($flush, FILTER_VALIDATE_BOOLEAN);
     $id = 'milled-widget-'.substr(md5(uniqid('', true)), 0, 8);
     $hasHeader = $title || $description || isset($legend) || isset($actions);
 @endphp
 
-<section {{ $attributes->class('milled-widget') }} @if ($title) aria-labelledby="{{ $id }}" @endif>
+<section {{ $attributes->class(['milled-widget', "milled-widget--{$tone}" => $tone !== 'default']) }} @if ($title) aria-labelledby="{{ $id }}" @endif>
     @if ($hasHeader)
         <header class="milled-widget__header">
             <div class="milled-widget__heading">

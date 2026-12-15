@@ -1,5 +1,5 @@
 /**
- * Milled – Presets (Grundton, Primärfarbe, Radius, Dichte, Schatten, Schriften)
+ * Milled – Presets (Grundton, Primärfarbe, Akzentfarbe, Radius, Dichte, Schatten, Schriften)
  *
  * Was: Liest die Optionen aus presets.json, wandelt ein Preset in einen kurzen Code (für die URL) und zurück
  *      und erzeugt das CSS, das die Theme-Variablen überschreibt.
@@ -15,6 +15,8 @@
  *              (aus) oder "m1583106s2" (raised). So bleiben alle älteren Codes gültig und unverändert.
  *              Icon-Set genauso mit "i" + Index (i1 = Tabler, i2 = Lucide), z. B. "m1583106s0i1"; es wirkt serverseitig
  *              (<milled:icon> liest den Code über Milled\Icons::presetUsing), nicht über CSS-Variablen.
+ *              Akzentfarbe (sparsam eingesetzte Zusatzfarbe, Standard: wie die Primärfarbe): nur bei Abweichung, ganz am Ende
+ *              "x" + Index in der Farbliste (x1 = Blau …) oder "xz" + 6 Hex-Zeichen für eine eigene Farbe, z. B. "m1583106xzf5c400".
  */
 import data from '../presets.json' with { type: 'json' };
 import { formatColor, hslToRgb, parseColor, rgbToHsl } from './color.js';
@@ -23,11 +25,14 @@ import { t } from './i18n.js';
 /** Kennung der eigenen Primärfarbe (im Code als "z" plus Hex-Wert). */
 export const CUSTOM_PRIMARY = 'eigen';
 
+/** Kennung der eigenen Akzentfarbe (im Code als "xz" plus Hex-Wert); "primary" = wie die Primärfarbe (Standard). */
+export const CUSTOM_ACCENT = 'eigen';
+
 /** Reihenfolge der Bestandteile im Code. */
 export const PRESET_KEYS = ['base', 'primary', 'radius', 'density', 'font', 'heading'];
 
 /** Einstellungen, die nur als Anhang im Code stehen, wenn sie vom Standard abweichen: Schlüssel => Kennbuchstabe. */
-export const PRESET_SUFFIXES = { shadow: 's', icons: 'i' };
+export const PRESET_SUFFIXES = { shadow: 's', icons: 'i', accent: 'x' };
 
 /** Alle einstellbaren Bestandteile (für Auswahllisten, Zufall und Prüfung). */
 export const PRESET_ALL_KEYS = [...PRESET_KEYS, ...Object.keys(PRESET_SUFFIXES)];
@@ -46,7 +51,7 @@ export function encodePreset(preset) {
     const chars = PRESET_KEYS.map((key) => (key === 'primary' && full.primary === CUSTOM_PRIMARY ? 'z' : data[key].findIndex((o) => o.id === full[key]).toString(36)));
     const suffix = Object.entries(PRESET_SUFFIXES)
         .filter(([key]) => full[key] !== data.defaults[key])
-        .map(([key, letter]) => letter + data[key].findIndex((o) => o.id === full[key]).toString(36))
+        .map(([key, letter]) => (key === 'accent' && full.accent === CUSTOM_ACCENT ? `${letter}z${full.customAccent.slice(1)}` : letter + data[key].findIndex((o) => o.id === full[key]).toString(36)))
         .join('');
     return `m${data.version}${chars.join('')}${full.primary === CUSTOM_PRIMARY ? full.customPrimary.slice(1) : ''}${suffix}`;
 }
@@ -59,6 +64,13 @@ export function decodePreset(code) {
         return preset;
     }
     let digits = text.slice(2);
+    // Eigene Akzentfarbe ("xz" + 6 Hex-Zeichen) steht ganz am Ende und ist länger als die übrigen Anhänge
+    const custom = digits.match(/xz([0-9a-f]{6})$/);
+    if (custom && digits.length > PRESET_KEYS.length) {
+        preset.accent = CUSTOM_ACCENT;
+        preset.customAccent = `#${custom[1]}`;
+        digits = digits.slice(0, -8);
+    }
     // Anhänge wie "s2" (Schatten) vom Ende lesen; der Rest ist der bisherige Code
     for (const [key, letter] of Object.entries(PRESET_SUFFIXES).reverse()) {
         const match = digits.match(new RegExp(`${letter}([0-9a-z])$`));
@@ -100,6 +112,11 @@ export function normalizePreset(preset = {}) {
         result.primary = CUSTOM_PRIMARY;
         result.customPrimary = hex;
     }
+    const accentHex = normalizeHex(preset.customAccent);
+    if (preset.accent === CUSTOM_ACCENT && accentHex) {
+        result.accent = CUSTOM_ACCENT;
+        result.customAccent = accentHex;
+    }
     return result;
 }
 
@@ -140,7 +157,7 @@ function textOn(hex) {
 
 /**
  * Primärfarbe als Schrift (Links, aktive Tabs, Outline-Buttons): so weit abgedunkelt (hell) bzw. aufgehellt (dunkel),
- * bis sie auf allen Flächen des Grundtons mindestens 4,5 : 1 erreicht. Reicht der Primärfarbe schon, bleibt er unverändert.
+ * bis sie auf allen Flächen des Grundtons mindestens 4,5 : 1 erreicht. Reicht sie schon, bleibt sie unverändert.
  *
  * @param {string} hex          Primärfarbe
  * @param {string[]} surfaces   Flächen, auf denen Text in Primärfarbe stehen kann (bg, surface, sunken)
@@ -172,12 +189,16 @@ export function customPrimaryValues(hex, darkSurface = '#161a21') {
 }
 
 /**
- * Prüft eine Primärfarbe gegen die Flächen des Grundtons (hell) und meldet zu wenig Kontrast.
+ * Prüft eine Primär- oder Akzentfarbe gegen die Flächen des Grundtons (hell) und meldet zu wenig Kontrast.
  * Text braucht mindestens 4,5 : 1, Bedienelemente und Rahmen (Fokus, Schalter) mindestens 3 : 1.
  *
+ * @param {string} hex
+ * @param {string} [baseId]
+ * @param {'primary'|'accent'} [role] bestimmt nur die Beschriftung der Zeilen
  * @returns {{id:string,label:string,ratio:number,min:number,ok:boolean}[]}
  */
-export function primaryContrastReport(hex, baseId = data.defaults.base) {
+export function primaryContrastReport(hex, baseId = data.defaults.base, role = 'primary') {
+    const key = (name) => (role === 'accent' ? `contrast.accent_${name}` : `contrast.${name}`);
     const color = normalizeHex(hex);
     if (!color) {
         return [];
@@ -189,10 +210,10 @@ export function primaryContrastReport(hex, baseId = data.defaults.base) {
         return { id, label, ratio, min, ok: ratio >= min };
     };
     return [
-        check('button', t('contrast.button'), values.light['primary-contrast'], color, 4.5),
+        check('button', t(key('button')), values.light['primary-contrast'], color, 4.5),
         // Schrift in Primärfarbe wird automatisch angepasst (readablePrimary); geprüft wird der tatsächlich genutzte Wert
-        check('text', t('contrast.text'), readablePrimary(color, [base.light.bg, base.light.surface, base.light.sunken]), base.light.bg, 4.5),
-        check('ui', t('contrast.ui'), color, base.light.bg, 3),
+        check('text', t(key('text')), readablePrimary(color, [base.light.bg, base.light.surface, base.light.sunken]), base.light.bg, 4.5),
+        check('ui', t(key('ui')), color, base.light.bg, 3),
     ];
 }
 const option = (key, id) => data[key].find((o) => o.id === id) ?? data[key][0];
@@ -210,6 +231,10 @@ export function presetVariables(preset) {
     const font = option('font', p.font);
     const heading = option('heading', p.heading);
     const shadow = option('shadow', p.shadow);
+    // Akzentfarbe: ohne eigene Wahl dieselben Werte wie die Primärfarbe
+    const accent = p.accent === CUSTOM_ACCENT
+        ? customPrimaryValues(p.customAccent, option('base', p.base).dark.surface)
+        : p.accent === 'primary' ? primary : option('accent', p.accent);
 
     const colors = (mode) => {
         const vars = {};
@@ -218,7 +243,13 @@ export function presetVariables(preset) {
         }
         // Primärfarbe als Schrift: abgeleitet, damit Links und aktive Tabs auf jeder Fläche lesbar sind (WCAG AA)
         vars['--color-milled-primary-text'] = readablePrimary(primary[mode].primary, [base[mode].bg, base[mode].surface, base[mode].sunken], mode);
-        // Code-Farbe folgt dem Primärfarbe, damit Beispiele zum Preset passen
+        // Akzentfarbe (sparsam eingesetzt): gleiche Ableitung wie bei der Primärfarbe; stets ausgegeben, damit auch Bereiche
+        // mit eigenem Preset die Werte ihrer Primärfarbe nicht erben
+        vars['--color-milled-accent'] = accent[mode].primary;
+        vars['--color-milled-accent-hover'] = accent[mode]['primary-hover'];
+        vars['--color-milled-accent-contrast'] = accent[mode]['primary-contrast'];
+        vars['--color-milled-accent-text'] = readablePrimary(accent[mode].primary, [base[mode].bg, base[mode].surface, base[mode].sunken], mode);
+        // Code-Farbe folgt der Primärfarbe, damit Beispiele zum Preset passen
         vars['--color-milled-code-text'] = primary[mode]['primary-hover'];
         // Schatten der Flächen (Karten, Kacheln …); hell und dunkel haben eigene Werte
         vars['--shadow-milled-surface'] = shadow[mode];
@@ -290,7 +321,7 @@ export function presetFromInput(text) {
     const value = String(text ?? '').trim();
     const fromUrl = value.match(/[?&]preset=([0-9a-z]+)/i);
     const code = (fromUrl ? fromUrl[1] : value).toLowerCase();
-    if (!/^m1[0-9a-z]{6}([0-9a-f]{6})?(s[0-9a-z])?(i[0-9a-z])?$/.test(code)) {
+    if (!/^m1[0-9a-z]{6}([0-9a-f]{6})?(s[0-9a-z])?(i[0-9a-z])?(x[0-9a-z]|xz[0-9a-f]{6})?$/.test(code)) {
         return null;
     }
     const preset = decodePreset(code);
@@ -324,7 +355,7 @@ export function presetFromJson(text) {
     }
     const name = typeof json.name === 'string' ? json.name : '';
     const source = json.preset && typeof json.preset === 'object' ? json.preset : json;
-    const known = PRESET_ALL_KEYS.some((key) => key in source) || 'customPrimary' in source;
+    const known = PRESET_ALL_KEYS.some((key) => key in source) || 'customPrimary' in source || 'customAccent' in source;
     if (known) {
         return { preset: normalizePreset(source), name };
     }

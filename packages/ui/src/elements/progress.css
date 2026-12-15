@@ -10,6 +10,7 @@
     border-radius: var(--radius-milled-pill);
 }
 
+.milled-progress--accent { --milled-progress-color: var(--color-milled-accent); }
 .milled-progress--success { --milled-progress-color: var(--color-milled-success); }
 .milled-progress--warning { --milled-progress-color: var(--color-milled-warning); }
 .milled-progress--danger { --milled-progress-color: var(--color-milled-danger); }

@@ -6,7 +6,7 @@
       value  Aktueller Wert
       max  Höchstwert (Standard: 100)
       hint  Hinweistext darunter
-      variant  primary | success | warning | danger
+      variant  primary | accent | success | warning | danger
 --}}
 @props(['title', 'value' => 0, 'max' => 100, 'hint' => null, 'variant' => 'primary'])
 

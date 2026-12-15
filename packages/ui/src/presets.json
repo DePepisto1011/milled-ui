@@ -8,7 +8,8 @@
         "font": "inter",
         "heading": "inter-tight",
         "shadow": "soft",
-        "icons": "heroicons"
+        "icons": "heroicons",
+        "accent": "primary"
     },
     "styles": [
         {
@@ -27,7 +28,7 @@
         {
             "id": "eisblau",
             "label": "Eisblau",
-            "description": "Hell und kühl, runde Formen, blauer Akzent.",
+            "description": "Hell und kühl, runde Formen, blaue Primärfarbe.",
             "preset": {
                 "base": "eisblau",
                 "primary": "blau",
@@ -40,7 +41,7 @@
         {
             "id": "studio",
             "label": "Studio",
-            "description": "Neutral und sachlich mit schwarzem Akzent.",
+            "description": "Neutral und sachlich mit schwarzer Primärfarbe.",
             "preset": {
                 "base": "zink",
                 "primary": "schwarz",
@@ -79,7 +80,7 @@
         {
             "id": "natur",
             "label": "Natur",
-            "description": "Warmer Grundton mit grünem Akzent.",
+            "description": "Warmer Grundton mit grüner Primärfarbe.",
             "preset": {
                 "base": "stein",
                 "primary": "gruen",
@@ -92,7 +93,7 @@
         {
             "id": "sonne",
             "label": "Sonne",
-            "description": "Freundlich und luftig mit orangem Akzent.",
+            "description": "Freundlich und luftig mit oranger Primärfarbe.",
             "preset": {
                 "base": "neutral",
                 "primary": "orange",
@@ -262,6 +263,138 @@
         }
     ],
     "primary": [
+        {
+            "id": "blau",
+            "label": "Blau",
+            "light": {
+                "primary": "#2563eb",
+                "primary-hover": "#1d4ed8",
+                "primary-contrast": "#ffffff"
+            },
+            "dark": {
+                "primary": "#5b9bff",
+                "primary-hover": "#7db0ff",
+                "primary-contrast": "#0b1220"
+            }
+        },
+        {
+            "id": "indigo",
+            "label": "Indigo",
+            "light": {
+                "primary": "#4f46e5",
+                "primary-hover": "#4338ca",
+                "primary-contrast": "#ffffff"
+            },
+            "dark": {
+                "primary": "#818cf8",
+                "primary-hover": "#a5b4fc",
+                "primary-contrast": "#0e0b24"
+            }
+        },
+        {
+            "id": "violett",
+            "label": "Violett",
+            "light": {
+                "primary": "#7c3aed",
+                "primary-hover": "#6d28d9",
+                "primary-contrast": "#ffffff"
+            },
+            "dark": {
+                "primary": "#a78bfa",
+                "primary-hover": "#c4b5fd",
+                "primary-contrast": "#150b26"
+            }
+        },
+        {
+            "id": "petrol",
+            "label": "Petrol",
+            "light": {
+                "primary": "#0f766e",
+                "primary-hover": "#115e59",
+                "primary-contrast": "#ffffff"
+            },
+            "dark": {
+                "primary": "#2dd4bf",
+                "primary-hover": "#5eead4",
+                "primary-contrast": "#03130f"
+            }
+        },
+        {
+            "id": "gruen",
+            "label": "Grün",
+            "light": {
+                "primary": "#15803d",
+                "primary-hover": "#166534",
+                "primary-contrast": "#ffffff"
+            },
+            "dark": {
+                "primary": "#4ade80",
+                "primary-hover": "#86efac",
+                "primary-contrast": "#06140b"
+            }
+        },
+        {
+            "id": "orange",
+            "label": "Orange",
+            "light": {
+                "primary": "#c2410c",
+                "primary-hover": "#9a3412",
+                "primary-contrast": "#ffffff"
+            },
+            "dark": {
+                "primary": "#fb923c",
+                "primary-hover": "#fdba74",
+                "primary-contrast": "#1a0c03"
+            }
+        },
+        {
+            "id": "rose",
+            "label": "Rose",
+            "light": {
+                "primary": "#e11d48",
+                "primary-hover": "#be123c",
+                "primary-contrast": "#ffffff"
+            },
+            "dark": {
+                "primary": "#fb7185",
+                "primary-hover": "#fda4af",
+                "primary-contrast": "#1f070c"
+            }
+        },
+        {
+            "id": "schwarz",
+            "label": "Schwarz",
+            "light": {
+                "primary": "#18181b",
+                "primary-hover": "#3f3f46",
+                "primary-contrast": "#ffffff"
+            },
+            "dark": {
+                "primary": "#f4f4f5",
+                "primary-hover": "#ffffff",
+                "primary-contrast": "#18181b"
+            }
+        },
+        {
+            "id": "milled",
+            "label": "Milled-Petrol",
+            "light": {
+                "primary": "#2f7f73",
+                "primary-hover": "#276b61",
+                "primary-contrast": "#ffffff"
+            },
+            "dark": {
+                "primary": "#5fb3a5",
+                "primary-hover": "#7cc4b8",
+                "primary-contrast": "#0b1513"
+            }
+        }
+    ],
+    "accent": [
+        {
+            "id": "primary",
+            "label": "Wie die Primärfarbe"
+        },
         {
             "id": "blau",
             "label": "Blau",

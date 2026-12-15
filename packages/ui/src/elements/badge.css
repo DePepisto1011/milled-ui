@@ -19,6 +19,7 @@
 
 .milled-badge--neutral { --milled-badge-color: var(--color-milled-muted); background: var(--color-milled-sunken); }
 .milled-badge--primary { --milled-badge-color: var(--color-milled-primary-hover); }
+.milled-badge--accent { --milled-badge-color: var(--color-milled-accent); --milled-badge-text: var(--color-milled-accent-text); }
 .milled-badge--success { --milled-badge-color: var(--color-milled-success); --milled-badge-text: var(--color-milled-success-text); }
 .milled-badge--warning { --milled-badge-color: var(--color-milled-warning); --milled-badge-text: var(--color-milled-warning-text); }
 .milled-badge--danger { --milled-badge-color: var(--color-milled-danger); --milled-badge-text: var(--color-milled-danger-text); }
@@ -28,6 +29,8 @@
     color: var(--color-milled-primary-contrast);
     background: var(--milled-badge-color);
 }
+
+.milled-badge--accent.milled-badge--solid { color: var(--color-milled-accent-contrast); }
 
 .milled-badge--sm {
     padding: 0.0625rem 0.5rem;

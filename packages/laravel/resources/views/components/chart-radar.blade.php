@@ -19,8 +19,9 @@
       max      Wert am Rand des Netzes (Standard: automatisch, auf eine runde Zahl aufgerundet)
       levels   Anzahl der Ringe im Netz (Standard: 4)
       fill     false = nur die Umrisse, ohne getönte Fläche (Standard: true)
+      palette  fertiger style-Inhalt für die Farben der Reihen (kommt von <milled:chart colors="…">; nicht von Hand setzen)
 --}}
-@props(['data' => [], 'labels' => [], 'height' => 300, 'label' => __('milled::milled.chart.label'), 'legend' => true, 'unit' => '', 'animate' => true, 'tooltip' => true, 'dots' => false, 'stroke' => 2, 'max' => null, 'levels' => 4, 'fill' => true])
+@props(['data' => [], 'labels' => [], 'height' => 300, 'label' => __('milled::milled.chart.label'), 'legend' => true, 'unit' => '', 'animate' => true, 'tooltip' => true, 'dots' => false, 'stroke' => 2, 'max' => null, 'levels' => 4, 'fill' => true, 'palette' => ''])
 
 @php
     $isFlat = is_array($data) && count($data) > 0 && ! is_array(reset($data));
@@ -67,7 +68,7 @@
         ] : null;
     @endphp
 
-    <figure @if ($animate || $tipOn) x-data="milledChart(@js(['animate' => (bool) $animate, 'tip' => $tip]))" @endif @if ($tipOn) x-bind:data-hover="active !== null" @endif style="--milled-chart-stroke: {{ (float) $stroke }}" {{ $attributes->class(['milled-chart', 'milled-chart--radar', 'milled-chart--dots' => $dots]) }}>
+    <figure @if ($animate || $tipOn) x-data="milledChart(@js(['animate' => (bool) $animate, 'tip' => $tip]))" @endif @if ($tipOn) x-bind:data-hover="active !== null" @endif style="--milled-chart-stroke: {{ (float) $stroke }}; {{ $palette }}" {{ $attributes->class(['milled-chart', 'milled-chart--radar', 'milled-chart--dots' => $dots]) }}>
         <svg @if ($tipOn) x-ref="svg" x-on:pointermove="moveRadar($event)" x-on:pointerdown="moveRadar($event)" x-on:pointerleave="leave()" @endif viewBox="0 0 {{ $width }} {{ $viewHeight }}" role="img" aria-label="{{ $label }}" style="max-width: {{ $width }}px; margin-inline: auto">
             {{-- Netz: Ringe, Speichen, Werte an der senkrechten Achse --}}
             @for ($l = 1; $l <= $levels; $l++)

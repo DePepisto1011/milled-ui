@@ -13,6 +13,7 @@
     border-radius: 0 var(--radius-milled-input) var(--radius-milled-input) 0;
 }
 
+.milled-callout--accent { --milled-callout-color: var(--color-milled-accent); }
 .milled-callout--tip { --milled-callout-color: var(--color-milled-success); }
 .milled-callout--warning { --milled-callout-color: var(--color-milled-warning); }
 .milled-callout--danger { --milled-callout-color: var(--color-milled-danger); }

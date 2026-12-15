@@ -21,6 +21,9 @@ const TEXTE = {
         'contrast.button': 'Text auf Primär-Buttons',
         'contrast.text': 'Primärfarbe als Text/Link auf dem Hintergrund',
         'contrast.ui': 'Primärfarbe als Rahmen/Schalter auf dem Hintergrund',
+        'contrast.accent_button': 'Text auf Akzent-Buttons',
+        'contrast.accent_text': 'Akzentfarbe als Text/Link auf dem Hintergrund',
+        'contrast.accent_ui': 'Akzentfarbe als Rahmen/Schalter auf dem Hintergrund',
     },
     en: {
         'upload.type': ':file: file type not allowed.',
@@ -37,6 +40,9 @@ const TEXTE = {
         'contrast.button': 'Text on primary buttons',
         'contrast.text': 'Primary color as text/link on the background',
         'contrast.ui': 'Primary color as border/control on the background',
+        'contrast.accent_button': 'Text on accent buttons',
+        'contrast.accent_text': 'Accent color as text/link on the background',
+        'contrast.accent_ui': 'Accent color as border/control on the background',
     },
 };
 

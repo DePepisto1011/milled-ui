@@ -1,7 +1,7 @@
 /**
  * Milled – preset (Alpine-Komponente)
  */
-import { CUSTOM_PRIMARY, PRESET_ALL_KEYS, PRESET_OPTIONS, primaryContrastReport, decodePreset, encodePreset, matchStyle, normalizeHex, presetCss, presetFontUrl, presetFromInput, presetFromJson, presetStyles, presetToJson } from '../lib/preset.js';
+import { CUSTOM_ACCENT, CUSTOM_PRIMARY, PRESET_ALL_KEYS, PRESET_OPTIONS, primaryContrastReport, decodePreset, encodePreset, matchStyle, normalizeHex, presetCss, presetFontUrl, presetFromInput, presetFromJson, presetStyles, presetToJson } from '../lib/preset.js';
 import { t } from '../lib/i18n.js';
 
 export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]' } = {}) {
@@ -13,6 +13,8 @@ export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]
         copied: '',
         // Eingabe der eigenen Primärfarbe (Hex); wird erst übernommen, wenn sie gültig ist
         customInput: decodePreset(code).customPrimary ?? '#b45309',
+        // Dasselbe für die Akzentfarbe
+        customAccentInput: decodePreset(code).customAccent ?? '#f5c400',
         init() {
             // Schriften der Auswahllisten laden, damit jede Option in ihrer eigenen Schrift erscheint
             this.loadAllFonts('font');
@@ -106,6 +108,11 @@ export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]
         css() {
             return presetCss(this.preset, ':root');
         },
+        // Gekürzter Code für die schmale Leiste (z. B. "m10z31…e750"); kopiert wird immer der volle Code
+        shortCode() {
+            const code = this.code();
+            return code.length > 14 ? `${code.slice(0, 7)}…${code.slice(-5)}` : code;
+        },
         blade() {
             return `<milled:preset code="${this.code()}" />`;
         },
@@ -119,6 +126,10 @@ export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]
             // "Eigene Farbe" gewählt, aber noch keine Farbe gesetzt: die zuletzt eingegebene übernehmen
             if (this.preset.primary === CUSTOM_PRIMARY && !this.preset.customPrimary) {
                 this.setCustom(normalizeHex(this.customInput) ?? '#b45309');
+                return;
+            }
+            if (this.preset.accent === CUSTOM_ACCENT && !this.preset.customAccent) {
+                this.setCustomAccent(normalizeHex(this.customAccentInput) ?? '#f5c400');
                 return;
             }
             let style = document.getElementById('milled-preset-live');
@@ -162,6 +173,26 @@ export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]
         },
         isCustom() {
             return this.preset.primary === CUSTOM_PRIMARY;
+        },
+        // Eigene Akzentfarbe (wie die Primärfarbe: Farbfeld oder Hex-Eingabe, mit Kontrastprüfung)
+        setCustomAccent(value) {
+            this.customAccentInput = value;
+            const hex = normalizeHex(value);
+            if (hex) {
+                this.preset = { ...this.preset, accent: CUSTOM_ACCENT, customAccent: hex };
+            }
+        },
+        isCustomAccent() {
+            return this.preset.accent === CUSTOM_ACCENT;
+        },
+        customAccentValid() {
+            return normalizeHex(this.customAccentInput) !== null;
+        },
+        accentReport() {
+            return this.isCustomAccent() ? primaryContrastReport(this.preset.customAccent, this.preset.base, 'accent') : [];
+        },
+        accentReportOk() {
+            return this.accentReport().every((r) => r.ok);
         },
         customValid() {
             return normalizeHex(this.customInput) !== null;
@@ -256,7 +287,8 @@ export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]
             const next = {};
             for (const key of PRESET_ALL_KEYS) {
                 const list = this.options[key];
-                next[key] = list[Math.floor(Math.random() * list.length)].id;
+                // Die Akzentfarbe bleibt beim Zufall wie die Primärfarbe (sie wird nur bewusst gesetzt)
+                next[key] = key === 'accent' ? 'primary' : list[Math.floor(Math.random() * list.length)].id;
             }
             this.preset = next;
         },

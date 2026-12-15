@@ -1,8 +1,9 @@
 {{--
     Milled – Preset anwenden
 
-    Setzt Grundton, Primärfarbe, Radius, Dichte, Schatten und Schriften eines Presets für die ganze Seite oder einen Bereich.
-    Den Code erzeugt die Preset-Seite (z. B. "m1003100"; mit eigener Primärfarbe z. B. "m10z3100b45309"). Am besten im <head> einbinden:
+    Setzt Grundton, Primärfarbe, Akzentfarbe, Radius, Dichte, Schatten und Schriften eines Presets für die ganze Seite oder einen Bereich.
+    Den Code erzeugt die Preset-Seite (z. B. "m1003100"; mit eigener Primärfarbe z. B. "m10z3100b45309"; mit eigener Akzentfarbe
+    hängt "xz" und die Farbe an, z. B. "m1583106xzf5c400"). Am besten im <head> einbinden:
         <milled:preset code="m1203100" />
     Die Schriften kommen von Bunny Fonts (DSGVO-freundlich). Ungültige Codes fallen auf das Standard-Preset zurück.
     Die Werte stehen in @milled/ui (src/presets.json) (dieselbe Datei nutzt auch der Baukasten im Browser).
@@ -31,14 +32,20 @@
         $keys = ['base', 'primary', 'radius', 'density', 'font', 'heading'];
         $preset = $data['defaults'];
         $customPrimary = null;
+        $customAccent = null;
         $text = strtolower(trim((string) $code));
         // Anhänge wie s2 (Schatten) nur bei Abweichung vom Standard; gleiche Regeln wie decodePreset() in src/lib/preset.js
-        $suffixes = ['shadow' => 's', 'icons' => 'i'];
+        $suffixes = ['shadow' => 's', 'icons' => 'i', 'accent' => 'x'];
         foreach (array_keys($suffixes) as $key) {
             $preset[$key] ??= $data['defaults'][$key] ?? $data[$key][0]['id'];
         }
         $digits = substr($text, 2);
         if (str_starts_with($text, 'm'.$data['version'])) {
+            // Eigene Akzentfarbe ("xz" + 6 Hex-Zeichen) steht ganz am Ende und ist länger als die übrigen Anhänge
+            if (strlen($digits) > count($keys) && preg_match('/xz([0-9a-f]{6})$/', $digits, $match)) {
+                $customAccent = '#'.$match[1];
+                $digits = substr($digits, 0, -8);
+            }
             foreach (array_reverse($suffixes, true) as $key => $letter) {
                 if (strlen($digits) > count($keys) && preg_match('/'.$letter.'([0-9a-z])$/', $digits, $match)) {
                     if (isset($data[$key][intval($match[1], 36)])) {
@@ -102,18 +109,20 @@
         };
         $textOn = fn (string $hex) => $contrast('#ffffff', $hex) >= $contrast('#0b1220', $hex) ? '#ffffff' : '#0b1220';
 
-        if ($customPrimary) {
-            $dark = $customPrimary;
+        $customValues = function (string $hex) use ($contrast, $shift, $textOn, $base) {
+            $dark = $hex;
             for ($i = 0; $i < 25 && $contrast($dark, $base['dark']['surface']) < 4.5; $i++) {
                 $dark = $shift($dark, 0.04);
             }
-            $primary = [
-                'light' => ['primary' => $customPrimary, 'primary-hover' => $shift($customPrimary, -0.08), 'primary-contrast' => $textOn($customPrimary)],
+
+            return [
+                'light' => ['primary' => $hex, 'primary-hover' => $shift($hex, -0.08), 'primary-contrast' => $textOn($hex)],
                 'dark' => ['primary' => $dark, 'primary-hover' => $shift($dark, 0.08), 'primary-contrast' => $textOn($dark)],
             ];
-        } else {
-            $primary = $option('primary');
-        }
+        };
+        $primary = $customPrimary ? $customValues($customPrimary) : $option('primary');
+        // Akzentfarbe: ohne eigene Wahl dieselben Werte wie die Primärfarbe
+        $accent = $customAccent ? $customValues($customAccent) : ($preset['accent'] === 'primary' ? $primary : $option('accent'));
         $radius = $option('radius')['values'];
         $font = $option('font');
         $heading = $option('heading');
@@ -130,12 +139,17 @@
             return $hex;
         };
 
-        $colors = function (string $mode) use ($base, $primary, $readablePrimary, $shadow) {
+        $colors = function (string $mode) use ($base, $primary, $accent, $readablePrimary, $shadow) {
             $vars = [];
             foreach (array_merge($base[$mode], $primary[$mode]) as $name => $value) {
                 $vars['--color-milled-'.$name] = $value;
             }
             $vars['--color-milled-primary-text'] = $readablePrimary($primary[$mode]['primary'], [$base[$mode]['bg'], $base[$mode]['surface'], $base[$mode]['sunken']], $mode);
+            // Akzentfarbe (sparsam eingesetzt): stets ausgegeben, damit auch Bereiche mit eigenem Preset die Werte ihrer Primärfarbe nicht erben
+            $vars['--color-milled-accent'] = $accent[$mode]['primary'];
+            $vars['--color-milled-accent-hover'] = $accent[$mode]['primary-hover'];
+            $vars['--color-milled-accent-contrast'] = $accent[$mode]['primary-contrast'];
+            $vars['--color-milled-accent-text'] = $readablePrimary($accent[$mode]['primary'], [$base[$mode]['bg'], $base[$mode]['surface'], $base[$mode]['sunken']], $mode);
             $vars['--color-milled-code-text'] = $primary[$mode]['primary-hover'];
             // Schatten der Flächen (Karten, Kacheln …), hell und dunkel getrennt
             $vars['--shadow-milled-surface'] = $shadow[$mode];

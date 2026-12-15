@@ -2,7 +2,7 @@
     Milled – Alert (Hinweisbox)
 
     Props:
-      variant      info | success | warning | danger (Standard: info)
+      variant      info | accent | success | warning | danger (Standard: info; accent = Akzentfarbe, z. B. für "Neu" oder eine Aktion)
       title        Überschrift
       dismissible  true = mit Schließen-Knopf
     Der Inhalt (Slot) ist der Text. Optional: Slot "actions" für Knöpfe unter dem Text.
@@ -14,8 +14,8 @@
 @props(['variant' => 'info', 'title' => null, 'dismissible' => false])
 
 @php
-    $variant = in_array($variant, ['info', 'success', 'warning', 'danger'], true) ? $variant : 'info';
-    $icon = ['info' => 'information-circle', 'success' => 'check-circle', 'warning' => 'exclamation-triangle', 'danger' => 'x-circle'][$variant];
+    $variant = in_array($variant, ['info', 'accent', 'success', 'warning', 'danger'], true) ? $variant : 'info';
+    $icon = ['info' => 'information-circle', 'accent' => 'sparkles', 'success' => 'check-circle', 'warning' => 'exclamation-triangle', 'danger' => 'x-circle'][$variant];
 @endphp
 
 <div

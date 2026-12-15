@@ -11,7 +11,7 @@ test('Standard-Preset hat einen festen Code und lässt sich zurücklesen', () =>
 });
 
 test('Code hin und zurück', () => {
-    const preset = { base: 'stein', primary: 'rose', radius: 'klein', density: 'kompakt', shadow: 'raised', icons: 'lucide', font: 'geist', heading: 'source-serif' };
+    const preset = { base: 'stein', primary: 'rose', accent: 'primary', radius: 'klein', density: 'kompakt', shadow: 'raised', icons: 'lucide', font: 'geist', heading: 'source-serif' };
     assert.deepEqual(decodePreset(encodePreset(preset)), preset);
 });
 
@@ -46,7 +46,7 @@ test('Schriften kommen von Bunny Fonts, Systemschrift braucht keine', () => {
     assert.equal(presetFontUrl({ font: 'inter', heading: 'source-serif' }), 'https://fonts.bunny.net/css?family=inter:400,500,600,700|source-serif-4:500,600,700&display=swap');
 });
 test('Eigene Primärfarbe: Code hin und zurück, ungültige Farbe fällt zurück', () => {
-    const preset = { base: 'stein', primary: 'eigen', customPrimary: '#B45309', radius: 'rund', density: 'normal', shadow: 'soft', icons: 'heroicons', font: 'inter', heading: 'gleich' };
+    const preset = { base: 'stein', primary: 'eigen', customPrimary: '#B45309', accent: 'primary', radius: 'rund', density: 'normal', shadow: 'soft', icons: 'heroicons', font: 'inter', heading: 'gleich' };
     assert.equal(encodePreset(preset), 'm13z3100b45309');
     assert.deepEqual(decodePreset('m13z3100b45309'), { ...preset, customPrimary: '#b45309' });
     assert.equal(decodePreset('m13z3100zzzzzz').primary, defaultPreset().primary);
@@ -110,7 +110,7 @@ test('Code-Eingabe: Code oder geteilter Link, ungültiges wird abgelehnt', () =>
 });
 
 test('JSON: Export und Import ergeben dasselbe Preset', () => {
-    const preset = { base: 'stein', primary: 'eigen', customPrimary: '#b45309', radius: 'klein', density: 'kompakt', shadow: 'aus', icons: 'heroicons', font: 'geist', heading: 'source-serif' };
+    const preset = { base: 'stein', primary: 'eigen', customPrimary: '#b45309', accent: 'primary', radius: 'klein', density: 'kompakt', shadow: 'aus', icons: 'heroicons', font: 'geist', heading: 'source-serif' };
     const json = presetToJson(preset, 'Mein Style');
     assert.match(json, /"\$type": "milled-preset"/);
     assert.match(json, /"code": "m13z1021b45309s0"/);
@@ -164,4 +164,50 @@ test('Icon-Set: Anhang i nur bei Abweichung, zusammen mit Schatten und eigener F
     assert.equal(encodePreset(beides), 'm15z3106b45309s2i1');
     assert.equal(presetFromInput('m1583106i2')?.icons, 'lucide');
     assert.equal(presetFromInput('m1583106i9'), null);
+});
+
+test('Akzentfarbe: Standard ist wie die Primärfarbe und ändert den Code nicht', () => {
+    assert.equal(defaultPreset().accent, 'primary');
+    assert.equal(encodePreset({ ...defaultPreset(), accent: 'primary' }), 'm1583106');
+    const vars = presetVariables(defaultPreset());
+    assert.equal(vars.light['--color-milled-accent'], vars.light['--color-milled-primary']);
+    assert.equal(vars.dark['--color-milled-accent'], vars.dark['--color-milled-primary']);
+    assert.equal(vars.light['--color-milled-accent-text'], vars.light['--color-milled-primary-text']);
+    assert.equal(vars.light['--color-milled-accent-contrast'], vars.light['--color-milled-primary-contrast']);
+});
+
+test('Akzentfarbe aus der Liste: Anhang x, Code hin und zurück, eigene Variablen', () => {
+    const preset = { ...defaultPreset(), accent: 'orange' };
+    const code = encodePreset(preset);
+    assert.match(code, /^m1583106x[0-9a-z]$/);
+    assert.deepEqual(decodePreset(code), preset);
+    assert.equal(presetFromInput(code)?.accent, 'orange');
+
+    const vars = presetVariables(preset);
+    assert.notEqual(vars.light['--color-milled-accent'], vars.light['--color-milled-primary']);
+    // Die Primärfarbe bleibt unberührt
+    assert.equal(vars.light['--color-milled-primary'], presetVariables(defaultPreset()).light['--color-milled-primary']);
+});
+
+test('Eigene Akzentfarbe: Anhang xz + Hex, zusammen mit eigener Primärfarbe und Schatten', () => {
+    const preset = { ...defaultPreset(), shadow: 'aus', accent: 'eigen', customAccent: '#F5C400' };
+    const code = encodePreset(preset);
+    assert.equal(code, 'm1583106s0xzf5c400');
+    assert.deepEqual(decodePreset(code), { ...preset, customAccent: '#f5c400' });
+    assert.deepEqual(presetFromInput(code), { ...preset, customAccent: '#f5c400' });
+
+    const both = { ...defaultPreset(), primary: 'eigen', customPrimary: '#1d4ed8', accent: 'eigen', customAccent: '#f5c400' };
+    assert.match(encodePreset(both), /^m1[0-9a-z]z[0-9a-z]{4}1d4ed8xzf5c400$/);
+    assert.deepEqual(decodePreset(encodePreset(both)), both);
+
+    const vars = presetVariables(preset);
+    assert.equal(vars.light['--color-milled-accent'], '#f5c400');
+    assert.equal(vars.light['--color-milled-accent-contrast'], '#0b1220');
+    // Ungültige eigene Farbe: zurück auf "wie die Primärfarbe"
+    assert.equal(encodePreset({ accent: 'eigen', customAccent: 'kaputt' }), 'm1583106');
+});
+
+test('Akzentfarbe: JSON-Export und -Import bleiben gleich', () => {
+    const preset = { ...defaultPreset(), accent: 'eigen', customAccent: '#f5c400' };
+    assert.deepEqual(presetFromJson(presetToJson(preset)).preset, preset);
 });

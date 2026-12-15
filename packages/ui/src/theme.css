@@ -27,10 +27,18 @@
     /* Primärfarbe: Milled-Petrol (aus dem Logo). Zentral austauschbar, alles andere leitet sich davon ab. */
     --color-milled-primary: #2f7f73;
     --color-milled-primary-hover: #276b61;
-    --color-milled-primary-contrast: #ffffff; /* Textfarbe auf dem Primärfarbe */
+    --color-milled-primary-contrast: #ffffff; /* Textfarbe auf der Primärfarbe */
     --color-milled-primary-text: #297166; /* Primärfarbe als Schrift (Links, aktive Tabs): mindestens 4,5 : 1 auf allen Flächen */
 
-    /* Gefahr: für destruktive Aktionen (Löschen, Fehler). Eigener Wert, damit er nicht vom Primärfarbe abhängt. */
+    /* Akzentfarbe: sparsam eingesetzte Zusatzfarbe für Hervorhebungen (einzelne Badges, Buttons, Zahlen), z. B. Gelb zu einer
+       blauen Primärfarbe. Standard: wie die Primärfarbe, es ändert sich also nichts, solange sie nicht gesetzt wird.
+       Eigene Farbe: alle vier Werte überschreiben oder im Preset-Baukasten wählen. */
+    --color-milled-accent: var(--color-milled-primary);
+    --color-milled-accent-hover: var(--color-milled-primary-hover);
+    --color-milled-accent-contrast: var(--color-milled-primary-contrast); /* Textfarbe auf der Akzentfarbe */
+    --color-milled-accent-text: var(--color-milled-primary-text); /* Akzentfarbe als Schrift: mindestens 4,5 : 1 auf allen Flächen */
+
+    /* Gefahr: für destruktive Aktionen (Löschen, Fehler). Eigener Wert, damit er nicht von der Primärfarbe abhängt. */
     --color-milled-danger: #dc2626;
     --color-milled-danger-hover: #b91c1c;
     --color-milled-danger-contrast: #ffffff;

@@ -4,15 +4,16 @@
       title  Überschrift des Schritts
       time   Zeitangabe (optional)
       state  done | active | pending (Standard: pending)
+      tone   primary | accent: Farbe von Punkt und Linie bei done und active (Standard: primary)
     Der Inhalt ist der Beschreibungstext.
 --}}
-@props(['title', 'time' => null, 'state' => 'pending'])
+@props(['title', 'time' => null, 'state' => 'pending', 'tone' => 'primary'])
 
 @php
     $state = in_array($state, ['done', 'active', 'pending'], true) ? $state : 'pending';
 @endphp
 
-<li {{ $attributes->class(['milled-timeline__item', "milled-timeline__item--{$state}"]) }} @if ($state === 'active') aria-current="step" @endif>
+<li {{ $attributes->class(['milled-timeline__item', "milled-timeline__item--{$state}", 'milled-timeline__item--accent' => $tone === 'accent']) }} @if ($state === 'active') aria-current="step" @endif>
     <span class="milled-timeline__dot" aria-hidden="true"></span>
     <div>
         <div class="milled-timeline__title">{{ $title }}</div>

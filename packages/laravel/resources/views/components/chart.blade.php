@@ -19,6 +19,8 @@
       unit    Einheit, die an Werte im Tooltip gehängt wird (z. B. "€")
       tooltip  true = beim Darüberfahren/Berühren erscheint eine Karte mit Titel und den Werten aller Reihen samt Hilfslinie (Linie, Fläche, Balken; Standard: true)
       dots     true = Punkte an allen Werten zeigen, sonst nur am Wert unter dem Zeiger (nur Linie und Fläche; Standard: false)
+      colors   Farben der Reihen 1 bis 5 in dieser Reihenfolge: "primary", "accent" oder ein CSS-Farbwert, z. B. ['primary', 'accent'] oder
+               ['#2563eb', '#f5c400']; Lücken (null oder leer) behalten die Farbe der Palette. Ohne Angabe folgt die Palette der Primärfarbe
       stroke   Linienstärke in Pixeln (Standard: 2)
       stacked  true = Reihen übereinander stapeln statt nebeneinander (Balken) bzw. aufeinander (Fläche); Tooltip zeigt zusätzlich die Summe
       horizontal  true = Balken waagerecht (Beschriftungen links, Werte nach rechts); nur bei type="bar"
@@ -26,14 +28,18 @@
                false = sofort fertig. Bei "Bewegung reduzieren" im System immer ohne Animation (Standard: true)
       Sparkline-Breite: Standard 7rem (passt in eine Textzeile); über eine Karte mit style="--milled-sparkline-width: 100%"
 --}}
-@props(['type' => 'line', 'data' => [], 'labels' => [], 'height' => 220, 'label' => __('milled::milled.chart.label'), 'legend' => true, 'unit' => '', 'animate' => true, 'tooltip' => true, 'dots' => false, 'stroke' => 2, 'stacked' => false, 'horizontal' => false, 'types' => []])
+@props(['type' => 'line', 'data' => [], 'labels' => [], 'height' => 220, 'label' => __('milled::milled.chart.label'), 'legend' => true, 'unit' => '', 'animate' => true, 'tooltip' => true, 'dots' => false, 'stroke' => 2, 'stacked' => false, 'horizontal' => false, 'types' => [], 'colors' => []])
+
+@php
+    $palette = \Milled\ChartPalette::style($colors);
+@endphp
 
 @if ($type === 'radar')
     {{-- Radar zeichnet chart-radar; max, levels und fill kommen über $attributes mit --}}
-    <x-milled::chart-radar :data="$data" :labels="$labels" :height="$height" :label="$label" :legend="$legend" :unit="$unit" :animate="$animate" :tooltip="$tooltip" :dots="$dots" :stroke="$stroke" {{ $attributes }} />
+    <x-milled::chart-radar :data="$data" :labels="$labels" :height="$height" :label="$label" :legend="$legend" :unit="$unit" :animate="$animate" :tooltip="$tooltip" :dots="$dots" :stroke="$stroke" :palette="$palette" {{ $attributes }} />
 @elseif (in_array($type, ['donut', 'pie', 'radial', 'gauge'], true))
     {{-- Runde Diagramme (Donut, Kreis, Radial, Tacho) zeichnet chart-round; center, caption, max und thickness kommen über $attributes mit --}}
-    <x-milled::chart-round :type="$type" :data="$data" :labels="$labels" :height="$height" :label="$label" :legend="$legend" :unit="$unit" :animate="$animate" :tooltip="$tooltip" {{ $attributes }} />
+    <x-milled::chart-round :type="$type" :data="$data" :labels="$labels" :height="$height" :label="$label" :legend="$legend" :unit="$unit" :animate="$animate" :tooltip="$tooltip" :palette="$palette" {{ $attributes }} />
 @else
 @php
     $type = in_array($type, ['line', 'area', 'bar', 'composed', 'sparkline', 'halftone'], true) ? $type : 'line';
@@ -129,7 +135,7 @@
         ] : null;
     @endphp
 
-    <figure @if ($animate || $tipOn) x-data="milledChart(@js(['animate' => (bool) $animate, 'tip' => $tip]))" @endif @if ($tipOn) x-bind:data-hover="active !== null" @endif style="--milled-chart-stroke: {{ (float) $stroke }}" {{ $attributes->class(['milled-chart', "milled-chart--{$type}", 'milled-chart--dots' => $dots, 'milled-chart--horizontal' => $horizontal, 'milled-chart--stacked' => $stacked]) }}>
+    <figure @if ($animate || $tipOn) x-data="milledChart(@js(['animate' => (bool) $animate, 'tip' => $tip]))" @endif @if ($tipOn) x-bind:data-hover="active !== null" @endif style="--milled-chart-stroke: {{ (float) $stroke }}; {{ $palette }}" {{ $attributes->class(['milled-chart', "milled-chart--{$type}", 'milled-chart--dots' => $dots, 'milled-chart--horizontal' => $horizontal, 'milled-chart--stacked' => $stacked]) }}>
         <svg @if ($tipOn) x-ref="svg" x-on:pointermove="move($event)" x-on:pointerdown="move($event)" x-on:pointerleave="leave()" @endif viewBox="0 0 {{ $width }} {{ $height }}" role="img" aria-label="{{ $label }}" preserveAspectRatio="{{ $compact ? 'none' : 'xMidYMid meet' }}" @if ($compact) style="height: {{ $height }}px" @endif>
             @if ($type === 'area' || $type === 'composed')
                 <defs>

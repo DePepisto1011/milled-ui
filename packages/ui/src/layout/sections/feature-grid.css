@@ -28,6 +28,13 @@
     border-radius: var(--radius-milled-input);
 }
 
+/* Akzent: auf dem Raster (tone="accent") oder an einem Eintrag; ein Eintrag mit tone="primary" bleibt auch im Akzent-Raster primär */
+.milled-features--accent .milled-feature:not(.milled-feature--primary) .milled-feature__icon,
+.milled-feature--accent .milled-feature__icon {
+    color: var(--color-milled-accent-text);
+    background: color-mix(in srgb, var(--color-milled-accent) 14%, transparent);
+}
+
 .milled-feature__title {
     margin: 0;
     font-size: 1rem;

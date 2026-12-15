@@ -30,6 +30,11 @@
     box-shadow: 0 0 0 1px var(--color-milled-primary), var(--shadow-milled-raised);
 }
 
+.milled-plan--accent {
+    border-color: var(--color-milled-accent);
+    box-shadow: 0 0 0 1px var(--color-milled-accent), var(--shadow-milled-raised);
+}
+
 .milled-plan__badge {
     position: absolute;
     top: -0.75rem;

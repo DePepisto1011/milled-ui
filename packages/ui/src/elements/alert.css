@@ -16,6 +16,7 @@
 }
 
 .milled-alert--info { --milled-alert-color: var(--color-milled-primary); }
+.milled-alert--accent { --milled-alert-color: var(--color-milled-accent); }
 .milled-alert--success { --milled-alert-color: var(--color-milled-success); }
 .milled-alert--warning { --milled-alert-color: var(--color-milled-warning); }
 .milled-alert--danger { --milled-alert-color: var(--color-milled-danger); }
