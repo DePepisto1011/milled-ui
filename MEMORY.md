@@ -24,7 +24,8 @@ Heute erledigt (alles committet):
 ### Charts (15.12.2026, Vorbild HeroUI Pro, ohne Code zu übernehmen)
 - Schritt 1 erledigt: Tooltip-Karte, Hilfslinie, zartes Raster, stroke/dots/tooltip-Props, Palette aus Preset-Akzent (relative Farben).
 - Schritt 2 erledigt: stacked (Balken/Fläche, Tooltip mit Summe), horizontal (Balken), chart-round für donut/pie/radial/gauge (Props center, caption, max, thickness); <milled:chart type=...> leitet dorthin weiter.
-- Offen: Schritt 3 Radar und Kombi-Diagramm (Balken+Linie+Fläche); Schritt 4 Zahl in der Mitte zählt hoch, weicher Übergang bei neuen Daten (Livewire); Docs-Vorschau-Karte (previews/chart) evtl. mit Donut.
+- Schritt 3 erledigt: Kombi-Diagramm (type=composed, Prop types je Reihe bar/line/area) und Radar (chart-radar, Props max, levels, fill; Tooltip nach nächster Achse).
+- Offen: Schritt 4 Zahl in der Mitte zählt hoch, weicher Übergang bei neuen Daten (Livewire); Docs-Vorschau-Karte (previews/chart) evtl. mit Donut.
 
 ### Plan für morgen (vom Nutzer)
 1. **Nutzer prüft jede Komponente** in verschiedenen Browsern und Geräten und meldet Funde → einzeln beheben, je mit Test/Commit.

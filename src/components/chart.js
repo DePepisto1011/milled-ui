@@ -11,6 +11,7 @@
  * @param {{animate?: boolean, tip?: object|null}} options
  *   tip (Linie, Fläche, Balken): { width, top, plotHeight, band, bar, horizontal, xs: number[], titles: string[], series: {name, color, values: string[]}[] }
  *       xs sind bei waagerechten Balken die y-Positionen der Bänder
+ *   tip (Radar): { radar: {cx, cy, n, width}, titles: string[] (je Achse), series }
  *   tip (rund): { slices: {name, color, value: string}[] }
  */
 export function chart({ animate = true, tip = null } = {}) {
@@ -70,6 +71,27 @@ export function chart({ animate = true, tip = null } = {}) {
             const flip = px > figure.width * 0.55;
             const y = svg.top - figure.top + tip.top * scale;
             this.tipStyle = `left: ${px}px; top: ${y}px; transform: translateX(${flip ? 'calc(-100% - 14px)' : '14px'})`;
+        },
+
+        /** Radar: Achse suchen, deren Richtung dem Zeiger am nächsten ist; die Karte folgt dem Zeiger. */
+        moveRadar(event) {
+            if (!tip?.radar || !this.$refs.svg) {
+                return;
+            }
+            const svg = this.$refs.svg.getBoundingClientRect();
+            if (svg.width === 0) {
+                return;
+            }
+            const scale = svg.width / tip.radar.width;
+            const dx = (event.clientX - svg.left) / scale - tip.radar.cx;
+            const dy = (event.clientY - svg.top) / scale - tip.radar.cy;
+            // Winkel ab 12 Uhr im Uhrzeigersinn (die erste Achse zeigt nach oben)
+            const turn = ((Math.atan2(dy, dx) + Math.PI / 2) + 2 * Math.PI) % (2 * Math.PI);
+            this.active = Math.round(turn / (2 * Math.PI / tip.radar.n)) % tip.radar.n;
+
+            const figure = this.$el.getBoundingClientRect();
+            const flip = event.clientX - figure.left > figure.width * 0.6;
+            this.tipStyle = `left: ${event.clientX - figure.left}px; top: ${event.clientY - figure.top}px; transform: translate(${flip ? 'calc(-100% - 14px)' : '14px'}, -50%)`;
         },
 
         /** Runde Diagramme: Zeiger über Segment i; die Karte folgt dem Zeiger. */

@@ -1,13 +1,16 @@
 {{--
     Milled – Chart (Diagramm als SVG, ohne JavaScript)
 
-    Was: Zeichnet Linien-, Flächen-, Balken-, Sparkline-, Halftone-(Punkte-), Donut-, Kreis- und Radial-Diagramme direkt auf dem Server.
+    Was: Zeichnet Linien-, Flächen-, Balken-, Sparkline-, Halftone-(Punkte-), Donut-, Kreis-, Radial-, Radar- und Kombi-Diagramme direkt auf dem Server.
     Warum: Kein Chart-Framework nötig, die Diagramme laden sofort und sind per Screenreader lesbar
            (verstecktes Daten-Tabellen-Pendant + Beschriftung). Beim Darüberfahren zeigt eine Karte die Werte.
 
     Props:
-      type    line | area | bar | sparkline | halftone | donut | pie | radial | gauge (Standard: line).
-              donut, pie, radial und gauge zeichnet die Unterkomponente chart-round (dort stehen ihre Props: center, caption, max, thickness)
+      type    line | area | bar | composed | sparkline | halftone | donut | pie | radial | gauge | radar (Standard: line).
+              donut, pie, radial und gauge zeichnet die Unterkomponente chart-round (Props: center, caption, max, thickness),
+              radar die Unterkomponente chart-radar (Props: max, levels, fill)
+      types   nur bei type="composed": Art je Reihe, z. B. ['Umsatz' => 'bar', 'Ziel' => 'line', 'Prognose' => 'area'] (bar | line | area; Standard: bar).
+              Alle Reihen teilen sich die Achse; Balken stehen nebeneinander, Flächen dahinter, Linien davor
       data    eine Liste von Zahlen [3, 5, 2] ODER mehrere Reihen ['Umsatz' => [..], 'Kosten' => [..]]
       labels  Beschriftungen der x-Achse (gleiche Anzahl wie Werte; bei mehr als 10 wird nur jede n-te gezeichnet)
       height  Höhe in Pixeln des Zeichenbereichs (Standard: 220)
@@ -23,14 +26,17 @@
                false = sofort fertig. Bei "Bewegung reduzieren" im System immer ohne Animation (Standard: true)
       Sparkline-Breite: Standard 7rem (passt in eine Textzeile); über eine Karte mit style="--milled-sparkline-width: 100%"
 --}}
-@props(['type' => 'line', 'data' => [], 'labels' => [], 'height' => 220, 'label' => __('milled::milled.chart.label'), 'legend' => true, 'unit' => '', 'animate' => true, 'tooltip' => true, 'dots' => false, 'stroke' => 2, 'stacked' => false, 'horizontal' => false])
+@props(['type' => 'line', 'data' => [], 'labels' => [], 'height' => 220, 'label' => __('milled::milled.chart.label'), 'legend' => true, 'unit' => '', 'animate' => true, 'tooltip' => true, 'dots' => false, 'stroke' => 2, 'stacked' => false, 'horizontal' => false, 'types' => []])
 
-@if (in_array($type, ['donut', 'pie', 'radial', 'gauge'], true))
+@if ($type === 'radar')
+    {{-- Radar zeichnet chart-radar; max, levels und fill kommen über $attributes mit --}}
+    <x-milled::chart-radar :data="$data" :labels="$labels" :height="$height" :label="$label" :legend="$legend" :unit="$unit" :animate="$animate" :tooltip="$tooltip" :dots="$dots" :stroke="$stroke" {{ $attributes }} />
+@elseif (in_array($type, ['donut', 'pie', 'radial', 'gauge'], true))
     {{-- Runde Diagramme (Donut, Kreis, Radial, Tacho) zeichnet chart-round; center, caption, max und thickness kommen über $attributes mit --}}
     <x-milled::chart-round :type="$type" :data="$data" :labels="$labels" :height="$height" :label="$label" :legend="$legend" :unit="$unit" :animate="$animate" :tooltip="$tooltip" {{ $attributes }} />
 @else
 @php
-    $type = in_array($type, ['line', 'area', 'bar', 'sparkline', 'halftone'], true) ? $type : 'line';
+    $type = in_array($type, ['line', 'area', 'bar', 'composed', 'sparkline', 'halftone'], true) ? $type : 'line';
     $stacked = $stacked && in_array($type, ['bar', 'area'], true);
     $horizontal = $horizontal && $type === 'bar';
 
@@ -92,7 +98,7 @@
         // Waagerechte Balken: Wert => x, Position => Mitte des Bandes in y
         $vx = fn ($value) => $left + min(1, max(0, $value / $max)) * $plotWidth;
         $cy = fn ($index) => $top + ($index + 0.5) * $band;
-        $x = fn ($index) => in_array($type, ['bar', 'halftone'], true)
+        $x = fn ($index) => in_array($type, ['bar', 'halftone', 'composed'], true)
             ? $left + ($index + 0.5) * $band
             : $left + ($count > 1 ? $index / ($count - 1) : 0.5) * $plotWidth;
 
@@ -101,13 +107,13 @@
         $labelStep = max(1, (int) ceil($count / 10));
 
         // Tooltip: Positionen der Werte (in Einheiten der Zeichenfläche) und fertig formatierte Werte je Reihe
-        $tipOn = $tooltip && in_array($type, ['line', 'area', 'bar'], true);
+        $tipOn = $tooltip && in_array($type, ['line', 'area', 'bar', 'composed'], true);
         $tip = $tipOn ? [
             'width' => $width,
             'top' => $top,
             'plotHeight' => $plotHeight,
             'band' => round($band, 2),
-            'bar' => $type === 'bar',
+            'bar' => in_array($type, ['bar', 'composed'], true),
             'horizontal' => $horizontal,
             'xs' => array_map(fn ($i) => round($horizontal ? $cy($i) : $x($i), 2), range(0, $count - 1)),
             'titles' => array_map(fn ($i) => (string) ($labels[$i] ?? $i + 1), range(0, $count - 1)),
@@ -125,7 +131,7 @@
 
     <figure @if ($animate || $tipOn) x-data="milledChart(@js(['animate' => (bool) $animate, 'tip' => $tip]))" @endif @if ($tipOn) x-bind:data-hover="active !== null" @endif style="--milled-chart-stroke: {{ (float) $stroke }}" {{ $attributes->class(['milled-chart', "milled-chart--{$type}", 'milled-chart--dots' => $dots, 'milled-chart--horizontal' => $horizontal, 'milled-chart--stacked' => $stacked]) }}>
         <svg @if ($tipOn) x-ref="svg" x-on:pointermove="move($event)" x-on:pointerdown="move($event)" x-on:pointerleave="leave()" @endif viewBox="0 0 {{ $width }} {{ $height }}" role="img" aria-label="{{ $label }}" preserveAspectRatio="{{ $compact ? 'none' : 'xMidYMid meet' }}" @if ($compact) style="height: {{ $height }}px" @endif>
-            @if ($type === 'area')
+            @if ($type === 'area' || $type === 'composed')
                 <defs>
                     @foreach ($names as $s => $name)
                         <linearGradient id="{{ $uid }}-g{{ $s }}" x1="0" y1="0" x2="0" y2="1">
@@ -172,7 +178,7 @@
                 {{-- Hilfslinie (Linie/Fläche) bzw. Hintergrundbalken (Balken) am Wert unter dem Zeiger --}}
                 @if ($horizontal)
                     <rect class="milled-chart__cursor" style="display: none" x-show="active !== null" x="{{ $left }}" x-bind:y="cursorX - {{ round($band, 2) }} / 2" width="{{ round($plotWidth, 2) }}" height="{{ round($band, 2) }}" rx="6" />
-                @elseif ($type === 'bar')
+                @elseif ($type === 'bar' || $type === 'composed')
                     <rect class="milled-chart__cursor" style="display: none" x-show="active !== null" x-bind:x="cursorX - {{ round($band, 2) }} / 2" y="{{ $top }}" width="{{ round($band, 2) }}" height="{{ round($plotHeight, 2) }}" rx="6" />
                 @else
                     <line class="milled-chart__cursor" style="display: none" x-show="active !== null" x-bind:x1="cursorX" x-bind:x2="cursorX" y1="{{ $top }}" y2="{{ $top + $plotHeight }}" />
@@ -225,6 +231,47 @@
                             </rect>
                         @endif
                     @endforeach
+                @endforeach
+            @elseif ($type === 'composed')
+                @php
+                    // Art je Reihe; Balken teilen sich die Breite des Bandes, Flächen liegen dahinter, Linien davor
+                    $sTypes = [];
+                    foreach ($names as $s => $name) {
+                        $sTypes[$s] = in_array($types[$name] ?? 'bar', ['bar', 'line', 'area'], true) ? ($types[$name] ?? 'bar') : 'bar';
+                    }
+                    $barIndex = array_flip(array_keys(array_filter($sTypes, fn ($kind) => $kind === 'bar')));
+                    $barCount = max(1, count($barIndex));
+                    $groupWidth = $band * 0.68;
+                    $gap = 3;
+                    $barWidth = max(2, ($groupWidth - $gap * ($barCount - 1)) / $barCount);
+                    $pathOf = fn (array $values) => 'M'.collect($values)->map(fn ($value, $i) => round($x($i), 2).','.round($y($value), 2))->implode(' L');
+                @endphp
+                @foreach ($names as $s => $name)
+                    @if ($sTypes[$s] === 'area')
+                        @php $values = array_values($series[$name]); @endphp
+                        <path d="{{ $pathOf($values) }} L{{ round($x(count($values) - 1), 2) }},{{ round($top + $plotHeight, 2) }} L{{ round($x(0), 2) }},{{ round($top + $plotHeight, 2) }} Z" fill="url(#{{ $uid }}-g{{ $s }})" stroke="none" />
+                    @endif
+                @endforeach
+                @foreach ($names as $s => $name)
+                    @if ($sTypes[$s] === 'bar')
+                        @foreach (array_values($series[$name]) as $i => $value)
+                            @php $barX = $x($i) - $groupWidth / 2 + $barIndex[$s] * ($barWidth + $gap) @endphp
+                            <rect class="milled-chart__bar milled-chart__s{{ ($s % 5) + 1 }}" x="{{ round($barX, 2) }}" y="{{ round($y($value), 2) }}" width="{{ round($barWidth, 2) }}" height="{{ round(max(0, $top + $plotHeight - $y($value)), 2) }}" rx="{{ min(6, $barWidth / 2) }}" style="--milled-i: {{ $i }}" @if ($tipOn) x-bind:data-active="active === {{ $i }}" @endif>
+                                @unless ($tipOn)<title>{{ ($labels[$i] ?? $i + 1) }} · {{ $name }}: {{ $format($value) }}{{ $unit }}</title>@endunless
+                            </rect>
+                        @endforeach
+                    @endif
+                @endforeach
+                @foreach ($names as $s => $name)
+                    @if ($sTypes[$s] !== 'bar')
+                        @php $values = array_values($series[$name]); @endphp
+                        <path class="milled-chart__line milled-chart__s{{ ($s % 5) + 1 }}" d="{{ $pathOf($values) }}" fill="none" />
+                        @foreach ($values as $i => $value)
+                            <circle class="milled-chart__point milled-chart__s{{ ($s % 5) + 1 }}" cx="{{ round($x($i), 2) }}" cy="{{ round($y($value), 2) }}" r="4" style="--milled-i: {{ $i }}; --milled-n: {{ $count }}" @if ($tipOn) x-bind:data-active="active === {{ $i }}" @endif>
+                                @unless ($tipOn)<title>{{ ($labels[$i] ?? $i + 1) }} · {{ $name }}: {{ $format($value) }}{{ $unit }}</title>@endunless
+                            </circle>
+                        @endforeach
+                    @endif
                 @endforeach
             @elseif ($type === 'halftone')
                 @php

@@ -351,3 +351,41 @@ rect.milled-chart__cursor {
     from { transform: scaleX(0); }
     to { transform: scaleX(1); }
 }
+
+/* ---------- Radar ---------- */
+.milled-chart__ring {
+    fill: none;
+}
+
+.milled-chart__spoke[data-active='true'] {
+    stroke: var(--color-milled-line-strong);
+    opacity: 1;
+}
+
+.milled-chart__axis-label {
+    font-family: var(--font-milled-sans);
+    font-size: 11.5px;
+    fill: var(--color-milled-ink);
+}
+
+.milled-chart__radar-area {
+    fill-opacity: 0.16;
+    stroke-width: var(--milled-chart-stroke, 2);
+    stroke-linejoin: round;
+    transition: opacity 0.15s ease;
+}
+
+.milled-chart__radar-area--open {
+    fill-opacity: 0;
+}
+
+/* Flächen wachsen aus der Mitte */
+.milled-chart[data-chart-state='play'] .milled-chart__radar-area {
+    animation: milled-chart-radar 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--milled-i, 0) * 120ms);
+}
+
+@keyframes milled-chart-radar {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
