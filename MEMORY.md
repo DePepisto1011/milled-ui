@@ -34,6 +34,7 @@ Heute erledigt (alles committet):
 ### Neue Docs-Gruppe "KI" (Nutzer 15.12., Vorbild HeroUI Pro AI-Komponenten; nur Beschreibungen als Vorbild, eigener Code und eigene Optik)
 Gewünscht: Agent Progress, Approval Card, Chain of Thought, Chat Attachment, Chat Conversation, Chat List View, Chat Loader, Chat Message,
 Chat Message Actions, Chat Source, Chat Tool, Code Block, Loader, Markdown, Model Selector, Prompt Input, Prompt Suggestion, Reasoning, Text Shimmer.
+**Phase 1 erledigt (15.12.): text-shimmer, loader, chat-loader, chat-message + chat-message-actions, chat-source + chat-sources, prompt-suggestion(+item), chat-list-view(+item); Ordner blade/components/ai/, src/components/ai/ai.css; Docs-Gruppe KI; Avatar zeigt Großbuchstaben-Kürzel (KI) ganz. Vorhanden und wiederverwendbar: trace (Schritte mit Status) für Chain of Thought.**
 Geplante Phasen (Blade + Alpine, Zustand kommt per Prop `status` vom Server/Livewire; Streaming per Livewire `wire:stream`; a11y: aria-busy,
 role=log/aria-live polite, reduzierte Bewegung, de/en-Texte):
 1. Basis: text-shimmer, loader (sparkle/dots/pulse/infinity), chat-loader, chat-message (+ chat-message-actions), chat-source(s), prompt-suggestion, chat-list-view.
@@ -41,6 +42,8 @@ role=log/aria-live polite, reduzierte Bewegung, de/en-Texte):
 3. Eingabe: prompt-input (Textarea wächst, Senden-Zustände, Toolbar, Anhänge, Warteschlange, Drag&Drop) + chat-attachment (+ Gruppe), model-selector, chat-conversation (Stick-to-bottom, Scroll-Knopf).
 4. Markdown (serverseitig z. B. Str::markdown + Prose-CSS; Streaming über Livewire) und Code-Block-Ausbau (Kopieren, Sprache): braucht PHP-Klasse, besser nach dem Umbau.
 Dazu: Gruppe "KI" in config/milled-docs.php (Familien), Mini-Vorschauen, Galerie-Bildschirm "KI-Chat", Tests. Existiert schon: code-block, avatar, badge, skeleton, kbd, accordion, popover, select-menu.
+
+**Danach (Nutzer 15.12.): Widget und Map** als weitere Inhaltselemente (Vorbild https://heroui.pro/docs/react/components/widget und .../map; vorher die Seiten lesen, Karten-Technik klären: ohne externe Kartenkacheln/Tracker, DSGVO).
 
 ### Plan für morgen (vom Nutzer)
 1. **Nutzer prüft jede Komponente** in verschiedenen Browsern und Geräten und meldet Funde → einzeln beheben, je mit Test/Commit.

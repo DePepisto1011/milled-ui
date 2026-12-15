@@ -13,11 +13,14 @@
 @php
     $size = in_array($size, ['xs', 'sm', 'md', 'lg', 'xl'], true) ? $size : 'md';
 
-    // Initialen: erster Buchstabe der ersten zwei Wörter.
-    $initials = collect(preg_split('/\s+/u', trim((string) $name), -1, PREG_SPLIT_NO_EMPTY))
-        ->take(2)
-        ->map(fn ($word) => mb_strtoupper(mb_substr($word, 0, 1)))
-        ->implode('');
+    // Initialen: erster Buchstabe der ersten zwei Wörter; ein einzelnes Kürzel in Großbuchstaben mit höchstens drei Zeichen (z. B. "KI") bleibt ganz erhalten.
+    $words = preg_split('/\s+/u', trim((string) $name), -1, PREG_SPLIT_NO_EMPTY);
+    $initials = count($words) === 1 && mb_strlen($words[0]) <= 3 && $words[0] === mb_strtoupper($words[0])
+        ? $words[0]
+        : collect($words)
+            ->take(2)
+            ->map(fn ($word) => mb_strtoupper(mb_substr($word, 0, 1)))
+            ->implode('');
 
     // Ohne Bild bekommt jeder Name eine eigene, aber immer gleiche sanfte Farbe (aus dem Namen berechnet).
     $hue = $name !== '' ? crc32((string) $name) % 360 : null;

@@ -7,6 +7,7 @@
 
 return [
     'common' => [
+        'loading' => 'Loading',
         'close' => 'Close',
         'menu' => 'Menu',
         'open_menu' => 'Open menu',
@@ -177,5 +178,24 @@ return [
         'yearly' => 'Yearly',
         'per_month' => '/ month',
         'popular' => 'Popular',
+    ],
+    'ai' => [
+        'message_user' => 'Your message',
+        'message_assistant' => 'Assistant reply',
+        'avatar_fallback' => 'AI',
+        'actions' => 'Message actions',
+        'copy' => 'Copy',
+        'copied' => 'Copied',
+        'retry' => 'Regenerate',
+        'like' => 'Helpful',
+        'dislike' => 'Not helpful',
+        'share' => 'Share',
+        'loading' => 'Loading reply',
+        'sources' => 'Sources',
+        'sources_more' => '+:count more',
+        'sources_less' => 'Show less',
+        'threads' => 'Recent chats',
+        'suggestions' => 'Suggestions',
+        'thinking' => 'Thinking …',
     ],
 ];

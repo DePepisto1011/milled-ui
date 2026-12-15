@@ -83,6 +83,7 @@
 @import "./elements/link.css";
 @import "./elements/toggle/toggle-group.css";
 @import "./components/trace/trace.css";
+@import "./components/ai/ai.css";
 @import "./components/setting-picker/setting-picker.css";
 @import "./layout/sidebar/nav-group.css";
 @import "./elements/kbd/kbd.css";
