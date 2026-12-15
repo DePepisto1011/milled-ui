@@ -331,7 +331,7 @@
    Drilldown: das ganze Menü gleitet wie die Ebenen von rechts herein (gleiche Dauer und Kurve).
    Akkordeon: erst fährt der Hintergrund von oben herunter, danach blenden die Einträge nacheinander ein. */
 @keyframes milled-mobile-nav-slide {
-    from { opacity: 0.6; transform: translateX(100%); }
+    from { transform: translateX(100%); }
     to { opacity: 1; transform: none; }
 }
 
@@ -391,7 +391,6 @@
 .milled-mobile-nav-leave-end:has(.milled-mobile-nav--accordion) { clip-path: inset(0 0 100% 0); }
 
 .milled-mobile-nav-leave-end:not(:has(.milled-mobile-nav--accordion)) {
-    opacity: 0.6;
     transform: translateX(100%);
 }
 
