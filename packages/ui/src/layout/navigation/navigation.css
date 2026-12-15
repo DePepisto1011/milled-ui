@@ -326,6 +326,90 @@
     color: var(--color-milled-muted);
 }
 
+/* ===== Einblenden beim Öffnen =====
+   Eine CSS-Animation startet jedes Mal, wenn das Menü sichtbar wird (z. B. mit x-show): kein Skript nötig.
+   Drilldown: das ganze Menü gleitet wie die Ebenen von rechts herein (gleiche Dauer und Kurve).
+   Akkordeon: erst fährt der Hintergrund von oben herunter, danach blenden die Einträge nacheinander ein. */
+@keyframes milled-mobile-nav-slide {
+    from { opacity: 0.6; transform: translateX(100%); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes milled-mobile-nav-drop {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes milled-mobile-nav-item {
+    from { opacity: 0; transform: translateY(-0.5rem); }
+    to { opacity: 1; transform: none; }
+}
+
+.milled-mobile-nav:not(.milled-mobile-nav--accordion) {
+    animation: milled-mobile-nav-slide 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.milled-mobile-nav--accordion {
+    animation: milled-mobile-nav-drop 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Einträge: erst nach dem Hintergrund (0,28 s), dann je 45 ms später als der vorige */
+.milled-mobile-nav--accordion .milled-mobile-nav__list > *,
+.milled-mobile-nav--accordion .milled-mobile-nav__footer {
+    animation: milled-mobile-nav-item 0.25s ease-out both;
+    animation-delay: calc(0.28s + var(--milled-item-index, 0) * 45ms);
+}
+
+.milled-mobile-nav--accordion .milled-mobile-nav__list > :nth-child(2) { --milled-item-index: 1; }
+.milled-mobile-nav--accordion .milled-mobile-nav__list > :nth-child(3) { --milled-item-index: 2; }
+.milled-mobile-nav--accordion .milled-mobile-nav__list > :nth-child(4) { --milled-item-index: 3; }
+.milled-mobile-nav--accordion .milled-mobile-nav__list > :nth-child(5) { --milled-item-index: 4; }
+.milled-mobile-nav--accordion .milled-mobile-nav__list > :nth-child(6) { --milled-item-index: 5; }
+.milled-mobile-nav--accordion .milled-mobile-nav__list > :nth-child(7) { --milled-item-index: 6; }
+.milled-mobile-nav--accordion .milled-mobile-nav__list > :nth-child(8) { --milled-item-index: 7; }
+.milled-mobile-nav--accordion .milled-mobile-nav__list > :nth-child(n + 9) { --milled-item-index: 8; }
+.milled-mobile-nav--accordion .milled-mobile-nav__footer { --milled-item-index: 9; }
+
+/* Schließen in umgekehrter Richtung: Der Umschlag um das Menü (mit x-show) bekommt beim Ausblenden
+   x-transition:leave="milled-mobile-nav-leave" und x-transition:leave-end="milled-mobile-nav-leave-end".
+   Drilldown: gleitet nach rechts hinaus. Akkordeon: erst blenden die Einträge aus, dann fährt der Hintergrund nach oben ein. */
+.milled-mobile-nav-leave {
+    transition:
+        clip-path 0.4s cubic-bezier(0.5, 0, 0.9, 0.5),
+        transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+        opacity 0.25s ease;
+}
+
+.milled-mobile-nav-leave .milled-mobile-nav--accordion { animation: none; }
+
+.milled-mobile-nav-leave .milled-mobile-nav--accordion .milled-mobile-nav__list > *,
+.milled-mobile-nav-leave .milled-mobile-nav--accordion .milled-mobile-nav__footer {
+    animation: none;
+    transition: opacity 0.12s ease-in, transform 0.12s ease-in;
+}
+
+.milled-mobile-nav-leave-end:has(.milled-mobile-nav--accordion) { clip-path: inset(0 0 100% 0); }
+
+.milled-mobile-nav-leave-end:not(:has(.milled-mobile-nav--accordion)) {
+    opacity: 0.6;
+    transform: translateX(100%);
+}
+
+.milled-mobile-nav-leave-end .milled-mobile-nav--accordion .milled-mobile-nav__list > *,
+.milled-mobile-nav-leave-end .milled-mobile-nav--accordion .milled-mobile-nav__footer {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-mobile-nav,
+    .milled-mobile-nav--accordion .milled-mobile-nav__list > *,
+    .milled-mobile-nav--accordion .milled-mobile-nav__footer { animation: none; }
+    .milled-mobile-nav-leave,
+    .milled-mobile-nav-leave .milled-mobile-nav__list > *,
+    .milled-mobile-nav-leave .milled-mobile-nav__footer { transition: none; }
+}
+
 /* ===== Handy-Menü als Akkordeon (variant="accordion") ===== */
 .milled-mobile-nav--accordion {
     --milled-mobile-nav-bg: var(--color-milled-surface);
