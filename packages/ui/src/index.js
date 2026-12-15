@@ -15,6 +15,7 @@ import { checkAll } from './elements/choice/check-all.js';
 // components/ – zusammengesetzte Teile
 import { dropdown, contextMenu } from './components/dropdown/dropdown.js';
 import { command } from './components/command/command.js';
+import { search } from './components/search/search.js';
 import { overlay } from './components/dialog/dialog.js';
 import { popover } from './components/popover.js';
 import { tabs } from './components/tabs/tabs.js';
@@ -53,6 +54,7 @@ export default function milled(Alpine) {
     Alpine.data('milledDropdown', dropdown);
     Alpine.data('milledContextMenu', contextMenu);
     Alpine.data('milledCommand', command);
+    Alpine.data('milledSearch', search);
 
     // M3: Formulare
     Alpine.data('milledSlider', slider);

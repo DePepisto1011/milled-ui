@@ -12,6 +12,7 @@
 @import "./elements/button/button.css";
 @import "./components/dropdown/dropdown.css";
 @import "./components/command/command.css";
+@import "./components/search/search.css";
 @import "./elements/field.css";
 @import "./elements/text-field/text-field.css";
 @import "./elements/choice/choice.css";
