@@ -19,34 +19,35 @@ Planung und Stand: [`doc/phasenplan.md`](./doc/phasenplan.md) und [`MEMORY.md`](
 - Laravel 11 oder neuer (für die Blade-Komponenten)
 - `tailwindcss` ^4 und `alpinejs` ^3 (Livewire 3/4 bringt Alpine bereits mit)
 
+## Aufbau: zwei Pakete in einem Repository
+
+| Paket | Ordner | Inhalt |
+|---|---|---|
+| **@milled/ui** (npm) | `packages/ui` | Der Kern: CSS, Design-Tokens, Presets, Icons (SVG) und das Alpine-Verhalten. Ohne PHP, ohne Framework-Bindung. |
+| **milled/laravel** (Composer) | `packages/laravel` | Die Laravel-Schicht: Blade-Komponenten, Sprachdateien, ServiceProvider, die Klassen `Milled\Icons`, `Milled\Markdown` und weitere PHP-Klassen. |
+
+Die Website mit Dokumentation (das Demo-Projekt) liegt in einem eigenen Repository und bindet beide Pakete per Pfad ein.
+
 ## Installation in einem Laravel-Projekt
 
-**Schnell:** Paket installieren und einrichten lassen:
+**1. Pakete einbinden:**
 
 ```bash
-npm install ../milled      # oder die Git-URL
-npx milled install         # zeigt den Status, trägt nur Fehlendes ein, fragt vor jeder Änderung
-npx milled status          # prüft jederzeit, ob alles vorhanden ist (Fehlercode 1, wenn etwas fehlt)
+composer require milled/laravel      # Blade-Komponenten, Texte, PHP-Klassen (Laravel entdeckt den ServiceProvider selbst)
+npm install @milled/ui               # CSS, Tokens, Icons, Alpine-Verhalten
 ```
 
-Optionen für `install`: `--yes` (ohne Rückfragen), `--preset=CODE`, `--dry-run` (nur anzeigen).
-
-**Von Hand** (das trägt der Befehl ein):
-
-**1. Paket einbinden** (lokal, per Ordner-Verknüpfung):
-
-```bash
-npm install ./milled
-```
+Während der Entwicklung zeigen beide auf die Ordner dieses Repositorys: in `composer.json` ein Pfad-Repository
+(`{"type": "path", "url": "milled/packages/laravel"}`), in `package.json` `"@milled/ui": "file:milled/packages/ui"`.
 
 **2. CSS** in `resources/css/app.css`:
 
 ```css
 @import 'tailwindcss';
-@import '@local/milled/css';
+@import '@milled/ui/css';
 
-/* Tailwind durchsucht node_modules nicht von selbst: die Blade-Komponenten von Milled angeben */
-@source '../../node_modules/@local/milled/blade';
+/* Tailwind durchsucht vendor nicht von selbst: die Blade-Komponenten von Milled angeben */
+@source '../../vendor/milled/laravel/resources/views';
 
 /* Nur nötig, wenn du Tailwind-Klassen (z. B. bg-milled-surface) in deinen Views benutzt:
    Tailwind muss wissen, wo es danach suchen soll. */
@@ -56,7 +57,7 @@ npm install ./milled
 **3. JavaScript** in `resources/js/app.js` (Livewire startet Alpine selbst, wir hängen uns vorher ein):
 
 ```js
-import milled from '@local/milled/js';
+import milled from '@milled/ui/js';
 
 document.addEventListener('alpine:init', () => {
     window.Alpine.plugin(milled);
@@ -67,23 +68,17 @@ Ohne Livewire startest du Alpine selbst:
 
 ```js
 import Alpine from 'alpinejs';
-import milled from '@local/milled/js';
+import milled from '@milled/ui/js';
 
 Alpine.plugin(milled);
 window.Alpine = Alpine;
 Alpine.start();
 ```
 
-**4. Blade-Komponenten** registrieren (z. B. in `AppServiceProvider::boot()`):
-
-```php
-// Pfad zum Paket in node_modules (hier im Demo-Projekt liegt es stattdessen im Ordner milled/)
-require base_path('node_modules/@local/milled/blade/register.php');
-```
-
-Danach stehen alle Komponenten in der kurzen Schreibweise `<milled:name>` bereit; die lange Form `<x-milled::name>`
-funktioniert ebenso. Slots schreibt man wie gewohnt als `<x-slot:name>`. Hinweis: Die kurze Schreibweise wird vor dem
-Kompilieren umgeschrieben; Code-Beispiele außerhalb von `@php`/`@verbatim` deshalb maskiert schreiben (`&lt;milled:…`).
+**4. Fertig:** Der ServiceProvider von `milled/laravel` meldet die Komponenten und Texte an; ein Eintrag im
+`AppServiceProvider` ist nicht nötig. Alle Komponenten stehen in der kurzen Schreibweise `<milled:name>` bereit; die lange Form
+`<x-milled::name>` funktioniert ebenso. Slots schreibt man wie gewohnt als `<x-slot:name>`. Hinweis: Die kurze Schreibweise
+wird vor dem Kompilieren umgeschrieben; Code-Beispiele außerhalb von `@php`/`@verbatim` deshalb maskiert schreiben (`&lt;milled:…`).
 
 ```blade
 <milled:button variant="primary">Speichern</milled:button>
@@ -93,6 +88,9 @@ Kompilieren umgeschrieben; Code-Beispiele außerhalb von `@php`/`@verbatim` desh
 ```
 
 Für Meldungen einmal im Layout einbauen: `<milled:toast-container />`.
+
+> Ein Artisan-Befehl für die Einrichtung (`php artisan milled:install`) ist in Arbeit; der bisherige Node-Befehl `npx milled`
+> kennt die neue Aufteilung noch nicht.
 
 > Die Komponenten funktionieren auch ohne Blade: Die CSS-Klassen (`milled-btn`, `milled-input` …) lassen sich direkt auf HTML-Elemente setzen.
 
@@ -153,7 +151,7 @@ Für einen einzelnen Bereich: `class="milled-dark"` oder `data-milled-theme="dar
 | Inhalt | Article Card, Media Card, Code Block, Callout, Page Header |
 | Grundlagen | Icons (Heroicons), Theme & Tokens |
 
-Jede Komponente hat am Anfang ihrer Datei (z. B. `blade/components/table/table-filter.blade.php`) einen Kommentar mit allen Eigenschaften (Props).
+Jede Komponente hat am Anfang ihrer Datei (z. B. `packages/laravel/resources/views/components/table/table-filter.blade.php`) einen Kommentar mit allen Eigenschaften (Props).
 Dieser Kommentar wird in der Doku automatisch unter „Eigenschaften“ angezeigt.
 
 ## Wichtige Hinweise
@@ -177,6 +175,7 @@ Dieser Kommentar wird in der Doku automatisch unter „Eigenschaften“ angezeig
 ## Entwicklung
 
 ```bash
+cd packages/ui
 npm install
 npm test                    # JavaScript-Tests (eingebauter Node-Test-Runner)
 npm run build:icons         # Icon-Komponenten aus Heroicons neu erzeugen
@@ -184,25 +183,28 @@ npm run build:playground    # Playground-CSS bauen
 npm run serve:playground    # http://localhost:4173
 ```
 
-Die PHP-Tests der Blade-Komponenten liegen im Host-Projekt unter `tests/Feature/Milled*Test.php`.
+Die PHP-Tests der Blade-Komponenten liegen im Demo-Projekt (Website) unter `tests/Feature/Milled*Test.php`.
 
 ## Ordnerstruktur
 
 | Pfad | Inhalt |
 |---|---|
-| `src/theme.css` | Design-Tokens, Hell-/Dunkel-Theme |
-| `src/elements/` | Grundbausteine: Button, Badge, Avatar, Icon, Kbd, Link, Eingabefelder, Checkbox/Radio, Switch, Slider, Toggle … (CSS und JS) |
-| `src/components/` | Zusammengesetzte Teile: Dropdown, Dialog, Tabs, Tabelle, Kalender, Kanban, Karten … (CSS und JS) |
-| `src/layout/` | Seitengerüst: Shell, Sidebar, Navbar, Card, Seitenkopf, Seitenabschnitte … (CSS und JS) |
-| `src/base.css` | Globale Grundregeln (Fokus, `milled-sr-only`, gemeinsame Schrift) |
-| `src/lib/*.js` | Reine Hilfsfunktionen (mit Tests in `test/`) |
-| `src/index.css`, `src/index.js` | Einstiegspunkte (CSS und Alpine-Plugin) |
-| `blade/elements/`, `blade/components/`, `blade/layout/` | Blade-Komponenten, gleich sortiert wie `src/`; zusammengehörige Teile in einem Unterordner (z. B. `components/table/`). Die Namen bleiben kurz: `<milled:table-filter>` |
-| `icons/` | Icons als SVG: Heroicons komplett, Tabler- und Lucide-Gegenstücke (`<milled:icon name="…">`) |
-| `blade/register.php` | Registrierung in der App: Komponenten und kurze Schreibweise `<milled:…>` |
-| `blade/paths.php` | Liste aller Komponenten-Ordner (nutzt `register.php`) |
-| `tools/build-icons.mjs` | Erzeugt die Icon-Komponenten |
-| `playground/` | Einfache Testseite ohne Laravel |
+| `packages/ui/src/theme.css` | Design-Tokens, Hell-/Dunkel-Theme |
+| `packages/ui/src/elements/` | Grundbausteine: Button, Badge, Avatar, Icon, Kbd, Link, Eingabefelder, Checkbox/Radio, Switch, Slider, Toggle … (CSS und JS) |
+| `packages/ui/src/components/` | Zusammengesetzte Teile: Dropdown, Dialog, Tabs, Tabelle, Kalender, Kanban, Karten, KI … (CSS und JS) |
+| `packages/ui/src/layout/` | Seitengerüst: Shell, Sidebar, Navbar, Card, Seitenkopf, Seitenabschnitte … (CSS und JS) |
+| `packages/ui/src/base.css` | Globale Grundregeln (Fokus, `milled-sr-only`, gemeinsame Schrift) |
+| `packages/ui/src/lib/*.js` | Reine Hilfsfunktionen (mit Tests in `packages/ui/test/`) |
+| `packages/ui/src/index.css`, `index.js` | Einstiegspunkte (CSS und Alpine-Plugin) |
+| `packages/ui/src/presets.json` | Werte des Preset-Baukastens (auch vom PHP-Teil gelesen) |
+| `packages/ui/icons/` | Icons als SVG: Heroicons komplett, Tabler- und Lucide-Gegenstücke (`<milled:icon name="…">`) |
+| `packages/ui/tools/`, `playground/`, `bin/` | Werkzeuge (Icons erzeugen), einfache Testseite ohne Laravel, bisheriger Node-Installer |
+| `packages/laravel/resources/views/{elements,components,layout}/` | Blade-Komponenten, gleich sortiert wie `src/`; zusammengehörige Teile in einem Unterordner (z. B. `components/table/`). Die Namen bleiben kurz: `<milled:table-filter>` |
+| `packages/laravel/lang/{de,en}/` | Texte aller Komponenten (`__('milled::milled.…')`) |
+| `packages/laravel/src/MilledServiceProvider.php` | Meldet Komponenten, kurze Schreibweise `<milled:…>` und Texte an |
+| `packages/laravel/src/Components.php` | Liste aller Komponenten-Ordner |
+| `packages/laravel/src/Ui.php` | Findet den Ordner von `@milled/ui` (Icons, Presets) |
+| `packages/laravel/src/Icons.php`, `Markdown.php` | PHP-Klassen: Icons mit Sets, sicheres Markdown |
 | `doc/` | Entwürfe und Phasenplan |
 
 ## Lizenzen

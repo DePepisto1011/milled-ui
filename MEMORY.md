@@ -314,3 +314,13 @@ Kontext-Reset ist jetzt sinnvoll (Meilenstein abgeschlossen).
 - Host: Seite /dashboard/presets (resources/views/presets.blade.php + presets/preview.blade.php), Docs übernehmen ?preset=. Standard-Preset ist noch Eisblau (m1003100); der Nutzer will später ein anderes festlegen.
 
 - Preset übernehmen: POST/DELETE dashboard/presets/apply setzt/entfernt Cookie milled_preset; partials/head bindet <milled:preset> damit ein. Neu: setting-picker/setting-list/setting-swatch, nav-group (flyout in eingeklappter Sidebar), Sidebar z-index 30.
+
+## Architektur (entschieden und umgesetzt, 15.12.)
+
+Ein Repository (GitHub `milled-ui`), zwei Pakete:
+
+- `packages/ui` = **@milled/ui** (npm): CSS, Tokens, Presets (`src/presets.json`), Icons (SVG), Alpine-Verhalten; ohne PHP und ohne Framework-Bindung. JS-Tests: `cd packages/ui && npm test`.
+- `packages/laravel` = **milled/laravel** (Composer): Blade-Komponenten (`resources/views/{elements,components,layout}`), Texte (`lang/{de,en}`), `MilledServiceProvider` (Auto-Discovery: Komponenten, Kurzschreibweise `<milled:…>`, Texte), `Components` (Ordnerliste), `Ui` (findet @milled/ui: config `milled.ui_path`, `../ui` im Repo, `node_modules/@milled/ui`, `ui/` im Paket), `Icons`, `Markdown`.
+- Die Website (Docs, Galerie, Statistik) ist das Host-Projekt `milled-nodepackage` in einem eigenen Repository ohne Remote; es bindet die Pakete per Pfad ein: `composer.json` Pfad-Repository `milled/packages/laravel` (Verknüpfung, Änderungen gelten sofort), `package.json` `"@milled/ui": "file:milled/packages/ui"`, `app.css` `@source '../../milled/packages/laravel/resources/views'`.
+- Der Umzug geschah mit Dateiumbenennungen (Historie über `git log --follow` erhalten), Zweig `umbau-pakete`.
+- Offen: `php artisan milled:install` (löst den alten Node-Installer `packages/ui/bin` ab), Release-Weg (Abbild von @milled/ui in `packages/laravel/ui` für Archive ohne node_modules, Packagist/privates Composer-Repository, npm-Veröffentlichung), danach PHP-Klassen (Toast zuerst, Table, Alert, Pagination, Autocomplete-Quelle).

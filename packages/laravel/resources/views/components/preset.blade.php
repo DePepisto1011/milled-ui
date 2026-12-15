@@ -5,7 +5,7 @@
     Den Code erzeugt die Preset-Seite (z. B. "m1003100"; mit eigener Akzentfarbe z. B. "m10z3100b45309"). Am besten im <head> einbinden:
         <milled:preset code="m1203100" />
     Die Schriften kommen von Bunny Fonts (DSGVO-freundlich). Ungültige Codes fallen auf das Standard-Preset zurück.
-    Die Werte stehen in milled/src/presets.json (dieselbe Datei nutzt auch der Baukasten im Browser).
+    Die Werte stehen in @milled/ui (src/presets.json) (dieselbe Datei nutzt auch der Baukasten im Browser).
 
     Props:
       code   Preset-Code, z. B. m1583106; "default" = Standard-Preset (lädt auch dessen Schriften); leer = nichts ausgeben
@@ -17,7 +17,7 @@
 @if (filled($code))
     @php
         // presets.json liegt im Paket unter src/; vom ersten registrierten Milled-Ordner (z. B. blade/elements) aufwärts suchen
-        $presetFile = base_path('milled/src/presets.json');
+        $presetFile = \Milled\Ui::path('src/presets.json');
         $ordner = collect(app('blade.compiler')->getAnonymousComponentPaths())->firstWhere('prefix', 'milled')['path'] ?? null;
         while ($ordner && dirname($ordner) !== $ordner) {
             if (is_file($ordner.'/src/presets.json')) {

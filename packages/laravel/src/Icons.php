@@ -40,7 +40,7 @@ final class Icons
     /** Ordner mit den mitgelieferten Icons. */
     public static function root(): string
     {
-        return dirname(__DIR__).'/icons';
+        return Ui::path('icons');
     }
 
     /**

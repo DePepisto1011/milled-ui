@@ -1,0 +1,27 @@
+{
+    "name": "milled/laravel",
+    "description": "Milled für Laravel: Blade-Komponenten (<milled:button> usw.), Texte, Icons und PHP-Klassen auf Basis von @milled/ui (Tailwind CSS v4, Alpine.js, Livewire).",
+    "type": "library",
+    "license": "proprietary",
+    "keywords": ["laravel", "blade", "livewire", "ui", "tailwindcss", "alpinejs"],
+    "require": {
+        "php": "^8.3",
+        "illuminate/support": "^11.0|^12.0|^13.0",
+        "illuminate/view": "^11.0|^12.0|^13.0",
+        "league/commonmark": "^2.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Milled\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Milled\\MilledServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

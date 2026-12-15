@@ -1,0 +1,51 @@
+<?php
+
+namespace Milled;
+
+use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\ServiceProvider;
+
+/**
+ * Milled - ServiceProvider (Laravel entdeckt ihn selbst, kein Eintrag in der App nötig)
+ *
+ * Was er tut:
+ *   1. Blade-Komponenten aus allen Ordnern von Components::paths() unter dem Präfix "milled" anmelden.
+ *   2. Kurze Schreibweise <milled:button> erlauben: Vor dem Kompilieren wird sie in <x-milled::button> umgeschrieben
+ *      (auch schließende Tags). Beide Schreibweisen funktionieren; Slots bleiben <x-slot:name>.
+ *      Unberührt bleiben @php … @endphp, @php(…), @verbatim … @endverbatim und <?php … ?>: Dort steht Text (z. B. Code-Beispiele),
+ *      keine Komponenten. Außerhalb davon Code-Beispiele maskiert schreiben (&lt;milled:…).
+ *   3. Texte (Deutsch und Englisch) unter __('milled::milled.…') anmelden; die Sprache folgt der App (app.locale).
+ *      Eigene Anpassungen: lang/vendor/milled/{de,en}/milled.php in der App (nur die geänderten Schlüssel);
+ *      mit "php artisan vendor:publish --tag=milled-lang" legt Laravel eine Kopie dorthin.
+ *
+ * Damit die Preset-Option "Icons" greift, sagt die App, woher der Preset-Code kommt (z. B. in AppServiceProvider::boot):
+ *     \Milled\Icons::presetUsing(fn () => request()->cookie('milled_preset'));
+ */
+class MilledServiceProvider extends ServiceProvider
+{
+    public function boot(): void
+    {
+        $this->loadTranslationsFrom(dirname(__DIR__).'/lang', 'milled');
+
+        $this->publishes([dirname(__DIR__).'/lang' => $this->app->langPath('vendor/milled')], 'milled-lang');
+
+        foreach (Components::paths() as $path) {
+            Blade::anonymousComponentPath($path, 'milled');
+        }
+
+        // Muss vor dem Übersetzen der Komponenten-Tags laufen (Blade::precompiler käme zu spät).
+        // Teilt die Vorlage in geschützte Bereiche (PHP-Blöcke, @verbatim) und den Rest; nur der Rest wird umgeschrieben.
+        Blade::prepareStringsForCompilationUsing(function (string $template): string {
+            $parts = preg_split('/(@verbatim.*?@endverbatim|@php(?!\s*\().*?@endphp|@php\s*\((?:[^()]++|\((?:[^()]++|\([^()]*\))*\))*\)|<\?php.*?\?>)/s', $template, -1, PREG_SPLIT_DELIM_CAPTURE);
+
+            foreach ($parts as $index => $part) {
+                // Ungerade Indizes sind die geschützten Bereiche (dank PREG_SPLIT_DELIM_CAPTURE)
+                if ($index % 2 === 0) {
+                    $parts[$index] = preg_replace('/<(\/?)milled:([a-zA-Z0-9][\w.-]*)(?=[\s>\/])/', '<$1x-milled::$2', $part);
+                }
+            }
+
+            return implode('', $parts);
+        });
+    }
+}
