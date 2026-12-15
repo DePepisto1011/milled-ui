@@ -4,6 +4,7 @@ namespace Milled;
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
+use Milled\Console\InstallCommand;
 
 /**
  * Milled - ServiceProvider (Laravel entdeckt ihn selbst, kein Eintrag in der App nötig)
@@ -17,6 +18,7 @@ use Illuminate\Support\ServiceProvider;
  *   3. Texte (Deutsch und Englisch) unter __('milled::milled.…') anmelden; die Sprache folgt der App (app.locale).
  *      Eigene Anpassungen: lang/vendor/milled/{de,en}/milled.php in der App (nur die geänderten Schlüssel);
  *      mit "php artisan vendor:publish --tag=milled-lang" legt Laravel eine Kopie dorthin.
+ *   4. Den Befehl php artisan milled:install anmelden (richtet CSS, JavaScript, Icon-Preset, Preset im <head> und Toasts ein).
  *
  * Damit die Preset-Option "Icons" greift, sagt die App, woher der Preset-Code kommt (z. B. in AppServiceProvider::boot):
  *     \Milled\Icons::presetUsing(fn () => request()->cookie('milled_preset'));
@@ -25,6 +27,10 @@ class MilledServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
+        if ($this->app->runningInConsole()) {
+            $this->commands([InstallCommand::class]);
+        }
+
         $this->loadTranslationsFrom(dirname(__DIR__).'/lang', 'milled');
 
         $this->publishes([dirname(__DIR__).'/lang' => $this->app->langPath('vendor/milled')], 'milled-lang');
