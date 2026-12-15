@@ -84,6 +84,10 @@ final class Icons
             [$set, $name] = explode(':', $name, 2);
             $explicit = true;
         }
+        // Eigene Sets (z. B. milled:artikel) gibt es nur mit Präfix und nur in ihrem Ordner
+        if ($explicit && array_key_exists((string) $set, self::customSets())) {
+            return self::getCustom((string) $set, $name, $variant);
+        }
         $set = in_array($set, self::SETS, true) ? $set : ($set === null ? self::activeSet() : 'heroicons');
         $variant = in_array($variant, self::VARIANTS, true) ? $variant : 'outline';
         if (! preg_match('/^[a-z0-9-]+$/', $name)) {
@@ -102,10 +106,58 @@ final class Icons
         return null;
     }
 
+    /** @var array<string, string>|null eigene Sets: Name => Ordner mit <variante>/<name>.svg */
+    private static ?array $customSets = null;
+
+    /**
+     * Eigenes Icon-Set am System anmelden: Ordner mit outline/<name>.svg (und optional solid/, mini/, micro/).
+     * Danach gilt <milled:icon name="meinset:name" />. Eigene Sets erscheinen nicht in der Preset-Auswahl,
+     * sie sind nur mit Präfix erreichbar und ersetzen damit nie das Set der Seite.
+     */
+    public static function registerSet(string $name, string $directory): void
+    {
+        if (! preg_match('/^[a-z0-9-]+$/', $name) || in_array($name, self::SETS, true)) {
+            throw new \InvalidArgumentException("Milled: ungültiger Name für ein eigenes Icon-Set [{$name}].");
+        }
+        self::customSets();
+        self::$customSets[$name] = rtrim($directory, '/\\');
+        self::$cache = [];
+    }
+
+    /** Eigene Sets mit dem mitgelieferten Set "milled" (Icons der Galerie). @return array<string, string> */
+    public static function customSets(): array
+    {
+        return self::$customSets ??= ['milled' => self::root().'/milled'];
+    }
+
+    /** @return array{attrs: array<string, string>, inner: string, id: string}|null */
+    private static function getCustom(string $set, string $name, ?string $variant): ?array
+    {
+        if (! preg_match('/^[a-z0-9-]+$/', $name)) {
+            return null;
+        }
+        $variant = in_array($variant, self::VARIANTS, true) ? $variant : 'outline';
+        $folder = self::customSets()[$set];
+
+        foreach (array_unique([$variant, 'outline']) as $try) {
+            $file = "{$folder}/{$try}/{$name}.svg";
+            if (! array_key_exists($file, self::$cache)) {
+                self::$cache[$file] = is_file($file) ? self::parse((string) file_get_contents($file)) : null;
+            }
+            if (self::$cache[$file] !== null) {
+                return self::$cache[$file] + ['id' => "{$set}:{$name}"];
+            }
+        }
+
+        return null;
+    }
+
     /** Alle Namen eines mitgelieferten Sets und einer Variante (für die Docs). @return list<string> */
     public static function names(string $set = 'heroicons', string $variant = 'outline'): array
     {
-        return array_map(fn (string $file) => basename($file, '.svg'), glob(self::root()."/{$set}/{$variant}/*.svg") ?: []);
+        $folder = self::customSets()[$set] ?? self::root()."/{$set}";
+
+        return array_map(fn (string $file) => basename($file, '.svg'), glob("{$folder}/{$variant}/*.svg") ?: []);
     }
 
     /**

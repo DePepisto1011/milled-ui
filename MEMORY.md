@@ -4,6 +4,8 @@
 
 ## 0. AKTUELLER STAND (zuerst lesen)
 
+- **Eigenes Icon-Set milled:** (packages/ui/icons/milled/outline, 21 Icons im Heroicons-Stil, Name = Galerie-Schlüssel bzw. Typ), Anmeldung weiterer Sets über Icons::registerSet(name, ordner) (nur mit Präfix, nicht in der Preset-Auswahl). Galerie-Menü der Website nutzt sie. Vollbild-Seite lädt @livewireScripts (sonst kein Alpine: Tabs tot). Kaufen-Leiste: alle Elemente Größe sm (32 px).
+
 - **Neu (Shop-Kopfzeile, Galerie):** <milled:announcement-bar> (wechselnde Hinweise oder alle nebeneinander, Pause/Zurück/Vor), <milled:header-actions>/<milled:header-action> (Icons mit Zähler, optional Beschriftung), <milled:nav-feature> (wechselndes Widget im Mega-Menü, nutzt open des Nav-Menüs). Galerie-Beispiele (shop-navigation, kategorieuebersicht, artikel) nutzen sie; Artikelseite mit Mega-Menü, Drilldown-Handy-Menü und Kaufen-Leiste. Website-Navigation (layouts/site.blade.php): Mega-Menüs Komponenten und Galerie, Drilldown-Handy-Menü. Jeder Galerie-Bildschirm auch im Vollbild (/galerie/{name}/vollbild, Route gallery.full). Hell festsetzen: data-milled-theme=light` am html gewinnt gegen .dark (theme.css, Docs-Seite Theme).
 
 > **Neuester Stand steht ganz unten im Abschnitt „STAND 15.12.2026 (Ende) – hier weitermachen“.**
