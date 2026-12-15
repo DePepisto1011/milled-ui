@@ -5,6 +5,19 @@ html.milled-scroll-lock {
     overflow: hidden;
 }
 
+/* Der Scrollbalken verschwindet mit der Sperre: sein Platz bleibt frei, damit die Seite nicht zur Seite springt
+   (die Breite misst scroll-lock.js; schwebende Balken haben keine und bekommen die Klasse nicht). */
+html.milled-scroll-lock--gutter {
+    scrollbar-gutter: stable;
+}
+
+/* Ältere Browser ohne scrollbar-gutter: gleicher Platz als Innenabstand */
+@supports not (scrollbar-gutter: stable) {
+    html.milled-scroll-lock--gutter {
+        padding-right: var(--milled-scrollbar-gap, 0px);
+    }
+}
+
 /* ---------- Modal & Drawer ---------- */
 .milled-overlay {
     position: fixed;

@@ -2,6 +2,7 @@
  * Milled – search (Alpine-Komponente): Such-Overlay mit Ergebnisliste
  */
 import { cleanResults, filterResults, groupResults, moveIndex } from '../../lib/search.js';
+import { lockScroll, unlockScroll } from '../../lib/scroll-lock.js';
 
 /**
  * Such-Overlay: Eingabe, Treffer aus einer festen Liste (items) oder von einer Adresse (source), Auswahl per Pfeiltasten
@@ -57,13 +58,13 @@ export function search({ items = [], source = null, min = 1, limit = 8, name = n
             this.previous = document.activeElement;
             this.open = true;
             this.reset();
-            document.documentElement.classList.add('milled-scroll-lock');
+            lockScroll();
             this.$nextTick(() => this.$refs.input?.focus());
         },
         close() {
             this.open = false;
             this.cancel();
-            document.documentElement.classList.remove('milled-scroll-lock');
+            unlockScroll();
             this.previous?.focus?.();
         },
         reset() {

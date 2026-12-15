@@ -2,6 +2,7 @@
  * Milled – dialog (Alpine-Komponente)
  */
 import { focusables, nextFocusIndex } from '../../lib/focus.js';
+import { lockScroll, unlockScroll } from '../../lib/scroll-lock.js';
 
 /**
  * Overlay (Modal und Drawer): öffnet per Ereignis, hält den Fokus im Dialog, schließt mit Esc.
@@ -17,13 +18,13 @@ export function overlay({ name = '' } = {}) {
             // Der Zustand "open" darf auch von außen gesetzt werden (x-model / wire:model); Sperre, Fokus und Rückgabe hängen daran.
             this.$watch('open', (isOpen) => {
                 if (isOpen) {
-                    document.documentElement.classList.add('milled-scroll-lock');
+                    lockScroll();
                     this.$nextTick(() => {
                         const dialog = this.$refs.dialog;
                         (dialog.querySelector('[autofocus]') ?? focusables(dialog)[0] ?? dialog).focus();
                     });
                 } else {
-                    document.documentElement.classList.remove('milled-scroll-lock');
+                    unlockScroll();
                     // Fokus zurück auf das Element, das den Dialog geöffnet hat; außerdem das Ereignis "close" melden
                     this.previous?.focus?.();
                     this.$root.dispatchEvent(new CustomEvent('close'));
