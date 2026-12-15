@@ -222,7 +222,7 @@
 
 /* ===== Handy-Menü mit Unterebenen ===== */
 .milled-mobile-nav {
-    --milled-mobile-nav-bg: var(--color-milled-bg);
+    --milled-mobile-nav-bg: var(--milled-mobile-nav-surface, var(--color-milled-bg));
     display: flex;
     flex-direction: column;
     /* Feste Höhe, weil die Ebenen übereinander liegen; per style="--milled-mobile-nav-height: …" änderbar */
