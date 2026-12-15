@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 use Milled\Autocomplete\Source;
 use Milled\Console\InstallCommand;
+use Milled\Console\WarmCommand;
 
 /**
  * Milled - ServiceProvider (Laravel entdeckt ihn selbst, kein Eintrag in der App nötig)
@@ -22,8 +23,8 @@ use Milled\Console\InstallCommand;
  *   3. Texte (Deutsch und Englisch) unter __('milled::milled.…') anmelden; die Sprache folgt der App (app.locale).
  *      Eigene Anpassungen: lang/vendor/milled/{de,en}/milled.php in der App (nur die geänderten Schlüssel);
  *      mit "php artisan vendor:publish --tag=milled-lang" legt Laravel eine Kopie dorthin.
- *   4. Die Ansichten milled::paginator und milled::paginator-simple für Laravels links() anmelden.
- *   5. Den Befehl php artisan milled:install anmelden (richtet CSS, JavaScript, Icon-Preset, Preset im <head> und Toasts ein).
+ *   4. Die Komponenten für "php artisan view:cache" als Ansichten-Pfad "milled-views" anmelden (Vorkompilieren), dazu die Ansichten milled::paginator und milled::paginator-simple für Laravels links() anmelden.
+ *   5. Die Befehle php artisan milled:install und milled:warm anmelden (richtet CSS, JavaScript, Icon-Preset, Preset im <head> und Toasts ein).
  *
  * Damit die Preset-Option "Icons" greift, sagt die App, woher der Preset-Code kommt (z. B. in AppServiceProvider::boot):
  *     \Milled\Icons::presetUsing(fn () => request()->cookie('milled_preset'));
@@ -43,10 +44,15 @@ class MilledServiceProvider extends ServiceProvider
         });
 
         if ($this->app->runningInConsole()) {
-            $this->commands([InstallCommand::class]);
+            $this->commands([InstallCommand::class, WarmCommand::class]);
         }
 
         $this->loadTranslationsFrom(dirname(__DIR__).'/lang', 'milled');
+
+        // Die Komponenten zusätzlich als Ansichten-Pfad anmelden (eigener Name, kein Eingriff in <x-milled::…>): Nur so kennt
+        // "php artisan view:cache" sie und kompiliert sie vorab, statt bei der ersten Anfrage nach view:clear (langsam, unter Windows
+        // mit parallelen Anfragen sogar mit Abbruch). Auch optimize und deploy-Skripte profitieren davon.
+        $this->loadViewsFrom(dirname(__DIR__).'/resources/views', 'milled-views');
 
         // Seitenzahlen für $paginator->links('milled::paginator') (eigener Ordner, damit kein Name mit einer Komponente kollidiert)
         $this->loadViewsFrom(dirname(__DIR__).'/resources/pagination', 'milled');
