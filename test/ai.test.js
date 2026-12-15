@@ -434,3 +434,40 @@ test('autoCollapse: collapseDelay -1 klappt nie von selbst zu', () => {
     change('complete');
     assert.equal(instance.open, true);
 });
+
+test('conversation: weiche Ränder nur, wo oben oder unten noch Inhalt liegt; initial und resize steuern das Scrollen', () => {
+    const props = {};
+    const viewport = { scrollHeight: 1000, clientHeight: 300, scrollTop: 0, style: { setProperty: (name, value) => (props[name] = value) }, scrollTo: (o) => (viewport.last = o) };
+    globalThis.MutationObserver = class { observe() {} disconnect() {} };
+    globalThis.window = { matchMedia: () => ({ matches: false }) };
+    const make = (options) => Object.assign(conversation(options), { $refs: { viewport, content: {} } });
+
+    const smooth = make({ initial: 'smooth', resize: 'instant' });
+    smooth.init();
+    assert.equal(viewport.last.behavior, 'smooth', 'initial smooth');
+    viewport.scrollTop = 0;
+    smooth.updateFades();
+    assert.deepEqual([props['--milled-fade-top'], props['--milled-fade-bottom']], ['0px', '1.75rem'], 'ganz oben: nur unten ein Rand');
+    viewport.scrollTop = 400;
+    smooth.updateFades();
+    assert.deepEqual([props['--milled-fade-top'], props['--milled-fade-bottom']], ['1.75rem', '1.75rem'], 'in der Mitte: beide');
+    viewport.scrollTop = 700;
+    smooth.updateFades();
+    assert.deepEqual([props['--milled-fade-top'], props['--milled-fade-bottom']], ['1.75rem', '0px'], 'ganz unten: nur oben');
+    viewport.clientHeight = 2000;
+    smooth.updateFades();
+    assert.deepEqual([props['--milled-fade-top'], props['--milled-fade-bottom']], ['0px', '0px'], 'passt alles hinein: keine Ränder');
+
+    viewport.clientHeight = 300;
+    make({}).init();
+    assert.equal(viewport.last.behavior, 'auto', 'Standard ist sofort');
+});
+
+test('promptInput: bei einem Fehler lässt sich weiter senden', () => {
+    const { instance, write, setStatus } = mountPrompt();
+    write('Noch einmal');
+    setStatus('error');
+    assert.equal(instance.canSend, true);
+    assert.equal(instance.busy, false);
+});
+

@@ -11,12 +11,14 @@
       label      Zugänglicher Name (Standard: „Unterhaltung“)
       busy       true = eine Antwort entsteht gerade (aria-busy)
       threshold  so nah (in Pixeln) am Ende gilt der Verlauf als „unten“ (Standard: 64)
+      initial    instant | smooth: Scrollen beim ersten Anzeigen (Standard: instant)
+      resize     instant | smooth: Scrollen, wenn unten Inhalt dazukommt, z. B. eine wachsende Antwort (Standard: instant)
     Slots:
       default  die Nachrichten (<milled:chat-message> usw.)
 --}}
-@props(['label' => null, 'busy' => false, 'threshold' => 64])
+@props(['label' => null, 'busy' => false, 'threshold' => 64, 'initial' => 'instant', 'resize' => 'instant'])
 
-<div {{ $attributes->class('milled-conversation') }} x-data="milledConversation(@js(['threshold' => (int) $threshold]))" x-on:milled-conversation-scroll.window="scrollToBottom()">
+<div {{ $attributes->class('milled-conversation') }} x-data="milledConversation(@js(['threshold' => (int) $threshold, 'initial' => $initial === 'smooth' ? 'smooth' : 'instant', 'resize' => $resize === 'smooth' ? 'smooth' : 'instant']))" x-on:milled-conversation-scroll.window="scrollToBottom()">
     <div x-ref="viewport" class="milled-conversation__viewport milled-scrollbar" role="log" aria-live="polite" aria-label="{{ $label ?? __('milled::milled.ai.conversation') }}" @if ($busy) aria-busy="true" @endif tabindex="0" x-on:scroll.passive="onScroll()">
         <div x-ref="content" class="milled-conversation__content">{{ $slot }}</div>
     </div>

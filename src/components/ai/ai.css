@@ -1131,6 +1131,8 @@ button.milled-chat-source {
 }
 
 .milled-conversation__viewport {
+    /* weiche Ränder, wo oben oder unten noch Inhalt verborgen ist (setzt die Logik) */
+    mask-image: linear-gradient(to bottom, transparent 0, #000 var(--milled-fade-top, 0px), #000 calc(100% - var(--milled-fade-bottom, 0px)), transparent 100%);
     flex: 1;
     min-height: 0;
     overflow-y: auto;
@@ -1615,3 +1617,26 @@ button.milled-chat-source {
         animation: none !important;
     }
 }
+/* ---------- Anhang: getönte Kachel nach Dateiart ---------- */
+.milled-attach[data-kind='pdf'] .milled-attach__preview,
+.milled-attach[data-kind='video'] .milled-attach__preview { color: var(--color-milled-danger-text); background: color-mix(in srgb, var(--color-milled-danger-text) 13%, var(--color-milled-surface)); }
+.milled-attach[data-kind='spreadsheet'] .milled-attach__preview { color: var(--color-milled-success-text); background: color-mix(in srgb, var(--color-milled-success-text) 13%, var(--color-milled-surface)); }
+.milled-attach[data-kind='archive'] .milled-attach__preview,
+.milled-attach[data-kind='audio'] .milled-attach__preview { color: var(--color-milled-warning-text); background: color-mix(in srgb, var(--color-milled-warning-text) 13%, var(--color-milled-surface)); }
+.milled-attach[data-kind='document'] .milled-attach__preview { color: var(--color-milled-accent-text); background: color-mix(in srgb, var(--color-milled-accent-text) 13%, var(--color-milled-surface)); }
+.milled-attach--queued .milled-attach__meta { font-style: italic; }
+
+/* ---------- Prompt Input: Größen, Variante, Layout, Fehler ---------- */
+.milled-prompt-input--sm .milled-prompt-input__field { padding: 0.625rem 0.75rem 0.125rem; font-size: 0.8125rem; }
+.milled-prompt-input--lg .milled-prompt-input__field { padding: 1.125rem 1.25rem 0.375rem; font-size: 1rem; }
+.milled-prompt-input--lg .milled-prompt-input__toolbar { padding: 0.5rem 0.75rem 0.75rem; }
+.milled-prompt-input--secondary .milled-prompt-input__shell { background: var(--color-milled-sunken); box-shadow: none; }
+.milled-prompt-input--error .milled-prompt-input__shell { border-color: var(--color-milled-danger-text); }
+
+/* Eine Zeile: Aktionen links, Textfläche in der Mitte, Senden rechts; Anhänge darüber */
+.milled-prompt-input--inline .milled-prompt-input__shell { grid-template-columns: auto 1fr auto; align-items: end; }
+.milled-prompt-input--inline .milled-prompt-input__files { grid-column: 1 / -1; }
+.milled-prompt-input--inline .milled-prompt-input__toolbar { display: contents; }
+.milled-prompt-input--inline .milled-prompt-input__field { grid-column: 2; grid-row: 2; padding: 0.625rem 0.25rem; }
+.milled-prompt-input--inline .milled-prompt-input__tools { grid-column: 1; grid-row: 2; padding: 0.375rem 0 0.375rem 0.5rem; }
+.milled-prompt-input--inline .milled-prompt-input__send { grid-column: 3; grid-row: 2; padding: 0.375rem 0.5rem 0.375rem 0; }

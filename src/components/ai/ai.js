@@ -304,9 +304,13 @@ export function approval(questions = []) {
  *
  * Refs: viewport (scrollender Bereich), content (Inhalt, wird auf Änderungen beobachtet).
  *
- * @param {{threshold?: number}} options  threshold: so nah (px) am Ende gilt der Verlauf als "unten"
+ * Oben und unten blenden weiche Ränder aus, sobald dort noch Inhalt verborgen ist (CSS-Variablen --milled-fade-top und -bottom).
+ *
+ * @param {{threshold?: number, initial?: 'instant'|'smooth', resize?: 'instant'|'smooth'}} options
+ *   threshold: so nah (px) am Ende gilt der Verlauf als "unten"; initial: Scrollen beim ersten Anzeigen; resize: Scrollen, wenn
+ *   unten Inhalt dazukommt (weich ruckelt bei schnell wachsenden Antworten leicht, deshalb ist sofort der Standard)
  */
-export function conversation({ threshold = 64 } = {}) {
+export function conversation({ threshold = 64, initial = 'instant', resize = 'instant' } = {}) {
     return {
         atBottom: true,
         scrolling: false,
@@ -315,11 +319,13 @@ export function conversation({ threshold = 64 } = {}) {
         timer: null,
 
         init() {
-            this.scrollToBottom(false);
+            this.scrollToBottom(initial === 'smooth');
+            this.updateFades();
             const follow = () => {
                 if (this.atBottom) {
-                    this.scrollToBottom(false);
+                    this.scrollToBottom(resize === 'smooth');
                 }
+                this.updateFades();
             };
             this.mutations = new MutationObserver(follow);
             this.mutations.observe(this.$refs.content, { childList: true, subtree: true, characterData: true });
@@ -329,7 +335,19 @@ export function conversation({ threshold = 64 } = {}) {
             }
         },
 
+        /** Weiche Ränder nur dort, wo oberhalb oder unterhalb noch Inhalt liegt. */
+        updateFades() {
+            const el = this.$refs.viewport;
+            if (!el?.style?.setProperty) {
+                return;
+            }
+            const overflowing = el.scrollHeight > el.clientHeight + 1;
+            el.style.setProperty('--milled-fade-top', overflowing && el.scrollTop > 1 ? '1.75rem' : '0px');
+            el.style.setProperty('--milled-fade-bottom', overflowing && el.scrollHeight - el.scrollTop - el.clientHeight > 1 ? '1.75rem' : '0px');
+        },
+
         onScroll() {
+            this.updateFades();
             if (this.scrolling) {
                 return;
             }
@@ -410,7 +428,7 @@ export function promptInput({ submitOnEnter = true, maxRows = 8, accept = '', ma
 
         /** Der Sendeknopf ist aktiv: Inhalt vorhanden und (nicht beschäftigt oder Warteschlange erlaubt). */
         get canSend() {
-            return this.hasContent && (this.status === 'ready' || (queue && this.status === 'streaming'));
+            return this.hasContent && (this.status === 'ready' || this.status === 'error' || (queue && this.status === 'streaming'));
         },
 
         /** Statt Senden Stoppen zeigen: es läuft eine Antwort und es gibt nichts Neues zu senden. */

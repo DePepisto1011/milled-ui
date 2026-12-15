@@ -16,7 +16,11 @@
       value        Startwert
       placeholder  Platzhalter (Standard: „Was möchtest du wissen?“)
       label        Zugänglicher Name der Textfläche (Standard: „Nachricht an den Assistenten“)
-      status       ready | submitting | streaming (Standard: ready); streaming zeigt Stoppen
+      status       ready | submitting | streaming | error (Standard: ready); streaming zeigt Stoppen, error färbt den Rand rot (die letzte
+                   Antwort ist fehlgeschlagen; schreiben und senden bleibt möglich)
+      size         sm | md | lg (Standard: md)
+      variant      primary | secondary; secondary für eine Fläche, die schon einen Hintergrund hat (Standard: primary)
+      layout       stacked | inline; inline = Aktionen, Textfläche und Senden in einer Zeile (Standard: stacked)
       rows         Mindestzeilen (Standard: 1)
       max-rows     höchstens so viele Zeilen wachsen, danach scrollt die Fläche (Standard: 8)
       submit-on-enter  false = Enter macht eine neue Zeile, gesendet wird mit Strg/Cmd+Enter (Standard: true)
@@ -30,15 +34,18 @@
       actions  eigene Elemente links in der Werkzeugleiste, z. B. <milled:model-selector>
       footer   Zeile unter der Karte, z. B. ein Hinweis zur KI
 --}}
-@props(['name' => 'message', 'value' => '', 'placeholder' => null, 'label' => null, 'status' => 'ready', 'rows' => 1, 'maxRows' => 8, 'submitOnEnter' => true, 'attach' => false, 'accept' => '', 'maxFiles' => 0, 'maxSize' => 0, 'queue' => false, 'disabled' => false])
+@props(['name' => 'message', 'value' => '', 'placeholder' => null, 'label' => null, 'status' => 'ready', 'size' => 'md', 'variant' => 'primary', 'layout' => 'stacked', 'rows' => 1, 'maxRows' => 8, 'submitOnEnter' => true, 'attach' => false, 'accept' => '', 'maxFiles' => 0, 'maxSize' => 0, 'queue' => false, 'disabled' => false])
 
 @php
-    $status = in_array($status, ['ready', 'submitting', 'streaming'], true) ? $status : 'ready';
+    $status = in_array($status, ['ready', 'submitting', 'streaming', 'error'], true) ? $status : 'ready';
+    $size = in_array($size, ['sm', 'lg'], true) ? $size : 'md';
+    $variant = $variant === 'secondary' ? 'secondary' : 'primary';
+    $layout = $layout === 'inline' ? 'inline' : 'stacked';
     $options = ['submitOnEnter' => (bool) $submitOnEnter, 'maxRows' => (int) $maxRows, 'accept' => (string) $accept, 'maxFiles' => (int) $maxFiles, 'maxSize' => (int) $maxSize, 'queue' => (bool) $queue];
     $id = 'milled-prompt-'.substr(md5(uniqid('', true)), 0, 8);
 @endphp
 
-<div {{ $attributes->whereDoesntStartWith('wire:model')->class('milled-prompt-input') }}
+<div {{ $attributes->whereDoesntStartWith('wire:model')->class(['milled-prompt-input', "milled-prompt-input--{$size}" => $size !== 'md', 'milled-prompt-input--secondary' => $variant === 'secondary', 'milled-prompt-input--inline' => $layout === 'inline', 'milled-prompt-input--error' => $status === 'error']) }}
     data-status="{{ $status }}"
     x-data="milledPromptInput(@js($options))"
     x-on:milled-prompt.window="(!$event.detail.target || $event.detail.target === $el.id) && fill($event.detail.text)"
