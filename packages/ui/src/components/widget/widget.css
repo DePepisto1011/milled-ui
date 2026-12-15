@@ -24,6 +24,15 @@
 .milled-widget--primary .milled-widget__content,
 .milled-widget--accent .milled-widget__content { color: var(--color-milled-ink); }
 
+/* Zarter Farbschimmer oben rechts in der Inhaltsfläche (glow="primary" oder "accent"), wie die Kacheln der Startseite */
+.milled-widget--glow-primary .milled-widget__content {
+    background-image: radial-gradient(circle at 100% 0, color-mix(in srgb, var(--color-milled-primary) 15%, transparent), transparent 60%);
+}
+
+.milled-widget--glow-accent .milled-widget__content {
+    background-image: radial-gradient(circle at 100% 0, color-mix(in srgb, var(--color-milled-accent) 15%, transparent), transparent 60%);
+}
+
 .milled-widget__header {
     display: flex;
     flex-wrap: wrap;

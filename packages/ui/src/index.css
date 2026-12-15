@@ -62,6 +62,7 @@
 @import "./layout/site-header.css";
 @import "./layout/announcement-bar.css";
 @import "./layout/header-actions.css";
+@import "./layout/glow-card.css";
 @import "./layout/navigation/navigation.css";
 @import "./layout/footer.css";
 @import "./layout/sections/pricing.css";

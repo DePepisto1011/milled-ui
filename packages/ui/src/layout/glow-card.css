@@ -1,0 +1,49 @@
+/* Milled – glow card: Kachel mit getöntem Rahmen, heller Fläche und zartem Farbschimmer oben rechts.
+   Gemeinsame Optik der Kennzahlen-Kacheln der Startseite und der Karten im Mega-Menü (nav-feature).
+   Aufbau: .milled-glow-card (Rahmen) > .milled-glow-card__inner (Fläche mit Schimmer).
+   Farbe: --milled-glow-tone (Standard: Hauptfarbe), mit data-tone="accent" die Akzentfarbe. */
+
+.milled-glow-card {
+    --milled-glow-tone: var(--color-milled-primary);
+    --milled-glow-text: var(--color-milled-primary-text);
+    padding: 0.375rem;
+    background: var(--color-milled-bg);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-card);
+}
+
+.milled-glow-card[data-tone='accent'] {
+    --milled-glow-tone: var(--color-milled-accent);
+    --milled-glow-text: var(--color-milled-accent-text);
+}
+
+.milled-glow-card__inner {
+    position: relative;
+    height: 100%;
+    padding: 1.25rem;
+    overflow: hidden;
+    background: var(--color-milled-surface);
+    border-radius: calc(var(--radius-milled-card) - 6px);
+}
+
+.milled-glow-card__inner::before {
+    position: absolute;
+    top: -5rem;
+    right: -5rem;
+    width: 12rem;
+    height: 12rem;
+    pointer-events: none;
+    content: '';
+    background: color-mix(in srgb, var(--milled-glow-tone) 15%, transparent);
+    border-radius: 999px;
+    filter: blur(64px);
+}
+
+/* Nur Rahmen, ohne Schimmer */
+.milled-glow-card--plain .milled-glow-card__inner::before {
+    display: none;
+}
+
+.milled-glow-card__inner > * {
+    position: relative;
+}

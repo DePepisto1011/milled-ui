@@ -24,6 +24,24 @@
     border-top-color: color-mix(in srgb, currentColor 22%, transparent);
 }
 
+/* Mit Rahmen (frame/glow): Aussehen der glow-card, Innenabstände kommen von Kopf, Inhalt und Fußzeile */
+.milled-card.milled-glow-card {
+    background: var(--color-milled-bg);
+    box-shadow: none;
+}
+
+.milled-card .milled-glow-card__inner {
+    padding: 0;
+}
+
+.milled-card--flush .milled-glow-card__inner > .milled-card__body {
+    padding: 0;
+}
+
+.milled-card .milled-glow-card__inner > .milled-card__footer {
+    border-radius: 0 0 calc(var(--radius-milled-card) - 6px) calc(var(--radius-milled-card) - 6px);
+}
+
 .milled-card__header {
     padding: 1.25rem 1.5rem 0;
 }
