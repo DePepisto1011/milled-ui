@@ -9,7 +9,9 @@
  *        Ohne JavaScript oder bei "Bewegung reduzieren" bleibt der Zustand leer: das Diagramm ist sofort fertig da.
  *
  * @param {{animate?: boolean, tip?: object|null}} options
- *   tip: { width, top, plotHeight, band, bar, xs: number[], titles: string[], series: {name, color, values: string[]}[] }
+ *   tip (Linie, Fläche, Balken): { width, top, plotHeight, band, bar, horizontal, xs: number[], titles: string[], series: {name, color, values: string[]}[] }
+ *       xs sind bei waagerechten Balken die y-Positionen der Bänder
+ *   tip (rund): { slices: {name, color, value: string}[] }
  */
 export function chart({ animate = true, tip = null } = {}) {
     return {
@@ -45,7 +47,7 @@ export function chart({ animate = true, tip = null } = {}) {
                 return;
             }
             const scale = svg.width / tip.width;
-            const pointer = (event.clientX - svg.left) / scale;
+            const pointer = ((tip.horizontal ? event.clientY - svg.top : event.clientX - svg.left)) / scale;
             let best = 0;
             tip.xs.forEach((x, i) => {
                 if (Math.abs(x - pointer) < Math.abs(tip.xs[best] - pointer)) {
@@ -58,9 +60,27 @@ export function chart({ animate = true, tip = null } = {}) {
             // Karte rechts neben dem Wert, in der rechten Hälfte links davon (damit sie nie über den Rand ragt)
             const figure = this.$el.getBoundingClientRect();
             const px = svg.left - figure.left + tip.xs[best] * scale;
+            if (tip.horizontal) {
+                // Waagerechte Balken: Karte neben dem Zeiger, auf Höhe des Bandes
+                const py = svg.top - figure.top + tip.xs[best] * scale;
+                const flipX = event.clientX - figure.left > figure.width * 0.55;
+                this.tipStyle = `left: ${event.clientX - figure.left}px; top: ${py}px; transform: translate(${flipX ? 'calc(-100% - 14px)' : '14px'}, -50%)`;
+                return;
+            }
             const flip = px > figure.width * 0.55;
             const y = svg.top - figure.top + tip.top * scale;
             this.tipStyle = `left: ${px}px; top: ${y}px; transform: translateX(${flip ? 'calc(-100% - 14px)' : '14px'})`;
+        },
+
+        /** Runde Diagramme: Zeiger über Segment i; die Karte folgt dem Zeiger. */
+        hover(index, event) {
+            if (!tip?.slices) {
+                return;
+            }
+            this.active = index;
+            const figure = this.$el.getBoundingClientRect();
+            const flip = event.clientX - figure.left > figure.width * 0.6;
+            this.tipStyle = `left: ${event.clientX - figure.left}px; top: ${event.clientY - figure.top}px; transform: translate(${flip ? 'calc(-100% - 14px)' : '14px'}, -120%)`;
         },
 
         leave() {
@@ -68,12 +88,15 @@ export function chart({ animate = true, tip = null } = {}) {
         },
 
         get title() {
-            return this.active === null ? '' : tip.titles[this.active];
+            return this.active === null || !tip.titles ? '' : tip.titles[this.active];
         },
 
         /** Zeilen der Karte: je Reihe Farbe, Name und formatierter Wert */
         get rows() {
-            return this.active === null ? [] : tip.series.map((s) => ({ name: s.name, color: s.color, value: s.values[this.active] }));
+            if (this.active === null) {
+                return [];
+            }
+            return tip.slices ? [tip.slices[this.active]] : tip.series.map((s) => ({ name: s.name, color: s.color, value: s.values[this.active] }));
         },
 
         destroy() {

@@ -46,6 +46,8 @@ return [
         'label' => 'Diagramm',
         'empty' => 'Keine Daten vorhanden.',
         'position' => 'Position',
+        'value' => 'Wert',
+        'total' => 'Gesamt',
     ],
     'comparison' => [
         'feature' => 'Funktion',

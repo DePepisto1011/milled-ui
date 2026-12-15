@@ -1,12 +1,13 @@
 {{--
     Milled – Chart (Diagramm als SVG, ohne JavaScript)
 
-    Was: Zeichnet Linien-, Flächen-, Balken-, Sparkline- und Halftone-(Punkte-)Diagramme direkt auf dem Server.
+    Was: Zeichnet Linien-, Flächen-, Balken-, Sparkline-, Halftone-(Punkte-), Donut-, Kreis- und Radial-Diagramme direkt auf dem Server.
     Warum: Kein Chart-Framework nötig, die Diagramme laden sofort und sind per Screenreader lesbar
-           (verstecktes Daten-Tabellen-Pendant + Beschriftung). Beim Hover zeigt der Browser den Wert als Tooltip.
+           (verstecktes Daten-Tabellen-Pendant + Beschriftung). Beim Darüberfahren zeigt eine Karte die Werte.
 
     Props:
-      type    line | area | bar | sparkline | halftone (Standard: line)
+      type    line | area | bar | sparkline | halftone | donut | pie | radial | gauge (Standard: line).
+              donut, pie, radial und gauge zeichnet die Unterkomponente chart-round (dort stehen ihre Props: center, caption, max, thickness)
       data    eine Liste von Zahlen [3, 5, 2] ODER mehrere Reihen ['Umsatz' => [..], 'Kosten' => [..]]
       labels  Beschriftungen der x-Achse (gleiche Anzahl wie Werte; bei mehr als 10 wird nur jede n-te gezeichnet)
       height  Höhe in Pixeln des Zeichenbereichs (Standard: 220)
@@ -16,14 +17,22 @@
       tooltip  true = beim Darüberfahren/Berühren erscheint eine Karte mit Titel und den Werten aller Reihen samt Hilfslinie (Linie, Fläche, Balken; Standard: true)
       dots     true = Punkte an allen Werten zeigen, sonst nur am Wert unter dem Zeiger (nur Linie und Fläche; Standard: false)
       stroke   Linienstärke in Pixeln (Standard: 2)
+      stacked  true = Reihen übereinander stapeln statt nebeneinander (Balken) bzw. aufeinander (Fläche); Tooltip zeigt zusätzlich die Summe
+      horizontal  true = Balken waagerecht (Beschriftungen links, Werte nach rechts); nur bei type="bar"
       animate  true = das Diagramm baut sich auf, sobald es ins Bild kommt (Linie zeichnet sich, Balken wachsen);
                false = sofort fertig. Bei "Bewegung reduzieren" im System immer ohne Animation (Standard: true)
       Sparkline-Breite: Standard 7rem (passt in eine Textzeile); über eine Karte mit style="--milled-sparkline-width: 100%"
 --}}
-@props(['type' => 'line', 'data' => [], 'labels' => [], 'height' => 220, 'label' => __('milled::milled.chart.label'), 'legend' => true, 'unit' => '', 'animate' => true, 'tooltip' => true, 'dots' => false, 'stroke' => 2])
+@props(['type' => 'line', 'data' => [], 'labels' => [], 'height' => 220, 'label' => __('milled::milled.chart.label'), 'legend' => true, 'unit' => '', 'animate' => true, 'tooltip' => true, 'dots' => false, 'stroke' => 2, 'stacked' => false, 'horizontal' => false])
 
+@if (in_array($type, ['donut', 'pie', 'radial', 'gauge'], true))
+    {{-- Runde Diagramme (Donut, Kreis, Radial, Tacho) zeichnet chart-round; center, caption, max und thickness kommen über $attributes mit --}}
+    <x-milled::chart-round :type="$type" :data="$data" :labels="$labels" :height="$height" :label="$label" :legend="$legend" :unit="$unit" :animate="$animate" :tooltip="$tooltip" {{ $attributes }} />
+@else
 @php
     $type = in_array($type, ['line', 'area', 'bar', 'sparkline', 'halftone'], true) ? $type : 'line';
+    $stacked = $stacked && in_array($type, ['bar', 'area'], true);
+    $horizontal = $horizontal && $type === 'bar';
 
     // Eine einfache Liste wird zu einer Reihe namens "Werte".
     $isFlat = is_array($data) && count($data) > 0 && ! is_array(reset($data));
@@ -39,7 +48,21 @@
 @else
     @php
         // Höchstwert auf eine "schöne" Zahl aufrunden (1, 2, 5 × 10^n), damit die Achse sauber beschriftet ist.
-        $rawMax = max(1e-9, (float) collect($series)->flatten()->max());
+        $names = array_keys($series);
+        $seriesCount = count($series);
+
+        // Gestapelt: je Position die laufende Summe (cumTop = Oberkante, cumBase = Unterkante der Reihe s)
+        $cumTop = [];
+        $cumBase = [];
+        $running = array_fill(0, $count, 0.0);
+        foreach ($names as $s => $name) {
+            for ($i = 0; $i < $count; $i++) {
+                $cumBase[$s][$i] = $running[$i];
+                $running[$i] += (float) ($series[$name][$i] ?? 0);
+                $cumTop[$s][$i] = $running[$i];
+            }
+        }
+        $rawMax = max(1e-9, $stacked ? (float) max($running) : (float) collect($series)->flatten()->max());
         $exponent = floor(log10($rawMax));
         $fraction = $rawMax / (10 ** $exponent);
         $niceFraction = $fraction <= 1 ? 1 : ($fraction <= 2 ? 2 : ($fraction <= 5 ? 5 : 10));
@@ -53,17 +76,25 @@
         $right = $compact ? 0 : 12;
         $top = $compact ? 4 : 12;
         $bottom = $compact ? 4 : (count($labels) > 0 ? 28 : 8);
+        if ($horizontal) {
+            // Waagerecht: links Platz für die Beschriftungen (nach der längsten geschätzt), unten die Werteachse
+            $longest = max(array_map(fn ($text) => mb_strlen((string) $text), $labels ?: ['']));
+            $left = count($labels) > 0 ? min(150, max(36, 14 + $longest * 6.5)) : 8;
+            $right = 16;
+            $top = 8;
+            $bottom = 28;
+        }
         $plotWidth = $width - $left - $right;
         $plotHeight = $height - $top - $bottom;
-        $band = $plotWidth / $count;
+        $band = ($horizontal ? $plotHeight : $plotWidth) / $count;
 
         $y = fn ($value) => $top + (1 - min(1, max(0, $value / $max))) * $plotHeight;
+        // Waagerechte Balken: Wert => x, Position => Mitte des Bandes in y
+        $vx = fn ($value) => $left + min(1, max(0, $value / $max)) * $plotWidth;
+        $cy = fn ($index) => $top + ($index + 0.5) * $band;
         $x = fn ($index) => in_array($type, ['bar', 'halftone'], true)
             ? $left + ($index + 0.5) * $band
             : $left + ($count > 1 ? $index / ($count - 1) : 0.5) * $plotWidth;
-
-        $names = array_keys($series);
-        $seriesCount = count($series);
 
         // Bei vielen Werten (z. B. 30 Tage) nur jede n-te Beschriftung zeichnen, damit sie sich nicht überlappen;
         // Tooltip und Datentabelle nennen weiterhin jede Beschriftung.
@@ -77,17 +108,22 @@
             'plotHeight' => $plotHeight,
             'band' => round($band, 2),
             'bar' => $type === 'bar',
-            'xs' => array_map(fn ($i) => round($x($i), 2), range(0, $count - 1)),
+            'horizontal' => $horizontal,
+            'xs' => array_map(fn ($i) => round($horizontal ? $cy($i) : $x($i), 2), range(0, $count - 1)),
             'titles' => array_map(fn ($i) => (string) ($labels[$i] ?? $i + 1), range(0, $count - 1)),
             'series' => collect($series)->map(fn ($values, $name) => [
                 'name' => $isFlat ? $label : (string) $name,
                 'color' => 'var(--milled-chart-'.((array_search($name, $names, true) % 5) + 1).')',
                 'values' => array_map(fn ($i) => isset($values[$i]) ? $format($values[$i]).$unit : '–', range(0, $count - 1)),
-            ])->values()->all(),
+            ])->values()->when($stacked && $seriesCount > 1, fn ($rows) => $rows->push([
+                'name' => __('milled::milled.chart.total'),
+                'color' => 'var(--color-milled-muted)',
+                'values' => array_map(fn ($i) => $format($running[$i]).$unit, range(0, $count - 1)),
+            ]))->all(),
         ] : null;
     @endphp
 
-    <figure @if ($animate || $tipOn) x-data="milledChart(@js(['animate' => (bool) $animate, 'tip' => $tip]))" @endif @if ($tipOn) x-bind:data-hover="active !== null" @endif style="--milled-chart-stroke: {{ (float) $stroke }}" {{ $attributes->class(['milled-chart', "milled-chart--{$type}", 'milled-chart--dots' => $dots]) }}>
+    <figure @if ($animate || $tipOn) x-data="milledChart(@js(['animate' => (bool) $animate, 'tip' => $tip]))" @endif @if ($tipOn) x-bind:data-hover="active !== null" @endif style="--milled-chart-stroke: {{ (float) $stroke }}" {{ $attributes->class(['milled-chart', "milled-chart--{$type}", 'milled-chart--dots' => $dots, 'milled-chart--horizontal' => $horizontal, 'milled-chart--stacked' => $stacked]) }}>
         <svg @if ($tipOn) x-ref="svg" x-on:pointermove="move($event)" x-on:pointerdown="move($event)" x-on:pointerleave="leave()" @endif viewBox="0 0 {{ $width }} {{ $height }}" role="img" aria-label="{{ $label }}" preserveAspectRatio="{{ $compact ? 'none' : 'xMidYMid meet' }}" @if ($compact) style="height: {{ $height }}px" @endif>
             @if ($type === 'area')
                 <defs>
@@ -100,8 +136,22 @@
                 </defs>
             @endif
 
+            @if ($horizontal)
+                {{-- Waagerechte Balken: senkrechte Hilfslinien mit Werten unten, Beschriftungen links --}}
+                @for ($t = 0; $t <= 4; $t++)
+                    @php $tickX = round($vx($max * $t / 4), 2) @endphp
+                    <line class="milled-chart__grid" x1="{{ $tickX }}" x2="{{ $tickX }}" y1="{{ $top }}" y2="{{ $top + $plotHeight }}" />
+                    <text class="milled-chart__tick" x="{{ $tickX }}" y="{{ $height - 8 }}" text-anchor="middle">{{ $format($max * $t / 4) }}</text>
+                @endfor
+                @foreach ($labels as $i => $text)
+                    @if ($i < $count)
+                        <text class="milled-chart__tick" x="{{ $left - 8 }}" y="{{ round($cy($i), 2) + 4 }}" text-anchor="end">{{ $text }}</text>
+                    @endif
+                @endforeach
+            @endif
+
             {{-- Hilfslinien und Werte der y-Achse --}}
-            @unless ($compact || $type === 'halftone')
+            @unless ($compact || $type === 'halftone' || $horizontal)
                 @for ($t = 0; $t <= 4; $t++)
                     @php $tickValue = $max * $t / 4 @endphp
                     <line class="milled-chart__grid" x1="{{ $left }}" x2="{{ $width - $right }}" y1="{{ round($y($tickValue), 2) }}" y2="{{ round($y($tickValue), 2) }}" />
@@ -110,7 +160,7 @@
             @endunless
 
             {{-- Beschriftung der x-Achse --}}
-            @unless ($compact)
+            @unless ($compact || $horizontal)
                 @foreach ($labels as $i => $text)
                     @if ($i < $count && $i % $labelStep === 0)
                         <text class="milled-chart__tick" x="{{ round($x($i), 2) }}" y="{{ $height - 8 }}" text-anchor="middle">{{ $text }}</text>
@@ -120,7 +170,9 @@
 
             @if ($tipOn)
                 {{-- Hilfslinie (Linie/Fläche) bzw. Hintergrundbalken (Balken) am Wert unter dem Zeiger --}}
-                @if ($type === 'bar')
+                @if ($horizontal)
+                    <rect class="milled-chart__cursor" style="display: none" x-show="active !== null" x="{{ $left }}" x-bind:y="cursorX - {{ round($band, 2) }} / 2" width="{{ round($plotWidth, 2) }}" height="{{ round($band, 2) }}" rx="6" />
+                @elseif ($type === 'bar')
                     <rect class="milled-chart__cursor" style="display: none" x-show="active !== null" x-bind:x="cursorX - {{ round($band, 2) }} / 2" y="{{ $top }}" width="{{ round($band, 2) }}" height="{{ round($plotHeight, 2) }}" rx="6" />
                 @else
                     <line class="milled-chart__cursor" style="display: none" x-show="active !== null" x-bind:x1="cursorX" x-bind:x2="cursorX" y1="{{ $top }}" y2="{{ $top + $plotHeight }}" />
@@ -129,7 +181,31 @@
 
             {{-- Die gezeichneten Werte in einer Gruppe: daran hängt die Einblend-Animation (chart.css); --milled-i staffelt sie --}}
             <g class="milled-chart__plot">
-            @if ($type === 'bar')
+            @if ($type === 'bar' && $stacked)
+                {{-- Gestapelt: pro Position ein Balken aus Abschnitten (je Reihe einer), 1 px Abstand dazwischen --}}
+                @php $stackThickness = $horizontal ? min(30, $band * 0.55) : min(64, $band * 0.55) @endphp
+                @foreach ($names as $s => $name)
+                    @for ($i = 0; $i < $count; $i++)
+                        @if ($horizontal)
+                            @php
+                                $segX = $vx($cumBase[$s][$i]) + 1;
+                                $segW = max(0, $vx($cumTop[$s][$i]) - $vx($cumBase[$s][$i]) - 2);
+                            @endphp
+                            <rect class="milled-chart__bar milled-chart__s{{ ($s % 5) + 1 }}" x="{{ round($segX, 2) }}" y="{{ round($cy($i) - $stackThickness / 2, 2) }}" width="{{ round($segW, 2) }}" height="{{ round($stackThickness, 2) }}" rx="{{ min(4, $stackThickness / 2) }}" style="--milled-i: {{ $i }}" @if ($tipOn) x-bind:data-active="active === {{ $i }}" @endif>
+                                @unless ($tipOn)<title>{{ ($labels[$i] ?? $i + 1) }} · {{ $name }}: {{ $format($series[$name][$i] ?? 0) }}{{ $unit }}</title>@endunless
+                            </rect>
+                        @else
+                            @php
+                                $segY = $y($cumTop[$s][$i]) + 1;
+                                $segH = max(0, $y($cumBase[$s][$i]) - $y($cumTop[$s][$i]) - 2);
+                            @endphp
+                            <rect class="milled-chart__bar milled-chart__s{{ ($s % 5) + 1 }}" x="{{ round($x($i) - $stackThickness / 2, 2) }}" y="{{ round($segY, 2) }}" width="{{ round($stackThickness, 2) }}" height="{{ round($segH, 2) }}" rx="{{ min(4, $stackThickness / 2) }}" style="--milled-i: {{ $i }}" @if ($tipOn) x-bind:data-active="active === {{ $i }}" @endif>
+                                @unless ($tipOn)<title>{{ ($labels[$i] ?? $i + 1) }} · {{ $name }}: {{ $format($series[$name][$i] ?? 0) }}{{ $unit }}</title>@endunless
+                            </rect>
+                        @endif
+                    @endfor
+                @endforeach
+            @elseif ($type === 'bar')
                 @php
                     $groupWidth = $band * 0.68;
                     $gap = 3;
@@ -138,10 +214,16 @@
                 @foreach ($series as $name => $values)
                     @php $s = array_search($name, $names, true) @endphp
                     @foreach ($values as $i => $value)
-                        @php $barX = $x($i) - $groupWidth / 2 + $s * ($barWidth + $gap) @endphp
-                        <rect class="milled-chart__bar milled-chart__s{{ ($s % 5) + 1 }}" x="{{ round($barX, 2) }}" y="{{ round($y($value), 2) }}" width="{{ round($barWidth, 2) }}" height="{{ round(max(0, $top + $plotHeight - $y($value)), 2) }}" rx="{{ min(6, $barWidth / 2) }}" style="--milled-i: {{ $i }}" @if ($tipOn) x-bind:data-active="active === {{ $i }}" @endif>
-                            @unless ($tipOn)<title>{{ ($labels[$i] ?? $i + 1) }} · {{ $name }}: {{ $format($value) }}{{ $unit }}</title>@endunless
-                        </rect>
+                        @if ($horizontal)
+                            <rect class="milled-chart__bar milled-chart__s{{ ($s % 5) + 1 }}" x="{{ $left }}" y="{{ round($cy($i) - $groupWidth / 2 + $s * ($barWidth + $gap), 2) }}" width="{{ round(max(0, $vx($value) - $left), 2) }}" height="{{ round($barWidth, 2) }}" rx="{{ min(6, $barWidth / 2) }}" style="--milled-i: {{ $i }}" @if ($tipOn) x-bind:data-active="active === {{ $i }}" @endif>
+                                @unless ($tipOn)<title>{{ ($labels[$i] ?? $i + 1) }} · {{ $name }}: {{ $format($value) }}{{ $unit }}</title>@endunless
+                            </rect>
+                        @else
+                            @php $barX = $x($i) - $groupWidth / 2 + $s * ($barWidth + $gap) @endphp
+                            <rect class="milled-chart__bar milled-chart__s{{ ($s % 5) + 1 }}" x="{{ round($barX, 2) }}" y="{{ round($y($value), 2) }}" width="{{ round($barWidth, 2) }}" height="{{ round(max(0, $top + $plotHeight - $y($value)), 2) }}" rx="{{ min(6, $barWidth / 2) }}" style="--milled-i: {{ $i }}" @if ($tipOn) x-bind:data-active="active === {{ $i }}" @endif>
+                                @unless ($tipOn)<title>{{ ($labels[$i] ?? $i + 1) }} · {{ $name }}: {{ $format($value) }}{{ $unit }}</title>@endunless
+                            </rect>
+                        @endif
                     @endforeach
                 @endforeach
             @elseif ($type === 'halftone')
@@ -164,9 +246,14 @@
                 @foreach ($series as $name => $values)
                     @php
                         $s = array_search($name, $names, true);
-                        $points = collect($values)->map(fn ($value, $i) => round($x($i), 2).','.round($y($value), 2));
+                        // Gestapelt liegt die Linie auf der Oberkante der Reihe (laufende Summe), die Fläche reicht bis zur Unterkante der Reihe darunter
+                        $plotted = $stacked ? $cumTop[$s] : array_values($values);
+                        $points = collect($plotted)->map(fn ($value, $i) => round($x($i), 2).','.round($y($value), 2));
                         $line = 'M'.$points->implode(' L');
-                        $area = $line.' L'.round($x(count($values) - 1), 2).','.round($top + $plotHeight, 2).' L'.round($x(0), 2).','.round($top + $plotHeight, 2).' Z';
+                        $lowerEdge = $stacked
+                            ? collect($cumBase[$s])->map(fn ($value, $i) => round($x($i), 2).','.round($y($value), 2))->reverse()->implode(' L')
+                            : round($x(count($values) - 1), 2).','.round($top + $plotHeight, 2).' L'.round($x(0), 2).','.round($top + $plotHeight, 2);
+                        $area = $line.' L'.$lowerEdge.' Z';
                     @endphp
                     @if ($type === 'area')
                         <path d="{{ $area }}" fill="url(#{{ $uid }}-g{{ $s }})" stroke="none" />
@@ -175,10 +262,10 @@
                     @if ($compact)
                         @php $lastIndex = count($values) - 1 @endphp
                         {{-- Der letzte Punkt ist ein Strich der Länge null mit runden Enden, damit er bei jeder Breite ein Kreis bleibt (die Zeichenfläche wird gestreckt) --}}
-                <path class="milled-chart__tip milled-chart__s{{ ($s % 5) + 1 }}" d="M{{ round($x($lastIndex), 2) }},{{ round($y($values[$lastIndex]), 2) }}h0" />
+                <path class="milled-chart__tip milled-chart__s{{ ($s % 5) + 1 }}" d="M{{ round($x($lastIndex), 2) }},{{ round($y($plotted[$lastIndex]), 2) }}h0" />
                     @else
                         @foreach ($values as $i => $value)
-                            <circle class="milled-chart__point milled-chart__s{{ ($s % 5) + 1 }}" cx="{{ round($x($i), 2) }}" cy="{{ round($y($value), 2) }}" r="4" style="--milled-i: {{ $i }}; --milled-n: {{ $count }}" @if ($tipOn) x-bind:data-active="active === {{ $i }}" @endif>
+                            <circle class="milled-chart__point milled-chart__s{{ ($s % 5) + 1 }}" cx="{{ round($x($i), 2) }}" cy="{{ round($y($plotted[$i]), 2) }}" r="4" style="--milled-i: {{ $i }}; --milled-n: {{ $count }}" @if ($tipOn) x-bind:data-active="active === {{ $i }}" @endif>
                                 @unless ($tipOn)<title>{{ ($labels[$i] ?? $i + 1) }} · {{ $name }}: {{ $format($value) }}{{ $unit }}</title>@endunless
                             </circle>
                         @endforeach
@@ -191,7 +278,7 @@
         @if ($tipOn)
             {{-- Tooltip-Karte: nur für Mauszeiger/Touch, Screenreader nutzen die Datentabelle unten --}}
             <div class="milled-chart__tooltip" style="display: none" x-show="active !== null" x-bind:style="tipStyle" aria-hidden="true">
-                <div class="milled-chart__tooltip-title" x-text="title"></div>
+                <div class="milled-chart__tooltip-title" x-show="title" x-text="title"></div>
                 <template x-for="row in rows" x-bind:key="row.name">
                     <div class="milled-chart__tooltip-row">
                         <i class="milled-chart__tooltip-dot" x-bind:style="'background:' + row.color"></i>
@@ -224,4 +311,5 @@
             </table>
         </div>
     </figure>
+@endif
 @endif

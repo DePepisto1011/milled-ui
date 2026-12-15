@@ -46,6 +46,8 @@ return [
         'label' => 'Chart',
         'empty' => 'No data available.',
         'position' => 'Position',
+        'value' => 'Value',
+        'total' => 'Total',
     ],
     'comparison' => [
         'feature' => 'Feature',

@@ -21,6 +21,11 @@ Heute erledigt (alles committet):
   node_modules der App), `Icons::presetUsing()` im AppServiceProvider (Installer trägt es ein). Docs-Seite Icons mit Suche.
 - Charts animiert (`src/components/chart.js`, Prop `animate`, ohne JS/bei reduzierter Bewegung sofort fertig).
 
+### Charts (15.12.2026, Vorbild HeroUI Pro, ohne Code zu übernehmen)
+- Schritt 1 erledigt: Tooltip-Karte, Hilfslinie, zartes Raster, stroke/dots/tooltip-Props, Palette aus Preset-Akzent (relative Farben).
+- Schritt 2 erledigt: stacked (Balken/Fläche, Tooltip mit Summe), horizontal (Balken), chart-round für donut/pie/radial/gauge (Props center, caption, max, thickness); <milled:chart type=...> leitet dorthin weiter.
+- Offen: Schritt 3 Radar und Kombi-Diagramm (Balken+Linie+Fläche); Schritt 4 Zahl in der Mitte zählt hoch, weicher Übergang bei neuen Daten (Livewire); Docs-Vorschau-Karte (previews/chart) evtl. mit Donut.
+
 ### Plan für morgen (vom Nutzer)
 1. **Nutzer prüft jede Komponente** in verschiedenen Browsern und Geräten und meldet Funde → einzeln beheben, je mit Test/Commit.
 2. **Milled als Composer-Paket (Nutzer fragte, Empfehlung: ja, wie Flux; vor den PHP-Klassen umsetzen):**

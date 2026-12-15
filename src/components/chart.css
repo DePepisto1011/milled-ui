@@ -284,3 +284,70 @@ rect.milled-chart__cursor {
         animation: none !important;
     }
 }
+
+/* ---------- Runde Diagramme (Donut, Kreis, Radial, Tacho) ---------- */
+.milled-chart__arc {
+    fill: none;
+    transition: opacity 0.15s ease;
+}
+
+.milled-chart__arc--round {
+    stroke-linecap: round;
+}
+
+.milled-chart[data-hover='true'] .milled-chart__arc:not([data-active='true']) {
+    opacity: 0.45;
+}
+
+/* Bahn hinter den Ringen von Radial und Tacho */
+.milled-chart__track {
+    fill: none;
+    stroke: var(--color-milled-sunken);
+}
+
+.milled-chart__center {
+    font-family: var(--font-milled-heading, var(--font-milled-sans));
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    fill: var(--color-milled-ink);
+}
+
+.milled-chart__caption {
+    fill: var(--color-milled-muted);
+}
+
+/* Legende mit Anteilen */
+.milled-chart__legend--values {
+    justify-content: center;
+}
+
+.milled-chart__legend b {
+    font-weight: 600;
+    color: var(--color-milled-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.milled-chart--round .milled-chart__legend {
+    margin-top: 1rem;
+}
+
+/* Segmente laufen nacheinander ein */
+.milled-chart[data-chart-state='play'] .milled-chart__arc {
+    animation: milled-chart-arc 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
+    animation-delay: calc(var(--milled-i, 0) * 120ms);
+}
+
+@keyframes milled-chart-arc {
+    from { stroke-dasharray: 0 100; }
+}
+
+/* Waagerechte Balken wachsen von links statt von unten */
+.milled-chart--horizontal[data-chart-state='play'] .milled-chart__bar {
+    transform-origin: left;
+    animation-name: milled-chart-grow-x;
+}
+
+@keyframes milled-chart-grow-x {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
