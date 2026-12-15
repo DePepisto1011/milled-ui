@@ -46,6 +46,18 @@ Dazu: Gruppe "KI" in config/milled-docs.php (Familien), Mini-Vorschauen, Galerie
 
 **Danach (Nutzer 15.12.): Widget und Map** als weitere Inhaltselemente (Vorbild https://heroui.pro/docs/react/components/widget und .../map; vorher die Seiten lesen, Karten-Technik klären: ohne externe Kartenkacheln/Tracker, DSGVO).
 
+### Weitere Wünsche (Nutzer 15.12., festgehalten, noch nicht umgesetzt)
+- **Action Bar** (https://heroui.pro/docs/react/components/action-bar): schwebende Leiste für Kontextaktionen, z. B. Sammelaktionen bei Auswahl in
+  Tabellen/Listen: erscheint animiert (open), Teile Prefix (Anzahl als Badge), Content (Knöpfe), Suffix (z. B. Auswahl aufheben), Trenner dazwischen;
+  Responsive: Beschriftungen unter 640 px nur noch für Screenreader (Knöpfe werden Icon-Knöpfe). Soll mit der Tabelle zusammenspielen (Auswahl -> Leiste).
+  Ideen für Milled: `<milled:action-bar :open>` mit `prefix`/`suffix`-Slots, an den Zustand der Tabelle gekoppelt (Ereignis `milled-table-selection`),
+  position fixed unten mittig, aria-live für die Anzahl.
+- **Tabellen** (Vorbild https://heroui.pro/docs/react/components/data-grid; Milled-`table` erweitern, kein neues Paket): (1) **Zeilen auswählen**
+  (Einzel- und Mehrfachauswahl, Checkboxen mit „Alle auswählen“ im Kopf, ausgewählte Zeile hervorgehoben, Ereignis/Zustand für die Action Bar);
+  (2) **Zebra-Streifen** (strip, jede zweite Zeile getönt) und (3) **grau getönter Tabellenkopf** als Optionen (Props z. B. `striped`, `header="gray"`).
+  Weitere Fähigkeiten des Vorbilds zur Auswahl für später: Sortieren (haben wir), Spaltenbreite ziehen, fixierte (pinned) Spalten, Spalten ein-/ausblenden,
+  Zeilen per Drag&Drop umsortieren, Suche/Filter/Seiten (teils vorhanden über table-filter und pagination), Laden nachladen.
+
 ### Plan für morgen (vom Nutzer)
 1. **Nutzer prüft jede Komponente** in verschiedenen Browsern und Geräten und meldet Funde → einzeln beheben, je mit Test/Commit.
 2. **Architektur-Entscheidung (15.12., mit Nutzer erörtert, noch NICHT beschlossen; Nutzer: Vue/React/Next "vielleicht irgendwann", Vertrieb später kommerziell/mit Lizenz):**
