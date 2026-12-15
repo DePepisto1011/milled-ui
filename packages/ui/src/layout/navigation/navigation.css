@@ -117,6 +117,52 @@
     align-content: start;
 }
 
+/* Wechselndes Widget im Mega-Menü (nav-feature): Karte mit Farbverlauf, Text weiß */
+.milled-nav-feature {
+    height: 100%;
+}
+
+.milled-nav-feature__item {
+    display: grid;
+    height: 100%;
+    min-height: 9rem;
+    padding: 1.25rem;
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--milled-nav-feature-color), color-mix(in srgb, var(--milled-nav-feature-color) 45%, #000));
+    border-radius: var(--radius-milled-input);
+    align-content: end;
+    gap: 0.5rem;
+}
+
+.milled-nav-feature__kicker {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+.milled-nav-feature__title {
+    font-family: var(--font-milled-heading);
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.milled-nav-feature__text {
+    font-size: 0.875rem;
+    opacity: 0.88;
+}
+
+.milled-nav-feature__link {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.milled-nav-feature__item:hover .milled-nav-feature__link {
+    text-decoration: underline;
+}
+
 .milled-nav-menu__footer {
     display: flex;
     flex-wrap: wrap;

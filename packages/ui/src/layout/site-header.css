@@ -37,6 +37,11 @@
     gap: 0.25rem;
 }
 
+/* Beschriftungen brechen nie um, auch wenn die Leiste eng wird */
+.milled-site-header__nav .milled-nav-item {
+    white-space: nowrap;
+}
+
 .milled-site-header__actions {
     display: none;
     align-items: center;
