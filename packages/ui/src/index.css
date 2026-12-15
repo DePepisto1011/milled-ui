@@ -10,6 +10,7 @@
 @import "./theme.css";
 @import "./base.css";
 @import "./elements/button/button.css";
+@import "./elements/menu-toggle.css";
 @import "./components/dropdown/dropdown.css";
 @import "./components/command/command.css";
 @import "./components/search/search.css";

@@ -12,13 +12,14 @@
       label     Zugänglicher Name der Navigation (Standard: Hauptnavigation); bei mehreren Kopfzeilen auf einer Seite eindeutig wählen
       toggle-variant  Aussehen des Menü-Knopfs auf kleinen Bildschirmen: ghost | primary | accent | secondary | outline (Standard: ghost);
                       primary ist der runde Farbknopf, der beim Öffnen zum Kreuz wird
+      toggle-icon     Symbol des Menü-Knopfs: three-lines | two-lines | dots (Standard: three-lines), siehe <milled:menu-toggle>
     Slots:
       brand    Logo oder Name
       default  Navigationseinträge (nav-item, nav-menu)
       actions  Buttons rechts
       mobile   eigenes Handy-Menü (z. B. <milled:mobile-nav>); ohne diesen Slot klappt die normale Navigation auf
 --}}
-@props(['sticky' => false, 'floating' => false, 'label' => __('milled::milled.common.main_navigation'), 'toggleVariant' => 'ghost'])
+@props(['sticky' => false, 'floating' => false, 'label' => __('milled::milled.common.main_navigation'), 'toggleVariant' => 'ghost', 'toggleIcon' => 'three-lines'])
 @php
     // Eindeutige ID des Mobil-Menüs, damit mehrere Kopfzeilen auf einer Seite sich nicht in die Quere kommen
     $menuId = 'milled-site-menu-'.substr(md5(uniqid('', true)), 0, 8);
@@ -38,10 +39,7 @@
         @isset($brand)<div class="milled-site-header__brand">{{ $brand }}</div>@endisset
         <nav @unless ($hasMobile) id="{{ $menuId }}" x-on:click="$event.target.closest('a') && (open = false)" @endunless class="milled-site-header__nav" aria-label="{{ $label }}">{{ $slot }}</nav>
         @isset($actions)<div class="milled-site-header__actions">{{ $actions }}</div>@endisset
-        <button type="button" class="milled-btn milled-btn--{{ $toggleVariant }} milled-btn--icon milled-site-header__toggle" aria-label="{{ __('milled::milled.common.menu') }}" aria-controls="{{ $menuId }}" x-bind:aria-expanded="open" x-on:click="open = !open">
-            <milled:icon name="bars-3" x-show="!open" />
-            <milled:icon name="x-mark" x-show="open" x-cloak />
-        </button>
+        <milled:menu-toggle :icon="$toggleIcon" :variant="$toggleVariant" :controls="$menuId" x-model="open" class="milled-site-header__toggle" />
     </div>
     @if ($hasMobile)
         {{-- Eigenes Handy-Menü; ein Tipp auf einen Link schließt es (bei Seiten ohne Neuladen, z. B. wire:navigate) --}}

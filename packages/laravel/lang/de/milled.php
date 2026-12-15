@@ -11,6 +11,7 @@ return [
         'close' => 'Schließen',
         'menu' => 'Menü',
         'open_menu' => 'Menü öffnen',
+        'close_menu' => 'Menü schließen',
         'search' => 'Suchen',
         'search_placeholder' => 'Suchen …',
         'no_results' => 'Keine Treffer.',

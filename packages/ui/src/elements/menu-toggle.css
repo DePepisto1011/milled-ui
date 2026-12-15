@@ -1,0 +1,65 @@
+/* Milled – menu toggle (Knopf zum Öffnen und Schließen eines Menüs) */
+
+/* Symbol: 20 x 20 px, Striche und Punkte liegen übereinander und werden mit transform bewegt */
+.milled-menu-toggle__icon {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.milled-menu-toggle__bar {
+    position: absolute;
+    left: 0.125rem;
+    right: 0.125rem;
+    top: calc(50% - 1px);
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition:
+        transform 0.25s ease,
+        opacity 0.2s ease;
+}
+
+/* Drei Striche: oben, Mitte, unten; geöffnet werden oben und unten zum Kreuz, die Mitte verschwindet */
+.milled-menu-toggle--three-lines .milled-menu-toggle__bar:nth-child(1) { transform: translateY(-6px); }
+.milled-menu-toggle--three-lines .milled-menu-toggle__bar:nth-child(3) { transform: translateY(6px); }
+
+.milled-menu-toggle--three-lines[data-open='true'] .milled-menu-toggle__bar:nth-child(1) { transform: rotate(45deg); }
+.milled-menu-toggle--three-lines[data-open='true'] .milled-menu-toggle__bar:nth-child(2) { opacity: 0; transform: scaleX(0.2); }
+.milled-menu-toggle--three-lines[data-open='true'] .milled-menu-toggle__bar:nth-child(3) { transform: rotate(-45deg); }
+
+/* Zwei Striche (der zweite etwas kürzer): geöffnet beide zum Kreuz */
+.milled-menu-toggle--two-lines .milled-menu-toggle__bar:nth-child(1) { transform: translateY(-3.5px); }
+.milled-menu-toggle--two-lines .milled-menu-toggle__bar:nth-child(2) { left: 0.5rem; transform: translateY(3.5px); }
+
+.milled-menu-toggle--two-lines[data-open='true'] .milled-menu-toggle__bar:nth-child(1) { transform: rotate(45deg); }
+.milled-menu-toggle--two-lines[data-open='true'] .milled-menu-toggle__bar:nth-child(2) { left: 0.125rem; transform: rotate(-45deg); }
+
+/* Punkte: drei Punkte nebeneinander; geöffnet schrumpfen sie weg und ein Kreuz blendet ein */
+.milled-menu-toggle__dot {
+    position: absolute;
+    top: calc(50% - 2px);
+    left: calc(50% - 2px);
+    width: 4px;
+    height: 4px;
+    background: currentColor;
+    border-radius: 50%;
+    transition:
+        transform 0.25s ease,
+        opacity 0.2s ease;
+}
+
+.milled-menu-toggle--dots .milled-menu-toggle__dot:nth-child(1) { transform: translateX(-7px); }
+.milled-menu-toggle--dots .milled-menu-toggle__dot:nth-child(3) { transform: translateX(7px); }
+.milled-menu-toggle--dots .milled-menu-toggle__bar { opacity: 0; transform: rotate(0deg) scaleX(0.2); }
+
+.milled-menu-toggle--dots[data-open='true'] .milled-menu-toggle__dot { opacity: 0; transform: scale(0); }
+.milled-menu-toggle--dots[data-open='true'] .milled-menu-toggle__bar:nth-child(4) { opacity: 1; transform: rotate(45deg); }
+.milled-menu-toggle--dots[data-open='true'] .milled-menu-toggle__bar:nth-child(5) { opacity: 1; transform: rotate(-45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-menu-toggle__bar,
+    .milled-menu-toggle__dot { transition: none; }
+}
