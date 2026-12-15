@@ -4,6 +4,8 @@
 
 ## 0. AKTUELLER STAND (zuerst lesen)
 
+> **Neuester Stand steht ganz unten im Abschnitt „STAND 15.12.2026 (Ende) – hier weitermachen“.**
+
 ### Stand 10.12.2026 (Ende des Tages), Version 0.4.0, nichts gepusht
 Letzte Commits: Paket `6e5f531`, Host `d1e5408`. Tests: Pest 287 grün (2 übersprungen), JS 101 grün.
 Heute erledigt (alles committet):
@@ -343,3 +345,22 @@ Ein Repository (GitHub `milled-ui`), zwei Pakete:
 - **Map (eigene SVG-Karte, keine Kacheln, kein Fremdserver):** Daten aus Natural Earth (gemeinfrei) als `packages/ui/maps/world.json` (110 m, 119 KB) und `europe.json` (50 m, zugeschnitten, 196 KB), erzeugt mit `node tools/build-maps.mjs` (Mercator-Einheiten, x 0…1000). `Milled\Map\Projection` (project, view, viewBox, percent, ratio) und `Atlas` rechnen auf dem Server genau wie `lib/map.js` im Browser; Markierungen stehen deshalb schon ohne JS richtig. Bausteine: `<milled:map region center zoom max-zoom ratio highlight controls interactive label>`, `map-marker` (latitude, longitude, label, name, tooltip, color, pulse, open, Slot = Fenster), `map-route`, `map-arc`. Bedienung: Ziehen, Zoom-Knöpfe, + − 0 und Pfeile bei Fokus, Strg+Mausrad, Doppelklick, Vollbild, Esc schließt Fenster.
 - **Grenzen der Karte:** Übersichtskarte (Länder, keine Straßen und Orte); jede Karte liefert 120–200 KB SVG im HTML (bei mehreren Karten pro Seite überlegen: Pfade einmal in `<defs>`). Nicht gebaut aus dem HeroUI-Vorbild: Cluster-Ebene, Heatmap, Locate-Knopf, ziehbare Markierungen, Kompass, Stile je Hell/Dunkel (die Karte nutzt die Tokens und folgt dem Theme von selbst).
 - **Beim Arbeiten gelernt:** In Alpine ist `this.$el` in einer Methode das Element, das sie auslöste (z. B. der Knopf), nicht die Komponente; Wurzelelement in `init()` merken. Läuft `vp dev` (Vite-Server), nimmt er neue CSS-Dateien aus dem verknüpften Paket manchmal erst nach einem Berühren von `resources/css/app.css` auf.
+
+## STAND 15.12.2026 (Ende) – hier weitermachen
+
+**Verweis:** Dieser Abschnitt ist der neueste Stand und geht dem Abschnitt „Stand 10.12.“ oben vor. Version 0.4.0, nichts gepusht. Tests: Pest 383 grün (2 übersprungen, 4 „risky“ durch Blade::render mit benannten Slots), JS 136 grün. Beide Repos committet (Host `2935d30`, Paket `milled/` auf `main`).
+
+**Heute zuletzt erledigt:**
+- Reihenfolge abgearbeitet: KI → Markdown → Tabellen + Action Bar → PHP-Klassen → Widget/Map. Alles dokumentiert (Docs-Seiten, Vorschauen, Tests).
+- `php artisan milled:warm` (`Milled\Console\WarmCommand`): kompiliert alle Vorlagen und Milled-Komponenten vorab. Ursache der langsamen ersten Seite nach `view:clear`: `view:cache` bildet unter Windows andere Pfade (Hash) als der View-Finder. Lokal läuft es automatisch nach `view:clear` (Listener in `AppServiceProvider`). Auf Linux-Produktion genügt vermutlich `view:cache` (nicht geprüft). Messung: erste Seite nach `view:clear` danach 0,4–1,4 s, Map 3,4 s.
+- Footer-Widget `partials/load-stats` (Ladezeit und Seitengröße per Performance-API, Alpine) rechts gegenüber vom Copyright; dafür neuer Slot `bottom` im Footer (`layout/footer.blade.php`, CSS `layout/footer.css`).
+
+**Nächste Schritte (Vorschlag, Reihenfolge offen, Nutzer entscheidet):**
+1. **Ladezeit der Map-Seite:** Pfade pro Seite nur einmal in `<defs>` + `<use>` (Seite 1,17 MB → ca. 0,4 MB); danach Kartendaten vereinfachen; prüfen, warum alle Docs-Seiten 300–460 KB HTML haben; Footer-Widget zeigt 5,4 MB Gesamtgröße (unkomprimiert), Ursache der großen Dateien klären (Schriften/JS/CSS 324 KB). Gzip/Brotli in Produktion.
+2. **Release-Weg (braucht Entscheidungen des Nutzers):** Dienst für privates Composer-Repo und privates npm mit Token, Versionierung/Changelog, Automatik (Abbild per `node tools/sync-ui-image.mjs` bauen, testen, beide Pakete hochladen), Lizenzprüfung (Token ist nur Zugang, kein Lizenzmodell).
+3. Offene Frage an den Nutzer: Standard-Loader von Reasoning bleibt `sparkle` oder wird `grid` (HeroUI-Standard)?
+4. Rest HeroUI-Vergleich: Model Selector, Prompt Suggestion, Chat List View, Chat Loader; Token-Feld `@`/`/`, Queue umsortieren, Bilderstapel.
+5. Tabellen-Rest: Spaltenbreite ziehen, Pin-Option, Zeilen per Ziehen ordnen, Baumzeilen, Nachladen, Virtualisierung.
+6. Charts Schritt 4 (Zahl zählt hoch, weicher Übergang mit Livewire), OKLCH-Farben, Durchsicht jeder Komponente durch den Nutzer, ganz am Ende Skill + MCP für KI. Offen: vollständiger axe-Lauf, Abbruch der ersten Anfrage nach `view:clear` (durch milled:warm voraussichtlich behoben, beobachten).
+
+**Arbeitsweise-Erinnerung:** Immer Deutsch; nicht pushen ohne Auftrag; nach jedem Schritt `vendor/bin/pint --dirty --format agent`, `php artisan test --compact`, `node --test test/` in `milled/packages/ui`, beide Repos committen, MEMORY.md aktualisieren. PowerShell-Fallen: Skripte als .mjs schreiben und mit node laufen lassen (Umlaute, typografische Anführungszeichen, BOM).
