@@ -45,9 +45,7 @@
                 <p class="font-semibold" x-show="toast.title" x-text="toast.title"></p>
                 <p class="text-milled-muted" x-show="toast.message" x-text="toast.message"></p>
             </div>
-            <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm milled-btn--icon" aria-label="{{ __('milled::milled.common.dismiss_toast') }}" x-on:click="$store.milledToast.dismiss(toast.id)">
-                <milled:icon name="x-mark" class="size-4" />
-            </button>
+            <milled:close-button label="{{ __('milled::milled.common.dismiss_toast') }}" x-on:click="$store.milledToast.dismiss(toast.id)" />
         </div>
     </template>
 </div>

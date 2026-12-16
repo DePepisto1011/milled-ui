@@ -60,9 +60,7 @@
                         @if ($description)<p id="{{ $titleId }}-desc" class="milled-dialog__description">{{ $description }}</p>@endif
                     </div>
                 </div>
-                <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm milled-btn--icon" aria-label="{{ __('milled::milled.common.close') }}" x-on:click="hide()">
-                    <milled:icon name="x-mark" class="size-4" />
-                </button>
+                <milled:close-button label="{{ __('milled::milled.common.close') }}" x-on:click="hide()" />
             </div>
             <div class="milled-dialog__body">{{ $slot }}</div>
             @isset($footer)

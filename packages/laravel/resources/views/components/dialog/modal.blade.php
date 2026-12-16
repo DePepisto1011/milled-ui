@@ -58,9 +58,7 @@
                         @if ($description)<p id="{{ $titleId }}-desc" class="milled-dialog__description">{{ $description }}</p>@endif
                     </div>
                     @if ($closeable)
-                        <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm milled-btn--icon" aria-label="{{ __('milled::milled.common.close') }}" x-on:click="hide()">
-                            <milled:icon name="x-mark" class="size-4" />
-                        </button>
+                        <milled:close-button label="{{ __('milled::milled.common.close') }}" x-on:click="hide()" />
                     @endif
                 </div>
             @endif
