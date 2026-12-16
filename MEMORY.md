@@ -433,3 +433,5 @@ Ein Repository (GitHub `milled-ui`), zwei Pakete:
 - Directive x-milled-dismiss="open" (lib/dismiss.js, in index.js registriert): meldet Esc/Klick aussen als Ereignis milled-dismiss { reason, returnFocus }; Modifier .window .stop .escape .outside. Umgestellt: Dropdown, Context-Menu, Popover, Select-Menue, Setting-Picker, Phone, Color-, Date-, Time-Picker, Nav-Menue. Offen (eigene Logik, nicht angefasst): Modal, Drawer, Search, Command, Autocomplete, Sidebar-Flyout, Widget, Navbar, Menu-Toggle, Action-Bar, Map.
 - Docs-Seite nav-menu heisst in der Oberflaeche einheitlich 'Mega-Menü' (Komponente bleibt <milled:nav-menu>).
 
+- Docs-Gruppe 'Layout & Navigation' geteilt: 'Navigation' (Breadcrumbs, Handy-Menü, Mega-Menü, Menu Toggle, Navbar, Pagination, Sidebar, Site Header, Sprungnavigation, Topbar) und 'Layout' (Rest).
+
