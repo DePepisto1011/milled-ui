@@ -51,18 +51,75 @@
     }
 }
 
-/* Höhe angleichen (equal): so hoch wie das höchste Widget der Reihe, die Inhaltsfläche füllt den Rest */
-.milled-widget-grid > .milled-widget[data-equal='on'] {
+/* Bedienelemente (Griff und Stift) immer oben rechts in der Ecke, unabhängig von Legende und Aktionen.
+   Die Kopfzeile lässt dafür rechts Platz. */
+.milled-widget {
+    position: relative;
+}
+
+.milled-widget__controls {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.625rem;
+    z-index: 2;
     display: flex;
-    flex-direction: column;
-    align-self: stretch;
+    gap: 0.125rem;
+    align-items: center;
 }
 
-.milled-widget[data-equal='on'] > .milled-widget__content {
-    flex: 1;
+.milled-widget--resizable > .milled-widget__header {
+    padding-right: 2.75rem;
 }
 
-/* Bearbeiten-Symbol und Breitenauswahl */
+/* Im Raster zum Anpassen: Griff und Stift nur im Anpassen-Modus */
+.milled-widget__grip {
+    display: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    color: var(--color-milled-muted);
+    cursor: grab;
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-milled-small);
+    place-items: center;
+}
+
+.milled-widget__grip:hover {
+    color: var(--color-milled-ink);
+    background: var(--color-milled-surface);
+}
+
+.milled-widget__grip:focus-visible {
+    outline: 2px solid var(--color-milled-primary);
+    outline-offset: 1px;
+}
+
+.milled-widget-grid[data-editing='true'] > .milled-widget .milled-widget__grip {
+    display: inline-grid;
+}
+
+.milled-widget-grid[data-editable][data-editing='false'] .milled-widget__edit {
+    display: none;
+}
+
+.milled-widget-grid[data-editable][data-editing='false'] > .milled-widget--resizable > .milled-widget__header {
+    padding-right: 0.75rem;
+}
+
+.milled-widget-grid[data-editing='true'] > .milled-widget--resizable > .milled-widget__header {
+    padding-right: 4.75rem;
+}
+
+.milled-widget-grid[data-editing='true'] > .milled-widget {
+    cursor: grab;
+    outline: 1px dashed var(--color-milled-line-strong);
+    outline-offset: 2px;
+}
+
+.milled-widget-grid[data-editing='true'] > .milled-widget[data-dragging='true'] {
+    opacity: 0.45;
+}
+
 .milled-widget__edit {
     position: relative;
 }
@@ -171,56 +228,6 @@
     border-color: transparent;
 }
 
-/* Schalter "Höhe angleichen" */
-.milled-widget__edit-switch {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.5rem 0.25rem 0;
-    font-size: 0.8125rem;
-    color: inherit;
-    cursor: pointer;
-    background: transparent;
-    border: 0;
-    border-top: 1px solid var(--color-milled-line);
-}
-
-.milled-widget__edit-track {
-    position: relative;
-    flex: none;
-    width: 2rem;
-    height: 1.125rem;
-    background: var(--color-milled-line-strong);
-    border-radius: 999px;
-    transition: background-color 0.15s ease;
-}
-
-.milled-widget__edit-track::after {
-    position: absolute;
-    top: 0.125rem;
-    left: 0.125rem;
-    width: 0.875rem;
-    height: 0.875rem;
-    content: '';
-    background: var(--color-milled-surface);
-    border-radius: 999px;
-    transition: transform 0.15s ease;
-}
-
-.milled-widget__edit-switch[aria-checked='true'] .milled-widget__edit-track {
-    background: var(--color-milled-primary);
-}
-
-.milled-widget__edit-switch[aria-checked='true'] .milled-widget__edit-track::after {
-    transform: translateX(0.875rem);
-}
-
-.milled-widget__edit-switch:focus-visible {
-    outline: 2px solid var(--color-milled-primary);
-    outline-offset: 1px;
-}
-
 .milled-widget__edit-options button:focus-visible {
     outline: 2px solid var(--color-milled-primary);
     outline-offset: 1px;
@@ -277,4 +284,87 @@
     padding: 0.375rem 0.75rem 0.25rem;
     font-size: 0.8125rem;
     color: var(--color-milled-muted);
+}
+
+/* Leiste über dem Raster mit dem Schalter "Anpassen" */
+.milled-widget-board {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.milled-widget-board__bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    justify-content: flex-end;
+    font-family: var(--font-milled-sans);
+    font-size: 0.8125rem;
+}
+
+.milled-widget-board__switch {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.25rem 0;
+    font-size: inherit;
+    color: var(--color-milled-ink);
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+}
+
+.milled-widget-board__track {
+    position: relative;
+    flex: none;
+    width: 2rem;
+    height: 1.125rem;
+    background: var(--color-milled-line-strong);
+    border-radius: 999px;
+    transition: background-color 0.15s ease;
+}
+
+.milled-widget-board__track::after {
+    position: absolute;
+    top: 0.125rem;
+    left: 0.125rem;
+    width: 0.875rem;
+    height: 0.875rem;
+    content: '';
+    background: var(--color-milled-surface);
+    border-radius: 999px;
+    transition: transform 0.15s ease;
+}
+
+.milled-widget-board__switch[aria-checked='true'] .milled-widget-board__track {
+    background: var(--color-milled-primary);
+}
+
+.milled-widget-board__switch[aria-checked='true'] .milled-widget-board__track::after {
+    transform: translateX(0.875rem);
+}
+
+.milled-widget-board__switch:focus-visible,
+.milled-widget-board__reset:focus-visible {
+    outline: 2px solid var(--color-milled-primary);
+    outline-offset: 2px;
+}
+
+.milled-widget-board__hint {
+    margin: 0;
+    color: var(--color-milled-muted);
+}
+
+.milled-widget-board__reset {
+    padding: 0.25rem 0.5rem;
+    font-size: inherit;
+    color: var(--color-milled-ink);
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-small);
+}
+
+.milled-widget-board__reset:hover {
+    border-color: var(--color-milled-line-strong);
 }
