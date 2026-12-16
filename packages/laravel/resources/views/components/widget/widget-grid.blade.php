@@ -2,8 +2,8 @@
     Milled – Widget Grid (12-Spalten-Raster für Widgets, auf Wunsch zum Anpassen)
 
     Was: Ordnet Widgets in einem Raster mit zwölf Spalten an. Zwei Arten: Widgets direkt im Raster (jedes mit span, z. B. 8 und 4
-         nebeneinander) oder Spalten (<milled:widget-column>) mit mehreren Widgets übereinander. Auf kleinen Bildschirmen steht
-         alles in ganzer Breite.
+         nebeneinander) oder Spalten (<milled:widget-column>) mit mehreren Widgets übereinander. Ist das Raster schmaler als 40 rem
+         (gemessen am Raster, nicht am Bildschirm), steht alles in ganzer Breite.
     Anpassen: Mit editable (Spalten und Widgets mit name) erscheint über dem Raster der Schalter "Anpassen". Ist er an, lassen sich
               Widgets per Maus ziehen (auch in andere Spalten) oder mit Alt + Pfeiltasten am Griff verschieben, die Breite der Spalten
               wählen (Stift in der Spaltenleiste), Spalten hinzufügen und entfernen, Widgets entfernen (X) und über "Widget hinzufügen" aus dem Katalog wieder einsetzen.

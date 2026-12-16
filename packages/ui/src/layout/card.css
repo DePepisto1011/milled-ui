@@ -1,7 +1,10 @@
-/* Milled – card */
+/* Milled – card: eine Karte für Inhalt, Medien, Artikel, Kennzahlen und Widgets.
+   Der Inhalt bestimmt die Darstellung: Die Karte ist ein Container und richtet ihr Inneres nach ihrer eigenen Breite
+   aus (Container-Abfragen), nicht nach der Breite des Bildschirms. */
 
-/* ---------- Card ---------- */
 .milled-card {
+    position: relative;
+    container: milled-card / inline-size;
     font-family: var(--font-milled-sans);
     color: var(--color-milled-ink);
     background: var(--color-milled-surface);
@@ -10,13 +13,31 @@
     box-shadow: var(--shadow-milled-surface);
 }
 
+/* Innenabstand: in schmalen Karten kleiner (siehe Container-Abfragen unten) */
+.milled-card__layout {
+    --milled-card-pad: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+}
+
+.milled-card__main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
 /* Getönte Karte (tone="primary" oder "accent"): volle Farbfläche mit der passenden Schriftfarbe. Beschreibung und Fußzeile
    leiten ihre Töne von der Schriftfarbe ab, damit sie auf jeder Preset-Farbe lesbar bleiben. */
 .milled-card--primary { color: var(--color-milled-primary-contrast); background: var(--color-milled-primary); border-color: transparent; }
 .milled-card--accent { color: var(--color-milled-accent-contrast); background: var(--color-milled-accent); border-color: transparent; }
 
 .milled-card--primary .milled-card__description,
-.milled-card--accent .milled-card__description { color: color-mix(in srgb, currentColor 88%, transparent); }
+.milled-card--accent .milled-card__description,
+.milled-card--primary .milled-card__meta,
+.milled-card--accent .milled-card__meta { color: color-mix(in srgb, currentColor 88%, transparent); }
 
 .milled-card--primary .milled-card__footer,
 .milled-card--accent .milled-card__footer {
@@ -30,49 +51,288 @@
     box-shadow: none;
 }
 
-.milled-card .milled-glow-card__inner {
-    padding: 0;
-}
+.milled-card .milled-glow-card__inner { padding: 0; }
+.milled-card--framed .milled-card__footer { border-radius: 0 0 calc(var(--radius-milled-card) - 6px) calc(var(--radius-milled-card) - 6px); }
 
-.milled-card--flush .milled-glow-card__inner > .milled-card__body {
-    padding: 0;
-}
-
-.milled-card .milled-glow-card__inner > .milled-card__footer {
-    border-radius: 0 0 calc(var(--radius-milled-card) - 6px) calc(var(--radius-milled-card) - 6px);
-}
-
+/* ---------- Kopf ---------- */
 .milled-card__header {
-    padding: 1.25rem 1.5rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: var(--milled-card-pad) var(--milled-card-pad) 0;
+}
+
+.milled-card--bodyless .milled-card__header:last-child { padding-bottom: var(--milled-card-pad); }
+
+/* Titelblock nimmt den Platz; Legende und Aktionen brechen darunter um, wenn er fehlt */
+.milled-card__heading {
+    display: grid;
+    flex: 1 1 12rem;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.milled-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    align-items: center;
+    font-size: 0.8125rem;
+    color: var(--color-milled-muted);
 }
 
 .milled-card__title {
     margin: 0;
     font-size: 1.0625rem;
     font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
 }
 
 .milled-card__description {
-    margin: 0.25rem 0 0;
+    margin: 0;
     font-size: 0.875rem;
+    line-height: 1.55;
     color: var(--color-milled-muted);
 }
 
-.milled-card__body {
-    padding: 1.25rem 1.5rem;
+.milled-card__author {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding-top: 0.25rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
 }
 
-.milled-card--flush > .milled-card__body {
-    padding: 0;
+.milled-card__legend,
+.milled-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    align-items: center;
 }
+
+/* ---------- Inhalt und Fußzeile ---------- */
+.milled-card__body {
+    flex: 1;
+    min-width: 0;
+    padding: var(--milled-card-pad);
+}
+
+.milled-card__header + .milled-card__body { padding-top: 1rem; }
+.milled-card--flush .milled-card__body { padding: 0; }
 
 .milled-card__footer {
     display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     align-items: center;
     justify-content: flex-end;
-    gap: 0.5rem;
-    padding: 1rem 1.5rem;
+    padding: 1rem var(--milled-card-pad);
     background: var(--color-milled-bg);
     border-top: 1px solid var(--color-milled-line);
     border-radius: 0 0 var(--radius-milled-card) var(--radius-milled-card);
+}
+
+/* Bedienelemente fest in der Ecke oben rechts, unabhängig vom Kopf; der Kopf lässt rechts Platz */
+.milled-card__controls {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.625rem;
+    z-index: 2;
+    display: flex;
+    gap: 0.125rem;
+    align-items: center;
+}
+
+.milled-card--controls .milled-card__header { padding-right: 2.75rem; }
+
+/* ---------- Medien ---------- */
+.milled-card__media {
+    position: relative;
+    flex: none;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--color-milled-sunken);
+    border-radius: calc(var(--radius-milled-card) - 1px) calc(var(--radius-milled-card) - 1px) 0 0;
+}
+
+.milled-card__image,
+.milled-card__media > :is(video, iframe, canvas, svg) {
+    display: block;
+    width: 100%;
+    aspect-ratio: var(--milled-card-ratio, 16 / 9);
+    object-fit: cover;
+}
+
+.milled-card--media-bottom .milled-card__media { order: 2; border-radius: 0 0 calc(var(--radius-milled-card) - 1px) calc(var(--radius-milled-card) - 1px); }
+.milled-card--media-bottom .milled-card__main { order: 1; }
+
+/* Mit Rahmen schneidet die innere Fläche die Ecken ab, im Widget-Look sitzt das Medium frei auf dem Rahmen */
+.milled-card--framed .milled-card__media { border-radius: 0; }
+.milled-card--inset .milled-card__media { border-radius: var(--radius-milled-card); }
+
+/* ---------- Ganze Karte als Link ---------- */
+.milled-card__link {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Der Link spannt sich über die ganze Karte; Knöpfe und Links im Inhalt liegen darüber und bleiben bedienbar */
+.milled-card--linked .milled-card__link::after,
+.milled-card__link:empty::after {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    content: '';
+    border-radius: inherit;
+}
+
+.milled-card--linked :is(a:not(.milled-card__link), button, input, select, textarea, label, [tabindex]) {
+    position: relative;
+    z-index: 2;
+}
+
+.milled-card--linked {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.milled-card--linked:hover {
+    box-shadow: var(--shadow-milled-raised);
+    transform: translateY(-2px);
+}
+
+.milled-card--linked:has(.milled-card__link:focus-visible) {
+    outline: 2px solid var(--color-milled-primary);
+    outline-offset: 2px;
+}
+
+.milled-card__link:focus-visible { outline: 0; }
+
+/* ---------- Widget-Look (inset): ruhiger Rahmen, Kopf darauf, Inhalt auf heller Fläche ---------- */
+.milled-card--inset {
+    padding: 0.375rem;
+    background: var(--color-milled-sunken);
+    border: 0;
+    border-radius: calc(var(--radius-milled-card) + 0.375rem);
+    box-shadow: none;
+}
+
+.milled-card--inset > .milled-card__layout { --milled-card-pad: 1rem; gap: 0.25rem; }
+.milled-card--inset .milled-card__main { gap: 0.25rem; }
+.milled-card--inset .milled-card__header { padding: 0.5rem 0.75rem 0.25rem; }
+.milled-card--inset .milled-card__title { font-size: 0.9375rem; line-height: 1.3; }
+.milled-card--inset .milled-card__description { font-size: 0.8125rem; line-height: 1.4; }
+
+.milled-card--inset .milled-card__body {
+    background: var(--color-milled-surface);
+    border-radius: var(--radius-milled-card);
+    box-shadow: var(--shadow-milled-surface);
+}
+
+.milled-card--inset .milled-card__header + .milled-card__body { padding-top: var(--milled-card-pad); }
+.milled-card--inset.milled-card--flush .milled-card__body { overflow: hidden; }
+
+.milled-card--inset .milled-card__footer {
+    justify-content: flex-start;
+    padding: 0.375rem 0.75rem 0.25rem;
+    font-size: 0.8125rem;
+    color: var(--color-milled-muted);
+    background: none;
+    border-top: 0;
+    border-radius: 0;
+}
+
+.milled-card--inset.milled-card--primary { color: var(--color-milled-primary-contrast); background: var(--color-milled-primary); }
+.milled-card--inset.milled-card--accent { color: var(--color-milled-accent-contrast); background: var(--color-milled-accent); }
+.milled-card--inset.milled-card--primary .milled-card__body,
+.milled-card--inset.milled-card--accent .milled-card__body { color: var(--color-milled-ink); }
+.milled-card--inset.milled-card--primary .milled-card__footer,
+.milled-card--inset.milled-card--accent .milled-card__footer { color: color-mix(in srgb, currentColor 88%, transparent); background: none; border-top: 0; }
+
+/* Zarter Farbschimmer oben rechts im Inhalt (glow ohne frame im Widget-Look) */
+.milled-card--inset.milled-card--glow-primary .milled-card__body { background-image: radial-gradient(circle at 100% 0, color-mix(in srgb, var(--color-milled-primary) 15%, transparent), transparent 60%); }
+.milled-card--inset.milled-card--glow-accent .milled-card__body { background-image: radial-gradient(circle at 100% 0, color-mix(in srgb, var(--color-milled-accent) 15%, transparent), transparent 60%); }
+
+/* ---------- Text über dem Bild (image-position="cover") ---------- */
+.milled-card--media-cover {
+    overflow: hidden;
+    color: #fff;
+    background: var(--color-milled-ink);
+    border-color: transparent;
+}
+
+.milled-card--media-cover > .milled-card__layout {
+    position: relative;
+    min-height: 16rem;
+    justify-content: flex-end;
+}
+
+.milled-card--media-cover .milled-card__media {
+    position: absolute;
+    inset: 0;
+    border-radius: 0;
+}
+
+.milled-card--media-cover .milled-card__image { height: 100%; aspect-ratio: auto; }
+
+.milled-card--media-cover .milled-card__media::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background: linear-gradient(to top, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.1) 70%);
+}
+
+.milled-card--media-cover .milled-card__main { position: relative; z-index: 1; flex: none; }
+.milled-card--media-cover .milled-card__description,
+.milled-card--media-cover .milled-card__meta { color: rgb(255 255 255 / 0.82); }
+.milled-card--media-cover .milled-card__footer { color: inherit; background: none; border-top-color: rgb(255 255 255 / 0.25); }
+
+/* ---------- Container-Abfragen: die Karte richtet sich nach ihrer eigenen Breite ---------- */
+
+/* Bild links oder rechts nur, wenn Platz für beides ist; sonst steht es oben */
+@container milled-card (min-width: 30rem) {
+    .milled-card--media-start > .milled-card__layout,
+    .milled-card--media-end > .milled-card__layout { flex-direction: row; }
+
+    .milled-card--media-end .milled-card__media { order: 2; }
+
+    .milled-card--media-start .milled-card__media,
+    .milled-card--media-end .milled-card__media {
+        flex: 0 0 min(40%, 18rem);
+        border-radius: calc(var(--radius-milled-card) - 1px) 0 0 calc(var(--radius-milled-card) - 1px);
+    }
+
+    .milled-card--media-end .milled-card__media { border-radius: 0 calc(var(--radius-milled-card) - 1px) calc(var(--radius-milled-card) - 1px) 0; }
+
+    .milled-card--media-start .milled-card__image,
+    .milled-card--media-end .milled-card__image { height: 100%; aspect-ratio: auto; }
+
+    .milled-card--media-start .milled-card__main,
+    .milled-card--media-end .milled-card__main { flex: 1 1 0; }
+}
+
+/* Schmale Karte: kleinere Abstände, Fußzeile füllt die Breite */
+@container milled-card (max-width: 22rem) {
+    .milled-card__layout { --milled-card-pad: 1rem; }
+    .milled-card--inset > .milled-card__layout { --milled-card-pad: 0.75rem; }
+    .milled-card__footer { justify-content: stretch; }
+    .milled-card__footer > * { flex: 1 1 auto; }
+    .milled-card--media-cover > .milled-card__layout { min-height: 13rem; }
+}
+
+/* Sehr breite Karte: großzügiger */
+@container milled-card (min-width: 48rem) {
+    .milled-card__layout { --milled-card-pad: 1.75rem; }
+    .milled-card--inset > .milled-card__layout { --milled-card-pad: 1.25rem; }
+    .milled-card__title { font-size: 1.1875rem; }
+    .milled-card--inset .milled-card__title { font-size: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-card--linked { transition: none; }
+    .milled-card--linked:hover { transform: none; }
 }

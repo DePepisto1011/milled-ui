@@ -3,7 +3,7 @@
 
     Was: Eine Spalte im 12-Spalten-Raster eines <milled:widget-grid>. Darin stapeln sich beliebig viele Widgets. Im Anpassen-Modus
          (editable am Raster) zeigt die Spalte oben eine Leiste mit dem Stift für ihre Breite; Widgets lassen sich per Ziehen
-         in andere Spalten verschieben. Auf kleinen Bildschirmen steht jede Spalte in ganzer Breite.
+         in andere Spalten verschieben. In einem schmalen Raster (unter 40 rem) steht jede Spalte in ganzer Breite, unabhängig von der Bildschirmbreite.
     Warum: Mehrere Widgets in einer Spalte (z. B. rechts Geräte und Herkunft untereinander) und eine Breite je Spalte statt je Widget.
 
     Props:

@@ -445,3 +445,10 @@ Ein Repository (GitHub `milled-ui`), zwei Pakete:
 
 - Map Handy: min-height 15rem, Namensnennung klappt nach dem Laden zu (details), Vollbild 100vh; Handy-Pruefung (390px) ohne Ueberlauf.
 
+
+## Card zusammengelegt (article-card, media-card, widget)
+- <milled:card> ist die eine Karte: image/image-position (top|bottom|start|end|cover)/image-ratio, slot media, href (Titel-Link ueberspannt die Karte, Buttons darin bleiben bedienbar), category/date/author (Artikel), legend/actions/controls/footer/meta/header-Slots, inset (Widget-Look), tag (div|section|article|li), frame/glow/tone/flush wie bisher.
+- Der Inhalt bestimmt die Darstellung: .milled-card ist ein Container (container: milled-card / inline-size); Bild start/end steht nur ab 30rem Kartenbreite neben dem Text, schmale Karten (<22rem) haben kleinere Abstaende, breite (>=48rem) groessere. Widget-Raster nutzt @container (>=40rem Rasterbreite) statt @media.
+- article-card und media-card sind entfernt (Blade, CSS, Docs-Seiten, Vorschauen); Widget bleibt als duenne Huelle um card inset (span/resizable/name/spans, Raster, Anpassen-Modus) und behaelt die Klassen .milled-widget*, die das Raster braucht. Card-Optik des Widgets steckt in layout/card.css.
+- Blade-Stolperstein: @endisset direkt hinter </x-slot:...> in derselben Zeile wird nicht kompiliert; Slots auf eigene Zeilen setzen. Ein Attribut-Bag in einem Komponenten-Tag muss $attributes heissen ({{ $attributes }}).
+
