@@ -37,6 +37,16 @@
 
 @php
     $editable = filter_var($editable, FILTER_VALIDATE_BOOLEAN);
+
+    // Ziehen und Tastatur-Verschieben: fuer beide Varianten gleich
+    $drag = new \Illuminate\View\ComponentAttributeBag([
+        'x-on:dragstart' => 'start($event)',
+        'x-on:dragover' => 'over($event)',
+        'x-on:dragleave' => 'leave($event)',
+        'x-on:drop' => 'drop($event)',
+        'x-on:dragend' => 'end()',
+        'x-on:keydown' => 'key($event)',
+    ]);
 @endphp
 
 @if ($editable)
@@ -44,12 +54,7 @@
     <div
         class="milled-kanban-board"
         x-data="milledKanban"
-        x-on:dragstart="start($event)"
-        x-on:dragover="over($event)"
-        x-on:dragleave="leave($event)"
-        x-on:drop="drop($event)"
-        x-on:dragend="end()"
-        x-on:keydown="key($event)"
+        {{ $drag }}
         x-on:click="click($event)"
         x-on:dblclick="dblclick($event)"
         x-on:submit.prevent="submit($event)"
@@ -82,12 +87,7 @@
 @else
     <div
         x-data="milledKanban"
-        x-on:dragstart="start($event)"
-        x-on:dragover="over($event)"
-        x-on:dragleave="leave($event)"
-        x-on:drop="drop($event)"
-        x-on:dragend="end()"
-        x-on:keydown="key($event)"
+        {{ $drag }}
         {{ $attributes->class('milled-kanban') }}
     >
         {{ $slot }}
