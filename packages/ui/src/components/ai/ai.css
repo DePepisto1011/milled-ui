@@ -1372,7 +1372,7 @@ button.milled-chat-source {
 /* Wellenanzeige unten in der Karte: Balken folgen dem Mikrofonpegel (--level), ohne Pegel atmen sie ruhig */
 .milled-prompt-input__wave {
     display: flex;
-    gap: 3px;
+    gap: 6px;
     align-items: center;
     justify-content: center;
     height: 2.25rem;
@@ -1380,10 +1380,10 @@ button.milled-chat-source {
 }
 
 .milled-prompt-input__wave span {
-    flex: 1;
-    max-width: 6px;
-    height: calc(12% + var(--level, 0) * 88%);
-    min-height: 3px;
+    flex: none;
+    width: 2px;
+    height: calc(10% + var(--level, 0) * 90%);
+    min-height: 2px;
     background: var(--color-milled-primary);
     border-radius: 999px;
     transition: height 0.06s linear;
