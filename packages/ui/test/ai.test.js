@@ -263,14 +263,14 @@ test('modelSelector: Standardmodell und Standard-Aufwand, Gruppen und Suche', ()
     assert.equal(instance.effortName, 'Niedrig');
 
     instance.query = 'polar';
-    assert.deepEqual(models.filter((m) => instance.matches(m)).map((m) => m.id), ['mini']);
+    assert.deepEqual(models.filter((m) => instance.matches(m.id)).map((m) => m.id), ['mini']);
     assert.equal(instance.groupHasMatches('Aurora'), false);
     assert.equal(instance.groupHasMatches('Polaris'), true);
     // Groß-/Kleinschreibung ist egal, gesucht wird in Name und Anbieter
     instance.query = 'AURORA pro';
-    assert.deepEqual(models.filter((m) => instance.matches(m)).map((m) => m.id), ['pro']);
+    assert.deepEqual(models.filter((m) => instance.matches(m.id)).map((m) => m.id), ['pro']);
     instance.query = 'pro';
-    assert.deepEqual(models.filter((m) => instance.matches(m)).map((m) => m.id), ['pro']);
+    assert.deepEqual(models.filter((m) => instance.matches(m.id)).map((m) => m.id), ['pro']);
     instance.query = 'gibtsnicht';
     assert.equal(instance.noMatches, true);
 });
@@ -471,3 +471,77 @@ test('promptInput: bei einem Fehler lässt sich weiter senden', () => {
     assert.equal(instance.busy, false);
 });
 
+
+test('promptInput: Spracheingabe nimmt beim Drücken auf, zeigt Text live und behält ihn nach dem Loslassen', () => {
+    let recognition;
+    globalThis.document = { documentElement: { lang: 'de' } };
+    Object.defineProperty(globalThis, 'navigator', { value: { language: 'de-DE' }, configurable: true, writable: true });
+    globalThis.window = {
+        SpeechRecognition: class {
+            constructor() { recognition = this; }
+            start() { this.started = true; }
+            stop() { this.onend(); }
+        },
+    };
+    const { instance, events, field, write } = mountPrompt({ voice: true });
+    assert.equal(instance.voiceSupported, true);
+    write('Frage:');
+    instance.startVoice();
+    assert.equal(instance.listening, true);
+    assert.equal(recognition.lang, 'de');
+    assert.equal(recognition.interimResults, true);
+    recognition.onresult({ results: [[{ transcript: 'wie spät' }], [{ transcript: 'ist es' }]] });
+    assert.equal(field.value, 'Frage: wie spät ist es');
+    instance.stopVoice();
+    assert.equal(instance.listening, false);
+    assert.equal(field.value, 'Frage: wie spät ist es');
+    assert.deepEqual(events.filter((e) => e.name.startsWith('milled-prompt-voice')).map((e) => e.name), ['milled-prompt-voice-start', 'milled-prompt-voice-end']);
+    assert.equal(events.at(-1).detail.text, 'wie spät ist es');
+});
+
+test('promptInput: Spracheingabe ohne Browser-Unterstützung bleibt aus; Mikrofon verweigert zeigt eine Meldung', () => {
+    globalThis.window = {};
+    assert.equal(mountPrompt({ voice: true }).instance.voiceSupported, false);
+
+    let recognition;
+    globalThis.document = { documentElement: { lang: 'en' } };
+    Object.defineProperty(globalThis, 'navigator', { value: { language: 'en-US' }, configurable: true, writable: true });
+    globalThis.window = { webkitSpeechRecognition: class { constructor() { recognition = this; } start() {} stop() { this.onend(); } } };
+    const { instance } = mountPrompt({ voice: true });
+    instance.startVoice();
+    recognition.onerror({ error: 'not-allowed' });
+    assert.deepEqual(instance.errors, ['Microphone access is not allowed.']);
+    instance.stopVoice();
+});
+
+test('modelSelector: Suche ignoriert Akzente, Pfeiltasten überspringen gesperrte Modelle', () => {
+    const liste = [
+        { id: 'a', name: 'Café Eins', provider: 'Alpha' },
+        { id: 'b', name: 'Gesperrt', provider: 'Alpha', disabled: true },
+        { id: 'c', name: 'Cafe Drei', provider: 'Beta' },
+    ];
+    const fokus = [];
+    const knoepfe = Object.fromEntries(liste.map((m) => [m.id, { dataset: { id: m.id }, focus() { fokus.push(m.id); } }]));
+    let aktiv = knoepfe.a;
+    globalThis.document = { activeElement: aktiv };
+    globalThis.CSS = { escape: (text) => text };
+    const instance = Object.assign(modelSelector({ models: liste }), {
+        $refs: { list: { querySelector: (selector) => knoepfe[/data-id="([^"]+)"/.exec(selector)[1]] } },
+        $nextTick: (fn) => fn(),
+        $dispatch() {},
+    });
+    instance.init();
+
+    instance.query = 'cafe';
+    assert.deepEqual(liste.filter((m) => instance.matches(m.id)).map((m) => m.id), ['a', 'c']);
+    assert.equal(instance.groupHasMatches('Beta'), true);
+    instance.query = 'zzz';
+    assert.equal(instance.noMatches, true);
+
+    instance.query = '';
+    instance.move(1);
+    assert.deepEqual(fokus, ['c']);
+    globalThis.document.activeElement = knoepfe.c;
+    instance.move(1);
+    assert.deepEqual(fokus, ['c', 'a']);
+});

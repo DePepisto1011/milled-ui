@@ -29,19 +29,22 @@
       max-files    höchstens so viele Anhänge (0 = unbegrenzt)
       max-size     größte Dateigröße in Bytes (0 = unbegrenzt)
       queue        true = Nachrichten während einer laufenden Antwort in die Warteschlange legen (Standard: false)
+      voice        true = Mikrofon-Knopf neben Senden: gedrückt halten nimmt auf, Loslassen beendet; der erkannte Text landet im Feld.
+                   Nur sichtbar, wo der Browser Spracherkennung kann (Standard: false). Ereignisse: milled-prompt-voice-start, milled-prompt-voice-end { text }
+      voice-lang   Sprache der Erkennung, z. B. de-DE (Standard: Sprache der Seite)
       disabled     true = Eingabe gesperrt
     Slots:
       actions  eigene Elemente links in der Werkzeugleiste, z. B. <milled:model-selector>
       footer   Zeile unter der Karte, z. B. ein Hinweis zur KI
 --}}
-@props(['name' => 'message', 'value' => '', 'placeholder' => null, 'label' => null, 'status' => 'ready', 'size' => 'md', 'variant' => 'primary', 'layout' => 'stacked', 'rows' => 1, 'maxRows' => 8, 'submitOnEnter' => true, 'attach' => false, 'accept' => '', 'maxFiles' => 0, 'maxSize' => 0, 'queue' => false, 'disabled' => false])
+@props(['name' => 'message', 'value' => '', 'placeholder' => null, 'label' => null, 'status' => 'ready', 'size' => 'md', 'variant' => 'primary', 'layout' => 'stacked', 'rows' => 1, 'maxRows' => 8, 'submitOnEnter' => true, 'attach' => false, 'accept' => '', 'maxFiles' => 0, 'maxSize' => 0, 'queue' => false, 'voice' => false, 'voiceLang' => '', 'disabled' => false])
 
 @php
     $status = in_array($status, ['ready', 'submitting', 'streaming', 'error'], true) ? $status : 'ready';
     $size = in_array($size, ['sm', 'lg'], true) ? $size : 'md';
     $variant = $variant === 'secondary' ? 'secondary' : 'primary';
     $layout = $layout === 'inline' ? 'inline' : 'stacked';
-    $options = ['submitOnEnter' => (bool) $submitOnEnter, 'maxRows' => (int) $maxRows, 'accept' => (string) $accept, 'maxFiles' => (int) $maxFiles, 'maxSize' => (int) $maxSize, 'queue' => (bool) $queue];
+    $options = ['submitOnEnter' => (bool) $submitOnEnter, 'maxRows' => (int) $maxRows, 'accept' => (string) $accept, 'maxFiles' => (int) $maxFiles, 'maxSize' => (int) $maxSize, 'queue' => (bool) $queue, 'voice' => (bool) $voice, 'voiceLang' => (string) $voiceLang];
     $id = 'milled-prompt-'.substr(md5(uniqid('', true)), 0, 8);
 @endphp
 
@@ -106,6 +109,15 @@
                 @isset($actions){{ $actions }}@endisset
             </div>
             <div class="milled-prompt-input__send">
+                @if ($voice)
+                    {{-- Halten zum Sprechen: Zeiger oder Leertaste/Enter gedrückt halten --}}
+                    <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm milled-btn--icon milled-prompt-input__voice" x-show="voiceSupported" x-cloak style="display: none" aria-label="{{ __('milled::milled.ai.prompt_voice') }}" title="{{ __('milled::milled.ai.prompt_voice') }}" aria-pressed="false" x-bind:aria-pressed="listening ? 'true' : 'false'" data-listening="false" x-bind:data-listening="listening ? 'true' : 'false'" @disabled($disabled)
+                        x-on:pointerdown.prevent="startVoice($event)" x-on:pointerup="stopVoice()" x-on:pointercancel="stopVoice()" x-on:contextmenu.prevent
+                        x-on:keydown.space.prevent="! $event.repeat && startVoice()" x-on:keydown.enter.prevent="! $event.repeat && startVoice()" x-on:keyup.space="stopVoice()" x-on:keyup.enter="stopVoice()" x-on:blur="stopVoice()">
+                        <milled:icon name="microphone" class="size-4" />
+                    </button>
+                    <span class="milled-sr-only" aria-live="polite" x-text="listening ? @js(__('milled::milled.ai.prompt_voice_active')) : ''"></span>
+                @endif
                 <button type="button" class="milled-btn milled-btn--primary milled-btn--sm milled-btn--icon" x-show="!showStop" aria-label="{{ __('milled::milled.ai.prompt_send') }}" x-bind:disabled="!canSend || {{ $disabled ? 'true' : 'false' }}" disabled x-on:click="submit()">
                     <span x-show="status !== 'submitting'"><milled:icon name="arrow-up" class="size-4" /></span>
                     <span x-show="status === 'submitting'" x-cloak style="display: none" class="milled-cot__spinner" aria-hidden="true"></span>
@@ -119,7 +131,7 @@
         @endif
     </div>
 
-    @if ($attach)
+    @if ($attach || $voice)
         <ul class="milled-prompt-input__errors" x-show="errors.length > 0" x-cloak style="display: none" role="alert">
             <template x-for="error in errors" x-bind:key="error"><li x-text="error"></li></template>
         </ul>

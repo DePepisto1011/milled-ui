@@ -243,6 +243,8 @@ return [
         'prompt_label' => 'Message to the assistant',
         'prompt_placeholder' => 'What do you want to know?',
         'prompt_send' => 'Send',
+        'prompt_voice' => 'Voice input: hold and speak',
+        'prompt_voice_active' => 'Recording, release to finish',
         'prompt_stop' => 'Stop',
         'prompt_attach' => 'Attach file',
         'prompt_queue' => 'Queued',

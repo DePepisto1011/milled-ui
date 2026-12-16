@@ -6,6 +6,8 @@
  */
 import { formatFileSize, validateFiles } from '../../lib/calendar.js';
 import { t } from '../../lib/i18n.js';
+import { moveActive, visibleOptions } from '../../lib/select-menu.js';
+import { joinSpoken, speechRecognitionClass, voiceErrorKey } from '../../lib/voice.js';
 
 /**
  * Auf- und Zuklappen, das dem Status folgt.
@@ -388,11 +390,15 @@ export function conversation({ threshold = 64, initial = 'instant', resize = 'in
  * Liegt das Eingabefeld in einem <form>, wird dieses zusätzlich abgeschickt (requestSubmit) und das Feld nicht selbst geleert:
  * das entscheidet dann der Server (Livewire setzt die Eigenschaft zurück). Ohne Formular leert Milled das Feld selbst.
  *
+ * Spracheingabe (voice): Der Mikrofon-Knopf neben Senden nimmt auf, solange er gedrückt ist (auch Leertaste/Enter gehalten);
+ * der erkannte Text erscheint live im Feld und bleibt nach dem Loslassen stehen. Ereignisse an window:
+ *   milled-prompt-voice-start {}  Aufnahme beginnt;  milled-prompt-voice-end { text }  Aufnahme beendet (text = erkannter Text)
+ *
  * Refs: field (textarea), picker (versteckte Dateiwahl).
  *
- * @param {{submitOnEnter?: boolean, maxRows?: number, accept?: string, maxFiles?: number, maxSize?: number, queue?: boolean}} options
+ * @param {{submitOnEnter?: boolean, maxRows?: number, accept?: string, maxFiles?: number, maxSize?: number, queue?: boolean, voice?: boolean, voiceLang?: string}} options
  */
-export function promptInput({ submitOnEnter = true, maxRows = 8, accept = '', maxFiles = 0, maxSize = 0, queue = false } = {}) {
+export function promptInput({ submitOnEnter = true, maxRows = 8, accept = '', maxFiles = 0, maxSize = 0, queue = false, voice = false, voiceLang = '' } = {}) {
     return {
         text: '',
         files: [],
@@ -401,9 +407,15 @@ export function promptInput({ submitOnEnter = true, maxRows = 8, accept = '', ma
         status: 'ready',
         dragging: false,
         observer: null,
+        /** Spracheingabe: wird gerade aufgenommen / gibt es sie im Browser */
+        listening: false,
+        voiceSupported: false,
+        recognition: null,
+        spokenBase: '',
 
         init() {
             this.status = this.$el.dataset.status || 'ready';
+            this.voiceSupported = voice && speechRecognitionClass(window) !== null;
             this.text = this.$refs.field.value;
             this.$nextTick(() => this.resize());
             // Der Server ändert nur data-status (ready | submitting | streaming); danach läuft eine wartende Nachricht von selbst los
@@ -502,6 +514,57 @@ export function promptInput({ submitOnEnter = true, maxRows = 8, accept = '', ma
             this.$refs.field.dispatchEvent(new Event('input', { bubbles: true }));
             this.$refs.field.focus();
             this.$refs.field.setSelectionRange(text.length, text.length);
+        },
+
+        // ----- Spracheingabe: gedrückt halten = aufnehmen, loslassen = fertig -----
+        startVoice(event) {
+            const Recognition = speechRecognitionClass(window);
+            if (!this.voiceSupported || this.listening || !Recognition) {
+                return;
+            }
+            // Auch wenn der Zeiger beim Loslassen woanders steht, soll das Loslassen den Knopf erreichen
+            event?.currentTarget?.setPointerCapture?.(event.pointerId);
+            this.errors = [];
+            this.spokenBase = this.$refs.field.value;
+            const recognition = new Recognition();
+            recognition.lang = voiceLang || document.documentElement.lang || navigator.language || 'de-DE';
+            recognition.interimResults = true;
+            recognition.continuous = true;
+            recognition.onresult = (result) => {
+                const spoken = Array.from(result.results, (entry) => entry[0].transcript).join(' ');
+                this.setFieldText(joinSpoken(this.spokenBase, spoken));
+            };
+            recognition.onerror = (failure) => {
+                const key = voiceErrorKey(failure.error);
+                if (key) {
+                    this.errors = [t(key)];
+                }
+            };
+            recognition.onend = () => {
+                this.listening = false;
+                this.recognition = null;
+                this.$dispatch('milled-prompt-voice-end', { text: this.$refs.field.value.slice(this.spokenBase.length).trim() });
+            };
+            this.recognition = recognition;
+            this.listening = true;
+            this.$dispatch('milled-prompt-voice-start', {});
+            try {
+                recognition.start();
+            } catch {
+                this.listening = false;
+                this.recognition = null;
+            }
+        },
+
+        /** Loslassen: Aufnahme beenden; was bis dahin erkannt wurde, bleibt im Feld. */
+        stopVoice() {
+            this.recognition?.stop();
+        },
+
+        /** Feldtext setzen und melden (für wire:model und Größenanpassung). */
+        setFieldText(text) {
+            this.$refs.field.value = text;
+            this.$refs.field.dispatchEvent(new Event('input', { bubbles: true }));
         },
 
         removeQueued(index) {
@@ -622,19 +685,28 @@ export function modelSelector({ models = [], value = '', effort = '' } = {}) {
             return this.efforts[this.level] ?? '';
         },
 
-        /** Passt das Modell zur Suche (Name oder Anbieter, ohne Groß-/Kleinschreibung)? */
-        matches(model) {
-            const q = this.query.trim().toLowerCase();
-            return q === '' || `${model.name} ${model.provider ?? ''}`.toLowerCase().includes(q);
+        /** Modelle als Optionen der gemeinsamen Listen-Logik (lib/select-menu.js): Suche ohne Akzente, gesperrte werden übersprungen. */
+        get options() {
+            return models.map((model) => ({ value: model.id, label: model.name, group: model.provider ?? '', disabled: Boolean(model.disabled) }));
+        },
+
+        /** Nummern der Modelle, die zur Suche passen (Name oder Anbieter). */
+        visible() {
+            return visibleOptions(this.options, this.query);
+        },
+
+        /** Passt das Modell mit dieser id zur Suche? */
+        matches(id) {
+            return this.visible().includes(models.findIndex((model) => model.id === id));
         },
 
         /** Gibt es in der Gruppe noch Treffer? */
         groupHasMatches(provider) {
-            return models.some((model) => (model.provider ?? '') === provider && this.matches(model));
+            return this.visible().some((index) => (models[index].provider ?? '') === provider);
         },
 
         get noMatches() {
-            return !models.some((model) => this.matches(model));
+            return this.visible().length === 0;
         },
 
         toggle() {
@@ -674,15 +746,13 @@ export function modelSelector({ models = [], value = '', effort = '' } = {}) {
             Array.from(this.$refs.list.querySelectorAll('[role=option]')).find((item) => item.offsetParent !== null)?.click();
         },
 
-        /** Pfeiltasten in der Liste: zum nächsten sichtbaren Eintrag. */
+        /** Pfeiltasten in der Liste: zum nächsten sichtbaren, nicht gesperrten Eintrag (am Ende vorne weiter). */
         move(direction) {
-            const items = Array.from(this.$refs.list.querySelectorAll('[role=option]')).filter((item) => item.offsetParent !== null);
-            if (items.length === 0) {
-                return;
+            const current = models.findIndex((model) => model.id === document.activeElement?.dataset?.id);
+            const next = moveActive(this.options, this.visible(), current, direction);
+            if (next >= 0) {
+                this.$refs.list.querySelector(`[role=option][data-id="${CSS.escape(models[next].id)}"]`)?.focus();
             }
-            const index = items.indexOf(document.activeElement);
-            const next = index < 0 ? (direction > 0 ? 0 : items.length - 1) : (index + direction + items.length) % items.length;
-            items[next].focus();
         },
 
         /** Versteckte Felder nachziehen (für Formulare und wire:model) und das Ereignis senden. */

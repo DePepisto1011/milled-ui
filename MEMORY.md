@@ -423,3 +423,6 @@ Ein Repository (GitHub `milled-ui`), zwei Pakete:
 
 - Panel-Optik: Klasse .milled-panel (components/panel.css, Vorbild Select-Menü: Feld-Radius, Rahmen, raised-Schatten) an Dropdown, Context-Menu, Select-Menü, Setting-Picker, Popover, Autocomplete, Phone, Color-, Date-, Time-Picker, Model-Selector; Position/Breite/Ebene bleiben je Komponente. Nav-Mega-Menü bewusst ausgenommen (grosse Fläche, Card-Radius).
 
+- Modell-Auswahl: nutzt lib/select-menu.js (Suche ohne Akzente, gesperrte Modelle per disabled werden bei Pfeiltasten uebersprungen); gewaehltes Modell als Pille wie aktiver Sidebar-Eintrag (kein Haken mehr).
+- Prompt-Input: voice (Mikrofon-Knopf neben Senden, gedrueckt halten = aufnehmen, Loslassen = fertig; Web Speech API, lib/voice.js, Ereignisse milled-prompt-voice-start/-end, voice-lang).
+

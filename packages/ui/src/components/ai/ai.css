@@ -1369,6 +1369,21 @@ button.milled-chat-source {
     padding: 0.375rem 0.5rem 0.5rem;
 }
 
+.milled-prompt-input__voice[data-listening='true'] {
+    color: var(--color-milled-primary-contrast);
+    background: var(--color-milled-primary);
+    animation: milled-voice-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes milled-voice-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-milled-primary) 45%, transparent); }
+    50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-milled-primary) 0%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-prompt-input__voice[data-listening='true'] { animation: none; }
+}
+
 .milled-prompt-input__tools,
 .milled-prompt-input__send { display: flex; gap: 0.25rem; align-items: center; }
 
@@ -1517,16 +1532,23 @@ button.milled-chat-source {
 
 .milled-model__option:hover,
 .milled-model__option:focus-visible {
-    background: var(--color-milled-sunken);
+    background: color-mix(in srgb, var(--color-milled-sunken) 60%, transparent);
     outline: 0;
 }
 
-.milled-model__option[aria-selected='true'] { font-weight: 500; }
+.milled-model__option:disabled { cursor: not-allowed; opacity: 0.5; }
+.milled-model__option:disabled:hover { background: transparent; }
+
+/* Gewähltes Modell wie ein aktiver Eintrag im Sidebar-Menü: Pille mit Hintergrund und leichtem Schatten, kein Haken */
+.milled-model__option[aria-selected='true'] {
+    font-weight: 500;
+    background: var(--color-milled-sunken);
+    box-shadow: var(--shadow-milled-control);
+}
 
 .milled-model__option-text { display: grid; flex: 1; min-width: 0; }
 .milled-model__option-text small { font-size: 0.75rem; font-weight: 400; color: var(--color-milled-muted); }
 .milled-model__badge { font-size: 0.75rem; color: var(--color-milled-muted); }
-.milled-model__check { display: inline-grid; flex: none; place-items: center; width: 1rem; height: 1rem; color: var(--color-milled-primary-text); }
 
 .milled-model__empty { padding: 0.75rem; text-align: center; color: var(--color-milled-muted); }
 

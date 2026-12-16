@@ -243,6 +243,8 @@ return [
         'prompt_label' => 'Nachricht an den Assistenten',
         'prompt_placeholder' => 'Was möchtest du wissen?',
         'prompt_send' => 'Senden',
+        'prompt_voice' => 'Spracheingabe: gedrückt halten und sprechen',
+        'prompt_voice_active' => 'Aufnahme läuft, zum Beenden loslassen',
         'prompt_stop' => 'Stoppen',
         'prompt_attach' => 'Datei anhängen',
         'prompt_queue' => 'In der Warteschlange',

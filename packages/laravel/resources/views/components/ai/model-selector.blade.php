@@ -10,6 +10,7 @@
     Props:
       models     Liste der Modelle: [['id' => 'aurora-pro', 'name' => 'Aurora Pro', 'provider' => 'Aurora', 'description' => 'Für schwierige Aufgaben',
                  'badge' => '€€€', 'efforts' => ['Niedrig', 'Mittel', 'Hoch'], 'defaultEffort' => 'Mittel'], …]
+                 Mit 'disabled' => true ist ein Modell sichtbar, aber nicht wählbar; die Pfeiltasten überspringen es.
       value      id des gewählten Modells (Standard: das erste)
       effort     gewählte Stufe des Modells (Standard: defaultEffort)
       name       Name der versteckten Felder: name (Modell) und name_effort (Aufwand) (Standard: model)
@@ -27,6 +28,7 @@
         'provider' => (string) ($m['provider'] ?? ''),
         'description' => $m['description'] ?? null,
         'badge' => $m['badge'] ?? null,
+        'disabled' => (bool) ($m['disabled'] ?? false),
         'efforts' => array_values($m['efforts'] ?? []),
         'defaultEffort' => $m['defaultEffort'] ?? null,
     ])->all();
@@ -35,7 +37,7 @@
     $selectedEffort = $effort ?? ($selected['defaultEffort'] ?? null);
     $groups = collect($models)->groupBy('provider');
     $uid = 'milled-model-'.substr(md5(uniqid('', true)), 0, 8);
-    $js = array_map(fn ($m) => collect($m)->only(['id', 'name', 'provider', 'efforts', 'defaultEffort'])->all(), $models);
+    $js = array_map(fn ($m) => collect($m)->only(['id', 'name', 'provider', 'efforts', 'defaultEffort', 'disabled'])->all(), $models);
 @endphp
 
 @if (count($models) > 0)
@@ -62,13 +64,12 @@
                     <div x-show="groupHasMatches(@js($provider))">
                         @if ($provider !== '')<div class="milled-model__group-title">{{ $provider }}</div>@endif
                         @foreach ($items as $model)
-                            <button type="button" role="option" class="milled-model__option" tabindex="-1" aria-selected="{{ $model['id'] === $selectedId ? 'true' : 'false' }}" x-bind:aria-selected="selected === @js($model['id']) ? 'true' : 'false'" x-show="matches(@js(['name' => $model['name'], 'provider' => $model['provider']]))" x-on:click="select(@js($model['id']))">
+                            <button type="button" role="option" class="milled-model__option" tabindex="-1" data-id="{{ $model['id'] }}" @disabled($model['disabled']) @if ($model['disabled']) aria-disabled="true" @endif aria-selected="{{ $model['id'] === $selectedId ? 'true' : 'false' }}" x-bind:aria-selected="selected === @js($model['id']) ? 'true' : 'false'" x-show="matches(@js($model['id']))" x-on:click="select(@js($model['id']))">
                                 <span class="milled-model__option-text">
                                     <span>{{ $model['name'] }}</span>
                                     @if ($model['description'])<small>{{ $model['description'] }}</small>@endif
                                 </span>
                                 @if ($model['badge'])<span class="milled-model__badge">{{ $model['badge'] }}</span>@endif
-                                <span class="milled-model__check" x-show="selected === @js($model['id'])" @if ($model['id'] !== $selectedId) style="display: none" @endif aria-hidden="true"><milled:icon name="check" class="size-4" /></span>
                             </button>
                         @endforeach
                     </div>
