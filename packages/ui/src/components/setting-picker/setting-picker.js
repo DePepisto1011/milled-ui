@@ -2,6 +2,7 @@
  * Milled – setting picker (Alpine-Komponente)
  */
 import { publish } from '../../lib/publish.js';
+import { edgeActive, moveActive } from '../../lib/select-menu.js';
 
 export function settingPicker({ value = '', options = [] } = {}) {
     return {
@@ -45,14 +46,14 @@ export function settingPicker({ value = '', options = [] } = {}) {
             this.close();
         },
         onKey(event) {
-            const count = this.options.length;
+            const all = this.options.map((_, index) => index);
             const moves = { ArrowDown: 1, ArrowUp: -1 };
             if (event.key in moves) {
                 event.preventDefault();
-                this.active = (this.active + moves[event.key] + count) % count;
+                this.active = Math.max(0, moveActive(this.options, all, this.active, moves[event.key]));
             } else if (event.key === 'Home' || event.key === 'End') {
                 event.preventDefault();
-                this.active = event.key === 'Home' ? 0 : count - 1;
+                this.active = Math.max(0, edgeActive(this.options, all, event.key === 'End'));
             } else if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
                 this.choose(this.active);
