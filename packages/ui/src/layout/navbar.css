@@ -42,22 +42,7 @@
 .milled-navbar--align-center .milled-navbar__nav { justify-content: center; }
 .milled-navbar--align-end .milled-navbar__nav { justify-content: flex-end; }
 
-.milled-navbar__toggle {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    padding: 0;
-    color: var(--color-milled-ink);
-    cursor: pointer;
-    background: transparent;
-    border: 0;
-    border-radius: var(--radius-milled-pill);
-}
-
-.milled-navbar__toggle:hover { background: var(--color-milled-sunken); }
-.milled-navbar__toggle:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; }
+.milled-navbar .milled-navbar__toggle { display: none; }
 
 /* Schmale Bildschirme: Navigation hinter dem Menü-Knopf; Marke und Aktionen bleiben sichtbar */
 @media (max-width: 47.9375rem) {

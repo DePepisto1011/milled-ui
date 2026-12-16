@@ -35,11 +35,7 @@
         <div class="milled-navbar__brand">{{ $brand }}</div>
     @endisset
     @if ($collapsible)
-        <button type="button" class="milled-navbar__toggle" aria-controls="{{ $navId }}" aria-expanded="false" x-bind:aria-expanded="open ? 'true' : 'false'" x-on:click="open = !open">
-            <span class="milled-sr-only" x-text="open ? @js(__('milled::milled.common.close_navigation')) : @js(__('milled::milled.common.open_navigation'))">{{ __('milled::milled.common.open_navigation') }}</span>
-            <milled:icon name="bars-3" class="size-5" x-show="!open" />
-            <milled:icon name="x-mark" class="size-5" x-show="open" x-cloak />
-        </button>
+        <milled:menu-toggle icon="two-lines" :controls="$navId" x-model="open" class="milled-navbar__toggle" />
     @endif
     <nav id="{{ $navId }}" class="milled-navbar__nav" aria-label="{{ $label }}" @if ($collapsible) x-bind:data-open="open ? 'true' : 'false'" data-open="false" x-on:click="$event.target.closest('a') && (open = false)" @endif>{{ $slot }}</nav>
     @isset($actions)
