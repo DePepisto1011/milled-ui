@@ -428,3 +428,5 @@ Ein Repository (GitHub `milled-ui`), zwei Pakete:
 
 - Spracheingabe: Wellenanzeige unten in der Karte (48 Balken, echter Mikrofonpegel per AudioContext/AnalyserNode, lib/voice.js levelsFromBytes); ohne Mikrofonzugriff ruhige Idle-Animation.
 
+- Wellenanzeige nach Vorlage: in der Werkzeugzeile zwischen Aktionen und Knoepfen, symmetrisch (49 Striche, Mitte am hoechsten, Huellkurve), 2px-Striche in Textfarbe. Hinweis: Vite sieht Aenderungen im verlinkten @milled/ui-Paket teils nicht; dann ai.css bzw. resources/css/app.css anfassen (touch).
+

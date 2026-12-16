@@ -596,7 +596,14 @@ export function promptInput({ submitOnEnter = true, maxRows = 8, accept = '', ma
                         return;
                     }
                     analyser.getByteFrequencyData(bytes);
-                    levelsFromBytes(bytes, bars.length).forEach((level, index) => bars[index].style.setProperty('--level', level.toFixed(3)));
+                    // Symmetrisch: Mitte = tiefe Töne (am lautesten), zu den Rändern hin höhere, dazu eine glockenförmige Hüllkurve
+                    const center = (bars.length - 1) / 2;
+                    const half = levelsFromBytes(bytes, Math.ceil(bars.length / 2));
+                    bars.forEach((bar, index) => {
+                        const distance = Math.abs(index - center);
+                        const envelope = Math.cos((distance / (center + 1)) * (Math.PI / 2)) ** 1.5;
+                        bar.style.setProperty('--level', (half[Math.floor(distance)] * envelope * 0.9).toFixed(3));
+                    });
                     session.frame = requestAnimationFrame(draw);
                 };
                 session.cleanup = () => {

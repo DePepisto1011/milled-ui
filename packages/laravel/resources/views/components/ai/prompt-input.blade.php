@@ -30,7 +30,7 @@
       max-size     größte Dateigröße in Bytes (0 = unbegrenzt)
       queue        true = Nachrichten während einer laufenden Antwort in die Warteschlange legen (Standard: false)
       voice        true = Mikrofon-Knopf neben Senden: gedrückt halten nimmt auf, Loslassen beendet; der erkannte Text landet im Feld,
-                   unten läuft eine Welle mit dem Mikrofonpegel.
+                   in der Werkzeugzeile läuft eine Welle mit dem Mikrofonpegel.
                    Nur sichtbar, wo der Browser Spracherkennung kann (Standard: false). Ereignisse: milled-prompt-voice-start, milled-prompt-voice-end { text }
       voice-lang   Sprache der Erkennung, z. B. de-DE (Standard: Sprache der Seite)
       disabled     true = Eingabe gesperrt
@@ -109,6 +109,12 @@
                 @endif
                 @isset($actions){{ $actions }}@endisset
             </div>
+                @if ($voice)
+                    {{-- Wellenanzeige: zeigt den Mikrofonpegel, solange aufgenommen wird; symmetrisch, in der Mitte am höchsten --}}
+                    <div x-ref="wave" class="milled-prompt-input__wave" x-show="listening" x-cloak style="display: none" data-live="false" aria-hidden="true">
+                        @for ($bar = 0; $bar < 49; $bar++)<span></span>@endfor
+                    </div>
+                @endif
             <div class="milled-prompt-input__send">
                 @if ($voice)
                     {{-- Halten zum Sprechen: Zeiger oder Leertaste/Enter gedrückt halten --}}
@@ -127,12 +133,6 @@
             </div>
         </div>
 
-        @if ($voice)
-            {{-- Wellenanzeige: zeigt den Mikrofonpegel, solange aufgenommen wird --}}
-            <div x-ref="wave" class="milled-prompt-input__wave" x-show="listening" x-cloak style="display: none" data-live="false" aria-hidden="true">
-                @for ($bar = 0; $bar < 48; $bar++)<span></span>@endfor
-            </div>
-        @endif
 
         @if ($attach)
             <div class="milled-prompt-input__drop" aria-hidden="true">{{ __('milled::milled.ai.prompt_drop') }}</div>
