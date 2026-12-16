@@ -416,3 +416,8 @@ Ein Repository (GitHub `milled-ui`), zwei Pakete:
 - Noch offen dazu: Docs-Seiten Loader/Link nennen `accent` noch nicht; Galerie/Startseite zeigen noch kein Beispiel mit gelber Akzentfarbe; der JSON-Import alter Presets mit `"accent": "rose"` wird nicht mehr als Primärfarbe gelesen (nur Codes sind rückwärtskompatibel); Screenshot der Presets-Seite im Herd-Preview schlägt mit "Error parsing CSS component value" fehl (Ursache nicht geklärt, Seite selbst läuft).
 
 **Arbeitsweise-Erinnerung:** Immer Deutsch; nicht pushen ohne Auftrag; nach jedem Schritt `vendor/bin/pint --dirty --format agent`, `php artisan test --compact`, `node --test test/` in `milled/packages/ui`, beide Repos committen, MEMORY.md aktualisieren. PowerShell-Fallen: Skripte als .mjs schreiben und mit node laufen lassen (Umlaute, typografische Anführungszeichen, BOM).
+
+## Aufräumlauf (Audit)
+- Erledigt: Anpassen-Schalter nutzt <milled:switch> (Kanban, Widget-Raster; Extra-CSS gelöscht); Kanban teilt Drag-Attribute; Navbar nutzt menu-toggle; menu-item/command-item je ein Element; lib/storage.js (shell, table); Test rendert alle Docs-Seiten.
+- Offen (nur nach Rückfrage, berühren viele Seiten): gemeinsame Panel-Optik, setting-picker/model-selector auf select-menu-Logik (setting-picker überspringt gesperrte Optionen nicht), Esc/Klick-außerhalb, card/widget, Hinweisboxen, Icon-Kästchen, Overlay-Basis, modal/drawer + Schließen-Knopf.
+

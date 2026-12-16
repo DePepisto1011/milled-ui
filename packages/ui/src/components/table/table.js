@@ -1,6 +1,7 @@
 /**
  * Milled – table (Alpine-Komponente)
  */
+import { readStored, writeStored } from '../../lib/storage.js';
 import { matchesQuery, sortRows } from '../../lib/feedback.js';
 import { columnKey, hiddenColumnsCss, rowMatchesFilters, selectionState, stripePattern, toggleSelection, toggleVisible, uniqueValues } from '../../lib/table.js';
 
@@ -92,14 +93,14 @@ export function table({ remember = null, selectable = '', id = null, striped = f
                 return null;
             }
             try {
-                return JSON.parse(localStorage.getItem(`milled-table:${remember}`) ?? 'null')?.hidden ?? null;
+                return JSON.parse(readStored(`milled-table:${remember}`) ?? 'null')?.hidden ?? null;
             } catch {
                 return null;
             }
         },
         saveHidden() {
             if (remember) {
-                localStorage.setItem(`milled-table:${remember}`, JSON.stringify({ hidden: this.columns.filter((c) => !c.shown).map((c) => c.key) }));
+                writeStored(`milled-table:${remember}`, JSON.stringify({ hidden: this.columns.filter((c) => !c.shown).map((c) => c.key) }));
             }
         },
 
