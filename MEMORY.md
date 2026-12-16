@@ -452,3 +452,8 @@ Ein Repository (GitHub `milled-ui`), zwei Pakete:
 - article-card und media-card sind entfernt (Blade, CSS, Docs-Seiten, Vorschauen); Widget bleibt als duenne Huelle um card inset (span/resizable/name/spans, Raster, Anpassen-Modus) und behaelt die Klassen .milled-widget*, die das Raster braucht. Card-Optik des Widgets steckt in layout/card.css.
 - Blade-Stolperstein: @endisset direkt hinter </x-slot:...> in derselben Zeile wird nicht kompiliert; Slots auf eigene Zeilen setzen. Ein Attribut-Bag in einem Komponenten-Tag muss $attributes heissen ({{ $attributes }}).
 
+
+## Hinweisboxen zusammengelegt (alert, callout, alert-card, toast)
+- <milled:alert> hat appearance box|bar|card (bar = frueher callout, card = frueher alert-card), variant info|accent|success|warning|danger (Aliase note=info, tip=success), icon, dismissible, actions-Slot. callout und alert-card sind entfernt (Blade, CSS, Docs, Vorschauen); der Toast ist ein schwebendes Alert (.milled-alert--floating, Klasse milled-toast bleibt als Hook), mit Symbol je Variante.
+- Statusfarben: neues Token --color-milled-info (Blau, hell #2563eb / dunkel #60a5fa, plus -contrast und -text), Warnung jetzt Gelb (hell #ca8a04, dunkel #eab308), Erfolg gruen, Fehler rot; Info ist nicht mehr die Primaerfarbe des Presets.
+

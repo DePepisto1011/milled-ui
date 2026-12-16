@@ -1,36 +1,60 @@
 {{--
-    Milled – Alert (Hinweisbox)
+    Milled – Alert (Hinweisbox: Box, Balken oder Karte)
+
+    Eine Komponente für alle Hinweise im Text und in der Oberfläche. Callout (Balken) und Alert-Card (Karte) sind Darstellungen
+    dieser Komponente (appearance), kein eigenes Bauteil mehr. Der Toast (kurze Meldung) hat dieselbe Optik.
 
     Props:
-      variant      info | accent | success | warning | danger (Standard: info; accent = Akzentfarbe, z. B. für "Neu" oder eine Aktion)
+      variant      info | accent | success | warning | danger (Standard: info; accent = Akzentfarbe, z. B. für "Neu" oder eine Aktion).
+                   Aliase: note = info, tip = success (mit Funken-Symbol im Balken)
       title        Überschrift
-      dismissible  true = mit Schließen-Knopf
-    Der Inhalt (Slot) ist der Text. Optional: Slot "actions" für Knöpfe unter dem Text.
-
+      appearance   box | bar | card (Standard: box)
+                   box = getönte Box mit Rand (Meldungen in der Oberfläche)
+                   bar = Balken links, ohne Kasten (Hinweise in Texten und Dokumentation, ohne Live-Region)
+                   card = Karte mit Schatten und rundem Symbol (Hinweis mit Aktionen, z. B. im Dashboard)
+      dismissible  true = mit Schließen-Knopf (nicht bei bar)
+      icon         Name eines anderen Symbols; false = ohne Symbol
     Slots:
       default  Der Text
       actions  Knöpfe unter dem Text
 --}}
-@props(['variant' => 'info', 'title' => null, 'dismissible' => false])
+@props(['variant' => 'info', 'title' => null, 'appearance' => 'box', 'dismissible' => false, 'icon' => null])
 
 @php
+    $given = (string) $variant;
+    // Aliase aus dem alten Callout: note = info, tip = success
+    $variant = ['note' => 'info', 'tip' => 'success'][$given] ?? $given;
     $variant = in_array($variant, ['info', 'accent', 'success', 'warning', 'danger'], true) ? $variant : 'info';
-    $icon = ['info' => 'information-circle', 'accent' => 'sparkles', 'success' => 'check-circle', 'warning' => 'exclamation-triangle', 'danger' => 'x-circle'][$variant];
+    $appearance = in_array($appearance, ['box', 'bar', 'card'], true) ? $appearance : 'box';
+    $icons = [
+        'box' => ['info' => 'information-circle', 'accent' => 'sparkles', 'success' => 'check-circle', 'warning' => 'exclamation-triangle', 'danger' => 'x-circle'],
+        'bar' => ['info' => 'information-circle', 'accent' => 'megaphone', 'success' => 'check-circle', 'warning' => 'exclamation-triangle', 'danger' => 'exclamation-circle'],
+        'card' => ['info' => 'information-circle', 'accent' => 'sparkles', 'success' => 'check', 'warning' => 'exclamation-triangle', 'danger' => 'x-mark'],
+    ];
+    $iconName = $icon === false || $icon === 'false' ? null : ($icon ?: ($given === 'tip' ? 'sparkles' : $icons[$appearance][$variant]));
+    $urgent = in_array($variant, ['warning', 'danger'], true);
+    $dismissible = filter_var($dismissible, FILTER_VALIDATE_BOOLEAN) && $appearance !== 'bar';
+    $tag = $appearance === 'bar' ? 'aside' : 'div';
 @endphp
 
-<div
-    x-data="{ shown: true }"
-    x-show="shown"
-    role="{{ in_array($variant, ['warning', 'danger'], true) ? 'alert' : 'status' }}"
-    {{ $attributes->class(['milled-alert', "milled-alert--{$variant}"]) }}
+<{{ $tag }}
+    @if ($dismissible) x-data="{ shown: true }" x-show="shown" @endif
+    @if ($appearance !== 'bar') role="{{ $urgent ? 'alert' : 'status' }}" @endif
+    {{ $attributes->class(['milled-alert', "milled-alert--{$variant}", "milled-alert--{$appearance}" => $appearance !== 'box']) }}
 >
-    <milled:icon :name="$icon" class="milled-alert__icon" />
+    @if ($iconName)
+        @if ($appearance === 'card')
+            <span class="milled-alert__icon"><milled:icon :name="$iconName" class="size-5" /></span>
+        @else
+            <milled:icon :name="$iconName" class="milled-alert__icon" />
+        @endif
+    @endif
     <div class="milled-alert__body">
         @if ($title)<p class="milled-alert__title">{{ $title }}</p>@endif
         @if ($slot->isNotEmpty())<div class="milled-alert__text">{{ $slot }}</div>@endif
-        @isset($actions)<div class="mt-3 flex gap-2">{{ $actions }}</div>@endisset
+        @isset($actions)<div class="milled-alert__actions">{{ $actions }}</div>@endisset
     </div>
     @if ($dismissible)
         <milled:close-button label="{{ __('milled::milled.common.dismiss_alert') }}" x-on:click="shown = false" />
     @endif
-</div>
+</{{ $tag }}>

@@ -31,8 +31,8 @@
 >
     <template x-for="toast in $store.milledToast.items" x-bind:key="toast.id">
         <div
-            class="milled-toast"
-            x-bind:class="'milled-toast--' + toast.variant"
+            class="milled-alert milled-alert--floating milled-toast"
+            x-bind:class="'milled-alert--' + (toast.variant === 'info' || ! toast.variant ? 'info' : toast.variant)"
             role="status"
             x-transition:enter="transition ease-out duration-200"
             x-transition:enter-start="opacity-0 translate-y-2"
@@ -41,9 +41,15 @@
             x-transition:leave-start="opacity-100"
             x-transition:leave-end="opacity-0"
         >
-            <div class="flex-1">
-                <p class="font-semibold" x-show="toast.title" x-text="toast.title"></p>
-                <p class="text-milled-muted" x-show="toast.message" x-text="toast.message"></p>
+            <span class="milled-alert__icon" aria-hidden="true">
+                <milled:icon name="information-circle" class="size-5" x-show="! ['success', 'warning', 'danger'].includes(toast.variant)" />
+                <milled:icon name="check-circle" class="size-5" x-show="toast.variant === 'success'" x-cloak />
+                <milled:icon name="exclamation-triangle" class="size-5" x-show="toast.variant === 'warning'" x-cloak />
+                <milled:icon name="x-circle" class="size-5" x-show="toast.variant === 'danger'" x-cloak />
+            </span>
+            <div class="milled-alert__body">
+                <p class="milled-alert__title" x-show="toast.title" x-text="toast.title"></p>
+                <p class="milled-alert__text" x-show="toast.message" x-text="toast.message"></p>
             </div>
             <milled:close-button label="{{ __('milled::milled.common.dismiss_toast') }}" x-on:click="$store.milledToast.dismiss(toast.id)" />
         </div>

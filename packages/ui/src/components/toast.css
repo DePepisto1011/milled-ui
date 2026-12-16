@@ -16,23 +16,4 @@
 .milled-toasts--top-right { right: 1rem; top: 1rem; flex-direction: column-reverse; }
 .milled-toasts--top-left { left: 1rem; top: 1rem; flex-direction: column-reverse; }
 
-.milled-toast {
-    --milled-alert-color: var(--color-milled-primary);
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    padding: 0.875rem 1rem;
-    font-family: var(--font-milled-sans);
-    font-size: 0.875rem;
-    color: var(--color-milled-ink);
-    background: var(--color-milled-surface);
-    border: 1px solid var(--color-milled-line);
-    border-left: 3px solid var(--milled-alert-color);
-    border-radius: var(--radius-milled-input);
-    box-shadow: var(--shadow-milled-raised);
-    pointer-events: auto;
-}
-
-.milled-toast--success { --milled-alert-color: var(--color-milled-success); }
-.milled-toast--warning { --milled-alert-color: var(--color-milled-warning); }
-.milled-toast--danger { --milled-alert-color: var(--color-milled-danger); }
+/* Die einzelne Meldung ist ein schwebendes Alert (siehe elements/alert.css): .milled-alert .milled-alert--floating */

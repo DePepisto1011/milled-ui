@@ -47,13 +47,16 @@
        Rahmen und Symbole gedacht; für Text auf hellem Hintergrund nimmt man diese dunkleren Varianten. */
     --color-milled-danger-text: #b91c1c;
     --color-milled-success-text: #166534;
-    --color-milled-warning-text: #92400e;
+    --color-milled-info-text: #1d4ed8;
+    --color-milled-warning-text: #854d0e;
 
     /* Erfolg und Warnung: für Badges, Alerts, Toasts. (Info nutzt die Primärfarbe.) */
     --color-milled-success: #15803d;
     --color-milled-success-contrast: #ffffff;
-    --color-milled-warning: #b45309;
-    --color-milled-warning-contrast: #ffffff;
+    --color-milled-info: #2563eb;
+    --color-milled-info-contrast: #ffffff;
+    --color-milled-warning: #ca8a04;
+    --color-milled-warning-contrast: #1a1204;
 
     /* ---------- Formen ---------- */
     --radius-milled-pill: 999px; /* Buttons, Badges, Tabs: voll rund */
@@ -129,11 +132,14 @@
     --color-milled-danger-contrast: #ffffff;
     --color-milled-success: #15803d;
     --color-milled-success-contrast: #ffffff;
-    --color-milled-warning: #b45309;
-    --color-milled-warning-contrast: #ffffff;
+    --color-milled-info: #2563eb;
+    --color-milled-info-contrast: #ffffff;
+    --color-milled-warning: #ca8a04;
+    --color-milled-warning-contrast: #1a1204;
     --color-milled-danger-text: #b91c1c;
     --color-milled-success-text: #166534;
-    --color-milled-warning-text: #92400e;
+    --color-milled-info-text: #1d4ed8;
+    --color-milled-warning-text: #854d0e;
     --shadow-milled-soft: 0 1px 2px rgb(16 24 39 / 0.05), 0 4px 14px rgb(59 130 246 / 0.08);
     /* Schatten der Flächen (Karten, Kacheln, Items); das Preset stellt ihn auf aus, soft oder raised */
     --shadow-milled-surface: 0 1px 2px rgb(16 24 39 / 0.05), 0 4px 14px rgb(59 130 246 / 0.08);
@@ -166,11 +172,14 @@
     --color-milled-danger-contrast: #1a0b0b;
     --color-milled-success: #3dbe6b;
     --color-milled-success-contrast: #08140c;
-    --color-milled-warning: #f0a030;
+    --color-milled-info: #60a5fa;
+    --color-milled-info-contrast: #08101f;
+    --color-milled-warning: #eab308;
     --color-milled-warning-contrast: #1a1204;
         --color-milled-danger-text: #f48280;
     --color-milled-success-text: #5fd68a;
-    --color-milled-warning-text: #f5b454;
+    --color-milled-info-text: #93c5fd;
+    --color-milled-warning-text: #facc15;
     --shadow-milled-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.25);
     /* Schatten der Flächen (Karten, Kacheln, Items); das Preset stellt ihn auf aus, soft oder raised */
     --shadow-milled-surface: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.25);
