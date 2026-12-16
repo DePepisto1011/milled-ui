@@ -105,6 +105,7 @@ return [
         'place' => 'Place',
         'zoom_in' => 'Zoom in',
         'zoom_out' => 'Zoom out',
+        'attribution' => 'Toggle attribution',
         'compass' => 'Reset bearing to north',
         'locate' => 'Find my location',
         'loading' => 'Loading map …',

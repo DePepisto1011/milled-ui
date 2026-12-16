@@ -115,6 +115,10 @@ export function map({ center = [0, 20], zoom = 1, minZoom = 0, maxZoom = 18, pit
             instance.on('style.load', () => this.addOverlays());
             instance.on('load', () => {
                 this.ready = true;
+                // Die Namensnennung bleibt lesbar (Info-Knopf), klappt aber zu, damit sie auf kleinen Karten nichts überdeckt
+                const attrib = this.root.querySelector('.maplibregl-ctrl-attrib');
+                attrib?.classList.remove('maplibregl-compact-show');
+                attrib?.removeAttribute('open');
                 this.addItems();
             });
             instance.on('error', () => {

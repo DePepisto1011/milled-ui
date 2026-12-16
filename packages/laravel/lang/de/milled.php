@@ -105,6 +105,7 @@ return [
         'place' => 'Ort',
         'zoom_in' => 'Vergrößern',
         'zoom_out' => 'Verkleinern',
+        'attribution' => 'Quellenangabe ein- oder ausblenden',
         'compass' => 'Nach Norden ausrichten',
         'locate' => 'Meinen Standort finden',
         'loading' => 'Karte wird geladen …',

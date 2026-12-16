@@ -65,6 +65,7 @@
             'CooperativeGesturesHandler.MacHelpText' => __('milled::milled.map.gesture_mac'),
             'CooperativeGesturesHandler.MobileHelpText' => __('milled::milled.map.gesture_mobile'),
             'Popup.Close' => __('milled::milled.map.close'),
+            'AttributionControl.ToggleAttribution' => __('milled::milled.map.attribution'),
         ],
     ];
     $inlineStyle = '--milled-map-ratio: '.$ratioValue.($height ? '; aspect-ratio: auto; height: '.preg_replace('/[^0-9a-z.%()+\- ]/i', '', (string) $height) : '');

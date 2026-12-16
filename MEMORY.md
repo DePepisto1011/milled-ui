@@ -443,3 +443,5 @@ Ein Repository (GitHub `milled-ui`), zwei Pakete:
 - Datenschutz: Browser laedt Stile/Kacheln von openfreemap.org (IP geht dorthin) -> Hinweis in Docs; eigener Stil per style/styles oder Selbsthosting. Namensnennung (MapLibre) Pflicht, automatisch.
 - Pruefung: Chrome-CDP mit --use-angle=swiftshader --enable-unsafe-swiftshader (WebGL headless); Produktions-Build (vp build) getestet, Worker als ?url-Asset.
 
+- Map Handy: min-height 15rem, Namensnennung klappt nach dem Laden zu (details), Vollbild 100vh; Handy-Pruefung (390px) ohne Ueberlauf.
+
