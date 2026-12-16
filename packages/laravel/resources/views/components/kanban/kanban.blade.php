@@ -9,13 +9,14 @@
       </milled:kanban>
 
     Bedienung: Karten mit der Maus ziehen oder per Tastatur mit Alt + Pfeiltasten verschieben.
-    Mit editable lassen sich Spalten und Karten bearbeiten: Spalten hinzufügen, umbenennen (Stift oder Doppelklick auf den Namen),
+    Mit editable steht über dem Board der Schalter "Anpassen" (wie beim Widget-Raster). Ist er an, lassen sich Spalten und Karten
+    bearbeiten, sonst bleibt das Board ruhig: Spalten hinzufügen, umbenennen (Stift oder Doppelklick auf den Namen),
     verschieben (Griff ziehen oder Alt + Pfeil links/rechts am Griff) und löschen (ihre Karten wandern in die Nachbarspalte, nach Rückfrage);
     Karten hinzufügen (unten in jeder Spalte), umbenennen (Stift oder Doppelklick auf den Titel) und löschen.
     Karten brauchen für das Umbenennen ein Element mit data-milled-card-title (bei einfachem Text übernimmt das die Karte selbst).
 
     Props:
-      editable  true = Spalten und Karten bearbeitbar (Standard: false)
+      editable  true = Schalter "Anpassen" mit Spalten und Karten bearbeiten (Standard: false)
     Slots:
       default   die Spalten (kanban-column)
       new-card  Vorlage für neue Karten, z. B. <milled:kanban-card id="x">…<p data-milled-card-title></p>…</milled:kanban-card>
@@ -38,29 +39,38 @@
     $editable = filter_var($editable, FILTER_VALIDATE_BOOLEAN);
 @endphp
 
-<div
-    x-data="milledKanban"
-    x-on:dragstart="start($event)"
-    x-on:dragover="over($event)"
-    x-on:dragleave="leave($event)"
-    x-on:drop="drop($event)"
-    x-on:dragend="end()"
-    x-on:keydown="key($event)"
-    @if ($editable)
+@if ($editable)
+    {{-- Mit Schalter "Anpassen": Bearbeiten-Elemente erscheinen nur, wenn er an ist (Klasse milled-kanban--editable am Board) --}}
+    <div
+        class="milled-kanban-board"
+        x-data="milledKanban"
+        x-on:dragstart="start($event)"
+        x-on:dragover="over($event)"
+        x-on:dragleave="leave($event)"
+        x-on:drop="drop($event)"
+        x-on:dragend="end()"
+        x-on:keydown="key($event)"
         x-on:click="click($event)"
         x-on:dblclick="dblclick($event)"
         x-on:submit.prevent="submit($event)"
         x-on:focusout="focusout($event)"
         x-on:milled-kanban-new-card.window="newCard()"
         data-editable="true"
-    @endif
-    {{ $attributes->class(['milled-kanban', 'milled-kanban--editable' => $editable]) }}
->
-    {{ $slot }}
-    @if ($editable)
-        <button type="button" class="milled-kanban__add-column" data-milled-add-column>
-            <milled:icon name="plus" class="milled-kanban__icon" /> Spalte hinzufügen
-        </button>
+        x-bind:data-editing="editing ? 'true' : 'false'"
+        data-editing="false"
+    >
+        <div class="milled-widget-board__bar">
+            <button type="button" role="switch" class="milled-widget-board__switch" x-on:click="toggleEditing()" x-bind:aria-checked="editing ? 'true' : 'false'" aria-checked="false">
+                <span class="milled-widget-board__track" aria-hidden="true"></span>
+                <span>Anpassen</span>
+            </button>
+        </div>
+        <div x-ref="board" x-bind:class="editing ? 'milled-kanban--editable' : ''" {{ $attributes->class('milled-kanban') }}>
+            {{ $slot }}
+            <button type="button" class="milled-kanban__add-column" data-milled-add-column>
+                <milled:icon name="plus" class="milled-kanban__icon" /> Spalte hinzufügen
+            </button>
+        </div>
         {{-- Vorlagen für neue Spalten und Karten --}}
         <template data-milled-column-template><milled:kanban-column id="__neu__" title="Neue Spalte" /></template>
         <template data-milled-card-template>
@@ -70,6 +80,20 @@
                 <milled:kanban-card id="__neu__"><span class="milled-card-item__title" data-milled-card-title></span></milled:kanban-card>
             @endisset
         </template>
-    @endif
-    <p class="milled-sr-only" aria-live="polite" x-text="status"></p>
-</div>
+        <p class="milled-sr-only" aria-live="polite" x-text="status"></p>
+    </div>
+@else
+    <div
+        x-data="milledKanban"
+        x-on:dragstart="start($event)"
+        x-on:dragover="over($event)"
+        x-on:dragleave="leave($event)"
+        x-on:drop="drop($event)"
+        x-on:dragend="end()"
+        x-on:keydown="key($event)"
+        {{ $attributes->class('milled-kanban') }}
+    >
+        {{ $slot }}
+        <p class="milled-sr-only" aria-live="polite" x-text="status"></p>
+    </div>
+@endif

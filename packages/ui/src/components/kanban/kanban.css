@@ -296,3 +296,29 @@
 .milled-card-item__body {
     display: block;
 }
+
+/* Board mit Schalter "Anpassen": im Bearbeiten-Modus gestrichelte Umrisse wie im Widget-Raster, Bedienelemente stehen in Spalten
+   und Karten immer an derselben Stelle (Kopf rechts, Karte oben rechts) und lassen dafür Platz */
+.milled-kanban-board {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.milled-kanban--editable .milled-column {
+    outline: 1px dashed var(--color-milled-line-strong);
+    outline-offset: 2px;
+}
+
+.milled-kanban--editable .milled-card-item {
+    padding-right: 4rem;
+    outline: 1px dashed var(--color-milled-line-strong);
+    outline-offset: 2px;
+}
+
+.milled-kanban--editable .milled-card-item__actions {
+    display: inline-flex;
+}
+
+.milled-kanban--editable .milled-card-item:not(:has([data-milled-card-title])) .milled-card-item__actions [data-action='edit-card'] {
+    display: none;
+}

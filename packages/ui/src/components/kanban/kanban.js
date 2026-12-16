@@ -15,8 +15,38 @@ export function kanban() {
         status: '',
         counter: 0,
         editor: null,
+        editing: false,
         init() {
             this.refreshCounts();
+            // Beim Ausschalten von "Anpassen": offene Eingaben, Rückfragen und Formulare schließen
+            this.$watch('editing', (on) => {
+                if (on) {
+                    return;
+                }
+                this.commit(false);
+                this.$root.querySelectorAll('[data-milled-confirm]').forEach((box) => {
+                    box.hidden = true;
+                });
+                this.$root.querySelectorAll('[data-milled-column]').forEach((column) => {
+                    const form = column.querySelector('[data-milled-add-form]');
+                    if (form && !form.hidden) {
+                        form.hidden = true;
+                        form.reset();
+                        const add = column.querySelector('.milled-column__add');
+                        if (add) {
+                            add.hidden = false;
+                        }
+                    }
+                });
+            });
+        },
+        // Spalten stehen im Container "board" (mit Schalter "Anpassen") oder direkt im Wurzelelement
+        board() {
+            return this.$refs.board ?? this.$root;
+        },
+        toggleEditing() {
+            this.editing = !this.editing;
+            this.status = this.editing ? 'Anpassen an: Spalten und Karten lassen sich bearbeiten' : 'Anpassen aus';
         },
         // Aktualisiert die Zahlen in den Spaltenköpfen (Anzahl Karten je Spalte).
         refreshCounts() {
@@ -28,7 +58,7 @@ export function kanban() {
             });
         },
         columns() {
-            return Array.from(this.$root.querySelectorAll(':scope > [data-milled-column]'));
+            return Array.from(this.board().querySelectorAll(':scope > [data-milled-column]'));
         },
         columnOf(el) {
             return el?.closest('[data-milled-column]') ?? null;
@@ -94,7 +124,7 @@ export function kanban() {
                 const after = event.clientX > box.left + box.width / 2;
                 const ref = after ? target.nextElementSibling : target;
                 if (ref !== this.draggingColumn && this.draggingColumn.nextElementSibling !== ref) {
-                    this.$root.insertBefore(this.draggingColumn, ref);
+                    this.board().insertBefore(this.draggingColumn, ref);
                 }
                 return;
             }
@@ -201,7 +231,7 @@ export function kanban() {
                 if (!other) {
                     return;
                 }
-                this.$root.insertBefore(column, event.key === 'ArrowRight' ? other.nextElementSibling : other);
+                this.board().insertBefore(column, event.key === 'ArrowRight' ? other.nextElementSibling : other);
                 grip.focus();
                 this.notifyColumn(column);
                 return;
@@ -290,6 +320,7 @@ export function kanban() {
         newCard() {
             const column = this.columns()[0];
             if (column) {
+                this.editing = true;
                 this.openAdd(column);
             }
         },
@@ -301,7 +332,7 @@ export function kanban() {
                 return;
             }
             column.dataset.id = this.uid('spalte');
-            this.$root.insertBefore(column, this.$root.querySelector('[data-milled-add-column]'));
+            this.board().insertBefore(column, this.board().querySelector('[data-milled-add-column]'));
             this.refreshCounts();
             this.status = 'Spalte hinzugefügt';
             this.$dispatch('milled-kanban-column-add', { id: column.dataset.id, title: this.titleOf(column), index: this.columns().indexOf(column) });
