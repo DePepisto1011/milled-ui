@@ -1,7 +1,7 @@
 {{--
     Milled – Preset anwenden
 
-    Setzt Grundton, Primärfarbe, Akzentfarbe, Radius, Dichte, Schatten, Look (flach, Neumorphism, Glassmorphism, Liquid Glass) und Schriften eines Presets für die ganze Seite oder einen Bereich.
+    Setzt Grundton, Primärfarbe, Akzentfarbe, Radius, Dichte, Schatten, Look (flach, Glassmorphism) und Schriften eines Presets für die ganze Seite oder einen Bereich.
     Den Code erzeugt die Preset-Seite (z. B. "m1003100"; mit eigener Primärfarbe z. B. "m10z3100b45309"; mit eigener Akzentfarbe
     hängt "xz" und die Farbe an, z. B. "m1583106xzf5c400"). Am besten im <head> einbinden:
         <milled:preset code="m1203100" />

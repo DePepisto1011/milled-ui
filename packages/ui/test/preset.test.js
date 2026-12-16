@@ -214,23 +214,23 @@ test('Akzentfarbe: JSON-Export und -Import bleiben gleich', () => {
 
 test('Look: Code-Anhang "l", Rundreise und Vorgabe flach', () => {
     assert.equal(defaultPreset().look, 'flach');
-    assert.equal(encodePreset({ ...defaultPreset(), look: 'neumorph' }), 'm1583106l1');
-    assert.equal(encodePreset({ ...defaultPreset(), look: 'liquid' }), 'm1583106l3');
-    assert.equal(decodePreset('m1583106l2').look, 'glas');
+    assert.equal(encodePreset({ ...defaultPreset(), look: 'glas' }), 'm1583106l1');
+    assert.equal(decodePreset('m1583106l1').look, 'glas');
     assert.equal(decodePreset('m1583106').look, 'flach');
-    // zusammen mit Schatten, Icons und eigener Akzentfarbe
-    const preset = { ...defaultPreset(), shadow: 'aus', icons: 'tabler', look: 'glas', accent: 'eigen', customAccent: '#f5c400' };
+    // zusammen mit Icons und eigener Akzentfarbe; der Schatten bleibt bei aktivem Look auf der Vorgabe (steht nicht im Code)
+    const preset = { ...defaultPreset(), icons: 'tabler', look: 'glas', accent: 'eigen', customAccent: '#f5c400' };
     const code = encodePreset(preset);
-    assert.equal(code, 'm1583106s0i1l2xzf5c400');
+    assert.equal(code, 'm1583106i1l1xzf5c400');
     assert.deepEqual(decodePreset(code), preset);
     assert.equal(presetFromInput(`https://x.test/presets?preset=${code}`)?.look, 'glas');
+    assert.equal(normalizePreset({ ...defaultPreset(), look: 'glas', shadow: 'raised' }).shadow, 'soft');
+    assert.equal(normalizePreset({ ...defaultPreset(), shadow: 'raised' }).shadow, 'raised');
 });
 
 test('Look: setzt Variablen für hell und dunkel und hängt Strukturregeln an den Bereich', () => {
-    const vars = presetVariables({ ...defaultPreset(), look: 'neumorph' });
-    assert.match(vars.light['--shadow-milled-surface'], /var\(--milled-look-lo\)/);
-    assert.equal(vars.light['--color-milled-surface'], 'var(--color-milled-bg)');
-    assert.notEqual(vars.light['--milled-look-lo'], vars.dark['--milled-look-lo']);
+    const vars = presetVariables({ ...defaultPreset(), look: 'glas' });
+    assert.match(vars.light['--milled-look-bg'], /color-mix/);
+    assert.notEqual(vars.light['--milled-look-bg'], vars.dark['--milled-look-bg']);
 
     const css = presetCss({ ...defaultPreset(), look: 'glas' }, '[data-preset-vorschau]');
     assert.match(css, /\[data-preset-vorschau\] \.milled-card:not\(\.milled-card--primary\)/);
@@ -242,12 +242,10 @@ test('Look: setzt Variablen für hell und dunkel und hängt Strukturregeln an de
     assert.ok(!presetCss(defaultPreset()).includes('--milled-look'));
 });
 
-test('Styles: Neumorphism, Glassmorphism und Liquid Glass sind Premium und tragen ihren Look', () => {
-    for (const [id, look] of [['neumorph', 'neumorph'], ['glas', 'glas'], ['liquid', 'liquid']]) {
-        const style = presetStyles().find((s) => s.id === id);
-        assert.ok(style?.premium, `${id} ist Premium`);
-        assert.equal(normalizePreset(style.preset).look, look);
-        assert.equal(matchStyle(style.preset), id);
-    }
-    assert.ok(!presetStyles().find((s) => s.id === 'milled').premium);
+test('Styles: nur Glassmorphism ist Premium und trägt seinen Look', () => {
+    const premium = presetStyles().filter((s) => s.premium);
+    assert.deepEqual(premium.map((s) => s.id), ['glas']);
+    assert.equal(normalizePreset(premium[0].preset).look, 'glas');
+    assert.equal(matchStyle(premium[0].preset), 'glas');
+    assert.ok(!presetStyles().some((s) => ['neumorph', 'liquid'].includes(s.id)));
 });

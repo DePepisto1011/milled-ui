@@ -15,8 +15,9 @@
  *              (aus) oder "m1583106s2" (raised). So bleiben alle älteren Codes gültig und unverändert.
  *              Icon-Set genauso mit "i" + Index (i1 = Tabler, i2 = Lucide), z. B. "m1583106s0i1"; es wirkt serverseitig
  *              (<milled:icon> liest den Code über Milled\Icons::presetUsing), nicht über CSS-Variablen.
- *              Look (flach, Neumorphism, Glassmorphism, Liquid Glass) genauso mit "l" + Index, z. B. "m1583106l1": er setzt zusätzliche
- *              Theme-Variablen und CSS-Regeln für Flächen, Eingaben und Buttons (presets.json, Feld "look").
+ *              Look (flach, Glassmorphism) genauso mit "l" + Index, z. B. "m1583106l1": er setzt zusätzliche Theme-Variablen und
+ *              CSS-Regeln für Flächen, Eingaben und Buttons (presets.json, Feld "look") und bringt eigene Schatten mit; die
+ *              Schatten-Einstellung bleibt dann auf der Vorgabe.
  *              Akzentfarbe (sparsam eingesetzte Zusatzfarbe, Standard: wie die Primärfarbe): nur bei Abweichung, ganz am Ende
  *              "x" + Index in der Farbliste (x1 = Blau …) oder "xz" + 6 Hex-Zeichen für eine eigene Farbe, z. B. "m1583106xzf5c400".
  */
@@ -108,6 +109,10 @@ export function normalizePreset(preset = {}) {
         if (data[key].some((o) => o.id === preset[key])) {
             result[key] = preset[key];
         }
+    }
+    // Ein Look bringt eigene Schatten mit: die Schatten-Einstellung bleibt dann auf der Vorgabe (und steht nicht im Code)
+    if (result.look !== data.defaults.look) {
+        result.shadow = data.defaults.shadow;
     }
     const hex = normalizeHex(preset.customPrimary);
     if (preset.primary === CUSTOM_PRIMARY && hex) {
