@@ -1,4 +1,4 @@
-﻿# MEMORY – Milled (`@local/milled`)
+# MEMORY – Milled (`@local/milled`)
 
 > Zentrale Status-Datei. Wird nach **jedem** Arbeitsschritt aktualisiert, damit ein neues Kontextfenster nahtlos weiterarbeiten kann.
 
@@ -431,5 +431,5 @@ Ein Repository (GitHub `milled-ui`), zwei Pakete:
 - Wellenanzeige nach Vorlage: in der Werkzeugzeile zwischen Aktionen und Knoepfen, symmetrisch (49 Striche, Mitte am hoechsten, Huellkurve), 2px-Striche in Textfarbe. Hinweis: Vite sieht Aenderungen im verlinkten @milled/ui-Paket teils nicht; dann ai.css bzw. resources/css/app.css anfassen (touch).
 
 - Directive x-milled-dismiss="open" (lib/dismiss.js, in index.js registriert): meldet Esc/Klick aussen als Ereignis milled-dismiss { reason, returnFocus }; Modifier .window .stop .escape .outside. Umgestellt: Dropdown, Context-Menu, Popover, Select-Menue, Setting-Picker, Phone, Color-, Date-, Time-Picker, Nav-Menue. Offen (eigene Logik, nicht angefasst): Modal, Drawer, Search, Command, Autocomplete, Sidebar-Flyout, Widget, Navbar, Menu-Toggle, Action-Bar, Map.
-- Docs-Seite nav-menu heisst jetzt 'Nav-MegaMenue' (ohne doppeltes Menue).
+- Docs-Seite nav-menu heisst in der Oberflaeche einheitlich 'Mega-Menü' (Komponente bleibt <milled:nav-menu>).
 
