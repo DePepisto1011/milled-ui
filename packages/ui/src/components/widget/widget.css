@@ -180,6 +180,21 @@
     border-radius: var(--radius-milled-card);
 }
 
+.milled-widget-column__tools {
+    display: flex;
+    gap: 0.125rem;
+    align-items: center;
+}
+
+.milled-widget-grid[data-editing='true'] .milled-widget-column__remove {
+    display: inline-grid;
+}
+
+.milled-widget-column__remove:disabled {
+    cursor: default;
+    opacity: 0.35;
+}
+
 /* Leere Spalte im Anpassen-Modus: Hinweis zum Ablegen */
 .milled-widget-grid[data-editing='true'] .milled-widget-column:not(:has(> .milled-widget))::after {
     padding: 1.5rem 1rem;

@@ -6,12 +6,13 @@
          alles in ganzer Breite.
     Anpassen: Mit editable (Spalten und Widgets mit name) erscheint über dem Raster der Schalter "Anpassen". Ist er an, lassen sich
               Widgets per Maus ziehen (auch in andere Spalten) oder mit Alt + Pfeiltasten am Griff verschieben, die Breite der Spalten
-              wählen (Stift in der Spaltenleiste), Widgets entfernen (X) und über "Widget hinzufügen" aus dem Katalog wieder einsetzen.
+              wählen (Stift in der Spaltenleiste), Spalten hinzufügen und entfernen, Widgets entfernen (X) und über "Widget hinzufügen" aus dem Katalog wieder einsetzen.
+              Beim Entfernen einer Spalte wandern ihre Widgets in den Katalog; die letzte Spalte bleibt immer stehen.
               Alles merkt sich der Browser (localStorage) unter dem name des Rasters; "Zurücksetzen" stellt die Vorgabe wieder her.
     Warum: Ein Dashboard braucht überall denselben Abstand und dieselben Spalten; die Anordnung bleibt Sache der Nutzer.
 
     Props:
-      editable  true = Schalter "Anpassen" mit Verschieben, Spaltenbreite, Entfernen und Hinzufügen (Standard: false)
+      editable  true = Schalter "Anpassen" mit Verschieben, Spaltenbreite, Spalten und Widgets hinzufügen und entfernen (Standard: false)
       name      Kennung zum Merken des Layouts im Browser (ohne name gilt es bis zum Neuladen)
       label     Beschriftung des Schalters (Standard: Anpassen)
     Slots:
@@ -36,6 +37,8 @@
             openColumn: null,
             addOpen: false,
             hidden: [],
+            removed: [],
+            total: 0,
             columns() { return [...this.$refs.grid.querySelectorAll(':scope > [data-column]')] },
             widgetsIn(col) { return [...col.querySelectorAll(':scope > [data-widget]')] },
             find(id) { return this.$root.querySelector('[data-widget=&quot;' + CSS.escape(id) + '&quot;]') },
@@ -47,9 +50,14 @@
                     try {
                         const saved = JSON.parse(localStorage.getItem(key) || 'null');
                         if (saved) {
+                            this.removed = saved.removed || [];
+                            this.removed.forEach((id) => {
+                                const gone = this.columns().find((c) => c.dataset.column === id);
+                                if (gone) { this.widgetsIn(gone).forEach((w) => this.$refs.catalog.appendChild(w)); delete this.spans[id]; gone.remove() }
+                            });
                             Object.entries(saved.columns || {}).forEach(([id, data]) => {
-                                const col = this.columns().find((c) => c.dataset.column === id);
-                                if (! col) { return }
+                                let col = this.columns().find((c) => c.dataset.column === id);
+                                if (! col) { col = this.newColumn(id, data.span >= 1 && data.span <= 12 ? data.span : 4) }
                                 if (data.span >= 1 && data.span <= 12) { this.spans[id] = data.span }
                                 (data.widgets || []).forEach((wid) => { const el = this.find(wid); if (el) { col.appendChild(el) } });
                             });
@@ -64,12 +72,41 @@
                     this.$root.querySelectorAll('[data-widget]').forEach((w) => on ? w.setAttribute('draggable', 'true') : w.removeAttribute('draggable'));
                 });
             },
-            refresh() { this.hidden = [...this.$refs.catalog.querySelectorAll(':scope > [data-widget]')].map((w) => ({ id: w.dataset.widget, title: w.dataset.widgetTitle || w.dataset.widget })) },
+            newColumn(id, span) {
+                const col = this.$refs.newColumn.content.firstElementChild.cloneNode(true);
+                col.dataset.column = id;
+                col.dataset.span = span;
+                col.dataset.dynamic = 'true';
+                col.querySelectorAll('[id]').forEach((el) => { el.id = el.id + '-' + id });
+                col.querySelectorAll('[aria-controls]').forEach((el) => { el.setAttribute('aria-controls', el.getAttribute('aria-controls') + '-' + id) });
+                this.spans[id] = span;
+                this.$refs.grid.appendChild(col);
+                return col;
+            },
+            addColumn() {
+                let n = this.columns().length + 1;
+                let id = 'spalte-' + n;
+                while (this.columns().some((c) => c.dataset.column === id) || this.removed.includes(id)) { n++; id = 'spalte-' + n }
+                this.newColumn(id, 4);
+                this.save();
+                this.status = 'Spalte hinzugefügt';
+            },
+            removeColumn(col) {
+                if (! col || this.columns().length < 2) { return }
+                const id = col.dataset.column;
+                this.widgetsIn(col).forEach((w) => this.$refs.catalog.appendChild(w));
+                if (! col.dataset.dynamic && ! this.removed.includes(id)) { this.removed.push(id) }
+                delete this.spans[id];
+                col.remove();
+                this.save();
+                this.status = 'Spalte entfernt, ihre Widgets stehen im Katalog';
+            },
+            refresh() { this.total = this.columns().length; this.hidden = [...this.$refs.catalog.querySelectorAll(':scope > [data-widget]')].map((w) => ({ id: w.dataset.widget, title: w.dataset.widgetTitle || w.dataset.widget })) },
             save() {
                 this.refresh();
                 const key = this.storageKey();
                 if (! key) { return }
-                const layout = { columns: {}, catalog: this.hidden.map((h) => h.id) };
+                const layout = { columns: {}, removed: this.removed, catalog: this.hidden.map((h) => h.id) };
                 this.columns().forEach((col) => { layout.columns[col.dataset.column] = { span: this.spans[col.dataset.column], widgets: this.widgetsIn(col).map((w) => w.dataset.widget) } });
                 localStorage.setItem(key, JSON.stringify(layout));
             },
@@ -101,7 +138,7 @@
                 this.dragging = el;
                 e.dataTransfer.effectAllowed = 'move';
                 e.dataTransfer.setData('text/plain', el.dataset.widget);
-                requestAnimationFrame(() => el.setAttribute('data-dragging', 'true'));
+                requestAnimationFrame(() => { if (this.dragging === el) { el.setAttribute('data-dragging', 'true') } });
             },
             over(e) {
                 if (! this.dragging) { return }
@@ -167,6 +204,7 @@
                     </template>
                 </div>
             </div>
+            <button type="button" class="milled-widget-board__reset" x-show="editing" x-cloak x-on:click="addColumn()">Spalte hinzufügen</button>
             <button type="button" class="milled-widget-board__reset" x-show="editing" x-cloak x-on:click="reset()">Zurücksetzen</button>
             <button type="button" role="switch" class="milled-widget-board__switch" x-on:click="editing = ! editing" x-bind:aria-checked="editing ? 'true' : 'false'" aria-checked="false">
                 <span class="milled-widget-board__track" aria-hidden="true"></span>
@@ -175,6 +213,8 @@
         </div>
         <div x-ref="grid" data-editable x-bind:data-editing="editing ? 'true' : 'false'" data-editing="false" {{ $attributes->class('milled-widget-grid') }}>{{ $slot }}</div>
         <div x-ref="catalog" data-catalog hidden>{{ $catalog ?? '' }}</div>
+        {{-- Vorlage für neue Spalten --}}
+        <template x-ref="newColumn"><milled:widget-column name="neue-spalte" :span="4" /></template>
         <p class="milled-sr-only" aria-live="polite" x-text="status"></p>
     </div>
 @else

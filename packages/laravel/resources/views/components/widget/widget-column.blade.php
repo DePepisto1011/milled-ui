@@ -31,6 +31,10 @@
 >
     <div class="milled-widget-column__bar" x-on:click.outside="typeof openColumn !== 'undefined' && openColumn === $el.parentNode.dataset.column && (openColumn = null)">
         <span class="milled-widget-column__label">{{ $label }} <span class="tabular-nums" x-text="typeof spans === 'undefined' ? '' : '· ' + (spans[$el.closest('[data-column]').dataset.column] ?? {{ $span }}) + ' von 12'"></span></span>
+        <div class="milled-widget-column__tools">
+        <button type="button" class="milled-widget__remove milled-widget-column__remove" x-on:click="typeof removeColumn === 'function' && removeColumn($el.closest('[data-column]'))" x-bind:disabled="typeof total !== 'undefined' && total < 2" aria-label="Spalte entfernen" title="Spalte entfernen (ihre Widgets kommen in den Katalog)">
+            <milled:icon name="x-mark" class="milled-widget__edit-icon" />
+        </button>
         <div class="milled-widget__edit">
             <button type="button" class="milled-widget__edit-btn" x-on:click="openColumn = openColumn === $el.closest('[data-column]').dataset.column ? null : $el.closest('[data-column]').dataset.column" aria-label="Breite der Spalte ändern" title="Breite der Spalte ändern" aria-controls="{{ $id }}-breite" aria-expanded="false" x-bind:aria-expanded="typeof openColumn !== 'undefined' && openColumn === $el.closest('[data-column]').dataset.column ? 'true' : 'false'">
                 <milled:icon name="pencil-square" class="milled-widget__edit-icon" />
@@ -46,6 +50,7 @@
                     @endforeach
                 </div>
             </div>
+        </div>
         </div>
     </div>
     {{ $slot }}
