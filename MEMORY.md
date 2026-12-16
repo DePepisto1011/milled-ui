@@ -426,3 +426,5 @@ Ein Repository (GitHub `milled-ui`), zwei Pakete:
 - Modell-Auswahl: nutzt lib/select-menu.js (Suche ohne Akzente, gesperrte Modelle per disabled werden bei Pfeiltasten uebersprungen); gewaehltes Modell als Pille wie aktiver Sidebar-Eintrag (kein Haken mehr).
 - Prompt-Input: voice (Mikrofon-Knopf neben Senden, gedrueckt halten = aufnehmen, Loslassen = fertig; Web Speech API, lib/voice.js, Ereignisse milled-prompt-voice-start/-end, voice-lang).
 
+- Spracheingabe: Wellenanzeige unten in der Karte (48 Balken, echter Mikrofonpegel per AudioContext/AnalyserNode, lib/voice.js levelsFromBytes); ohne Mikrofonzugriff ruhige Idle-Animation.
+

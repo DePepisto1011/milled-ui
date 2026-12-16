@@ -7,7 +7,7 @@
 import { formatFileSize, validateFiles } from '../../lib/calendar.js';
 import { t } from '../../lib/i18n.js';
 import { moveActive, visibleOptions } from '../../lib/select-menu.js';
-import { joinSpoken, speechRecognitionClass, voiceErrorKey } from '../../lib/voice.js';
+import { joinSpoken, levelsFromBytes, speechRecognitionClass, voiceErrorKey } from '../../lib/voice.js';
 
 /**
  * Auf- und Zuklappen, das dem Status folgt.
@@ -99,6 +99,7 @@ export function autoCollapse({ open = false, status = '', collapseOn = [], openO
 
         destroy() {
             this.observer?.disconnect();
+            this.stopMeter();
             this.cancelCollapse();
         },
     };
@@ -412,6 +413,7 @@ export function promptInput({ submitOnEnter = true, maxRows = 8, accept = '', ma
         voiceSupported: false,
         recognition: null,
         spokenBase: '',
+        meter: null,
 
         init() {
             this.status = this.$el.dataset.status || 'ready';
@@ -542,11 +544,13 @@ export function promptInput({ submitOnEnter = true, maxRows = 8, accept = '', ma
             };
             recognition.onend = () => {
                 this.listening = false;
+                this.stopMeter();
                 this.recognition = null;
                 this.$dispatch('milled-prompt-voice-end', { text: this.$refs.field.value.slice(this.spokenBase.length).trim() });
             };
             this.recognition = recognition;
             this.listening = true;
+            this.startMeter();
             this.$dispatch('milled-prompt-voice-start', {});
             try {
                 recognition.start();
@@ -559,6 +563,66 @@ export function promptInput({ submitOnEnter = true, maxRows = 8, accept = '', ma
         /** Loslassen: Aufnahme beenden; was bis dahin erkannt wurde, bleibt im Feld. */
         stopVoice() {
             this.recognition?.stop();
+        },
+
+        /**
+         * Wellenanzeige: misst den Mikrofonpegel und setzt ihn je Balken als --level (0–1). Ohne Mikrofonzugriff
+         * bleibt die Anzeige ruhig (data-live="false"), die Aufnahme läuft trotzdem.
+         */
+        async startMeter() {
+            const wave = this.$refs.wave;
+            const bars = wave ? Array.from(wave.children) : [];
+            const Context = window.AudioContext ?? window.webkitAudioContext;
+            if (bars.length === 0 || !Context || !navigator.mediaDevices?.getUserMedia) {
+                return;
+            }
+            const session = { stopped: false };
+            this.meter = session;
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                if (session.stopped) {
+                    stream.getTracks().forEach((track) => track.stop());
+                    return;
+                }
+                const context = new Context();
+                const analyser = context.createAnalyser();
+                analyser.fftSize = 128;
+                analyser.smoothingTimeConstant = 0.6;
+                context.createMediaStreamSource(stream).connect(analyser);
+                const bytes = new Uint8Array(analyser.frequencyBinCount);
+                wave.dataset.live = 'true';
+                const draw = () => {
+                    if (session.stopped) {
+                        return;
+                    }
+                    analyser.getByteFrequencyData(bytes);
+                    levelsFromBytes(bytes, bars.length).forEach((level, index) => bars[index].style.setProperty('--level', level.toFixed(3)));
+                    session.frame = requestAnimationFrame(draw);
+                };
+                session.cleanup = () => {
+                    cancelAnimationFrame(session.frame);
+                    stream.getTracks().forEach((track) => track.stop());
+                    context.close?.();
+                };
+                draw();
+            } catch {
+                // Kein Mikrofonzugriff: die Spracherkennung meldet das selbst
+            }
+        },
+
+        stopMeter() {
+            const session = this.meter;
+            this.meter = null;
+            if (!session) {
+                return;
+            }
+            session.stopped = true;
+            session.cleanup?.();
+            const wave = this.$refs.wave;
+            if (wave) {
+                wave.dataset.live = 'false';
+                Array.from(wave.children).forEach((bar) => bar.style.removeProperty('--level'));
+            }
         },
 
         /** Feldtext setzen und melden (für wire:model und Größenanpassung). */
