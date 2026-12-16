@@ -4,6 +4,9 @@
 
 ## 0. AKTUELLER STAND (zuerst lesen)
 
+- **Kanban bearbeitbar (16.12.):** <milled:kanban :editable>: Spalten hinzufügen/umbenennen (Stift, Doppelklick)/verschieben (Griff, Alt+Pfeil)/löschen (Karten wandern in Nachbarspalte, Rückfrage, letzte bleibt), Karten hinzufügen/umbenennen/löschen; Vorlagen per <template>, Slot 
+ew-card für eigene Kartenform, Karten brauchen data-milled-card-title. Ereignisse milled-kanban-* (move, card-add/edit/delete, column-add/rename/move/delete). Kein Speichern im Browser (Livewire/Server über die Ereignisse). Gallery-Kanban und Docs nutzen es.
+
 - **Widget-Raster mit Anpassen-Modus (16.12.):** Höhe angleichen entfernt. <milled:widget-grid :editable name> hat Schalter Anpassen, Verschieben per Maus (HTML5-DnD) und Alt+Pfeiltasten am Griff, Reihenfolge in localStorage, Zurücksetzen; Griff und Stift sitzen fest oben rechts (.milled-widget__controls). **Umgesetzt danach:** Spalten-Container <milled:widget-column name span> mit mehreren Widgets übereinander (Breite gehört der Spalte, Stift in der Spaltenleiste), Ziehen auch zwischen Spalten, X entfernt ins Katalog-Slot, Widget hinzufügen setzt ein (in die erste Spalte); Spalten lassen sich hinzufügen (Vorlage <template x-ref=newColumn>) und entfernen (Widgets in den Katalog, letzte bleibt); Layout {columns:{id:{span,widgets}},removed,catalog} in localStorage milled-widget-grid-{name}. Dashboard: Hauptspalte 8 (Verlauf, Seiten), Nebenspalte 4 (Geräte, Herkunft), Katalog: Beste Seite, Stärkster Tag. Offen: weitere Widget-Typen für den Katalog, Layout pro Nutzer auf dem Server speichern.
 
 - **Morgen zuerst: Widget Höhe angleichen überarbeiten:** Aktuell nur Stretch (data-equal, Inhaltsfläche wächst). Gewünscht: auch der Inhalt soll sich mitbewegen/verteilen (z. B. Inhalt unten ausrichten, Diagramme und Listen füllen die Höhe, evtl. Übergang), nicht nur die Fläche strecken. Mit dem Nutzer klären, was sich bewegen soll.

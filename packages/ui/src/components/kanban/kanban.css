@@ -98,3 +98,201 @@
     flex: none;
     color: var(--color-milled-line-strong);
 }
+
+/* ---------- Kanban bearbeiten (editable) ---------- */
+.milled-kanban__icon {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+}
+
+.milled-column__title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.milled-column__header {
+    gap: 0.25rem;
+}
+
+/* Griff, Stift, Löschen und "Karte hinzufügen" gibt es nur im bearbeitbaren Board */
+.milled-column__grip,
+.milled-column__tools,
+.milled-column__footer,
+.milled-column__confirm,
+.milled-card-item__actions {
+    display: none;
+}
+
+.milled-kanban--editable .milled-column__grip {
+    display: inline-grid;
+}
+
+.milled-kanban--editable .milled-column__tools {
+    display: inline-flex;
+}
+
+.milled-kanban--editable .milled-column__footer {
+    display: block;
+    padding-top: 0.5rem;
+}
+
+.milled-kanban--editable .milled-column__confirm:not([hidden]) {
+    display: grid;
+}
+
+.milled-column__grip,
+.milled-column__tool {
+    display: inline-grid;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--color-milled-muted);
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-milled-small);
+    place-items: center;
+}
+
+.milled-column__grip {
+    display: none;
+    cursor: grab;
+}
+
+.milled-kanban--editable .milled-column__grip {
+    display: inline-grid;
+}
+
+.milled-column__tool:hover,
+.milled-column__grip:hover {
+    color: var(--color-milled-ink);
+    background: var(--color-milled-surface);
+}
+
+.milled-column__tool--danger:hover {
+    color: var(--color-milled-danger-text);
+}
+
+.milled-column__grip:focus-visible,
+.milled-column__tool:focus-visible,
+.milled-column__add:focus-visible,
+.milled-kanban__add-column:focus-visible {
+    outline: 2px solid var(--color-milled-primary);
+    outline-offset: 1px;
+}
+
+.milled-column--dragging {
+    opacity: 0.5;
+}
+
+.milled-column__add,
+.milled-kanban__add-column {
+    display: flex;
+    gap: 0.375rem;
+    align-items: center;
+    width: 100%;
+    padding: 0.5rem 0.625rem;
+    font-family: var(--font-milled-sans);
+    font-size: 0.8125rem;
+    color: var(--color-milled-muted);
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-milled-input);
+}
+
+.milled-column__add:hover,
+.milled-kanban__add-column:hover {
+    color: var(--color-milled-ink);
+    background: var(--color-milled-surface);
+}
+
+.milled-kanban__add-column {
+    flex: 0 0 17rem;
+    width: 17rem;
+    padding: 0.75rem;
+    border: 1px dashed var(--color-milled-line-strong);
+    border-radius: var(--radius-milled-card);
+}
+
+.milled-kanban:not(.milled-kanban--editable) .milled-kanban__add-column {
+    display: none;
+}
+
+.milled-column__form {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.milled-column__form[hidden],
+.milled-column__add[hidden] {
+    display: none;
+}
+
+.milled-column__form-actions,
+.milled-column__confirm-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.milled-column__confirm {
+    gap: 0.5rem;
+    margin: 0 0 0.5rem;
+    padding: 0.625rem;
+    font-size: 0.8125rem;
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-danger);
+    border-radius: var(--radius-milled-input);
+}
+
+.milled-column__confirm p {
+    margin: 0;
+}
+
+/* Eingabefeld beim Umbenennen */
+.milled-kanban__input {
+    flex: 1;
+    min-width: 0;
+    height: 1.75rem;
+    padding: 0 0.5rem;
+    font: inherit;
+    color: var(--color-milled-ink);
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-primary);
+    border-radius: var(--radius-milled-small);
+    outline: none;
+}
+
+.milled-card-item__title {
+    font-weight: 500;
+}
+
+/* Karten: Stift und Löschen oben rechts beim Überfahren und bei Fokus */
+.milled-card-item {
+    position: relative;
+}
+
+.milled-kanban--editable .milled-card-item__actions {
+    position: absolute;
+    top: 0.375rem;
+    right: 0.375rem;
+    z-index: 1;
+    display: none;
+    gap: 0.125rem;
+    padding: 0.125rem;
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-small);
+}
+
+.milled-kanban--editable .milled-card-item:hover > .milled-card-item__actions,
+.milled-kanban--editable .milled-card-item:focus-within > .milled-card-item__actions {
+    display: inline-flex;
+}
+
+.milled-card-item__body {
+    display: block;
+}
