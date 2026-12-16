@@ -20,8 +20,8 @@
 
 <div
     x-data="milledDropdown"
-    x-on:keydown.escape.window="open && close()"
-    x-on:click.outside="open && close(false)"
+    x-milled-dismiss.window="open"
+    x-on:milled-dismiss="close($event.detail.returnFocus)"
     {{ $attributes->class('milled-dropdown') }}
 >
     <div x-ref="trigger" x-on:click="toggle()">{{ $trigger }}</div>

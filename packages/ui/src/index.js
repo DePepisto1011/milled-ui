@@ -13,6 +13,7 @@ import { slider } from './elements/slider.js';
 import { toggle, toggleGroup } from './elements/toggle/toggle.js';
 import { checkAll } from './elements/choice/check-all.js';
 // components/ – zusammengesetzte Teile
+import { onDismiss } from './lib/dismiss.js';
 import { dropdown, contextMenu } from './components/dropdown/dropdown.js';
 import { command } from './components/command/command.js';
 import { search } from './components/search/search.js';
@@ -49,6 +50,27 @@ import { navMenu, mobileNav } from './layout/navigation/navigation.js';
 
 export default function milled(Alpine) {
     Alpine.store('milled', { version: '0.4.0' });
+
+    // x-milled-dismiss="open": meldet Esc und Klick außerhalb, solange der Ausdruck wahr ist, als Ereignis milled-dismiss
+    // { reason: 'escape' | 'outside', returnFocus } an das Element. Modifier: .window (Esc überall), .stop (Esc nicht weiterreichen),
+    // .escape / .outside (nur eines von beiden). Beispiel: x-milled-dismiss="open" x-on:milled-dismiss="close($event.detail.returnFocus)"
+    Alpine.directive('milled-dismiss', (el, { expression, modifiers }, { evaluateLater, cleanup }) => {
+        const isOpen = evaluateLater(expression);
+        const only = modifiers.includes('escape') !== modifiers.includes('outside');
+        const stopListening = onDismiss(el, {
+            isOpen: () => {
+                let open = false;
+                isOpen((value) => (open = Boolean(value)));
+                return open;
+            },
+            dismiss: (reason) => el.dispatchEvent(new CustomEvent('milled-dismiss', { detail: { reason, returnFocus: reason === 'escape' } })),
+            escape: !only || modifiers.includes('escape'),
+            outside: !only || modifiers.includes('outside'),
+            window: modifiers.includes('window'),
+            stop: modifiers.includes('stop'),
+        });
+        cleanup(stopListening);
+    });
 
     // M2: Menüs
     Alpine.data('milledDropdown', dropdown);

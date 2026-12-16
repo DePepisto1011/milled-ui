@@ -29,8 +29,8 @@
 <div
     class="milled-picker"
     x-data="milledTimePicker({ value: @js((string) $value), step: {{ (int) $step }}, min: @js((string) $min), max: @js((string) $max), mode: @js($mode) })"
-    x-on:keydown.escape="open && (open = false, $event.stopPropagation(), $refs.field.focus())"
-    x-on:click.outside="open = false"
+    x-milled-dismiss.stop="open"
+    x-on:milled-dismiss="open = false; $event.detail.returnFocus && $refs.field.focus()"
 >
     <input
         x-ref="field"

@@ -33,7 +33,8 @@
 <div
     x-data="milledSettingPicker({ value: @js($value === null ? null : (string) $value), options: @js($clientItems) })"
     x-modelable="value"
-    x-on:click.outside="close(false)"
+    x-milled-dismiss.outside="open"
+    x-on:milled-dismiss="close(false)"
     {{ $outer->class(['milled-setting', 'milled-setting--right' => $placement === 'right']) }}
 >
     <button

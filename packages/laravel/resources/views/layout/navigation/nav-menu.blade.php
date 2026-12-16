@@ -28,8 +28,8 @@
     x-on:mouseenter="enter()"
     x-on:mouseleave="leave()"
     x-on:focusout="focusOut($event)"
-    x-on:keydown.escape="open && ($event.stopPropagation(), hide(true))"
-    x-on:click.outside="open && hide()"
+    x-milled-dismiss.stop="open"
+    x-on:milled-dismiss="hide($event.detail.returnFocus)"
     {{ $attributes->class(['milled-nav-menu', 'milled-nav-menu--mega' => $mega, 'milled-nav-menu--end' => $align === 'end' && ! $mega]) }}
 >
     <button

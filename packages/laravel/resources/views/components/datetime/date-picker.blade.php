@@ -18,8 +18,8 @@
 <div
     class="milled-picker"
     x-data="milledDatePicker({ value: @js((string) $value), min: @js((string) $min), max: @js((string) $max), locale: @js($locale), weekStart: {{ (int) $weekStart }} })"
-    x-on:keydown.escape="open && (close(), $event.stopPropagation())"
-    x-on:click.outside="close()"
+    x-milled-dismiss.stop="open"
+    x-on:milled-dismiss="close()"
 >
     <input
         type="text"

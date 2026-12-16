@@ -38,8 +38,8 @@
     class="milled-color milled-color--{{ $size }}"
     @if ($invalid) data-invalid="true" @endif
     x-data="milledColorPicker({ value: @js((string) $value), format: @js($format) })"
-    x-on:keydown.escape="open && (open = false, $event.stopPropagation(), $refs.trigger?.focus())"
-    x-on:click.outside="open = false"
+    x-milled-dismiss.stop="open"
+    x-on:milled-dismiss="open = false; $event.detail.returnFocus && $refs.trigger?.focus()"
 >
     @if ($type === 'input')
         <div class="milled-color__field">

@@ -14,8 +14,8 @@
     x-on:keydown.shift.f10.prevent="show({ clientX: $el.getBoundingClientRect().left + 16, clientY: $el.getBoundingClientRect().top + 16 })"
     tabindex="0"
     aria-haspopup="menu"
-    x-on:keydown.escape.window="open && close()"
-    x-on:click.outside="open && close()"
+    x-milled-dismiss.window="open"
+    x-on:milled-dismiss="close()"
     x-on:scroll.window.passive="open && close()"
     {{ $attributes }}
 >

@@ -34,7 +34,8 @@
     @if ($disabled) data-disabled="true" @endif
     data-flux-phone
     x-data="milledPhone({ value: @js((string) $value), country: @js((string) $country), countries: @js($countries), first: @js(array_values((array) $countryOrder)) })"
-    x-on:click.outside="close()"
+    x-milled-dismiss.outside="open"
+    x-on:milled-dismiss="close()"
 >
     <div class="milled-phone__field">
         <button

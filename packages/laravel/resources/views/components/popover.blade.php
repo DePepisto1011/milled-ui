@@ -13,8 +13,8 @@
 
 <div
     x-data="milledPopover"
-    x-on:keydown.escape.window="open && close(true)"
-    x-on:click.outside="open && close()"
+    x-milled-dismiss.window="open"
+    x-on:milled-dismiss="close($event.detail.returnFocus)"
     {{ $attributes->class('milled-popover') }}
 >
     <div x-ref="trigger" x-on:click="toggle()">{{ $trigger }}</div>

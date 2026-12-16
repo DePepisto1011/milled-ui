@@ -78,7 +78,8 @@
 <div
     x-data="milledSelectMenu({ value: @js($value === null ? null : (string) $value), options: @js($clientItems), listId: @js($listId) })"
     x-modelable="value"
-    x-on:click.outside="close(false)"
+    x-milled-dismiss.outside="open"
+    x-on:milled-dismiss="close(false)"
     {{ $outer->class('milled-select-menu') }}
 >
     <button
