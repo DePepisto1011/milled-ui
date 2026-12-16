@@ -101,7 +101,7 @@
         <milled:icon name="chevron-up-down" class="milled-select-menu__chevron" />
     </button>
 
-    <div x-ref="panel" x-show="open" x-cloak x-transition.opacity.duration.100ms class="milled-select-menu__panel" x-on:keydown="onKey($event)">
+    <div x-ref="panel" x-show="open" x-cloak x-transition.opacity.duration.100ms class="milled-panel milled-select-menu__panel" x-on:keydown="onKey($event)">
         @if ($searchable)
             <div class="milled-select-menu__search">
                 <milled:icon name="magnifying-glass" class="milled-select-menu__search-icon" />

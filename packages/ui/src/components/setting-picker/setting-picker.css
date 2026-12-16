@@ -54,10 +54,6 @@
     top: calc(100% - 0.25rem);
     z-index: 40;
     padding: 0.375rem;
-    background: var(--color-milled-surface);
-    border: 1px solid var(--color-milled-line);
-    border-radius: var(--radius-milled-card);
-    box-shadow: var(--shadow-milled-raised);
 }
 
 /* Liste rechts neben der Zeile (placement="right"); auf schmalen Bildschirmen bleibt sie darunter */

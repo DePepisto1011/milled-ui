@@ -87,7 +87,7 @@
         {{ $attributes->class(['milled-input', "milled-input--{$size}" => $size !== 'md', 'milled-input--outline' => $variant === 'outline']) }}
     />
 
-    <ul id="{{ $listId }}" x-ref="list" role="listbox" x-show="open" x-cloak class="milled-autocomplete__list milled-scrollbar">
+    <ul id="{{ $listId }}" x-ref="list" role="listbox" x-show="open" x-cloak class="milled-panel milled-autocomplete__list milled-scrollbar">
         @foreach ($vorschlaege as $index => $vorschlag)
             <li
                 id="{{ $listId }}-{{ $index }}"

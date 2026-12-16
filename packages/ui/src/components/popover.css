@@ -16,10 +16,6 @@
     font-family: var(--font-milled-sans);
     font-size: 0.875rem;
     color: var(--color-milled-ink);
-    background: var(--color-milled-surface);
-    border: 1px solid var(--color-milled-line);
-    border-radius: var(--radius-milled-card);
-    box-shadow: var(--shadow-milled-raised);
 }
 
 .milled-popover__panel--end {

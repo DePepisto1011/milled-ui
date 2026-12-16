@@ -71,7 +71,7 @@
     </div>
     <input type="hidden" x-ref="hidden" {{ $attributes }} value="{{ $value }}" />
 
-    <div x-show="open" x-cloak class="milled-phone__panel" x-on:keydown="onKey($event)">
+    <div x-show="open" x-cloak class="milled-panel milled-phone__panel" x-on:keydown="onKey($event)">
         <input x-ref="search" type="search" class="milled-input milled-input--sm" placeholder="{{ __('milled::milled.phone.search_placeholder') }}" aria-label="{{ __('milled::milled.phone.search') }}" x-model="query" x-on:input="active = 0" role="combobox" aria-expanded="true" aria-controls="{{ $listId }}" x-bind:aria-activedescendant="filtered()[active] ? '{{ $listId }}-' + filtered()[active].code : null" />
         <ul x-ref="list" id="{{ $listId }}" role="listbox" aria-label="{{ __('milled::milled.phone.countries') }}" class="milled-phone__list">
             <template x-for="(item, i) in filtered()" x-bind:key="item.code">

@@ -60,7 +60,7 @@
         <milled:icon name="chevron-up-down" class="milled-setting__chevron" />
     </button>
 
-    <div x-show="open" x-cloak x-transition.opacity.duration.100ms class="milled-setting__panel">
+    <div x-show="open" x-cloak x-transition.opacity.duration.100ms class="milled-panel milled-setting__panel">
         <ul
             id="{{ $listId }}"
             x-ref="list"

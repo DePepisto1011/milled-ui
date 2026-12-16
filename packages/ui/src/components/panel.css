@@ -1,0 +1,11 @@
+/*
+ * Milled – Panel: gemeinsame Optik aller schwebenden Flächen (Dropdown, Select-Menü, Popover, Auswahllisten, Picker).
+ * Vorbild ist das Select-Menü: Fläche, Rahmen, Feld-Radius, angehobener Schatten. Position, Breite, Innenabstand und
+ * Ebene bleiben bei der jeweiligen Komponente.
+ */
+.milled-panel {
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-input);
+    box-shadow: var(--shadow-milled-raised);
+}

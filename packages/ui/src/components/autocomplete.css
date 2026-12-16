@@ -18,10 +18,6 @@
     font-size: 0.875rem;
     color: var(--color-milled-ink);
     list-style: none;
-    background: var(--color-milled-surface);
-    border: 1px solid var(--color-milled-line);
-    border-radius: var(--radius-milled-input);
-    box-shadow: var(--shadow-milled-raised);
 }
 
 .milled-autocomplete__option {

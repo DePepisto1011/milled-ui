@@ -421,3 +421,5 @@ Ein Repository (GitHub `milled-ui`), zwei Pakete:
 - Erledigt: Anpassen-Schalter nutzt <milled:switch> (Kanban, Widget-Raster; Extra-CSS gelöscht); Kanban teilt Drag-Attribute; Navbar nutzt menu-toggle; menu-item/command-item je ein Element; lib/storage.js (shell, table); Test rendert alle Docs-Seiten.
 - Offen (nur nach Rückfrage, berühren viele Seiten): gemeinsame Panel-Optik, setting-picker/model-selector auf select-menu-Logik (setting-picker überspringt gesperrte Optionen nicht), Esc/Klick-außerhalb, card/widget, Hinweisboxen, Icon-Kästchen, Overlay-Basis, modal/drawer + Schließen-Knopf.
 
+- Panel-Optik: Klasse .milled-panel (components/panel.css, Vorbild Select-Menü: Feld-Radius, Rahmen, raised-Schatten) an Dropdown, Context-Menu, Select-Menü, Setting-Picker, Popover, Autocomplete, Phone, Color-, Date-, Time-Picker, Model-Selector; Position/Breite/Ebene bleiben je Komponente. Nav-Mega-Menü bewusst ausgenommen (grosse Fläche, Card-Radius).
+

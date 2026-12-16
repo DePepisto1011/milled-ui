@@ -32,7 +32,7 @@
         x-cloak
         x-transition.opacity.duration.100ms
         role="menu"
-        class="milled-menu milled-menu--{{ $placement }}"
+        class="milled-panel milled-menu milled-menu--{{ $placement }}"
         x-on:keydown.arrow-down.prevent="moveFocus(1)"
         x-on:keydown.arrow-up.prevent="moveFocus(-1)"
         x-on:keydown.home.prevent="focusItem(0)"

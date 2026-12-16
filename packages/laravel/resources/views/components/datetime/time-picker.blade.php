@@ -59,7 +59,7 @@
         id="{{ $panelId }}"
         role="dialog"
         aria-label="{{ __('milled::milled.time.choose') }}"
-        class="milled-picker__panel milled-time-panel"
+        class="milled-panel milled-picker__panel milled-time-panel"
         x-bind:class="mode === 'columns' ? 'milled-time-panel--columns' : 'milled-time-panel--list'"
         x-on:keydown.arrow-down.prevent="moveFocus(1, $event)"
         x-on:keydown.arrow-up.prevent="moveFocus(-1, $event)"

@@ -50,7 +50,7 @@
             <milled:icon name="chevron-up-down" class="size-4 shrink-0" />
         </button>
 
-        <div id="{{ $uid }}" class="milled-model__panel milled-model__panel--{{ $placement === 'bottom' ? 'bottom' : 'top' }} {{ $align === 'end' ? 'milled-model__panel--end' : '' }}" x-show="open" x-cloak style="display: none" x-transition.opacity.duration.100ms x-on:keydown.arrow-down.prevent="move(1)" x-on:keydown.arrow-up.prevent="move(-1)">
+        <div id="{{ $uid }}" class="milled-panel milled-model__panel milled-model__panel--{{ $placement === 'bottom' ? 'bottom' : 'top' }} {{ $align === 'end' ? 'milled-model__panel--end' : '' }}" x-show="open" x-cloak style="display: none" x-transition.opacity.duration.100ms x-on:keydown.arrow-down.prevent="move(1)" x-on:keydown.arrow-up.prevent="move(-1)">
             @if ($search)
                 <div class="milled-model__search">
                     <milled:input type="search" size="sm" x-ref="search" x-model="query" :placeholder="__('milled::milled.ai.model_search')" :aria-label="__('milled::milled.ai.model_search')" autocomplete="off" x-on:keydown.enter.prevent="pickFirst()" />

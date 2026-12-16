@@ -118,10 +118,6 @@
     padding: 0.75rem;
     display: grid;
     gap: 0.75rem;
-    background: var(--color-milled-surface);
-    border: 1px solid var(--color-milled-line);
-    border-radius: var(--radius-milled-card);
-    box-shadow: var(--shadow-milled-raised);
 }
 
 .milled-color__area {

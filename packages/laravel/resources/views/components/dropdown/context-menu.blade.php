@@ -26,7 +26,7 @@
         x-show="open"
         x-cloak
         role="menu"
-        class="milled-menu milled-menu--fixed"
+        class="milled-panel milled-menu milled-menu--fixed"
         x-bind:style="`left:${x}px;top:${y}px`"
         x-on:keydown.arrow-down.prevent="moveFocus(1)"
         x-on:keydown.arrow-up.prevent="moveFocus(-1)"

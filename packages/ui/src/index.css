@@ -21,6 +21,7 @@
 @import "./elements/slider.css";
 @import "./components/otp.css";
 @import "./components/autocomplete.css";
+@import "./components/panel.css";
 @import "./components/select-menu.css";
 @import "./components/datetime/date-picker.css";
 @import "./components/calendar/calendar.css";

@@ -67,7 +67,7 @@
     @endif
     <input type="hidden" x-ref="hidden" {{ $attributes }} value="{{ $value }}" />
 
-    <div x-show="open" x-cloak id="{{ $panelId }}" role="dialog" aria-label="{{ __('milled::milled.color.choose') }}" class="milled-color__panel">
+    <div x-show="open" x-cloak id="{{ $panelId }}" role="dialog" aria-label="{{ __('milled::milled.color.choose') }}" class="milled-panel milled-color__panel">
         <div class="milled-color__area" role="slider" tabindex="0" aria-label="{{ __('milled::milled.color.area') }}" x-bind:aria-valuetext="'Sättigung ' + Math.round(s * 100) + ' Prozent, Helligkeit ' + Math.round(v * 100) + ' Prozent'" x-bind:style="'background-color:' + hueColor()" x-on:pointerdown="dragArea($event)" x-on:keydown="keyArea($event)">
             <span class="milled-color__thumb" x-bind:style="'left:' + (s * 100) + '%; top:' + ((1 - v) * 100) + '%; background:' + opaque()"></span>
         </div>
