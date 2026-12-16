@@ -16,7 +16,6 @@
     "files": [
         "src",
         "icons",
-        "maps",
         "README.md"
     ],
     "scripts": {
@@ -25,6 +24,9 @@
         "build:icons": "node tools/build-icons.mjs",
         "serve:playground": "node playground/serve.mjs",
         "dev:playground": "tailwindcss -i playground/playground.css -o playground/dist/playground.css --watch"
+    },
+    "dependencies": {
+        "maplibre-gl": "^6.22.0"
     },
     "peerDependencies": {
         "alpinejs": "^3.14.0",

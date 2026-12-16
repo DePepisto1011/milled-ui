@@ -435,3 +435,11 @@ Ein Repository (GitHub `milled-ui`), zwei Pakete:
 
 - Docs-Gruppe 'Layout & Navigation' geteilt: 'Navigation' (Breadcrumbs, Handy-Menü, Mega-Menü, Menu Toggle, Navbar, Pagination, Sidebar, Site Header, Sprungnavigation, Topbar) und 'Layout' (Rest).
 
+
+## Map auf MapLibre umgebaut (Vorlage HeroUI Pro)
+- <milled:map> ist jetzt MapLibre GL (maplibre-gl ^6.22, BSD-3, Abhaengigkeit von @milled/ui, per dynamischem Import lazy geladen, eigener Chunk) mit OpenFreeMap-Stilen (Positron hell / Dark, ohne Schluessel; tiles.openfreemap.org). Die SVG-Laenderkarte (Atlas.php, Projection.php, build-maps.mjs, ui/maps) ist entfernt.
+- Teile: map (center, zoom, min/max-zoom, pitch, bearing, style, styles, theme, ratio, height, controls, tools, interactive, cooperative, label), map-marker, map-popup, map-route, map-arc, map-cluster-layer. Blade rendert nur versteckte Datenelemente (data-milled-map-item), map.js baut Marker/Popups/Layer.
+- Hell/Dunkel: lib/map.js resolveTheme (Klasse dark / data-(milled-)theme, NICHT die Systemeinstellung, wie der Milled-Look); setStyle bei Wechsel, Ebenen kommen per style.load neu.
+- Datenschutz: Browser laedt Stile/Kacheln von openfreemap.org (IP geht dorthin) -> Hinweis in Docs; eigener Stil per style/styles oder Selbsthosting. Namensnennung (MapLibre) Pflicht, automatisch.
+- Pruefung: Chrome-CDP mit --use-angle=swiftshader --enable-unsafe-swiftshader (WebGL headless); Produktions-Build (vp build) getestet, Worker als ?url-Asset.
+

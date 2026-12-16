@@ -111,6 +111,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Natural Earth
+## MapLibre GL JS, OpenFreeMap, OpenMapTiles und OpenStreetMap
 
-Die Länderumrisse der Karte (`packages/ui/maps/world.json` und `europe.json`) stammen aus **Natural Earth** (https://www.naturalearthdata.com), Datensätze `admin_0_countries` im Maßstab 1:110 Mio. und 1:50 Mio. Natural Earth ist gemeinfrei (Public Domain); eine Nennung ist nicht verlangt, wird aber gern gesehen. Die Dateien sind vereinfacht und in Mercator-Einheiten umgerechnet (`node tools/build-maps.mjs`). Die Grenzen sind eine kartografische Darstellung ohne rechtliche Bedeutung.
+Die Karte (`<milled:map>`) nutzt **MapLibre GL JS** (https://maplibre.org, BSD-3-Clause, Copyright MapLibre contributors) als Abhängigkeit von `@milled/ui`. Die Kartenstile und Kacheln kommen standardmäßig von **OpenFreeMap** (https://openfreemap.org, MIT) mit dem Schema **OpenMapTiles** (https://www.openmaptiles.org); die Daten sind © **OpenStreetMap**-Mitwirkende (ODbL, https://www.openstreetmap.org/copyright). Die Namensnennung wird von MapLibre automatisch unten in der Karte angezeigt und darf nicht entfernt werden. Beim Anzeigen der Karte lädt der Browser Stile und Kacheln von `tiles.openfreemap.org`; wer das nicht will, setzt einen eigenen Stil (`style`/`styles`) oder hostet OpenFreeMap selbst.
+

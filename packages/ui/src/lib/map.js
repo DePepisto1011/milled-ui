@@ -1,51 +1,132 @@
-/**
- * Milled - Karte: reine Rechenfunktionen (ohne Browser, daher testbar)
+﻿/**
+ * Milled - Karte: reine Hilfsfunktionen (ohne Browser und ohne MapLibre, daher testbar)
  *
- * Ein Ausschnitt ("view") ist ein Rechteck { x, y, w, h } in den Mercator-Einheiten der Karte (siehe tools/build-maps.mjs).
- * bounds ist das Rechteck der ganzen Karte; der Ausschnitt bleibt immer darin und behält sein Seitenverhältnis.
+ * Die Karte selbst ist MapLibre GL mit den kostenlosen Stilen von OpenFreeMap (ohne Schlüssel, ohne Anmeldung).
+ * Orte sind überall [Länge, Breite], also [longitude, latitude].
  */
 
-/** Ausschnitt in die Grenzen schieben (ist er breiter als die Karte, wird er mittig daraufgelegt). */
-export function clampView(view, bounds) {
-    const x = view.w >= bounds.w ? bounds.x + (bounds.w - view.w) / 2 : Math.min(Math.max(view.x, bounds.x), bounds.x + bounds.w - view.w);
-    const y = view.h >= bounds.h ? bounds.y + (bounds.h - view.h) / 2 : Math.min(Math.max(view.y, bounds.y), bounds.y + bounds.h - view.h);
-    return { x, y, w: view.w, h: view.h };
+/** Öffentliche Stile von OpenFreeMap (https://openfreemap.org): hell und dunkel. */
+export const DEFAULT_STYLES = {
+    light: 'https://tiles.openfreemap.org/styles/positron',
+    dark: 'https://tiles.openfreemap.org/styles/dark',
+};
+
+/**
+ * Hell oder dunkel: erzwungene Wahl, sonst data-milled-theme / data-theme / die Klasse dark am Wurzelelement,
+ * zuletzt die Einstellung des Systems. data-milled-theme="light" gewinnt gegen die Klasse dark.
+ *
+ * @param {'light'|'dark'|null|undefined} forced
+ * @param {{classList?: {contains: (name: string) => boolean}, getAttribute?: (name: string) => string|null}} root
+ * @param {boolean} systemDark
+ * @returns {'light'|'dark'}
+ */
+export function resolveTheme(forced, root, systemDark = false) {
+    if (forced === 'light' || forced === 'dark') {
+        return forced;
+    }
+    for (const attribute of ['data-milled-theme', 'data-theme']) {
+        const value = String(root?.getAttribute?.(attribute) ?? '').toLowerCase();
+        if (value === 'dark' || value.endsWith('-dark')) {
+            return 'dark';
+        }
+        if (value === 'light' || value.endsWith('-light')) {
+            return 'light';
+        }
+    }
+    if (root?.classList?.contains('dark')) {
+        return 'dark';
+    }
+    if (root?.classList?.contains('light')) {
+        return 'light';
+    }
+    return systemDark ? 'dark' : 'light';
 }
 
 /**
- * Vergrößern oder verkleinern, wobei ein Punkt (focus, in Karteneinheiten) an seiner Stelle im Bild bleibt.
+ * Welcher Stil gilt: ein einzelner Stil (style) überstimmt hell/dunkel (styles); fehlt eine Seite, gilt die andere,
+ * fehlt alles, gelten die Stile von OpenFreeMap.
  *
- * @param {{x:number,y:number,w:number,h:number}} view
- * @param {number} factor  größer als 1 = hineinzoomen
- * @param {{x:number,y:number}} focus
- * @param {{x:number,y:number,w:number,h:number}} bounds
- * @param {number} minWidth  kleinste erlaubte Breite des Ausschnitts (stärkster Zoom)
+ * @param {{light?: string|object, dark?: string|object}|null} styles
+ * @param {string|object|null} style
+ * @param {'light'|'dark'} theme
  */
-export function zoomView(view, factor, focus, bounds, minWidth) {
-    const ratio = view.w / view.h;
-    // Breiter als die Karte oder höher als die Karte geht nicht: dann ist es der ganze Ausschnitt
-    const maxWidth = Math.min(bounds.w, bounds.h * ratio);
-    const w = Math.min(Math.max(view.w / factor, minWidth), maxWidth);
-    const scale = w / view.w;
-    return clampView({ x: focus.x - (focus.x - view.x) * scale, y: focus.y - (focus.y - view.y) * scale, w, h: w / ratio }, bounds);
+export function pickStyle(styles, style, theme) {
+    if (style) {
+        return style;
+    }
+    const given = styles ?? {};
+    return given[theme] ?? given[theme === 'dark' ? 'light' : 'dark'] ?? DEFAULT_STYLES[theme];
 }
 
-/** Verschieben um dx, dy Karteneinheiten. */
-export function panView(view, dx, dy, bounds) {
-    return clampView({ ...view, x: view.x + dx, y: view.y + dy }, bounds);
+/**
+ * Gebogene Verbindung zweier Orte als Linie aus vielen Punkten (quadratische Kurve; curve = Stärke der Biegung
+ * relativ zur Entfernung, negativ biegt zur anderen Seite, 0 = gerade). Über die Datumsgrenze wird der kürzere Weg genommen.
+ *
+ * @param {[number, number]} from
+ * @param {[number, number]} to
+ * @param {number} curve
+ * @param {number} steps
+ * @returns {[number, number][]}
+ */
+export function arcCoordinates(from, to, curve = 0.18, steps = 48) {
+    const [lng1, lat1] = from;
+    let lng2 = to[0];
+    // kürzeren Weg um die Erde wählen
+    if (lng2 - lng1 > 180) {
+        lng2 -= 360;
+    } else if (lng2 - lng1 < -180) {
+        lng2 += 360;
+    }
+    const lat2 = to[1];
+    const dx = lng2 - lng1;
+    const dy = lat2 - lat1;
+    const control = [(lng1 + lng2) / 2 - dy * curve, (lat1 + lat2) / 2 + dx * curve];
+    const points = [];
+    for (let step = 0; step <= steps; step++) {
+        const t = step / steps;
+        const a = (1 - t) ** 2;
+        const b = 2 * (1 - t) * t;
+        const c = t ** 2;
+        points.push([a * lng1 + b * control[0] + c * lng2, a * lat1 + b * control[1] + c * lat2]);
+    }
+    return points;
 }
 
-/** Lage eines Punktes im Ausschnitt in Prozent (0 bis 100; außerhalb des Bildes weniger als 0 oder mehr als 100). */
-export function markerPercent(x, y, view) {
-    return { left: ((x - view.x) / view.w) * 100, top: ((y - view.y) / view.h) * 100 };
+/** GeoJSON-Linie aus Orten. */
+export function lineFeature(coordinates, properties = {}) {
+    return { type: 'Feature', properties, geometry: { type: 'LineString', coordinates } };
 }
 
-/** Zoomstufe eines Ausschnitts: 1 zeigt die ganze Breite der Karte, jede Stufe halbiert sie. */
-export function zoomLevel(view, bounds) {
-    return Math.round((Math.log2(bounds.w / view.w) + 1) * 100) / 100;
+/**
+ * Punkte für Cluster als GeoJSON-FeatureCollection. Erlaubt sind eine FeatureCollection, eine Liste von [Länge, Breite]
+ * oder eine Liste von Objekten mit longitude/latitude (oder lng/lat); weitere Felder werden zu Eigenschaften.
+ *
+ * @param {unknown} data
+ * @returns {{type: 'FeatureCollection', features: object[]}}
+ */
+export function toPointCollection(data) {
+    if (data && !Array.isArray(data) && data.type === 'FeatureCollection') {
+        return data;
+    }
+    const features = [];
+    for (const item of Array.isArray(data) ? data : []) {
+        let coordinates = null;
+        let properties = {};
+        if (Array.isArray(item) && item.length >= 2) {
+            coordinates = [Number(item[0]), Number(item[1])];
+        } else if (item && typeof item === 'object') {
+            const { longitude, latitude, lng, lat, ...rest } = item;
+            coordinates = [Number(longitude ?? lng), Number(latitude ?? lat)];
+            properties = rest;
+        }
+        if (coordinates && coordinates.every(Number.isFinite)) {
+            features.push({ type: 'Feature', properties, geometry: { type: 'Point', coordinates } });
+        }
+    }
+    return { type: 'FeatureCollection', features };
 }
 
-/** Karteneinheiten zu einem Punkt auf der Karte, gegeben die Lage in Pixeln im Kartenfeld. */
-export function pointAt(view, rect, clientX, clientY) {
-    return { x: view.x + ((clientX - rect.left) / rect.width) * view.w, y: view.y + ((clientY - rect.top) / rect.height) * view.h };
+/** Zahl in Grenzen halten. */
+export function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
 }

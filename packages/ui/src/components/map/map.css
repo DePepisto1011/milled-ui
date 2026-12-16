@@ -1,84 +1,72 @@
-/* Milled - map */
+/* Milled - map: MapLibre GL mit Milled-Optik für Rahmen, Markierungen, Fenster und Bedienknöpfe */
 
 .milled-map {
-    --milled-map-water: var(--color-milled-sunken);
-    --milled-map-land: var(--color-milled-surface);
-    --milled-map-border: var(--color-milled-line-strong);
     --milled-map-pin: var(--color-milled-primary);
-    --milled-map-line: var(--color-milled-primary);
+    --milled-map-ring: var(--color-milled-surface);
     position: relative;
     width: 100%;
     aspect-ratio: var(--milled-map-ratio, 16 / 9);
     overflow: hidden;
     font-family: var(--font-milled-sans);
     color: var(--color-milled-ink);
-    cursor: grab;
-    touch-action: none;
-    user-select: none;
-    background: var(--milled-map-water);
+    background: var(--color-milled-sunken);
     border: 1px solid var(--color-milled-line);
     border-radius: var(--radius-milled-card);
 }
 
-.milled-map--static { cursor: default; touch-action: auto; }
-.milled-map[data-dragging='true'] { cursor: grabbing; }
-.milled-map:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; }
+.milled-map .milled-map__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.milled-map__items { display: none; }
 
-/* Vollbild: bleibt im Seitenverhältnis des Ausschnitts, damit Markierungen am richtigen Ort bleiben */
-.milled-map:fullscreen {
-    width: min(100vw, calc(100vh * var(--milled-map-ratio, 1.7778)));
-    margin: auto;
-    border: 0;
-    border-radius: 0;
-}
+.milled-map:fullscreen { width: 100vw; border: 0; border-radius: 0; aspect-ratio: auto; }
 
-.milled-map__land,
-.milled-map__layer {
+/* Ladeschleier, bis Karte und Stil bereit sind; bei Fehler eine Meldung */
+.milled-map__loader {
     position: absolute;
     inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
+    z-index: 8;
+    display: grid;
+    gap: 0.5rem;
+    place-content: center;
+    justify-items: center;
+    font-size: 0.8125rem;
+    color: var(--color-milled-muted);
     pointer-events: none;
+    background: var(--color-milled-sunken);
 }
 
-.milled-map__country {
-    fill: var(--milled-map-land);
-    stroke: var(--milled-map-border);
-    stroke-width: 0.7px;
-    stroke-linejoin: round;
-    vector-effect: non-scaling-stroke;
+.milled-map__loader-spinner {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid var(--color-milled-line-strong);
+    border-top-color: var(--color-milled-primary);
+    border-radius: 50%;
+    animation: milled-map-spin 0.8s linear infinite;
 }
 
-.milled-map__country--on {
-    fill: color-mix(in srgb, var(--color-milled-primary) 24%, var(--milled-map-land));
-    stroke: var(--color-milled-primary);
-}
+@keyframes milled-map-spin { to { transform: rotate(360deg); } }
 
-.milled-map__line {
-    fill: none;
-    stroke: var(--milled-map-line);
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    vector-effect: non-scaling-stroke;
-}
-
-.milled-map__layers {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-}
+/* MapLibre: eigene Bedienelemente und Hinweise an die Milled-Optik anpassen */
+.milled-map .maplibregl-canvas { outline: 0; }
+.milled-map .maplibregl-canvas-container.maplibregl-interactive { cursor: grab; }
+.milled-map .maplibregl-canvas-container.maplibregl-interactive:active { cursor: grabbing; }
+.milled-map .maplibregl-ctrl.maplibregl-ctrl-attrib { font-family: var(--font-milled-sans); font-size: 0.6875rem; color: var(--color-milled-muted); background: color-mix(in srgb, var(--color-milled-surface) 88%, transparent); border: 1px solid var(--color-milled-line); border-radius: var(--radius-milled-input); box-shadow: none; }
+.milled-map .maplibregl-ctrl-attrib a { color: inherit; }
+.milled-map .maplibregl-ctrl-attrib.maplibregl-compact { min-height: 1.5rem; }
+.milled-map .maplibregl-ctrl-attrib-button { background-color: transparent; }
+.milled-map .maplibregl-ctrl-attrib.maplibregl-compact-show { padding: 0 1.75rem 0 0.5rem; }
+.milled-map .maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-inner { line-height: 1.5rem; }
+/* Das Info-Symbol von MapLibre ist dunkel: im dunklen Look der Seite umkehren */
+:root:is(.dark, [data-theme$='dark'], [data-milled-theme='dark']):not([data-milled-theme='light']) .milled-map .maplibregl-ctrl-attrib-button { filter: invert(1); }
+.milled-map .maplibregl-ctrl-bottom-left, .milled-map .maplibregl-ctrl-bottom-right { z-index: 2; }
+.milled-map .maplibregl-ctrl-bottom-left .maplibregl-ctrl, .milled-map .maplibregl-ctrl-bottom-right .maplibregl-ctrl { margin: 0.625rem; }
+.milled-map .maplibregl-cooperative-gesture-screen { font-family: var(--font-milled-sans); }
 
 /* ---------- Markierungen ---------- */
 .milled-map__marker {
-    position: absolute;
-    z-index: 2;
+    position: relative;
     width: 0;
     height: 0;
-    pointer-events: none;
 }
-
-.milled-map__marker[hidden] { display: none; }
 
 .milled-map__pin {
     position: absolute;
@@ -89,7 +77,6 @@
     width: 1.5rem;
     height: 1.5rem;
     padding: 0;
-    pointer-events: auto;
     cursor: pointer;
     background: none;
     border: 0;
@@ -103,14 +90,14 @@
     width: 0.875rem;
     height: 0.875rem;
     background: var(--milled-map-pin);
-    border: 2px solid var(--color-milled-surface);
+    border: 2px solid var(--milled-map-ring);
     border-radius: 50%;
     box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
     transition: transform 0.12s ease;
 }
 
 .milled-map__pin:hover .milled-map__dot,
-.milled-map__marker[data-open='true'] .milled-map__dot { transform: scale(1.25); }
+.milled-map__pin[aria-expanded='true'] .milled-map__dot { transform: scale(1.25); }
 
 /* Pulsierender Ring ("live") */
 .milled-map__pin--pulse::before {
@@ -127,8 +114,7 @@
 
 .milled-map__label {
     position: absolute;
-    top: 0;
-    left: 0.9rem;
+    left: 0;
     padding: 0.0625rem 0.375rem;
     font-size: 0.75rem;
     font-weight: 500;
@@ -137,8 +123,11 @@
     pointer-events: none;
     background: color-mix(in srgb, var(--color-milled-surface) 88%, transparent);
     border-radius: var(--radius-milled-input);
-    transform: translateY(-50%);
+    transform: translateX(-50%);
 }
+
+.milled-map__label--bottom { top: 0.875rem; }
+.milled-map__label--top { bottom: 0.875rem; }
 
 .milled-map__tooltip {
     position: absolute;
@@ -159,49 +148,45 @@
 
 .milled-map__pin:hover ~ .milled-map__tooltip,
 .milled-map__pin:focus-visible ~ .milled-map__tooltip { opacity: 1; transform: translate(-50%, 0); }
+.milled-map__pin[aria-expanded='true'] ~ .milled-map__tooltip { display: none; }
 
-.milled-map__popup {
-    position: absolute;
-    bottom: 1.125rem;
-    left: 0;
-    z-index: 4;
-    display: none;
-    width: max-content;
-    max-width: 16rem;
-    padding: 0.75rem 2rem 0.75rem 0.875rem;
+/* ---------- Fenster (MapLibre-Popup) ---------- */
+.milled-map__popup { z-index: 5; font-family: var(--font-milled-sans); }
+
+.milled-map__popup .maplibregl-popup-content {
+    padding: 0.75rem 0.875rem;
     font-size: 0.8125rem;
     line-height: 1.45;
-    text-align: left;
-    pointer-events: auto;
-    cursor: default;
+    color: var(--color-milled-ink);
     background: var(--color-milled-surface);
     border: 1px solid var(--color-milled-line);
-    border-radius: var(--radius-milled-card);
+    border-radius: var(--radius-milled-input);
     box-shadow: var(--shadow-milled-raised);
-    transform: translateX(-50%);
 }
 
-.milled-map__marker[data-open='true'] { z-index: 5; }
-.milled-map__marker[data-open='true'] .milled-map__popup { display: block; animation: milled-ai-in 0.18s ease-out both; }
-.milled-map__marker[data-open='true'] .milled-map__tooltip { display: none; }
-
-.milled-map__popup-close {
-    position: absolute;
+.milled-map__popup .maplibregl-popup-close-button {
     top: 0.25rem;
     right: 0.25rem;
-    display: grid;
-    place-items: center;
     width: 1.5rem;
     height: 1.5rem;
-    padding: 0;
+    font-size: 1rem;
     color: var(--color-milled-muted);
-    cursor: pointer;
-    background: none;
-    border: 0;
     border-radius: var(--radius-milled-input);
 }
 
-.milled-map__popup-close:hover { color: var(--color-milled-ink); background: var(--color-milled-sunken); }
+.milled-map__popup .maplibregl-popup-close-button:hover { color: var(--color-milled-ink); background: var(--color-milled-sunken); }
+.milled-map__popup .maplibregl-popup-close-button:focus-visible { outline: 2px solid var(--color-milled-primary); }
+.milled-map__popup .maplibregl-popup-content:has(+ .maplibregl-popup-close-button),
+.milled-map__popup:has(.maplibregl-popup-close-button) .maplibregl-popup-content { padding-right: 2rem; }
+
+.milled-map__popup.maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+.milled-map__popup.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+.milled-map__popup.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip { border-top-color: var(--color-milled-surface); }
+.milled-map__popup.maplibregl-popup-anchor-top .maplibregl-popup-tip,
+.milled-map__popup.maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+.milled-map__popup.maplibregl-popup-anchor-top-right .maplibregl-popup-tip { border-bottom-color: var(--color-milled-surface); }
+.milled-map__popup.maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: var(--color-milled-surface); }
+.milled-map__popup.maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: var(--color-milled-surface); }
 
 /* ---------- Bedienknöpfe ---------- */
 .milled-map__controls {
@@ -215,8 +200,8 @@
 
 .milled-map__controls--top-left { top: 0; left: 0; }
 .milled-map__controls--top-right { top: 0; right: 0; }
-.milled-map__controls--bottom-left { bottom: 0; left: 0; }
-.milled-map__controls--bottom-right { right: 0; bottom: 0; }
+.milled-map__controls--bottom-left { bottom: 1.25rem; left: 0; }
+.milled-map__controls--bottom-right { right: 0; bottom: 1.25rem; }
 
 .milled-map__control-group {
     display: grid;
@@ -245,7 +230,10 @@
 .milled-map__control:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: -2px; }
 .milled-map__control:disabled { color: var(--color-milled-muted); cursor: default; opacity: 0.5; }
 
+.milled-map__compass { width: 1.125rem; height: 1.125rem; transition: transform 0.1s linear; }
+.milled-map__spinner { width: 1rem; height: 1rem; border: 2px solid var(--color-milled-line-strong); border-top-color: var(--color-milled-primary); border-radius: 50%; animation: milled-map-spin 0.8s linear infinite; }
+
 @media (prefers-reduced-motion: reduce) {
     .milled-map__pin--pulse::before { animation: none; opacity: 0.25; }
-    .milled-map__marker[data-open='true'] .milled-map__popup { animation: none; }
+    .milled-map__loader-spinner, .milled-map__spinner { animation-duration: 2.4s; }
 }
