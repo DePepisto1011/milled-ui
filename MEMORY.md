@@ -4,6 +4,8 @@
 
 ## 0. AKTUELLER STAND (zuerst lesen)
 
+- **Kleine Fehler, Runde 1 (16.12.):** Handy geprüft (Website-Drilldown, Galerie-Menü, Artikel-Kopfzeile, Kaufen-Leiste mit 32-px-Elementen): ok. Behoben: Menü-Fuß nicht abgeschnitten (--milled-site-header-mobile-height), Zurück-Reiter im Vollbild als schmaler Rand-Reiter links Mitte. Höhen: Nav-Punkte in Kopfzeile/Navbar 32 px, Modell-Auswahl im Prompt 32 px; Prüfskript über alle 17 Galerie-Bildschirme ohne Abweichungen. Handarbeit ersetzt: Einstiegs-Kacheln (milled:item), Ergebnisleiste (milled:card), Herkunft (item-group), Produktliste (item-group). Offen: Kategoriekarten der Kategorieübersicht bewusst handgebaut (ganze Karte klickbar + Links darin), Presets-Seite und Docs auf Handy prüfen.
+
 - **Premium-Looks zurückgestellt (16.12.):** Glassmorphism ist aus presets.json, Preset-Seite, Docs und Tests genommen, bis die kleinen Fehler behoben sind. Look-Infrastruktur bleibt (Dimension look mit nur lach, Code-Anhang l, Picker erscheint erst bei mehr als einem Look). Der fertige Glas-Look samt Style liegt in doc/entwuerfe/premium-glas.json (mit Anleitung zum Wiedereinsetzen; enthält die überarbeiteten Glas-Buttons). Offen für später: Glas wirklich Premium machen (Tabs, Badges, Switch, Akkordeon, Handy, Leistung).
 
 - **Looks reduziert (16.12.):** Nur noch lach und glas (Glassmorphism, Premium, Code m1583106l1 = Graphit + Petrol wie der Standard). Neumorphism und Liquid Glass entfernt. Bei aktivem Look ruht die Schatten-Einstellung (normalizePreset setzt shadow auf Vorgabe, Picker gesperrt mit Hinweis). Überlagerungen im Glas-Look voll deckend, Leisten 92 %. Ebenen: <main> der Website isolate (Seiteninhalt kann den Header nicht überdecken), Preset-Leiste z-40, nicht angeheftete Site-Header z-30.

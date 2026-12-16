@@ -37,8 +37,13 @@
     gap: 0.25rem;
 }
 
-/* Beschriftungen brechen nie um, auch wenn die Leiste eng wird */
-.milled-site-header__nav .milled-nav-item {
+/* Beschriftungen brechen nie um; Navigationspunkte sind 32 px hoch wie die kleinen Knöpfe in den Aktionen daneben */
+.milled-site-header__nav .milled-nav-item,
+.milled-site-header__actions .milled-nav-item,
+.milled-navbar__nav .milled-nav-item {
+    box-sizing: border-box;
+    height: 2rem;
+    padding-block: 0;
     white-space: nowrap;
 }
 
@@ -55,7 +60,7 @@
 
 /* Eigenes Handy-Menü (Slot "mobile", z. B. <milled:mobile-nav>); füllt den Bildschirm unter der Leiste */
 .milled-site-header__mobile {
-    --milled-mobile-nav-height: calc(100dvh - 6rem);
+    --milled-mobile-nav-height: var(--milled-site-header-mobile-height, calc(100dvh - 6rem));
     padding: 0.5rem 0.75rem 0.75rem;
     border-top: 1px solid var(--color-milled-line);
 }
