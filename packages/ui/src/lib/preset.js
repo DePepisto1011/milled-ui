@@ -15,6 +15,8 @@
  *              (aus) oder "m1583106s2" (raised). So bleiben alle älteren Codes gültig und unverändert.
  *              Icon-Set genauso mit "i" + Index (i1 = Tabler, i2 = Lucide), z. B. "m1583106s0i1"; es wirkt serverseitig
  *              (<milled:icon> liest den Code über Milled\Icons::presetUsing), nicht über CSS-Variablen.
+ *              Look (flach, Neumorphism, Glassmorphism, Liquid Glass) genauso mit "l" + Index, z. B. "m1583106l1": er setzt zusätzliche
+ *              Theme-Variablen und CSS-Regeln für Flächen, Eingaben und Buttons (presets.json, Feld "look").
  *              Akzentfarbe (sparsam eingesetzte Zusatzfarbe, Standard: wie die Primärfarbe): nur bei Abweichung, ganz am Ende
  *              "x" + Index in der Farbliste (x1 = Blau …) oder "xz" + 6 Hex-Zeichen für eine eigene Farbe, z. B. "m1583106xzf5c400".
  */
@@ -32,7 +34,7 @@ export const CUSTOM_ACCENT = 'eigen';
 export const PRESET_KEYS = ['base', 'primary', 'radius', 'density', 'font', 'heading'];
 
 /** Einstellungen, die nur als Anhang im Code stehen, wenn sie vom Standard abweichen: Schlüssel => Kennbuchstabe. */
-export const PRESET_SUFFIXES = { shadow: 's', icons: 'i', accent: 'x' };
+export const PRESET_SUFFIXES = { shadow: 's', icons: 'i', look: 'l', accent: 'x' };
 
 /** Alle einstellbaren Bestandteile (für Auswahllisten, Zufall und Prüfung). */
 export const PRESET_ALL_KEYS = [...PRESET_KEYS, ...Object.keys(PRESET_SUFFIXES)];
@@ -231,6 +233,7 @@ export function presetVariables(preset) {
     const font = option('font', p.font);
     const heading = option('heading', p.heading);
     const shadow = option('shadow', p.shadow);
+    const look = option('look', p.look);
     // Akzentfarbe: ohne eigene Wahl dieselben Werte wie die Primärfarbe
     const accent = p.accent === CUSTOM_ACCENT
         ? customPrimaryValues(p.customAccent, option('base', p.base).dark.surface)
@@ -255,6 +258,8 @@ export function presetVariables(preset) {
         vars['--shadow-milled-surface'] = shadow[mode];
         // Kleine Bedienelemente (aktive Navigationspunkte, Tabs-Pillen): bei "aus" ohne, sonst zart
         vars['--shadow-milled-control'] = shadow.control?.[mode] ?? shadow[mode];
+        // Look (Neumorphism, Glas …): überschreibt Flächenfarben und Schatten, hell und dunkel getrennt
+        Object.assign(vars, look[mode] ?? {});
         return vars;
     };
 
@@ -283,6 +288,7 @@ export function presetVariables(preset) {
  */
 export function presetCss(preset, selector = ':root') {
     const vars = presetVariables(preset);
+    const lookCss = option('look', normalizePreset(preset).look).css ?? '';
     const dark = '.dark, .milled-dark, [data-milled-theme="dark"]';
     const light = '.milled-light, [data-milled-theme="light"]';
     const block = (selectors, entries) => `${selectors} {\n${Object.entries(entries).map(([k, v]) => `    ${k}: ${v};`).join('\n')}\n}`;
@@ -291,6 +297,8 @@ export function presetCss(preset, selector = ':root') {
         block(`${s}, ${s} :is(${light})`, { ...vars.shared, ...vars.light }),
         block(`${s}:is(${dark}), ${s} :is(${dark}), :is(${dark}) ${s}`, vars.dark),
         block(`${s}:is(${light}), :is(${light}) ${s}, ${s} :is(${light})`, vars.light),
+        // Strukturregeln des Looks (Hintergrund, Flächen, Eingaben, Buttons); {S} ist der Bereich
+        ...(lookCss ? [lookCss.split('{S}').join(s)] : []),
     ].join('\n\n');
 }
 
@@ -321,7 +329,7 @@ export function presetFromInput(text) {
     const value = String(text ?? '').trim();
     const fromUrl = value.match(/[?&]preset=([0-9a-z]+)/i);
     const code = (fromUrl ? fromUrl[1] : value).toLowerCase();
-    if (!/^m1[0-9a-z]{6}([0-9a-f]{6})?(s[0-9a-z])?(i[0-9a-z])?(x[0-9a-z]|xz[0-9a-f]{6})?$/.test(code)) {
+    if (!/^m1[0-9a-z]{6}([0-9a-f]{6})?(s[0-9a-z])?(i[0-9a-z])?(l[0-9a-z])?(x[0-9a-z]|xz[0-9a-f]{6})?$/.test(code)) {
         return null;
     }
     const preset = decodePreset(code);

@@ -8,7 +8,7 @@
 
     Optionen: ['wert' => 'Beschriftung'] oder Liste von Arrays mit
       value, label und optional description, color (Farbpunkt), colors (Farbstreifen), radius (Ecke, z. B. 8px), shadow (Fläche mit diesem box-shadow),
-      icon (Icon-Name), font (Schriftfamilie für "Aa" und die Beschriftung), disabled.
+      icon (Icon-Name), font (Schriftfamilie für "Aa" und die Beschriftung), badge (kleines Abzeichen hinter der Beschriftung, z. B. Premium), disabled.
 
     Props:
       label        Titel der Zeile, z. B. "Akzent"
@@ -85,7 +85,7 @@
                 >
                     <milled:setting-swatch :option="$option" />
                     <span class="milled-setting__option-text">
-                        <span @if (! empty($option['font'])) style="font-family: {{ $option['font'] }}" @endif>{{ $option['label'] }}</span>
+                        <span class="milled-setting__option-label" @if (! empty($option['font'])) style="font-family: {{ $option['font'] }}" @endif>{{ $option['label'] }}@if (! empty($option['badge'])) <milled:badge variant="accent" size="sm">{{ $option['badge'] }}</milled:badge>@endif</span>
                         @if (! empty($option['description']))<span class="milled-setting__option-description">{{ $option['description'] }}</span>@endif
                     </span>
                     <span class="milled-setting__check" x-show="value === '{{ $option['value'] }}'" aria-hidden="true"><milled:icon name="check" class="size-4" /></span>

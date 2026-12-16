@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { matchStyle, presetFromInput, presetFromJson, presetStyles, presetToJson, primaryContrastReport, contrastRatio, customPrimaryValues, decodePreset, defaultPreset, encodePreset, presetCss, presetFontUrl, presetVariables, readablePrimary } from '../src/lib/preset.js';
+import { matchStyle, presetFromInput, presetFromJson, presetStyles, presetToJson, primaryContrastReport, contrastRatio, customPrimaryValues, decodePreset, defaultPreset, encodePreset, normalizePreset, presetCss, presetFontUrl, presetVariables, readablePrimary } from '../src/lib/preset.js';
 
 test('Standard-Preset hat einen festen Code und lässt sich zurücklesen', () => {
     assert.equal(encodePreset(defaultPreset()), 'm1583106');
@@ -11,7 +11,7 @@ test('Standard-Preset hat einen festen Code und lässt sich zurücklesen', () =>
 });
 
 test('Code hin und zurück', () => {
-    const preset = { base: 'stein', primary: 'rose', accent: 'primary', radius: 'klein', density: 'kompakt', shadow: 'raised', icons: 'lucide', font: 'geist', heading: 'source-serif' };
+    const preset = { base: 'stein', primary: 'rose', accent: 'primary', radius: 'klein', density: 'kompakt', shadow: 'raised', icons: 'lucide', font: 'geist', heading: 'source-serif', look: 'flach' };
     assert.deepEqual(decodePreset(encodePreset(preset)), preset);
 });
 
@@ -46,7 +46,7 @@ test('Schriften kommen von Bunny Fonts, Systemschrift braucht keine', () => {
     assert.equal(presetFontUrl({ font: 'inter', heading: 'source-serif' }), 'https://fonts.bunny.net/css?family=inter:400,500,600,700|source-serif-4:500,600,700&display=swap');
 });
 test('Eigene Primärfarbe: Code hin und zurück, ungültige Farbe fällt zurück', () => {
-    const preset = { base: 'stein', primary: 'eigen', customPrimary: '#B45309', accent: 'primary', radius: 'rund', density: 'normal', shadow: 'soft', icons: 'heroicons', font: 'inter', heading: 'gleich' };
+    const preset = { base: 'stein', primary: 'eigen', customPrimary: '#B45309', accent: 'primary', radius: 'rund', density: 'normal', shadow: 'soft', icons: 'heroicons', font: 'inter', heading: 'gleich', look: 'flach' };
     assert.equal(encodePreset(preset), 'm13z3100b45309');
     assert.deepEqual(decodePreset('m13z3100b45309'), { ...preset, customPrimary: '#b45309' });
     assert.equal(decodePreset('m13z3100zzzzzz').primary, defaultPreset().primary);
@@ -110,7 +110,7 @@ test('Code-Eingabe: Code oder geteilter Link, ungültiges wird abgelehnt', () =>
 });
 
 test('JSON: Export und Import ergeben dasselbe Preset', () => {
-    const preset = { base: 'stein', primary: 'eigen', customPrimary: '#b45309', accent: 'primary', radius: 'klein', density: 'kompakt', shadow: 'aus', icons: 'heroicons', font: 'geist', heading: 'source-serif' };
+    const preset = { base: 'stein', primary: 'eigen', customPrimary: '#b45309', accent: 'primary', radius: 'klein', density: 'kompakt', shadow: 'aus', icons: 'heroicons', font: 'geist', heading: 'source-serif', look: 'flach' };
     const json = presetToJson(preset, 'Mein Style');
     assert.match(json, /"\$type": "milled-preset"/);
     assert.match(json, /"code": "m13z1021b45309s0"/);
@@ -210,4 +210,44 @@ test('Eigene Akzentfarbe: Anhang xz + Hex, zusammen mit eigener Primärfarbe und
 test('Akzentfarbe: JSON-Export und -Import bleiben gleich', () => {
     const preset = { ...defaultPreset(), accent: 'eigen', customAccent: '#f5c400' };
     assert.deepEqual(presetFromJson(presetToJson(preset)).preset, preset);
+});
+
+test('Look: Code-Anhang "l", Rundreise und Vorgabe flach', () => {
+    assert.equal(defaultPreset().look, 'flach');
+    assert.equal(encodePreset({ ...defaultPreset(), look: 'neumorph' }), 'm1583106l1');
+    assert.equal(encodePreset({ ...defaultPreset(), look: 'liquid' }), 'm1583106l3');
+    assert.equal(decodePreset('m1583106l2').look, 'glas');
+    assert.equal(decodePreset('m1583106').look, 'flach');
+    // zusammen mit Schatten, Icons und eigener Akzentfarbe
+    const preset = { ...defaultPreset(), shadow: 'aus', icons: 'tabler', look: 'glas', accent: 'eigen', customAccent: '#f5c400' };
+    const code = encodePreset(preset);
+    assert.equal(code, 'm1583106s0i1l2xzf5c400');
+    assert.deepEqual(decodePreset(code), preset);
+    assert.equal(presetFromInput(`https://x.test/presets?preset=${code}`)?.look, 'glas');
+});
+
+test('Look: setzt Variablen für hell und dunkel und hängt Strukturregeln an den Bereich', () => {
+    const vars = presetVariables({ ...defaultPreset(), look: 'neumorph' });
+    assert.match(vars.light['--shadow-milled-surface'], /var\(--milled-look-lo\)/);
+    assert.equal(vars.light['--color-milled-surface'], 'var(--color-milled-bg)');
+    assert.notEqual(vars.light['--milled-look-lo'], vars.dark['--milled-look-lo']);
+
+    const css = presetCss({ ...defaultPreset(), look: 'glas' }, '[data-preset-vorschau]');
+    assert.match(css, /\[data-preset-vorschau\] \.milled-card:not\(\.milled-card--primary\)/);
+    assert.match(css, /backdrop-filter: blur\(20px\)/);
+    assert.ok(!css.includes('{S}'));
+
+    // flach: keine Zusatzregeln
+    assert.ok(!presetCss(defaultPreset()).includes('backdrop-filter'));
+    assert.ok(!presetCss(defaultPreset()).includes('--milled-look'));
+});
+
+test('Styles: Neumorphism, Glassmorphism und Liquid Glass sind Premium und tragen ihren Look', () => {
+    for (const [id, look] of [['neumorph', 'neumorph'], ['glas', 'glas'], ['liquid', 'liquid']]) {
+        const style = presetStyles().find((s) => s.id === id);
+        assert.ok(style?.premium, `${id} ist Premium`);
+        assert.equal(normalizePreset(style.preset).look, look);
+        assert.equal(matchStyle(style.preset), id);
+    }
+    assert.ok(!presetStyles().find((s) => s.id === 'milled').premium);
 });

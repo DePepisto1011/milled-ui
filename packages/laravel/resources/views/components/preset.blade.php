@@ -1,7 +1,7 @@
 {{--
     Milled – Preset anwenden
 
-    Setzt Grundton, Primärfarbe, Akzentfarbe, Radius, Dichte, Schatten und Schriften eines Presets für die ganze Seite oder einen Bereich.
+    Setzt Grundton, Primärfarbe, Akzentfarbe, Radius, Dichte, Schatten, Look (flach, Neumorphism, Glassmorphism, Liquid Glass) und Schriften eines Presets für die ganze Seite oder einen Bereich.
     Den Code erzeugt die Preset-Seite (z. B. "m1003100"; mit eigener Primärfarbe z. B. "m10z3100b45309"; mit eigener Akzentfarbe
     hängt "xz" und die Farbe an, z. B. "m1583106xzf5c400"). Am besten im <head> einbinden:
         <milled:preset code="m1203100" />
@@ -35,7 +35,7 @@
         $customAccent = null;
         $text = strtolower(trim((string) $code));
         // Anhänge wie s2 (Schatten) nur bei Abweichung vom Standard; gleiche Regeln wie decodePreset() in src/lib/preset.js
-        $suffixes = ['shadow' => 's', 'icons' => 'i', 'accent' => 'x'];
+        $suffixes = ['shadow' => 's', 'icons' => 'i', 'look' => 'l', 'accent' => 'x'];
         foreach (array_keys($suffixes) as $key) {
             $preset[$key] ??= $data['defaults'][$key] ?? $data[$key][0]['id'];
         }
@@ -127,6 +127,7 @@
         $font = $option('font');
         $heading = $option('heading');
         $shadow = $option('shadow');
+        $look = $option('look');
 
         // Primärfarbe als Schrift: gleiche Rechnung wie readablePrimary() in src/lib/preset.js (hell abdunkeln, dunkel aufhellen,
         // bis 4,5 : 1 auf Hintergrund, Karte und eingelassener Fläche erreicht sind)
@@ -139,7 +140,7 @@
             return $hex;
         };
 
-        $colors = function (string $mode) use ($base, $primary, $accent, $readablePrimary, $shadow) {
+        $colors = function (string $mode) use ($base, $primary, $accent, $readablePrimary, $shadow, $look) {
             $vars = [];
             foreach (array_merge($base[$mode], $primary[$mode]) as $name => $value) {
                 $vars['--color-milled-'.$name] = $value;
@@ -155,6 +156,10 @@
             $vars['--shadow-milled-surface'] = $shadow[$mode];
             // Kleine Bedienelemente (aktive Navigationspunkte, Tabs-Pillen): bei "aus" ohne, sonst zart
             $vars['--shadow-milled-control'] = $shadow['control'][$mode] ?? $shadow[$mode];
+            // Look (Neumorphism, Glas …): überschreibt Flächenfarben und Schatten, hell und dunkel getrennt
+            foreach ($look[$mode] ?? [] as $name => $value) {
+                $vars[$name] = $value;
+            }
 
             return $vars;
         };
@@ -180,6 +185,8 @@
             $block("{$s}, {$s} :is({$light})", array_merge($shared, $colors('light'))),
             $block("{$s}:is({$dark}), {$s} :is({$dark}), :is({$dark}) {$s}", $colors('dark')),
             $block("{$s}:is({$light}), :is({$light}) {$s}, {$s} :is({$light})", $colors('light')),
+            // Strukturregeln des Looks; {S} ist der Bereich (wie in presetCss() in src/lib/preset.js)
+            ...(($look['css'] ?? '') !== '' ? [str_replace('{S}', $s, $look['css'])] : []),
         ]);
 
         $families = array_values(array_unique(array_filter([$font['bunny'], $heading['bunny']])));

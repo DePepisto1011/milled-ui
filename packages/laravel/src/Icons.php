@@ -65,7 +65,7 @@ final class Icons
     public static function setFromCode(string $code): string
     {
         $code = strtolower(trim($code));
-        if (strlen($code) > 8 && preg_match('/i([0-9a-z])$/', $code, $match)) {
+        if (strlen($code) > 8 && preg_match('/i([0-9a-z])(?:l[0-9a-z])?(?:x(?:z[0-9a-f]{6}|[0-9a-z]))?$/', $code, $match)) {
             return self::SETS[intval($match[1], 36)] ?? 'heroicons';
         }
 

@@ -4,6 +4,9 @@
 
 ## 0. AKTUELLER STAND (zuerst lesen)
 
+- **Looks / Premium-Styles (16.12.):** Neue Preset-Dimension look (flach, neumorph, glas, liquid), Code-Anhang l + Index (Reihenfolge s, i, l, x). Daten in presets.json (look[].light/dark Variablen + css mit {S} als Bereich), erzeugt von preset.js und preset.blade.php (beide gespiegelt) und in der Routen-/JS-Prüfung (Regex) sowie Icons::setFromCode berücksichtigt. Styles 
+eumorph (m1003230l1), glas (m1423106l2), liquid (m1013240l3) mit premium: true, Abzeichen Premium im Style-Picker (Picker-Option adge). Docs-Block auf der Theme-Seite. Offen: Looks auf weitere Komponenten ausweiten (Tabs, Switch, Accordion …), Handy/Performance von backdrop-filter prüfen, ob Premium später Lizenz/Freischaltung braucht.
+
 - **Kanban bearbeitbar (16.12.):** <milled:kanban :editable>: Spalten hinzufügen/umbenennen (Stift, Doppelklick)/verschieben (Griff, Alt+Pfeil)/löschen (Karten wandern in Nachbarspalte, Rückfrage, letzte bleibt), Karten hinzufügen/umbenennen/löschen; Vorlagen per <template>, Slot 
 ew-card für eigene Kartenform, Karten brauchen data-milled-card-title. Ereignisse milled-kanban-* (move, card-add/edit/delete, column-add/rename/move/delete). Kein Speichern im Browser (Livewire/Server über die Ereignisse). Gallery-Kanban und Docs nutzen es.
 
