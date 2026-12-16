@@ -12,11 +12,8 @@
 @props(['href' => null, 'icon' => null, 'danger' => false, 'hint' => null, 'shortcut' => null])
 
 @php
+    $tag = $href ? 'a' : 'button';
     $classes = \Illuminate\Support\Arr::toCssClasses(['milled-menu-item', 'milled-menu-item--danger' => (bool) $danger]);
 @endphp
 
-@if ($href)
-    <a href="{{ $href }}" role="menuitem" tabindex="-1" {{ $attributes->class($classes) }}>@if ($icon)<milled:icon :name="$icon" class="milled-menu-item__icon" />@endif<span>{{ $slot }}</span>@if ($hint)<span class="milled-menu-item__hint">{{ $hint }}</span>@endif@if ($shortcut)<milled:kbd-group :keys="$shortcut" size="sm" class="milled-menu-item__shortcut" />@endif</a>
-@else
-    <button role="menuitem" tabindex="-1" {{ $attributes->class($classes)->merge(['type' => 'button']) }}>@if ($icon)<milled:icon :name="$icon" class="milled-menu-item__icon" />@endif<span>{{ $slot }}</span>@if ($hint)<span class="milled-menu-item__hint">{{ $hint }}</span>@endif@if ($shortcut)<milled:kbd-group :keys="$shortcut" size="sm" class="milled-menu-item__shortcut" />@endif</button>
-@endif
+<{{ $tag }} @if ($href) href="{{ $href }}" @endif role="menuitem" tabindex="-1" {{ $attributes->class($classes)->merge($href ? [] : ['type' => 'button']) }}>@if ($icon)<milled:icon :name="$icon" class="milled-menu-item__icon" />@endif<span>{{ $slot }}</span>@if ($hint)<span class="milled-menu-item__hint">{{ $hint }}</span>@endif@if ($shortcut)<milled:kbd-group :keys="$shortcut" size="sm" class="milled-menu-item__shortcut" />@endif</{{ $tag }}>

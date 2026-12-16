@@ -10,8 +10,5 @@
 --}}
 @props(['href' => null, 'icon' => null, 'keywords' => '', 'hint' => null, 'shortcut' => null])
 
-@if ($href)
-    <a href="{{ $href }}" role="option" data-milled-command-item data-keywords="{{ $keywords }}" {{ $attributes->class('milled-menu-item') }}>@if ($icon)<milled:icon :name="$icon" class="milled-menu-item__icon" />@endif<span>{{ $slot }}</span>@if ($hint)<span class="milled-menu-item__hint">{{ $hint }}</span>@endif@if ($shortcut)<milled:kbd-group :keys="$shortcut" size="sm" class="milled-menu-item__shortcut" />@endif</a>
-@else
-    <button type="button" role="option" data-milled-command-item data-keywords="{{ $keywords }}" {{ $attributes->class('milled-menu-item') }}>@if ($icon)<milled:icon :name="$icon" class="milled-menu-item__icon" />@endif<span>{{ $slot }}</span>@if ($hint)<span class="milled-menu-item__hint">{{ $hint }}</span>@endif@if ($shortcut)<milled:kbd-group :keys="$shortcut" size="sm" class="milled-menu-item__shortcut" />@endif</button>
-@endif
+@php($tag = $href ? 'a' : 'button')
+<{{ $tag }} @if ($href) href="{{ $href }}" @else type="button" @endif role="option" data-milled-command-item data-keywords="{{ $keywords }}" {{ $attributes->class('milled-menu-item') }}>@if ($icon)<milled:icon :name="$icon" class="milled-menu-item__icon" />@endif<span>{{ $slot }}</span>@if ($hint)<span class="milled-menu-item__hint">{{ $hint }}</span>@endif@if ($shortcut)<milled:kbd-group :keys="$shortcut" size="sm" class="milled-menu-item__shortcut" />@endif</{{ $tag }}>
