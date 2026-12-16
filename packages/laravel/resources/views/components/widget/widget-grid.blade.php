@@ -1,20 +1,22 @@
 {{--
     Milled – Widget Grid (12-Spalten-Raster für Widgets, auf Wunsch zum Anpassen)
 
-    Was: Ordnet mehrere <milled:widget> in einem Raster mit zwölf Spalten an. Jedes Widget bestimmt mit span, wie viele
-         Spalten es belegt (z. B. 8 und 4 nebeneinander, 6 und 6, 12 für die ganze Breite). Auf kleinen Bildschirmen steht
-         jedes Widget in ganzer Breite.
-    Anpassen: Mit editable erscheint über dem Raster der Schalter "Anpassen". Ist er an, zeigt jedes Widget oben rechts
-              einen Griff (verschieben per Maus ziehen oder Alt + Pfeiltasten) und den Stift für die Breite (resizable).
-              Reihenfolge und Breiten merkt sich der Browser (localStorage), wenn Raster und Widgets einen name haben.
+    Was: Ordnet Widgets in einem Raster mit zwölf Spalten an. Zwei Arten: Widgets direkt im Raster (jedes mit span, z. B. 8 und 4
+         nebeneinander) oder Spalten (<milled:widget-column>) mit mehreren Widgets übereinander. Auf kleinen Bildschirmen steht
+         alles in ganzer Breite.
+    Anpassen: Mit editable (Spalten und Widgets mit name) erscheint über dem Raster der Schalter "Anpassen". Ist er an, lassen sich
+              Widgets per Maus ziehen (auch in andere Spalten) oder mit Alt + Pfeiltasten am Griff verschieben, die Breite der Spalten
+              wählen (Stift in der Spaltenleiste), Widgets entfernen (X) und über "Widget hinzufügen" aus dem Katalog wieder einsetzen.
+              Alles merkt sich der Browser (localStorage) unter dem name des Rasters; "Zurücksetzen" stellt die Vorgabe wieder her.
     Warum: Ein Dashboard braucht überall denselben Abstand und dieselben Spalten; die Anordnung bleibt Sache der Nutzer.
 
     Props:
-      editable  true = Schalter "Anpassen" mit Verschieben und Breite ändern (Standard: false)
-      name      Kennung zum Merken der Reihenfolge im Browser (ohne name gilt sie bis zum Neuladen)
+      editable  true = Schalter "Anpassen" mit Verschieben, Spaltenbreite, Entfernen und Hinzufügen (Standard: false)
+      name      Kennung zum Merken des Layouts im Browser (ohne name gilt es bis zum Neuladen)
       label     Beschriftung des Schalters (Standard: Anpassen)
     Slots:
-      default   die <milled:widget>-Einträge; für Verschieben brauchen sie einen eindeutigen name (andere Elemente belegen die ganze Breite)
+      default  die <milled:widget-column>-Einträge (oder Widgets direkt, ohne Anpassen-Modus)
+      catalog  Widgets, die anfangs nicht angezeigt werden, aber über "Widget hinzufügen" einsetzbar sind (nur mit editable; brauchen name und title)
 --}}
 @props(['editable' => false, 'name' => null, 'label' => 'Anpassen'])
 
@@ -30,34 +32,72 @@
             name: @js($name),
             status: '',
             dragging: null,
-            get grid() { return this.$refs.grid },
-            widgets() { return [...this.grid.querySelectorAll(':scope > [data-widget]')] },
+            spans: {},
+            openColumn: null,
+            addOpen: false,
+            hidden: [],
+            columns() { return [...this.$refs.grid.querySelectorAll(':scope > [data-column]')] },
+            widgetsIn(col) { return [...col.querySelectorAll(':scope > [data-widget]')] },
+            find(id) { return this.$root.querySelector('[data-widget=&quot;' + CSS.escape(id) + '&quot;]') },
             storageKey() { return this.name ? 'milled-widget-grid-' + this.name : null },
             init() {
+                this.columns().forEach((col) => { this.spans[col.dataset.column] = parseInt(col.dataset.span) || 12 });
                 const key = this.storageKey();
                 if (key) {
                     try {
-                        const order = JSON.parse(localStorage.getItem(key) || '[]');
-                        order.forEach((id) => {
-                            const el = this.widgets().find((w) => w.dataset.widget === id);
-                            if (el) { this.grid.appendChild(el) }
-                        });
+                        const saved = JSON.parse(localStorage.getItem(key) || 'null');
+                        if (saved) {
+                            Object.entries(saved.columns || {}).forEach(([id, data]) => {
+                                const col = this.columns().find((c) => c.dataset.column === id);
+                                if (! col) { return }
+                                if (data.span >= 1 && data.span <= 12) { this.spans[id] = data.span }
+                                (data.widgets || []).forEach((wid) => { const el = this.find(wid); if (el) { col.appendChild(el) } });
+                            });
+                            (saved.catalog || []).forEach((wid) => { const el = this.find(wid); if (el) { this.$refs.catalog.appendChild(el) } });
+                        }
                     } catch (e) {}
                 }
-                this.$watch('editing', (on) => this.widgets().forEach((w) => on ? w.setAttribute('draggable', 'true') : w.removeAttribute('draggable')));
+                this.refresh();
+                this.$watch('editing', (on) => {
+                    this.openColumn = null;
+                    this.addOpen = false;
+                    this.$root.querySelectorAll('[data-widget]').forEach((w) => on ? w.setAttribute('draggable', 'true') : w.removeAttribute('draggable'));
+                });
             },
+            refresh() { this.hidden = [...this.$refs.catalog.querySelectorAll(':scope > [data-widget]')].map((w) => ({ id: w.dataset.widget, title: w.dataset.widgetTitle || w.dataset.widget })) },
             save() {
+                this.refresh();
                 const key = this.storageKey();
-                if (key) { localStorage.setItem(key, JSON.stringify(this.widgets().map((w) => w.dataset.widget))) }
+                if (! key) { return }
+                const layout = { columns: {}, catalog: this.hidden.map((h) => h.id) };
+                this.columns().forEach((col) => { layout.columns[col.dataset.column] = { span: this.spans[col.dataset.column], widgets: this.widgetsIn(col).map((w) => w.dataset.widget) } });
+                localStorage.setItem(key, JSON.stringify(layout));
             },
             reset() {
-                this.widgets().forEach((w) => { localStorage.removeItem('milled-widget-' + w.dataset.widget) });
-                if (this.storageKey()) { localStorage.removeItem(this.storageKey()) }
+                const key = this.storageKey();
+                if (key) { localStorage.removeItem(key) }
                 location.reload();
+            },
+            setSpan(col, value) { this.spans[col.dataset.column] = value; this.save(); this.status = 'Spalte ' + value + ' von 12' },
+            add(id) {
+                const el = this.find(id);
+                const col = this.columns()[0];
+                if (! el || ! col) { return }
+                col.appendChild(el);
+                if (this.editing) { el.setAttribute('draggable', 'true') }
+                this.addOpen = false;
+                this.save();
+                this.status = (el.dataset.widgetTitle || 'Widget') + ' hinzugefügt';
+            },
+            remove(el) {
+                if (! el) { return }
+                this.$refs.catalog.appendChild(el);
+                this.save();
+                this.status = (el.dataset.widgetTitle || 'Widget') + ' entfernt, im Katalog zu finden';
             },
             start(e) {
                 const el = e.target.closest ? e.target.closest('[data-widget]') : null;
-                if (! this.editing || ! el || el.parentNode !== this.grid) { return }
+                if (! this.editing || ! el || el.parentNode === this.$refs.catalog) { return }
                 this.dragging = el;
                 e.dataTransfer.effectAllowed = 'move';
                 e.dataTransfer.setData('text/plain', el.dataset.widget);
@@ -65,15 +105,19 @@
             },
             over(e) {
                 if (! this.dragging) { return }
-                const over = e.target.closest('[data-widget]');
-                if (! over || over === this.dragging || over.parentNode !== this.grid) { e.preventDefault(); return }
+                const col = e.target.closest('[data-column]');
+                if (! col) { return }
                 e.preventDefault();
-                const a = over.getBoundingClientRect();
-                const b = this.dragging.getBoundingClientRect();
-                const sameRow = Math.abs(a.top - b.top) < 8;
-                const after = sameRow ? e.clientX > a.left + a.width / 2 : e.clientY > a.top + a.height / 2;
-                const target = after ? over.nextElementSibling : over;
-                if (target !== this.dragging && this.dragging.nextElementSibling !== target) { this.grid.insertBefore(this.dragging, target) }
+                const over = e.target.closest('[data-widget]');
+                if (over && over !== this.dragging && over.parentNode === col) {
+                    const a = over.getBoundingClientRect();
+                    const after = e.clientY > a.top + a.height / 2;
+                    const target = after ? over.nextElementSibling : over;
+                    if (this.dragging.parentNode !== col || (target !== this.dragging && this.dragging.nextElementSibling !== target)) { col.insertBefore(this.dragging, target) }
+                } else if (! over) {
+                    const last = this.widgetsIn(col).filter((w) => w !== this.dragging).at(-1);
+                    if (this.dragging.parentNode !== col && (! last || e.clientY > last.getBoundingClientRect().bottom)) { col.appendChild(this.dragging) }
+                }
             },
             drop(e) { if (this.dragging) { e.preventDefault() } },
             end() {
@@ -81,20 +125,28 @@
                 this.dragging.removeAttribute('data-dragging');
                 this.dragging = null;
                 this.save();
-                this.status = 'Reihenfolge gespeichert';
+                this.status = 'Anordnung gespeichert';
             },
             key(e) {
                 const grip = e.target.closest ? e.target.closest('[data-widget-grip]') : null;
                 if (! grip || ! e.altKey || ! ['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown'].includes(e.key)) { return }
                 e.preventDefault();
                 const el = grip.closest('[data-widget]');
-                const back = e.key === 'ArrowLeft' || e.key === 'ArrowUp';
-                const other = back ? el.previousElementSibling : el.nextElementSibling;
-                if (! other || ! other.hasAttribute('data-widget')) { return }
-                this.grid.insertBefore(el, back ? other : other.nextElementSibling);
+                const col = el.parentNode;
+                if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+                    const other = e.key === 'ArrowUp' ? el.previousElementSibling : el.nextElementSibling;
+                    if (! other || ! other.hasAttribute('data-widget')) { return }
+                    col.insertBefore(el, e.key === 'ArrowUp' ? other : other.nextElementSibling);
+                } else {
+                    const cols = this.columns();
+                    const to = cols[cols.indexOf(col) + (e.key === 'ArrowLeft' ? -1 : 1)];
+                    if (! to) { return }
+                    to.appendChild(el);
+                }
                 grip.focus();
                 this.save();
-                this.status = (el.querySelector('h2, h3, h4')?.textContent.trim() || 'Widget') + ' an Position ' + (this.widgets().indexOf(el) + 1) + ' von ' + this.widgets().length;
+                const column = el.parentNode;
+                this.status = (el.dataset.widgetTitle || 'Widget') + ': Spalte ' + (this.columns().indexOf(column) + 1) + ', Position ' + (this.widgetsIn(column).indexOf(el) + 1);
             },
         }"
         x-on:dragstart="start($event)"
@@ -102,16 +154,27 @@
         x-on:drop="drop($event)"
         x-on:dragend="end()"
         x-on:keydown="key($event)"
+        x-on:keydown.escape="addOpen = false; openColumn = null"
     >
         <div class="milled-widget-board__bar">
+            <div class="milled-widget-board__add" x-show="editing" x-cloak>
+                <button type="button" class="milled-widget-board__reset" x-on:click="addOpen = ! addOpen" x-bind:aria-expanded="addOpen ? 'true' : 'false'" aria-expanded="false" aria-haspopup="true" x-bind:disabled="hidden.length === 0">
+                    Widget hinzufügen <span class="tabular-nums" x-text="hidden.length ? '(' + hidden.length + ')' : ''"></span>
+                </button>
+                <div class="milled-widget__edit-panel milled-widget-board__catalog" x-show="addOpen" x-cloak x-on:click.outside="addOpen = false" role="group" aria-label="Verfügbare Widgets">
+                    <template x-for="item in hidden" x-bind:key="item.id">
+                        <button type="button" x-on:click="add(item.id)" x-text="item.title"></button>
+                    </template>
+                </div>
+            </div>
+            <button type="button" class="milled-widget-board__reset" x-show="editing" x-cloak x-on:click="reset()">Zurücksetzen</button>
             <button type="button" role="switch" class="milled-widget-board__switch" x-on:click="editing = ! editing" x-bind:aria-checked="editing ? 'true' : 'false'" aria-checked="false">
                 <span class="milled-widget-board__track" aria-hidden="true"></span>
                 <span>{{ $label }}</span>
             </button>
-            <p class="milled-widget-board__hint" x-show="editing" x-cloak>Widgets ziehen zum Sortieren, mit dem Stift die Breite wählen.</p>
-            <button type="button" class="milled-widget-board__reset" x-show="editing" x-cloak x-on:click="reset()">Zurücksetzen</button>
         </div>
         <div x-ref="grid" data-editable x-bind:data-editing="editing ? 'true' : 'false'" data-editing="false" {{ $attributes->class('milled-widget-grid') }}>{{ $slot }}</div>
+        <div x-ref="catalog" data-catalog hidden>{{ $catalog ?? '' }}</div>
         <p class="milled-sr-only" aria-live="polite" x-text="status"></p>
     </div>
 @else

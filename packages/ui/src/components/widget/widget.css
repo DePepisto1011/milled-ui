@@ -94,7 +94,8 @@
     outline-offset: 1px;
 }
 
-.milled-widget-grid[data-editing='true'] > .milled-widget .milled-widget__grip {
+.milled-widget-grid[data-editing='true'] .milled-widget .milled-widget__grip,
+.milled-widget-grid[data-editing='true'] .milled-widget .milled-widget__remove {
     display: inline-grid;
 }
 
@@ -102,22 +103,121 @@
     display: none;
 }
 
-.milled-widget-grid[data-editable][data-editing='false'] > .milled-widget--resizable > .milled-widget__header {
+.milled-widget-grid[data-editable][data-editing='false'] .milled-widget--resizable > .milled-widget__header {
     padding-right: 0.75rem;
 }
 
-.milled-widget-grid[data-editing='true'] > .milled-widget--resizable > .milled-widget__header {
-    padding-right: 4.75rem;
+/* Im Anpassen-Modus: Platz für Griff, Stift und Entfernen, bei jedem Widget gleich */
+.milled-widget-grid[data-editing='true'] .milled-widget[data-widget] > .milled-widget__header {
+    padding-right: 5.75rem;
 }
 
-.milled-widget-grid[data-editing='true'] > .milled-widget {
+.milled-widget-grid[data-editing='true'] .milled-widget[data-widget] {
     cursor: grab;
     outline: 1px dashed var(--color-milled-line-strong);
     outline-offset: 2px;
 }
 
-.milled-widget-grid[data-editing='true'] > .milled-widget[data-dragging='true'] {
+.milled-widget-grid[data-editing='true'] .milled-widget[data-dragging='true'] {
     opacity: 0.45;
+}
+
+.milled-widget__remove {
+    display: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    color: var(--color-milled-muted);
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-milled-small);
+    place-items: center;
+}
+
+.milled-widget__remove:hover {
+    color: var(--color-milled-danger-text);
+    background: var(--color-milled-surface);
+}
+
+.milled-widget__remove:focus-visible {
+    outline: 2px solid var(--color-milled-primary);
+    outline-offset: 1px;
+}
+
+/* Spalten: mehrere Widgets übereinander */
+.milled-widget-grid > .milled-widget-column {
+    display: grid;
+    min-width: 0;
+    gap: 1rem;
+    align-content: start;
+}
+
+@media (min-width: 48rem) {
+    .milled-widget-grid > .milled-widget-column {
+        grid-column: span var(--milled-span, 12);
+    }
+}
+
+.milled-widget-column__bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.125rem 0.25rem 0.125rem 0.75rem;
+    font-family: var(--font-milled-sans);
+    font-size: 0.75rem;
+    color: var(--color-milled-muted);
+    background: var(--color-milled-sunken);
+    border-radius: var(--radius-milled-small);
+}
+
+.milled-widget-grid[data-editing='true'] .milled-widget-column__bar {
+    display: flex;
+}
+
+.milled-widget-grid[data-editing='true'] .milled-widget-column {
+    padding: 0.375rem;
+    border: 1px dashed var(--color-milled-line-strong);
+    border-radius: var(--radius-milled-card);
+}
+
+/* Leere Spalte im Anpassen-Modus: Hinweis zum Ablegen */
+.milled-widget-grid[data-editing='true'] .milled-widget-column:not(:has(> .milled-widget))::after {
+    padding: 1.5rem 1rem;
+    font-size: 0.8125rem;
+    color: var(--color-milled-muted);
+    text-align: center;
+    content: 'Widget hierher ziehen';
+}
+
+/* Katalog-Menü "Widget hinzufügen" */
+.milled-widget-board__add {
+    position: relative;
+}
+
+.milled-widget-board__catalog {
+    right: auto;
+    left: 0;
+    width: 14rem;
+}
+
+.milled-widget-board__catalog button {
+    padding: 0.5rem 0.625rem;
+    font-size: 0.8125rem;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-milled-small);
+}
+
+.milled-widget-board__catalog button:hover {
+    background: var(--color-milled-sunken);
+}
+
+.milled-widget-board__reset:disabled {
+    cursor: default;
+    opacity: 0.5;
 }
 
 .milled-widget__edit {
@@ -348,11 +448,6 @@
 .milled-widget-board__reset:focus-visible {
     outline: 2px solid var(--color-milled-primary);
     outline-offset: 2px;
-}
-
-.milled-widget-board__hint {
-    margin: 0;
-    color: var(--color-milled-muted);
 }
 
 .milled-widget-board__reset {

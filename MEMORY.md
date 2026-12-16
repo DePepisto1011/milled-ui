@@ -4,7 +4,7 @@
 
 ## 0. AKTUELLER STAND (zuerst lesen)
 
-- **Widget-Raster mit Anpassen-Modus (16.12.):** Höhe angleichen entfernt. <milled:widget-grid :editable name> hat Schalter Anpassen, Verschieben per Maus (HTML5-DnD) und Alt+Pfeiltasten am Griff, Reihenfolge in localStorage, Zurücksetzen; Griff und Stift sitzen fest oben rechts (.milled-widget__controls). **Nächster Schritt (Nutzerwunsch):** mehrere Widgets übereinander in einer Spalte, später Widgets hinzufügen (Katalog). Dafür Spalten-Container nötig; Breite je Spalte oder je Widget noch mit dem Nutzer klären.
+- **Widget-Raster mit Anpassen-Modus (16.12.):** Höhe angleichen entfernt. <milled:widget-grid :editable name> hat Schalter Anpassen, Verschieben per Maus (HTML5-DnD) und Alt+Pfeiltasten am Griff, Reihenfolge in localStorage, Zurücksetzen; Griff und Stift sitzen fest oben rechts (.milled-widget__controls). **Umgesetzt danach:** Spalten-Container <milled:widget-column name span> mit mehreren Widgets übereinander (Breite gehört der Spalte, Stift in der Spaltenleiste), Ziehen auch zwischen Spalten, X entfernt ins Katalog-Slot, Widget hinzufügen setzt ein (in die erste Spalte); Layout {columns:{id:{span,widgets}},catalog} in localStorage milled-widget-grid-{name}. Dashboard: Hauptspalte 8 (Verlauf, Seiten), Nebenspalte 4 (Geräte, Herkunft), Katalog: Beste Seite, Stärkster Tag. Offen: weitere Widget-Typen für den Katalog, Layout pro Nutzer auf dem Server speichern.
 
 - **Morgen zuerst: Widget Höhe angleichen überarbeiten:** Aktuell nur Stretch (data-equal, Inhaltsfläche wächst). Gewünscht: auch der Inhalt soll sich mitbewegen/verteilen (z. B. Inhalt unten ausrichten, Diagramme und Listen füllen die Höhe, evtl. Übergang), nicht nur die Fläche strecken. Mit dem Nutzer klären, was sich bewegen soll.
 

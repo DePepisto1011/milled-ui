@@ -1,0 +1,52 @@
+{{--
+    Milled – Widget Column (Spalte im Widget-Raster, mehrere Widgets übereinander)
+
+    Was: Eine Spalte im 12-Spalten-Raster eines <milled:widget-grid>. Darin stapeln sich beliebig viele Widgets. Im Anpassen-Modus
+         (editable am Raster) zeigt die Spalte oben eine Leiste mit dem Stift für ihre Breite; Widgets lassen sich per Ziehen
+         in andere Spalten verschieben. Auf kleinen Bildschirmen steht jede Spalte in ganzer Breite.
+    Warum: Mehrere Widgets in einer Spalte (z. B. rechts Geräte und Herkunft untereinander) und eine Breite je Spalte statt je Widget.
+
+    Props:
+      name    Eindeutige Kennung der Spalte (Pflicht im Raster zum Anpassen: darunter wird Breite und Inhalt gemerkt)
+      span    Breite in Spalten von 12 (Standard: 12)
+      spans   Liste der wählbaren Breiten (Standard: [3, 4, 6, 8, 9, 12])
+      label   Beschriftung der Leiste im Anpassen-Modus (Standard: Spalte)
+    Slots:
+      default  die <milled:widget>-Einträge
+--}}
+@props(['name' => null, 'span' => 12, 'spans' => [3, 4, 6, 8, 9, 12], 'label' => 'Spalte'])
+
+@php
+    $span = min(12, max(1, (int) $span));
+    $spans = collect((array) $spans)->map(fn ($s) => (int) $s)->filter(fn (int $s) => $s >= 1 && $s <= 12)->unique()->sort()->values()->all() ?: [12];
+    $id = 'milled-column-'.substr(md5(uniqid('', true)), 0, 8);
+@endphp
+
+<div
+    {{ $attributes->class('milled-widget-column') }}
+    data-column="{{ $name ?? $id }}"
+    data-span="{{ $span }}"
+    style="--milled-span: {{ $span }}"
+    x-bind:style="typeof spans === 'undefined' ? '--milled-span: {{ $span }}' : '--milled-span: ' + (spans[$el.dataset.column] ?? {{ $span }})"
+>
+    <div class="milled-widget-column__bar" x-on:click.outside="typeof openColumn !== 'undefined' && openColumn === $el.parentNode.dataset.column && (openColumn = null)">
+        <span class="milled-widget-column__label">{{ $label }} <span class="tabular-nums" x-text="typeof spans === 'undefined' ? '' : '· ' + (spans[$el.closest('[data-column]').dataset.column] ?? {{ $span }}) + ' von 12'"></span></span>
+        <div class="milled-widget__edit">
+            <button type="button" class="milled-widget__edit-btn" x-on:click="openColumn = openColumn === $el.closest('[data-column]').dataset.column ? null : $el.closest('[data-column]').dataset.column" aria-label="Breite der Spalte ändern" title="Breite der Spalte ändern" aria-controls="{{ $id }}-breite" aria-expanded="false" x-bind:aria-expanded="typeof openColumn !== 'undefined' && openColumn === $el.closest('[data-column]').dataset.column ? 'true' : 'false'">
+                <milled:icon name="pencil-square" class="milled-widget__edit-icon" />
+            </button>
+            <div id="{{ $id }}-breite" class="milled-widget__edit-panel" x-cloak x-show="typeof openColumn !== 'undefined' && openColumn === $el.closest('[data-column]').dataset.column" role="group" aria-label="Breite der Spalte in Spalten von 12">
+                <p class="milled-widget__edit-title">Breite <span class="tabular-nums" x-text="typeof spans === 'undefined' ? '' : (spans[$el.closest('[data-column]').dataset.column] ?? {{ $span }}) + ' von 12'"></span></p>
+                <div class="milled-widget__edit-bar" aria-hidden="true">
+                    @for ($i = 1; $i <= 12; $i++)<span x-bind:data-on="typeof spans !== 'undefined' && {{ $i }} <= (spans[$el.closest('[data-column]').dataset.column] ?? {{ $span }}) ? 'true' : 'false'"></span>@endfor
+                </div>
+                <div class="milled-widget__edit-options">
+                    @foreach ($spans as $option)
+                        <button type="button" x-on:click="typeof setSpan === 'function' && setSpan($el.closest('[data-column]'), {{ $option }})" x-bind:aria-pressed="typeof spans !== 'undefined' && (spans[$el.closest('[data-column]').dataset.column] ?? {{ $span }}) === {{ $option }} ? 'true' : 'false'" aria-pressed="false">{{ $option }}</button>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </div>
+    {{ $slot }}
+</div>

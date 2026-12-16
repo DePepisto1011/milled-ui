@@ -19,7 +19,7 @@
       resizable    true = Stift oben rechts: öffnet eine kleine Auswahl der Breite (3, 4, 6, 8, 9 oder 12 von 12 Spalten). Der Stift
                    sitzt immer an derselben Stelle (Ecke oben rechts). In einem <milled:widget-grid editable> erscheint er nur im Anpassen-Modus
       name         Kennung des Widgets: merkt die gewählte Breite im Browser (localStorage) und macht das Widget im Raster mit editable
-                   verschiebbar (Reihenfolge wird unter dieser Kennung gemerkt); muss im Raster eindeutig sein
+                   verschiebbar, auch in andere Spalten, und entfernbar (steht dann im Katalog "Widget hinzufügen"); muss im Raster eindeutig sein
       spans        Liste der wählbaren Breiten (Standard: [3, 4, 6, 8, 9, 12])
     Slots:
       default  der Inhalt: Diagramm, Tabelle, Kennzahlen …
@@ -46,7 +46,7 @@
     {{ $attributes->class(['milled-widget', "milled-widget--{$tone}" => $tone !== 'default', "milled-widget--glow-{$glowTone}" => $glowTone, 'milled-widget--resizable' => $resizable]) }}
     @if ($title) aria-labelledby="{{ $id }}" @endif
     style="--milled-span: {{ $span }}"
-    @if ($name) data-widget="{{ $name }}" @endif
+    @if ($name) data-widget="{{ $name }}" data-widget-title="{{ $title }}" @endif
     @if ($resizable)
         x-data="{
             span: {{ $span }},
@@ -84,6 +84,11 @@
             @if ($name)
                 <button type="button" class="milled-widget__grip" data-widget-grip aria-label="Widget verschieben: ziehen oder Alt plus Pfeiltasten" title="Verschieben (ziehen oder Alt + Pfeiltasten)">
                     <milled:icon name="arrows-up-down" class="milled-widget__edit-icon" />
+                </button>
+            @endif
+            @if ($name)
+                <button type="button" class="milled-widget__remove" x-on:click="typeof remove === 'function' && remove($el.closest('[data-widget]'))" aria-label="Widget entfernen" title="Entfernen (zurück in den Katalog)">
+                    <milled:icon name="x-mark" class="milled-widget__edit-icon" />
                 </button>
             @endif
             @if ($resizable)
