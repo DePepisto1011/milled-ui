@@ -4,6 +4,8 @@
 
 ## 0. AKTUELLER STAND (zuerst lesen)
 
+- **Premium-Looks zurückgestellt (16.12.):** Glassmorphism ist aus presets.json, Preset-Seite, Docs und Tests genommen, bis die kleinen Fehler behoben sind. Look-Infrastruktur bleibt (Dimension look mit nur lach, Code-Anhang l, Picker erscheint erst bei mehr als einem Look). Der fertige Glas-Look samt Style liegt in doc/entwuerfe/premium-glas.json (mit Anleitung zum Wiedereinsetzen; enthält die überarbeiteten Glas-Buttons). Offen für später: Glas wirklich Premium machen (Tabs, Badges, Switch, Akkordeon, Handy, Leistung).
+
 - **Looks reduziert (16.12.):** Nur noch lach und glas (Glassmorphism, Premium, Code m1583106l1 = Graphit + Petrol wie der Standard). Neumorphism und Liquid Glass entfernt. Bei aktivem Look ruht die Schatten-Einstellung (normalizePreset setzt shadow auf Vorgabe, Picker gesperrt mit Hinweis). Überlagerungen im Glas-Look voll deckend, Leisten 92 %. Ebenen: <main> der Website isolate (Seiteninhalt kann den Header nicht überdecken), Preset-Leiste z-40, nicht angeheftete Site-Header z-30.
 
 - **Looks / Premium-Styles (16.12.):** Neue Preset-Dimension look (flach, neumorph, glas, liquid), Code-Anhang l + Index (Reihenfolge s, i, l, x). Daten in presets.json (look[].light/dark Variablen + css mit {S} als Bereich), erzeugt von preset.js und preset.blade.php (beide gespiegelt) und in der Routen-/JS-Prüfung (Regex) sowie Icons::setFromCode berücksichtigt. Styles 

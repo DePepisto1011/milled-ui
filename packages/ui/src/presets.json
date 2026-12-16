@@ -103,21 +103,6 @@
                 "font": "dm-sans",
                 "heading": "dm-sans"
             }
-        },
-        {
-            "id": "glas",
-            "label": "Glassmorphism",
-            "description": "Durchscheinende Glasflächen mit Unschärfe in den Hausfarben von milled ui (Graphit und Petrol).",
-            "preset": {
-                "base": "graphit",
-                "primary": "milled",
-                "radius": "rund",
-                "density": "normal",
-                "font": "inter",
-                "heading": "inter-tight",
-                "look": "glas"
-            },
-            "premium": true
         }
     ],
     "base": [
@@ -777,30 +762,6 @@
             "light": {},
             "dark": {},
             "css": ""
-        },
-        {
-            "id": "glas",
-            "label": "Glassmorphism",
-            "description": "Durchscheinende Flächen mit Unschärfe und heller Kante vor einem farbigen Hintergrund.",
-            "light": {
-                "--milled-look-bg": "color-mix(in srgb, #ffffff 55%, transparent)",
-                "--milled-look-bg-strong": "color-mix(in srgb, #ffffff 72%, transparent)",
-                "--milled-look-edge": "color-mix(in srgb, #ffffff 75%, transparent)",
-                "--milled-look-shadow": "0 8px 32px color-mix(in srgb, var(--color-milled-primary) 18%, transparent)",
-                "--color-milled-line": "color-mix(in srgb, var(--color-milled-ink) 10%, transparent)",
-                "--shadow-milled-surface": "0 8px 32px color-mix(in srgb, var(--color-milled-primary) 18%, transparent)",
-                "--shadow-milled-control": "0 2px 10px color-mix(in srgb, var(--color-milled-primary) 16%, transparent)"
-            },
-            "dark": {
-                "--milled-look-bg": "color-mix(in srgb, #ffffff 8%, transparent)",
-                "--milled-look-bg-strong": "color-mix(in srgb, #ffffff 13%, transparent)",
-                "--milled-look-edge": "color-mix(in srgb, #ffffff 16%, transparent)",
-                "--milled-look-shadow": "0 8px 32px rgb(0 0 0 / 0.45)",
-                "--color-milled-line": "color-mix(in srgb, var(--color-milled-ink) 12%, transparent)",
-                "--shadow-milled-surface": "0 8px 32px rgb(0 0 0 / 0.45)",
-                "--shadow-milled-control": "0 2px 10px rgb(0 0 0 / 0.35)"
-            },
-            "css": "/* Glassmorphism: durchscheinende Flächen mit Unschärfe, feiner heller Kante und weichem Schatten vor einem farbigen Hintergrund */\n{S} {\n    background-color: var(--color-milled-bg);\n    background-image:\n        radial-gradient(52rem 38rem at 8% -8%, color-mix(in srgb, var(--color-milled-primary) 52%, transparent), transparent 62%),\n        radial-gradient(46rem 34rem at 96% 6%, color-mix(in srgb, var(--color-milled-accent) 44%, transparent), transparent 60%),\n        radial-gradient(48rem 40rem at 50% 112%, color-mix(in srgb, var(--color-milled-primary) 34%, transparent), transparent 62%);\n    background-attachment: fixed;\n}\n\n{S} body {\n    background: transparent;\n}\n\n{S} .milled-card:not(.milled-card--primary):not(.milled-card--accent),\n{S} .milled-widget__content,\n{S} .milled-glow-card__inner,\n{S} .milled-stat-card,\n{S} .milled-calendar--standalone,\n{S} .milled-card-item {\n    background: var(--milled-look-bg);\n    border-color: var(--milled-look-edge);\n    box-shadow: var(--milled-look-shadow);\n    -webkit-backdrop-filter: blur(20px) saturate(1.5);\n    backdrop-filter: blur(20px) saturate(1.5);\n}\n\n/* Rahmen um Inhaltsflächen (Widget, Spalte): nur ein zarter Schleier, keine zweite Unschärfe */\n{S} .milled-widget,\n{S} .milled-glow-card,\n{S} .milled-column {\n    background: color-mix(in srgb, var(--milled-look-bg) 30%, transparent);\n    border-color: var(--milled-look-edge);\n    box-shadow: none;\n    -webkit-backdrop-filter: none;\n    backdrop-filter: none;\n}\n\n{S} .milled-sidebar,\n{S} .milled-topbar,\n{S} .milled-navbar,\n{S} .milled-site-header {\n    background: var(--milled-look-bg);\n    border-color: var(--milled-look-edge);\n    -webkit-backdrop-filter: blur(20px) saturate(1.5);\n    backdrop-filter: blur(20px) saturate(1.5);\n}\n\n{S} .milled-input,\n{S} .milled-select,\n{S} .milled-textarea {\n    background: var(--milled-look-bg-strong);\n    border-color: var(--milled-look-edge);\n}\n\n{S} .milled-btn--secondary,\n{S} .milled-btn--outline {\n    background: var(--milled-look-bg);\n    border-color: var(--milled-look-edge);\n    -webkit-backdrop-filter: blur(10px);\n    backdrop-filter: blur(10px);\n}\n\n/* Überlagerungen (Menüs, Dialoge, Suche …) liegen über Text: fast deckend, damit nichts durchscheint */\n{S} .milled-dialog,\n{S} .milled-popover__panel,\n{S} .milled-menu,\n{S} .milled-nav-menu__panel,\n{S} .milled-toast,\n{S} .milled-search,\n{S} .milled-command {\n    background: var(--color-milled-surface);\n    border-color: var(--milled-look-edge);\n    box-shadow: var(--milled-look-shadow);\n    -webkit-backdrop-filter: blur(24px) saturate(1.5);\n    backdrop-filter: blur(24px) saturate(1.5);\n}\n\n{S} .milled-sidebar,\n{S} .milled-topbar,\n{S} .milled-navbar,\n{S} .milled-site-header {\n    background: color-mix(in srgb, var(--color-milled-surface) 92%, transparent);\n}\n\n/* Ebenen: aufgeklappte Menüs bleiben vor den Nachbarflächen, Kopfzeilen vor dem Inhalt */\n{S} :is(.milled-card, .milled-widget, .milled-glow-card, .milled-stat-card, .milled-column):is(:focus-within, :has([aria-expanded='true'])) {\n    position: relative;\n    z-index: 30;\n}\n\n{S} .milled-site-header:not(.milled-site-header--sticky):not(.milled-site-header--floating) {\n    z-index: 30;\n}\n\n{S} .milled-navbar:not(.milled-navbar--sticky) {\n    position: relative;\n    z-index: 30;\n}\n/* Listen und Tabellen in einer Fläche: keine zweite Schachtel */\n{S} .milled-item-group,\n{S} .milled-table-wrap {\n    background: transparent;\n    border-color: var(--milled-look-edge);\n    box-shadow: none;\n}\n"
         }
     ]
 }
