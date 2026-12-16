@@ -60,10 +60,7 @@
         data-editing="false"
     >
         <div class="milled-widget-board__bar">
-            <button type="button" role="switch" class="milled-widget-board__switch" x-on:click="toggleEditing()" x-bind:aria-checked="editing ? 'true' : 'false'" aria-checked="false">
-                <span class="milled-widget-board__track" aria-hidden="true"></span>
-                <span>Anpassen</span>
-            </button>
+            <milled:switch label="Anpassen" x-bind:checked="editing" x-on:change="toggleEditing()" />
         </div>
         <div x-ref="board" x-bind:class="editing ? 'milled-kanban--editable' : ''" {{ $attributes->class('milled-kanban') }}>
             {{ $slot }}

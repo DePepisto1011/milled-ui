@@ -206,10 +206,7 @@
             </div>
             <button type="button" class="milled-widget-board__reset" x-show="editing" x-cloak x-on:click="addColumn()">Spalte hinzufügen</button>
             <button type="button" class="milled-widget-board__reset" x-show="editing" x-cloak x-on:click="reset()">Zurücksetzen</button>
-            <button type="button" role="switch" class="milled-widget-board__switch" x-on:click="editing = ! editing" x-bind:aria-checked="editing ? 'true' : 'false'" aria-checked="false">
-                <span class="milled-widget-board__track" aria-hidden="true"></span>
-                <span>{{ $label }}</span>
-            </button>
+            <milled:switch :label="$label" x-bind:checked="editing" x-on:change="editing = $event.target.checked" />
         </div>
         <div x-ref="grid" data-editable x-bind:data-editing="editing ? 'true' : 'false'" data-editing="false" {{ $attributes->class('milled-widget-grid') }}>{{ $slot }}</div>
         <div x-ref="catalog" data-catalog hidden>{{ $catalog ?? '' }}</div>
