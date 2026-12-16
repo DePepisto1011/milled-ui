@@ -20,13 +20,14 @@
 .milled-badge--neutral { --milled-badge-color: var(--color-milled-muted); background: var(--color-milled-sunken); }
 .milled-badge--primary { --milled-badge-color: var(--color-milled-primary-hover); }
 .milled-badge--accent { --milled-badge-color: var(--color-milled-accent); --milled-badge-text: var(--color-milled-accent-text); }
-.milled-badge--success { --milled-badge-color: var(--color-milled-success); --milled-badge-text: var(--color-milled-success-text); }
-.milled-badge--warning { --milled-badge-color: var(--color-milled-warning); --milled-badge-text: var(--color-milled-warning-text); }
-.milled-badge--danger { --milled-badge-color: var(--color-milled-danger); --milled-badge-text: var(--color-milled-danger-text); }
+.milled-badge--info { --milled-badge-color: var(--color-milled-info); --milled-badge-text: var(--color-milled-info-text); --milled-badge-contrast: var(--color-milled-info-contrast); }
+.milled-badge--success { --milled-badge-color: var(--color-milled-success); --milled-badge-text: var(--color-milled-success-text); --milled-badge-contrast: var(--color-milled-success-contrast); }
+.milled-badge--warning { --milled-badge-color: var(--color-milled-warning); --milled-badge-text: var(--color-milled-warning-text); --milled-badge-contrast: var(--color-milled-warning-contrast); }
+.milled-badge--danger { --milled-badge-color: var(--color-milled-danger); --milled-badge-text: var(--color-milled-danger-text); --milled-badge-contrast: var(--color-milled-danger-contrast); }
 
-/* Gefüllte Variante: volle Farbe mit weißem Text */
+/* Gefüllte Variante: volle Farbe, Text in der passenden Kontrastfarbe (bei Gelb dunkel, sonst hell) */
 .milled-badge--solid {
-    color: var(--color-milled-primary-contrast);
+    color: var(--milled-badge-contrast, var(--color-milled-primary-contrast));
     background: var(--milled-badge-color);
 }
 

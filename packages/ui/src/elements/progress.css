@@ -11,6 +11,7 @@
 }
 
 .milled-progress--accent { --milled-progress-color: var(--color-milled-accent); }
+.milled-progress--info { --milled-progress-color: var(--color-milled-info); }
 .milled-progress--success { --milled-progress-color: var(--color-milled-success); }
 .milled-progress--warning { --milled-progress-color: var(--color-milled-warning); }
 .milled-progress--danger { --milled-progress-color: var(--color-milled-danger); }

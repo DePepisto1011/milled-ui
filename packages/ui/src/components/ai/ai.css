@@ -52,6 +52,7 @@
 .milled-loader--lg { --milled-loader-size: 1.5rem; }
 .milled-loader--current { color: currentColor; }
 .milled-loader--accent { color: var(--color-milled-accent-text); }
+.milled-loader--info { color: var(--color-milled-info-text); }
 .milled-loader--success { color: var(--color-milled-success-text); }
 .milled-loader--warning { color: var(--color-milled-warning-text); }
 .milled-loader--danger { color: var(--color-milled-danger-text); }

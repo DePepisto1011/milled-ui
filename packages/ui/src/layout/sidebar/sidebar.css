@@ -165,12 +165,14 @@ button.milled-nav-item:hover {
 /* Badge-Farben: tint = getönte Fläche (solid), outline = nur Rahmen */
 .milled-nav-item__badge--neutral { --milled-nav-badge: var(--color-milled-muted); }
 .milled-nav-item__badge--accent { --milled-nav-badge: var(--color-milled-accent-text); }
+.milled-nav-item__badge--info { --milled-nav-badge: var(--color-milled-info-text); }
 .milled-nav-item__badge--success { --milled-nav-badge: var(--color-milled-success-text); }
 .milled-nav-item__badge--warning { --milled-nav-badge: var(--color-milled-warning-text); }
 .milled-nav-item__badge--danger { --milled-nav-badge: var(--color-milled-danger-text); }
 
 .milled-nav-item__badge--neutral,
 .milled-nav-item__badge--accent,
+.milled-nav-item__badge--info,
 .milled-nav-item__badge--success,
 .milled-nav-item__badge--warning,
 .milled-nav-item__badge--danger {

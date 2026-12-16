@@ -457,3 +457,5 @@ Ein Repository (GitHub `milled-ui`), zwei Pakete:
 - <milled:alert> hat appearance box|bar|card (bar = frueher callout, card = frueher alert-card), variant info|accent|success|warning|danger (Aliase note=info, tip=success), icon, dismissible, actions-Slot. callout und alert-card sind entfernt (Blade, CSS, Docs, Vorschauen); der Toast ist ein schwebendes Alert (.milled-alert--floating, Klasse milled-toast bleibt als Hook), mit Symbol je Variante.
 - Statusfarben: neues Token --color-milled-info (Blau, hell #2563eb / dunkel #60a5fa, plus -contrast und -text), Warnung jetzt Gelb (hell #ca8a04, dunkel #eab308), Erfolg gruen, Fehler rot; Info ist nicht mehr die Primaerfarbe des Presets.
 
+- Statusfarben sind feste Theme-Tokens wie bei Bootstrap (info blau, success gruen, warning gelb, danger rot; je Farbe, -contrast, -text; hell und dunkel in theme.css). Variante info gibt es jetzt auch bei badge, progress, sidebar-nav-item-badge und loader; gefuellte Badges nutzen --milled-badge-contrast (auf Gelb dunkler Text). Theme-Seite hat den Abschnitt Statusfarben (Klassen muessen ausgeschrieben sein, Tailwind erzeugt keine zusammengesetzten Namen).
+

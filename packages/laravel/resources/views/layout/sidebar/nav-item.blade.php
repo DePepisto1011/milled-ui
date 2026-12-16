@@ -21,7 +21,7 @@
 @props(['href' => null, 'icon' => null, 'iconTrailing' => null, 'current' => null, 'active' => null, 'badge' => null, 'badgeColor' => 'primary', 'badgeVariant' => 'solid', 'disabled' => false])
 
 @php
-    $badgeColor = in_array($badgeColor, ['primary', 'accent', 'neutral', 'success', 'warning', 'danger'], true) ? $badgeColor : 'primary';
+    $badgeColor = in_array($badgeColor, ['primary', 'accent', 'neutral', 'info', 'success', 'warning', 'danger'], true) ? $badgeColor : 'primary';
     $badgeVariant = $badgeVariant === 'outline' ? 'outline' : 'solid';
 
     // Aktuell: ausdrücklich gesetzt (current/active) oder die Adresse des Eintrags entspricht der aufgerufenen Seite

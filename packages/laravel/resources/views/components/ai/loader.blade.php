@@ -24,7 +24,7 @@
     // Wie viele kleine Teile eine Variante zeichnet (die übrigen brauchen keine)
     $parts = ['classic' => 8, 'scan' => 1, 'grid' => 9, 'shuffle' => 3, 'wave' => 5, 'morph' => 1, 'helix' => 5, 'twist' => 3][$variant] ?? 0;
     $size = in_array($size, ['sm', 'md', 'lg'], true) ? $size : 'md';
-    $color = in_array($color, ['primary', 'accent', 'current', 'success', 'warning', 'danger'], true) ? $color : 'primary';
+    $color = in_array($color, ['primary', 'accent', 'current', 'info', 'success', 'warning', 'danger'], true) ? $color : 'primary';
     $hasContent = $label !== null || trim((string) $slot) !== '';
 @endphp
 
