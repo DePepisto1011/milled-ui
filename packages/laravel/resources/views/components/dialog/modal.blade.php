@@ -1,8 +1,8 @@
 {{--
     Milled – Modal (Dialogfenster)
 
-    Öffnen:    <button x-data x-on:click="$dispatch('milled-modal-open', 'name')">
-    Schließen: $dispatch('milled-modal-close', 'name')  oder Esc / Klick auf den Hintergrund / Schließen-Knopf
+    Öffnen:    <milled:modal-trigger name="name"><milled:button>Öffnen</milled:button></milled:modal-trigger>
+    Schließen: <milled:modal-close> um einen Knopf im Fenster, Esc, Klick auf den Hintergrund oder der Schließen-Knopf; aus PHP/JavaScript mit dem Ereignis milled-close
 
     Zustand binden: wire:model="zeigeModal" oder x-model="offen" am Modal; beim Schließen wird das Ereignis "close" ausgelöst.
     Attribute für Alpine/Livewire (wire:*, x-*, @*) landen am äußeren Element, alle anderen am Dialog.

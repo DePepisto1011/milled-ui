@@ -5,11 +5,11 @@
          unscharf. Treffer kommen aus einer festen Liste (items) oder von einer Adresse (source), die mit ?q=… JSON liefert.
     Warum: Eine Seitensuche für Shops, Dokumentationen und Verwaltungen. Anders als die Command-Palette (Befehle) geht es hier
            um Inhalte: Enter öffnet den gewählten Treffer, ohne Auswahl schickt es die Eingabe an eine eigene Suchseite (action).
-           Öffnen geht per Ereignis: x-on:click="$dispatch('milled-search-open')" (mit name nur die passende Suche) oder per Kurzbefehl.
+           Öffnen geht mit <milled:search-trigger> um einen Knopf (mit name nur die passende Suche), per Ereignis (milled-open) oder per Kurzbefehl.
 
     Aufbau:
       <milled:search source="/suche" action="/suche/ergebnisse" shortcut="/" />
-      <button type="button" x-on:click="$dispatch('milled-search-open')">Suchen</button>
+      <milled:search-trigger><milled:button>Suchen</milled:button></milled:search-trigger>
 
     Die Adresse (source) liefert auf ?q=… eine JSON-Liste: [{"label": "Button", "href": "/docs/button", "description": "…", "group": "Aktionen"}].
     Es zählen nur Adressen, die mit /, #, ? oder http(s):// beginnen. Treffer werden nach group gruppiert.
@@ -23,7 +23,7 @@
       param        Name des Suchfelds im Formular (Standard: q)
       min          kleinste Länge der Eingabe, ab der gesucht wird (Standard: 1 bei items, 2 bei source)
       limit        höchste Zahl angezeigter Treffer (Standard: 8)
-      name         Name, falls mehrere Suchen auf einer Seite sind: öffnet dann nur bei $dispatch('milled-search-open', 'name')
+      name         Name, falls mehrere Suchen auf einer Seite sind: öffnet dann nur bei <milled:search-trigger name="name"> bzw. dem Ereignis milled-open mit diesem Namen (ohne name heißt sie "search")
       shortcut     Kurzbefehl: "/" (außerhalb von Eingabefeldern) oder "mod+k" (Strg/Cmd + Taste); mehrere als Liste ['/', 'mod+k'] oder mit
                    Komma ("/,mod+k"); false = keiner (Standard: false)
       placeholder  Platzhalter im Suchfeld

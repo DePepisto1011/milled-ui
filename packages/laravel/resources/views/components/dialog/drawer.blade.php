@@ -3,7 +3,7 @@
 
     Sieht aus wie die Sidebar: getönter Hintergrund, Einträge als Pillen, Gruppen mit kleiner Überschrift,
     Fußbereich unten. Darin passen <milled:sidebar-group> und <milled:nav-item> genauso wie Formulare.
-    Öffnen/Schließen wie beim Modal (Ereignisse "milled-modal-open"/"milled-modal-close" mit dem Namen).
+    Öffnen mit <milled:drawer-trigger name="…"> um einen Knopf, Schließen mit <milled:drawer-close>; beide kennen nur den Namen (aus PHP/JavaScript: Ereignisse milled-open / milled-close).
 
     Props:
       name         eindeutiger Name

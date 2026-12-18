@@ -2,14 +2,14 @@
     Milled – Command-Palette
 
     Was: Suchfeld mit filterbarer Liste (Strg/Cmd + K). Einträge sind <milled:command-item>.
-    Warum: Schneller Zugriff auf Aktionen per Tastatur. Öffnen geht auch per Ereignis:
-           x-on:click="$dispatch('milled-command-open')"
+    Warum: Schneller Zugriff auf Aktionen per Tastatur. Öffnen geht auch mit <milled:command-trigger> um einen Knopf
+           oder per Ereignis (milled-open, Name "command")
 
     Props:
       teleport     body | #id | .klasse | false: wohin der Overlay im Dokument verschoben wird (Standard: body); dort wirken weder transform, filter, overflow noch z-index der Umgebung auf ihn; false lässt ihn an Ort und Stelle (z. B. in einer Vorschau mit eigenem Preset)
       placeholder  Platzhaltertext im Suchfeld
       shortcut     Taste zusammen mit Strg/Cmd (Standard: k); false = kein Kurzbefehl
-      name         Name, falls mehrere Paletten auf einer Seite sind: öffnet dann nur bei $dispatch('milled-command-open', 'name')
+      name         Name, falls mehrere Paletten auf einer Seite sind: öffnet dann nur bei <milled:command-trigger name="name"> bzw. dem Ereignis milled-open mit diesem Namen (ohne name heißt sie "command")
       label        Zugänglicher Name des Dialogs (Standard: Befehlspalette)
 --}}
 @props(['placeholder' => __('milled::milled.command.placeholder'), 'shortcut' => 'k', 'name' => null, 'label' => __('milled::milled.command.label'), 'teleport' => 'body'])
