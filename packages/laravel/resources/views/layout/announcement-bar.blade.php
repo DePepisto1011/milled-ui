@@ -74,12 +74,12 @@
                 @endforeach
             </div>
             <div class="milled-announcement__controls">
-                <button type="button" class="milled-announcement__btn" aria-label="Vorheriger Hinweis" x-on:click="go(-1)"><milled:icon name="chevron-left" class="milled-announcement__icon" /></button>
-                <button type="button" class="milled-announcement__btn" x-bind:aria-label="paused ? 'Wechseln fortsetzen' : 'Wechseln anhalten'" aria-label="Wechseln anhalten" x-on:click="paused = ! paused">
+                <button type="button" class="milled-announcement__btn" aria-label="{{ __('milled::milled.announcement.previous') }}" x-on:click="go(-1)"><milled:icon name="chevron-left" class="milled-announcement__icon" /></button>
+                <button type="button" class="milled-announcement__btn" x-bind:aria-label="paused ? @js(__('milled::milled.announcement.resume')) : @js(__('milled::milled.announcement.pause'))" aria-label="{{ __('milled::milled.announcement.pause') }}" x-on:click="paused = ! paused">
                     <milled:icon name="pause" class="milled-announcement__icon" x-show="! paused" />
                     <milled:icon name="play" class="milled-announcement__icon" x-show="paused" x-cloak />
                 </button>
-                <button type="button" class="milled-announcement__btn" aria-label="Nächster Hinweis" x-on:click="go(1)"><milled:icon name="chevron-right" class="milled-announcement__icon" /></button>
+                <button type="button" class="milled-announcement__btn" aria-label="{{ __('milled::milled.announcement.next') }}" x-on:click="go(1)"><milled:icon name="chevron-right" class="milled-announcement__icon" /></button>
             </div>
         @else
             <ul class="milled-announcement__list">

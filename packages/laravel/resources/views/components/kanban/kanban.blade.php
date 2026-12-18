@@ -65,16 +65,16 @@
         data-editing="false"
     >
         <div class="milled-widget-board__bar">
-            <milled:switch label="Anpassen" x-bind:checked="editing" x-on:change="toggleEditing()" />
+            <milled:switch :label="__('milled::milled.kanban.customize')" x-bind:checked="editing" x-on:change="toggleEditing()" />
         </div>
         <div x-ref="board" x-bind:class="editing ? 'milled-kanban--editable' : ''" {{ $attributes->class('milled-kanban') }}>
             {{ $slot }}
             <button type="button" class="milled-kanban__add-column" data-milled-add-column>
-                <milled:icon name="plus" class="milled-kanban__icon" /> Spalte hinzufügen
+                <milled:icon name="plus" class="milled-kanban__icon" /> {{ __('milled::milled.kanban.add_column') }}
             </button>
         </div>
         {{-- Vorlagen für neue Spalten und Karten --}}
-        <template data-milled-column-template><milled:kanban-column id="__neu__" title="Neue Spalte" /></template>
+        <template data-milled-column-template><milled:kanban-column id="__neu__" :title="__('milled::milled.kanban.new_column')" /></template>
         <template data-milled-card-template>
             @isset($newCard)
                 {{ $newCard }}

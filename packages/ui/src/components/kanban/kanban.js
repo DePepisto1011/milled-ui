@@ -5,6 +5,7 @@
  * Spalten hinzufügen, umbenennen, verschieben, löschen und Karten hinzufügen, umbenennen, löschen.
  * Jede Änderung wird als Ereignis gemeldet (siehe kanban.blade.php).
  */
+import { t } from '../../lib/i18n.js';
 import { insertionIndex } from '../../lib/sort.js';
 
 export function kanban() {
@@ -46,7 +47,7 @@ export function kanban() {
         },
         toggleEditing() {
             this.editing = !this.editing;
-            this.status = this.editing ? 'Anpassen an: Spalten und Karten lassen sich bearbeiten' : 'Anpassen aus';
+            this.status = this.editing ? t('kanban.editing_on') : t('kanban.editing_off');
         },
         // Aktualisiert die Zahlen in den Spaltenköpfen (Anzahl Karten je Spalte).
         refreshCounts() {
@@ -334,7 +335,7 @@ export function kanban() {
             column.dataset.id = this.uid('spalte');
             this.board().insertBefore(column, this.board().querySelector('[data-milled-add-column]'));
             this.refreshCounts();
-            this.status = 'Spalte hinzugefügt';
+            this.status = t('kanban.column_added');
             this.$dispatch('milled-kanban-column-add', { id: column.dataset.id, title: this.titleOf(column), index: this.columns().indexOf(column) });
             column.scrollIntoView({ inline: 'nearest', block: 'nearest' });
             this.renameColumn(column);
@@ -348,7 +349,7 @@ export function kanban() {
         },
         askDeleteColumn(column) {
             if (this.columns().length < 2) {
-                this.status = 'Die letzte Spalte kann nicht gelöscht werden';
+                this.status = t('kanban.last_column');
                 return;
             }
             const count = this.cards(this.listOf(column)).length;
@@ -359,7 +360,7 @@ export function kanban() {
             const target = this.neighbour(column);
             const box = column.querySelector('[data-milled-confirm]');
             box.querySelector('[data-milled-confirm-text]').textContent =
-                count + (count === 1 ? ' Karte wandert' : ' Karten wandern') + ' nach „' + this.titleOf(target) + '“.';
+                t(count === 1 ? 'kanban.cards_move_one' : 'kanban.cards_move_many', { count, target: this.titleOf(target) });
             box.hidden = false;
             box.querySelector('[data-action="confirm-delete-column"]')?.focus();
         },
@@ -383,7 +384,7 @@ export function kanban() {
             });
             column.remove();
             this.refreshCounts();
-            this.status = 'Spalte gelöscht, ' + moved.length + ' Karten nach ' + this.titleOf(target) + ' verschoben';
+            this.status = t('kanban.column_deleted', { count: moved.length, target: this.titleOf(target) });
             this.$dispatch('milled-kanban-column-delete', { id, to, moved: moved.length });
         },
 
@@ -431,7 +432,7 @@ export function kanban() {
             input.value = '';
             input.focus();
             this.refreshCounts();
-            this.status = title.slice(0, 40) + ' zu ' + this.titleOf(column) + ' hinzugefügt';
+            this.status = t('kanban.card_added', { title: title.slice(0, 40), column: this.titleOf(column) });
             this.$dispatch('milled-kanban-card-add', { id: card.dataset.id, column: column.dataset.id ?? null, title, index: this.cards(list).indexOf(card) });
         },
         editCard(card) {
@@ -452,7 +453,7 @@ export function kanban() {
             const id = card.dataset.id ?? null;
             card.remove();
             this.refreshCounts();
-            this.status = title.slice(0, 40) + ' gelöscht';
+            this.status = t('kanban.card_deleted', { title: title.slice(0, 40) });
             this.$dispatch('milled-kanban-card-delete', { id, column: column?.dataset.id ?? null });
             (next ?? column?.querySelector('.milled-column__add'))?.focus?.();
         },
@@ -464,7 +465,7 @@ export function kanban() {
             input.className = 'milled-kanban__input';
             input.value = element.textContent.trim();
             input.maxLength = max;
-            input.setAttribute('aria-label', kind === 'column' ? 'Name der Spalte' : 'Titel der Karte');
+            input.setAttribute('aria-label', kind === 'column' ? t('kanban.column_name') : t('kanban.card_title_label'));
             element.replaceWith(input);
             this.editor = { kind, input, element, owner, old: input.value };
             input.focus();
@@ -484,14 +485,14 @@ export function kanban() {
                 editor.owner.setAttribute('aria-label', text);
                 if (text !== editor.old) {
                     this.$dispatch('milled-kanban-column-rename', { id: editor.owner.dataset.id ?? null, title: text });
-                    this.status = 'Spalte umbenannt in ' + text;
+                    this.status = t('kanban.column_renamed', { title: text });
                 }
                 editor.owner.querySelector('[data-action="rename-column"]')?.focus();
             } else {
                 editor.owner.draggable = true;
                 if (text !== editor.old) {
                     this.$dispatch('milled-kanban-card-edit', { id: editor.owner.dataset.id ?? null, title: text });
-                    this.status = 'Karte umbenannt in ' + text.slice(0, 40);
+                    this.status = t('kanban.card_renamed', { title: text.slice(0, 40) });
                 }
                 editor.owner.focus();
             }

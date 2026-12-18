@@ -77,20 +77,20 @@
         {{-- Bedienelemente immer oben rechts in der Ecke: Griff zum Verschieben, Entfernen und Stift für die Breite --}}
         <x-slot:controls>
             @if ($name)
-                <button type="button" class="milled-widget__grip" data-widget-grip aria-label="Widget verschieben: ziehen oder Alt plus Pfeiltasten" title="Verschieben (ziehen oder Alt + Pfeiltasten)">
+                <button type="button" class="milled-widget__grip" data-widget-grip aria-label="{{ __('milled::milled.widget.move_hint') }}" title="{{ __('milled::milled.widget.move') }}">
                     <milled:icon name="arrows-up-down" class="milled-widget__edit-icon" />
                 </button>
-                <button type="button" class="milled-widget__remove" x-on:click="typeof remove === 'function' && remove($el.closest('[data-widget]'))" aria-label="Widget entfernen" title="Entfernen (zurück in den Katalog)">
+                <button type="button" class="milled-widget__remove" x-on:click="typeof remove === 'function' && remove($el.closest('[data-widget]'))" aria-label="{{ __('milled::milled.widget.remove') }}" title="{{ __('milled::milled.widget.remove_title') }}">
                     <milled:icon name="x-mark" class="milled-widget__edit-icon" />
                 </button>
             @endif
             @if ($resizable)
                 <div class="milled-widget__edit">
-                    <button type="button" class="milled-widget__edit-btn" x-on:click="open = ! open" x-bind:aria-expanded="open ? 'true' : 'false'" aria-expanded="false" aria-controls="{{ $id }}-breite" aria-label="Breite des Widgets ändern" title="Breite ändern">
+                    <button type="button" class="milled-widget__edit-btn" x-on:click="open = ! open" x-bind:aria-expanded="open ? 'true' : 'false'" aria-expanded="false" aria-controls="{{ $id }}-breite" aria-label="{{ __('milled::milled.widget.change_width') }}" title="{{ __('milled::milled.widget.change_width_short') }}">
                         <milled:icon name="pencil-square" class="milled-widget__edit-icon" />
                     </button>
-                    <div id="{{ $id }}-breite" class="milled-widget__edit-panel milled-panel" x-show="open" x-cloak role="group" aria-label="Breite in Spalten von 12">
-                        <p class="milled-widget__edit-title">Breite <span class="tabular-nums" x-text="span + ' von 12'">{{ $span }} von 12</span></p>
+                    <div id="{{ $id }}-breite" class="milled-widget__edit-panel milled-panel" x-show="open" x-cloak role="group" aria-label="{{ __('milled::milled.widget.width_in_columns') }}">
+                        <p class="milled-widget__edit-title">{{ __('milled::milled.widget.width') }} <span class="tabular-nums" x-text="span + @js(' '.__('milled::milled.widget.of_twelve'))">{{ $span }} {{ __('milled::milled.widget.of_twelve') }}</span></p>
                         <div class="milled-widget__edit-bar" aria-hidden="true">
                             @for ($i = 1; $i <= 12; $i++)<span x-bind:data-on="{{ $i }} <= span ? 'true' : 'false'"></span>@endfor
                         </div>

@@ -12,37 +12,37 @@
 
 <section class="milled-column" data-milled-column data-id="{{ $id }}" aria-label="{{ $title }}" {{ $attributes }}>
     <header class="milled-column__header">
-        <button type="button" class="milled-column__grip" draggable="true" data-milled-column-grip aria-label="Spalte verschieben: ziehen oder Alt plus Pfeil links oder rechts" title="Spalte verschieben">
+        <button type="button" class="milled-column__grip" draggable="true" data-milled-column-grip aria-label="{{ __('milled::milled.kanban.move_column_hint') }}" title="{{ __('milled::milled.kanban.move_column') }}">
             <milled:icon name="arrows-right-left" class="milled-kanban__icon" />
         </button>
         <span class="milled-column__title" data-milled-column-title>{{ $title }}</span>
         <span class="milled-column__count" data-milled-count></span>
         <span class="milled-column__tools">
-            <button type="button" class="milled-column__tool" data-action="rename-column" aria-label="Spalte umbenennen" title="Umbenennen">
+            <button type="button" class="milled-column__tool" data-action="rename-column" aria-label="{{ __('milled::milled.kanban.rename_column') }}" title="{{ __('milled::milled.kanban.rename') }}">
                 <milled:icon name="pencil-square" class="milled-kanban__icon" />
             </button>
-            <button type="button" class="milled-column__tool milled-column__tool--danger" data-action="delete-column" aria-label="Spalte löschen" title="Spalte löschen">
+            <button type="button" class="milled-column__tool milled-column__tool--danger" data-action="delete-column" aria-label="{{ __('milled::milled.kanban.delete_column') }}" title="{{ __('milled::milled.kanban.delete_column') }}">
                 <milled:icon name="trash" class="milled-kanban__icon" />
             </button>
         </span>
     </header>
-    <div class="milled-column__confirm" data-milled-confirm hidden role="alertdialog" aria-label="Spalte löschen bestätigen">
+    <div class="milled-column__confirm" data-milled-confirm hidden role="alertdialog" aria-label="{{ __('milled::milled.kanban.delete_column_confirm') }}">
         <p data-milled-confirm-text></p>
         <div class="milled-column__confirm-actions">
-            <milled:button variant="outline-danger" size="sm" data-action="confirm-delete-column">Löschen</milled:button>
-            <milled:button variant="ghost" size="sm" data-action="cancel-delete-column">Abbrechen</milled:button>
+            <milled:button variant="outline-danger" size="sm" data-action="confirm-delete-column">{{ __('milled::milled.kanban.delete') }}</milled:button>
+            <milled:button variant="ghost" size="sm" data-action="cancel-delete-column">{{ __('milled::milled.kanban.cancel') }}</milled:button>
         </div>
     </div>
     <ul class="milled-column__list" data-milled-list>{{ $slot }}</ul>
     <footer class="milled-column__footer">
         <button type="button" class="milled-column__add" data-action="open-add-card">
-            <milled:icon name="plus" class="milled-kanban__icon" /> Karte hinzufügen
+            <milled:icon name="plus" class="milled-kanban__icon" /> {{ __('milled::milled.kanban.add_card') }}
         </button>
         <form class="milled-column__form" data-milled-add-form hidden>
-            <milled:input type="text" size="sm" name="titel" placeholder="Titel der Karte" aria-label="Titel der neuen Karte" maxlength="120" autocomplete="off" />
+            <milled:input type="text" size="sm" name="titel" placeholder="{{ __('milled::milled.kanban.card_title') }}" aria-label="{{ __('milled::milled.kanban.new_card_title') }}" maxlength="120" autocomplete="off" />
             <div class="milled-column__form-actions">
-                <milled:button type="submit" size="sm">Hinzufügen</milled:button>
-                <milled:button variant="ghost" size="sm" data-action="cancel-add-card">Fertig</milled:button>
+                <milled:button type="submit" size="sm">{{ __('milled::milled.kanban.add') }}</milled:button>
+                <milled:button variant="ghost" size="sm" data-action="cancel-add-card">{{ __('milled::milled.kanban.done') }}</milled:button>
             </div>
         </form>
     </footer>

@@ -19,7 +19,7 @@
       default  die <milled:widget-column>-Einträge (oder Widgets direkt, ohne Anpassen-Modus)
       catalog  Widgets, die anfangs nicht angezeigt werden, aber über "Widget hinzufügen" einsetzbar sind (nur mit editable; brauchen name und title)
 --}}
-@props(['editable' => false, 'name' => null, 'label' => 'Anpassen'])
+@props(['editable' => false, 'name' => null, 'label' => null])
 
 @php
     $editable = filter_var($editable, FILTER_VALIDATE_BOOLEAN);
@@ -31,6 +31,8 @@
         x-data="{
             editing: false,
             name: @js($name),
+            texts: @js(__('milled::milled.widget_grid')),
+            msg(key, params = {}) { let text = this.texts[key] ?? key; for (const [name, value] of Object.entries(params)) { text = text.replace(':' + name, value) } return text },
             status: '',
             dragging: null,
             spans: {},
@@ -89,7 +91,7 @@
                 while (this.columns().some((c) => c.dataset.column === id) || this.removed.includes(id)) { n++; id = 'spalte-' + n }
                 this.newColumn(id, 4);
                 this.save();
-                this.status = 'Spalte hinzugefügt';
+                this.status = this.msg('column_added');
             },
             removeColumn(col) {
                 if (! col || this.columns().length < 2) { return }
@@ -99,7 +101,7 @@
                 delete this.spans[id];
                 col.remove();
                 this.save();
-                this.status = 'Spalte entfernt, ihre Widgets stehen im Katalog';
+                this.status = this.msg('column_removed');
             },
             refresh() { this.total = this.columns().length; this.hidden = [...this.$refs.catalog.querySelectorAll(':scope > [data-widget]')].map((w) => ({ id: w.dataset.widget, title: w.dataset.widgetTitle || w.dataset.widget })) },
             save() {
@@ -115,7 +117,7 @@
                 if (key) { localStorage.removeItem(key) }
                 location.reload();
             },
-            setSpan(col, value) { this.spans[col.dataset.column] = value; this.save(); this.status = 'Spalte ' + value + ' von 12' },
+            setSpan(col, value) { this.spans[col.dataset.column] = value; this.save(); this.status = this.msg('column_width', { value }) },
             add(id) {
                 const el = this.find(id);
                 const col = this.columns()[0];
@@ -124,13 +126,13 @@
                 if (this.editing) { el.setAttribute('draggable', 'true') }
                 this.addOpen = false;
                 this.save();
-                this.status = (el.dataset.widgetTitle || 'Widget') + ' hinzugefügt';
+                this.status = this.msg('widget_added', { title: el.dataset.widgetTitle || this.msg('widget') });
             },
             remove(el) {
                 if (! el) { return }
                 this.$refs.catalog.appendChild(el);
                 this.save();
-                this.status = (el.dataset.widgetTitle || 'Widget') + ' entfernt, im Katalog zu finden';
+                this.status = this.msg('widget_removed', { title: el.dataset.widgetTitle || this.msg('widget') });
             },
             start(e) {
                 const el = e.target.closest ? e.target.closest('[data-widget]') : null;
@@ -183,7 +185,7 @@
                 grip.focus();
                 this.save();
                 const column = el.parentNode;
-                this.status = (el.dataset.widgetTitle || 'Widget') + ': Spalte ' + (this.columns().indexOf(column) + 1) + ', Position ' + (this.widgetsIn(column).indexOf(el) + 1);
+                this.status = this.msg('widget_position', { title: el.dataset.widgetTitle || this.msg('widget'), column: this.columns().indexOf(column) + 1, position: this.widgetsIn(column).indexOf(el) + 1 });
             },
         }"
         x-on:dragstart="start($event)"
@@ -196,17 +198,17 @@
         <div class="milled-widget-board__bar">
             <div class="milled-widget-board__add" x-show="editing" x-cloak>
                 <button type="button" class="milled-widget-board__reset" x-on:click="addOpen = ! addOpen" x-bind:aria-expanded="addOpen ? 'true' : 'false'" aria-expanded="false" aria-haspopup="true" x-bind:disabled="hidden.length === 0">
-                    Widget hinzufügen <span class="tabular-nums" x-text="hidden.length ? '(' + hidden.length + ')' : ''"></span>
+                    {{ __('milled::milled.widget.add') }} <span class="tabular-nums" x-text="hidden.length ? '(' + hidden.length + ')' : ''"></span>
                 </button>
-                <div class="milled-widget__edit-panel milled-widget-board__catalog" x-show="addOpen" x-cloak x-on:click.outside="addOpen = false" role="group" aria-label="Verfügbare Widgets">
+                <div class="milled-widget__edit-panel milled-widget-board__catalog" x-show="addOpen" x-cloak x-on:click.outside="addOpen = false" role="group" aria-label="{{ __('milled::milled.widget.available') }}">
                     <template x-for="item in hidden" x-bind:key="item.id">
                         <button type="button" x-on:click="add(item.id)" x-text="item.title"></button>
                     </template>
                 </div>
             </div>
-            <button type="button" class="milled-widget-board__reset" x-show="editing" x-cloak x-on:click="addColumn()">Spalte hinzufügen</button>
-            <button type="button" class="milled-widget-board__reset" x-show="editing" x-cloak x-on:click="reset()">Zurücksetzen</button>
-            <milled:switch :label="$label" x-bind:checked="editing" x-on:change="editing = $event.target.checked" />
+            <button type="button" class="milled-widget-board__reset" x-show="editing" x-cloak x-on:click="addColumn()">{{ __('milled::milled.kanban.add_column') }}</button>
+            <button type="button" class="milled-widget-board__reset" x-show="editing" x-cloak x-on:click="reset()">{{ __('milled::milled.widget.reset') }}</button>
+            <milled:switch :label="$label ?? __('milled::milled.kanban.customize')" x-bind:checked="editing" x-on:change="editing = $event.target.checked" />
         </div>
         <div x-ref="grid" data-editable x-bind:data-editing="editing ? 'true' : 'false'" data-editing="false" {{ $attributes->class('milled-widget-grid') }}>{{ $slot }}</div>
         <div x-ref="catalog" data-catalog hidden>{{ $catalog ?? '' }}</div>
