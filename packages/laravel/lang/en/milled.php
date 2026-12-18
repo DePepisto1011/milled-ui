@@ -18,6 +18,8 @@ return [
         'choose' => 'Please choose',
         'back' => 'Back',
         'main_navigation' => 'Main navigation',
+        'navigation' => 'Navigation',
+        'home' => 'Home',
         'open_navigation' => 'Open navigation',
         'close_navigation' => 'Close navigation',
         'breadcrumbs' => 'Breadcrumbs',

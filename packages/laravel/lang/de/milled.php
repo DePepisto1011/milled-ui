@@ -18,6 +18,8 @@ return [
         'choose' => 'Bitte wählen',
         'back' => 'Zurück',
         'main_navigation' => 'Hauptnavigation',
+        'navigation' => 'Navigation',
+        'home' => 'Start',
         'open_navigation' => 'Navigation öffnen',
         'close_navigation' => 'Navigation schließen',
         'breadcrumbs' => 'Brotkrumen',
