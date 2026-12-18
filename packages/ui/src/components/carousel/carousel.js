@@ -5,7 +5,7 @@
  * Carousel: waagerecht scrollende Folien mit Einrasten (CSS scroll-snap).
  * Pfeile, Indikatoren und externe Bedienelemente (Name) steuern nur das Scrollen der Spur.
  */
-export function carousel({ name = '', advance = 'slide', scroll = 'smooth', wrap = 'none', autoplay = false, interval = 5000 } = {}) {
+export function carousel({ name = '', advance = 'slide', scroll = 'smooth', wrap = 'none', autoplay = false, interval = 5000, drag = true } = {}) {
     return {
         name,
         canPrev: false,
@@ -16,6 +16,9 @@ export function carousel({ name = '', advance = 'slide', scroll = 'smooth', wrap
         paused: false,
         init() {
             this.$nextTick(() => this.update());
+            if (drag) {
+                this.$nextTick(() => this.enableDrag());
+            }
             window.addEventListener('resize', () => this.update());
             if (autoplay && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 this.timer = setInterval(() => {
@@ -24,6 +27,104 @@ export function carousel({ name = '', advance = 'slide', scroll = 'smooth', wrap
                     }
                 }, Math.max(1000, Number(interval) || 5000));
             }
+        },
+        /**
+         * Ziehen mit Maus und Stift (wie eine Hand): Touch scrollt schon von selbst, hier kommt dasselbe Gefühl für Maus und Stift.
+         * Nach dem Loslassen gleitet die Spur mit Schwung zur nächsten Folie (Geschwindigkeit bestimmt, wie weit).
+         */
+        enableDrag() {
+            const track = this.$refs.track;
+            let state = null;
+            let suppressClick = false;
+
+            const restoreSnap = () => {
+                track.style.scrollSnapType = '';
+                track.classList.remove('is-dragging', 'is-settling');
+            };
+
+            track.addEventListener('dragstart', (event) => event.preventDefault());
+            track.addEventListener('click', (event) => {
+                if (suppressClick) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    suppressClick = false;
+                }
+            }, true);
+
+            track.addEventListener('pointerdown', (event) => {
+                if (event.pointerType === 'touch' || event.button !== 0 || event.target.closest('input, textarea, select, [contenteditable], [data-no-drag]')) {
+                    return;
+                }
+                if (track.scrollWidth <= track.clientWidth + 1) {
+                    return;
+                }
+                state = { id: event.pointerId, x: event.clientX, left: track.scrollLeft, lastX: event.clientX, lastT: performance.now(), velocity: 0, moved: false };
+            });
+
+            track.addEventListener('pointermove', (event) => {
+                if (!state || event.pointerId !== state.id) {
+                    return;
+                }
+                const dx = event.clientX - state.x;
+                if (!state.moved) {
+                    if (Math.abs(dx) < 5) {
+                        return;
+                    }
+                    state.moved = true;
+                    this.paused = true;
+                    track.setPointerCapture(event.pointerId);
+                    track.classList.add('is-dragging');
+                    track.style.scrollSnapType = 'none';
+                }
+                const now = performance.now();
+                const dt = Math.max(1, now - state.lastT);
+                state.velocity = 0.8 * state.velocity + 0.2 * ((event.clientX - state.lastX) / dt);
+                state.lastX = event.clientX;
+                state.lastT = now;
+                track.scrollLeft = state.left - dx;
+            });
+
+            const release = (event) => {
+                if (!state || event.pointerId !== state.id) {
+                    return;
+                }
+                const wasMoved = state.moved;
+                const velocity = performance.now() - state.lastT > 100 ? 0 : state.velocity;
+                state = null;
+                if (!wasMoved) {
+                    return;
+                }
+                suppressClick = true;
+                setTimeout(() => { suppressClick = false; }, 0);
+                if (track.hasPointerCapture(event.pointerId)) {
+                    track.releasePointerCapture(event.pointerId);
+                }
+
+                // Zielfolie: aktuelle Position plus Schwung (bis ca. 250 ms Auslauf), dann die nächstliegende Einrastposition
+                const slides = this.slides();
+                const max = track.scrollWidth - track.clientWidth;
+                const projected = track.scrollLeft - velocity * 250;
+                let best = slides[0];
+                slides.forEach((slide) => {
+                    if (Math.abs(Math.min(this.stop(slide), max) - projected) < Math.abs(Math.min(this.stop(best), max) - projected)) {
+                        best = slide;
+                    }
+                });
+                const target = best ? Math.max(0, Math.min(this.stop(best), max)) : track.scrollLeft;
+
+                track.classList.remove('is-dragging');
+                track.classList.add('is-settling');
+                track.scrollTo({ left: target, behavior: this.behavior() });
+                const done = () => restoreSnap();
+                if ('onscrollend' in window) {
+                    track.addEventListener('scrollend', done, { once: true });
+                    setTimeout(done, 900);
+                } else {
+                    setTimeout(done, 450);
+                }
+            };
+            track.addEventListener('pointerup', release);
+            track.addEventListener('pointercancel', release);
         },
         slides() {
             return Array.from(this.$refs.track.children);

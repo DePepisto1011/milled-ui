@@ -23,6 +23,13 @@
 }
 
 .milled-carousel__track::-webkit-scrollbar { display: none; }
+
+/* Ziehen mit Maus/Stift: Hand-Cursor, beim Ziehen kein Textmarkieren; Touch scrollt nativ */
+@media (hover: hover) and (pointer: fine) {
+    .milled-carousel__track[data-drag='true'] { cursor: grab; }
+    .milled-carousel__track.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+    .milled-carousel__track.is-dragging * { pointer-events: none; }
+}
 .milled-carousel__track[data-snap='mandatory'] { scroll-snap-type: x mandatory; }
 .milled-carousel__track:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; border-radius: var(--radius-milled-input); }
 

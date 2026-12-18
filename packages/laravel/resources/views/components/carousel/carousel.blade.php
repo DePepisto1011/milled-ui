@@ -18,13 +18,14 @@
       scroll           smooth | instant (Standard: smooth)
       advance          slide | page: Pfeile springen eine Folie oder eine Seite (Standard: slide)
       wrap             none | rewind: nach der letzten Folie wieder zur ersten (Standard: none)
+      drag             true = mit Maus oder Stift ziehen wie mit der Hand (Hand-Cursor, Schwung, rastet ein); Touch wischt immer (Standard: true)
       name             Eindeutiger Name, um externe <milled:carousel-controls> zu verbinden
       track-class       Zusätzliche Klassen für die Spur
       label            Zugänglicher Name (Standard: Karussell)
     Slots:
       default  die <milled:carousel-slide>-Folien
 --}}
-@props(['arrows' => true, 'arrowsPosition' => 'inside', 'autoplay' => false, 'autoplayInterval' => 5000, 'indicators' => false, 'disabled' => false, 'fade' => false, 'bleed' => false, 'snap' => 'proximity', 'scroll' => 'smooth', 'advance' => 'slide', 'wrap' => 'none', 'name' => '', 'trackClass' => '', 'label' => __('milled::milled.carousel.label')])
+@props(['arrows' => true, 'arrowsPosition' => 'inside', 'autoplay' => false, 'autoplayInterval' => 5000, 'indicators' => false, 'disabled' => false, 'fade' => false, 'bleed' => false, 'snap' => 'proximity', 'scroll' => 'smooth', 'advance' => 'slide', 'wrap' => 'none', 'drag' => true, 'name' => '', 'trackClass' => '', 'label' => __('milled::milled.carousel.label')])
 
 @php
     $arrowsPosition = in_array($arrowsPosition, ['inside', 'overlap', 'outside'], true) ? $arrowsPosition : 'inside';
@@ -39,7 +40,7 @@
     role="region"
     aria-roledescription="{{ __('milled::milled.carousel.label') }}"
     aria-label="{{ $label }}"
-    x-data="milledCarousel({ name: @js((string) $name), advance: @js($advance), scroll: @js($scroll), wrap: @js($wrap), autoplay: @js((bool) $autoplay), interval: {{ (int) $autoplayInterval }} })"
+    x-data="milledCarousel({ name: @js((string) $name), advance: @js($advance), scroll: @js($scroll), wrap: @js($wrap), drag: @js((bool) $drag), autoplay: @js((bool) $autoplay), interval: {{ (int) $autoplayInterval }} })"
     x-on:mouseenter="paused = true"
     x-on:mouseleave="paused = false"
     x-on:focusin="paused = true"
@@ -52,6 +53,7 @@
             x-ref="track"
             class="milled-carousel__track {{ $trackClass }}"
             data-snap="{{ $snap }}"
+            @if ($drag) data-drag="true" @endif
             tabindex="0"
             aria-live="{{ $autoplay ? 'off' : 'polite' }}"
             x-on:scroll.passive="update()"
