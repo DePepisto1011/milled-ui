@@ -141,6 +141,10 @@ return [
         'minute' => 'Minute',
         'done' => 'Fertig',
     ],
+    'image' => [
+        'failed' => 'Bild konnte nicht geladen werden',
+    ],
+
     'carousel' => [
         'label' => 'Karussell',
         'slide' => 'Folie',

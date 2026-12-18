@@ -1,0 +1,62 @@
+/* Milled – image */
+
+.milled-image {
+    position: relative;
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    isolation: isolate; /* Mischmodus wirkt nur auf Rahmen und Farbe dahinter, nicht auf die Seite */
+}
+
+.milled-image__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* Mit Seitenverhältnis füllt das Bild den Rahmen und wird nach fit zugeschnitten */
+.milled-image--ratio { aspect-ratio: var(--milled-image-ratio); }
+.milled-image--ratio .milled-image__img { height: 100%; }
+
+.milled-image--fit-cover .milled-image__img { object-fit: cover; }
+.milled-image--fit-contain .milled-image__img { object-fit: contain; }
+.milled-image--fit-fill .milled-image__img { object-fit: fill; }
+.milled-image--fit-none .milled-image__img { object-fit: none; }
+.milled-image--fit-scale-down .milled-image__img { object-fit: scale-down; }
+
+.milled-image--rounded-sm { border-radius: 0.375rem; }
+.milled-image--rounded-md { border-radius: var(--radius-milled-input); }
+.milled-image--rounded-lg { border-radius: var(--radius-milled-card); }
+.milled-image--rounded-full { border-radius: var(--radius-milled-pill); }
+
+/* Fehlender Alternativtext (nur im Debug-Modus ausgegeben) */
+.milled-image__img[data-missing-alt] { outline: 3px dashed var(--color-milled-danger-text); outline-offset: -3px; }
+
+/* Ersatzfläche bei Ladefehler */
+.milled-image__fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 1rem;
+    font-size: 0.875rem;
+    color: var(--color-milled-muted);
+    text-align: center;
+    background: var(--color-milled-sunken);
+}
+
+.milled-image__fallback[x-cloak] { display: none; }
+
+/* Bildunterschrift */
+.milled-figure { margin: 0; }
+
+.milled-figure__caption {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-milled-muted);
+}
