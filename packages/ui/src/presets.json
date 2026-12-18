@@ -107,12 +107,11 @@
         {
             "id": "winter",
             "label": "Winter",
-            "description": "Eisblauer Grundton, Winterblau als Primärfarbe mit gelbem Akzent, Roboto und Heroicons.",
+            "description": "Eisblauer Grundton, Winterblau als Primärfarbe und Akzent, Roboto und Heroicons.",
             "preset": {
                 "base": "eisblau",
                 "primary": "winterblau",
-                "accent": "eigen",
-                "customAccent": "#f7e750",
+                "accent": "primary",
                 "radius": "rund",
                 "density": "normal",
                 "font": "roboto",
