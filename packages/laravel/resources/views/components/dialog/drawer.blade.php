@@ -12,6 +12,7 @@
       icon         Icon-Name, wird als kleine Marke vor dem Titel gezeigt (optional)
       side         right | left (Standard: right)
       width        Breite als CSS-Wert (Standard: 26rem)
+      floating     true = eigenständige Karte mit Abstand zum Rand und allseits runden Ecken (Standard); false = bündig am Rand über die volle Höhe
       hide-title   true = Titel nur für Screenreader (z. B. wenn der Inhalt selbst eine Marke/Logo zeigt)
     Slots: Standard = Inhalt, "footer" = Bereich unten (z. B. Einstellungen oder Aktionen).
 
@@ -19,12 +20,16 @@
       default  Inhalt
       footer  Bereich unten
 --}}
-@props(['name', 'title' => null, 'description' => null, 'icon' => null, 'side' => 'right', 'width' => '26rem', 'hideTitle' => false])
+@props(['name', 'title' => null, 'description' => null, 'icon' => null, 'side' => 'right', 'width' => '26rem', 'hideTitle' => false, 'floating' => true])
 
 @php
     $side = $side === 'left' ? 'left' : 'right';
     $titleId = 'milled-drawer-'.$name.'-title';
-    $translate = $side === 'left' ? '-translate-x-full' : 'translate-x-full';
+    $floating = filter_var($floating, FILTER_VALIDATE_BOOLEAN);
+    // schwebend: ganz aus dem Bild schieben, einschließlich des Abstands zum Rand
+    $translate = $floating
+        ? ($side === 'left' ? '-translate-x-[calc(100%+1rem)]' : 'translate-x-[calc(100%+1rem)]')
+        : ($side === 'left' ? '-translate-x-full' : 'translate-x-full');
 @endphp
 
 <div
@@ -33,7 +38,7 @@
     x-on:milled-modal-close.window="onClose($event)"
     x-on:keydown.escape.window="open && hide()"
 >
-    <div x-show="open" x-cloak x-transition.opacity.duration.150ms class="milled-overlay milled-overlay--drawer-{{ $side }}" x-on:click.self="hide()">
+    <div x-show="open" x-cloak x-transition.opacity.duration.150ms @class(['milled-overlay', 'milled-overlay--drawer-'.$side, 'milled-overlay--floating' => $floating]) x-on:click.self="hide()">
         <div
             x-ref="dialog"
             role="dialog"
@@ -50,7 +55,7 @@
             x-transition:leave="transition ease-in duration-150"
             x-transition:leave-start="translate-x-0"
             x-transition:leave-end="{{ $translate }}"
-            {{ $attributes->class('milled-dialog milled-dialog--drawer') }}
+            {{ $attributes->class(['milled-dialog', 'milled-dialog--drawer', 'milled-dialog--floating' => $floating]) }}
         >
             <div class="milled-dialog__header">
                 <div class="milled-dialog__heading">

@@ -152,3 +152,30 @@ html.milled-scroll-lock--gutter {
     padding: 0.75rem 1rem;
     border-top: 1px solid var(--color-milled-line);
 }
+
+/* Im Drawer füllt der Fußbereich die Breite (im Dialog stehen die Aktionen rechts): ein einzelner Block oder mehrere Knöpfe teilen sich die Zeile,
+   statt auf Inhaltsbreite zu schrumpfen und nach rechts zu rutschen */
+.milled-dialog--drawer .milled-dialog__footer > * {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+/*
+ * Schwebender Drawer (Standard, floating): eine eigenständige Karte mit Abstand zum Rand des Fensters, allseits runden Ecken und
+ * feinem Rand. Das passt zu den Karten der Seite; mit floating="false" klebt er bündig am Rand über die volle Höhe.
+ */
+.milled-overlay--floating {
+    align-items: stretch;
+    padding: 0.75rem;
+}
+
+.milled-overlay--floating .milled-dialog--drawer {
+    height: auto;
+    max-height: none;
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-card);
+}
+
+@media (max-width: 40rem) {
+    .milled-overlay--floating { padding: 0.5rem; }
+}
