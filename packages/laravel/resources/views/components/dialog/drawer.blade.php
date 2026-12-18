@@ -39,9 +39,11 @@
 @endphp
 
 <div
-    x-data="milledOverlay({ name: @js($name) })"
+    x-data="milledOverlay({ name: @js($name), type: 'drawer' })"
     x-on:milled-modal-open.window="onOpen($event)"
+    x-on:milled-open.window="onOpen($event)"
     x-on:milled-modal-close.window="onClose($event)"
+    x-on:milled-close.window="onClose($event)"
     x-on:keydown.escape.window="open && hide()"
 >
     {!! $teleportOpen !!}

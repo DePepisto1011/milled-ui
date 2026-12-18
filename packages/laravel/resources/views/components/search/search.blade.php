@@ -66,6 +66,7 @@
     x-data="milledSearch(@js($options))"
     x-on:keydown.window="onKey($event)"
     x-on:milled-search-open.window="matches($event) && show()"
+    x-on:milled-open.window="((d) => { const n = typeof d === 'string' ? d : (d?.name ?? d?.[0] ?? null); const t = d?.type ?? null; return n === @js($name ?? 'search') && (t === null || t === 'search') })($event.detail) && show()"
     {{ $attributes }}
 >
     {!! $teleportOpen !!}

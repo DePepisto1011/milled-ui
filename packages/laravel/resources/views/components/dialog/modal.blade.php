@@ -39,11 +39,13 @@
 @endphp
 
 <div
-    x-data="milledOverlay({ name: @js($name) })"
+    x-data="milledOverlay({ name: @js($name), type: 'modal' })"
     x-modelable="open"
     {{ $outer }}
     x-on:milled-modal-open.window="onOpen($event)"
+    x-on:milled-open.window="onOpen($event)"
     x-on:milled-modal-close.window="onClose($event)"
+    x-on:milled-close.window="onClose($event)"
     @if ($closeable) x-on:keydown.escape.window="open && hide()" @endif
 >
     {!! $teleportOpen !!}

@@ -5,13 +5,30 @@ import { focusables, nextFocusIndex } from '../../lib/focus.js';
 import { lockScroll, unlockScroll } from '../../lib/scroll-lock.js';
 
 /**
- * Overlay (Modal und Drawer): öffnet per Ereignis, hält den Fokus im Dialog, schließt mit Esc.
- * Öffnen:   $dispatch('milled-modal-open', 'name')
- * Schließen: $dispatch('milled-modal-close', 'name')  (ohne Namen = alle)
+ * Ziel eines Ereignisses milled-open / milled-close: { name, type }. Der Name steht als Text ("warenkorb"), als { name: "warenkorb" }
+ * (Livewire: $this->dispatch('milled-open', name: 'warenkorb')) oder als ["warenkorb"]; type ist optional (modal | drawer | search | command)
+ * und begrenzt das Ereignis auf diese Art (modal-trigger öffnet nur Modals, drawer-trigger nur Drawer).
  */
-export function overlay({ name = '' } = {}) {
+export function overlayTarget(detail) {
+    if (typeof detail === 'string') {
+        return { name: detail, type: null };
+    }
+
+    const name = detail?.name ?? (Array.isArray(detail) ? detail[0] : null);
+    const type = detail?.type;
+
+    return { name: typeof name === 'string' ? name : null, type: typeof type === 'string' ? type : null };
+}
+
+/**
+ * Overlay (Modal und Drawer): öffnet per Ereignis, hält den Fokus im Dialog, schließt mit Esc.
+ * Öffnen:    $dispatch('milled-open', { name: 'name', type: 'modal' })  oder wie früher $dispatch('milled-modal-open', 'name')
+ * Schließen: $dispatch('milled-close', { name: 'name' })  (ohne Namen = alle)
+ */
+export function overlay({ name = '', type = null } = {}) {
     return {
         name,
+        type,
         open: false,
         previous: null,
         init() {
@@ -38,12 +55,16 @@ export function overlay({ name = '' } = {}) {
         hide() {
             this.open = false;
         },        onOpen(event) {
-            if (event.detail === this.name) {
+            const target = overlayTarget(event.detail);
+
+            if (target.name === this.name && (target.type === null || target.type === this.type)) {
                 this.show();
             }
         },
         onClose(event) {
-            if (!event.detail || event.detail === this.name) {
+            const target = overlayTarget(event.detail);
+
+            if (target.name === null || (target.name === this.name && (target.type === null || target.type === this.type))) {
                 this.hide();
             }
         },

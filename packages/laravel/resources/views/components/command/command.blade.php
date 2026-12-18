@@ -27,6 +27,7 @@
     @if ($shortcut) x-on:keydown.window="($event.ctrlKey || $event.metaKey) && $event.key.toLowerCase() === '{{ $shortcut }}' && ($event.preventDefault(), show())" @endif
     {{-- Mit name öffnet nur das passende Ereignis; ohne name jedes Ereignis ohne Namen --}}
     x-on:milled-command-open.window="({{ $name ? "'".$name."'" : 'null' }}) === (typeof $event.detail === 'string' ? $event.detail : null) && show()"
+    x-on:milled-open.window="((d) => { const n = typeof d === 'string' ? d : (d?.name ?? d?.[0] ?? null); const t = d?.type ?? null; return n === @js($name ?? 'command') && (t === null || t === 'command') })($event.detail) && show()"
     {{ $attributes }}
 >
     {!! $teleportOpen !!}
