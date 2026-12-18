@@ -107,11 +107,10 @@
         {
             "id": "winter",
             "label": "Winter",
-            "description": "Eisblauer Grundton, Primärfarbe #3f5aa2 mit gelbem Akzent #f7e750, Roboto und Heroicons.",
+            "description": "Eisblauer Grundton, Winterblau als Primärfarbe mit gelbem Akzent, Roboto und Heroicons.",
             "preset": {
                 "base": "eisblau",
-                "primary": "eigen",
-                "customPrimary": "#3f5aa2",
+                "primary": "winterblau",
                 "accent": "eigen",
                 "customAccent": "#f7e750",
                 "radius": "rund",
@@ -406,6 +405,20 @@
                 "primary-hover": "#7cc4b8",
                 "primary-contrast": "#0b1513"
             }
+        },
+        {
+            "id": "winterblau",
+            "label": "Winterblau",
+            "light": {
+                "primary": "#3f5aa2",
+                "primary-hover": "#344985",
+                "primary-contrast": "#ffffff"
+            },
+            "dark": {
+                "primary": "#6e85c7",
+                "primary-hover": "#8b9ed2",
+                "primary-contrast": "#0b1220"
+            }
         }
     ],
     "accent": [
@@ -537,6 +550,20 @@
                 "primary": "#5fb3a5",
                 "primary-hover": "#7cc4b8",
                 "primary-contrast": "#0b1513"
+            }
+        },
+        {
+            "id": "winterblau",
+            "label": "Winterblau",
+            "light": {
+                "primary": "#3f5aa2",
+                "primary-hover": "#344985",
+                "primary-contrast": "#ffffff"
+            },
+            "dark": {
+                "primary": "#6e85c7",
+                "primary-hover": "#8b9ed2",
+                "primary-contrast": "#0b1220"
             }
         }
     ],
