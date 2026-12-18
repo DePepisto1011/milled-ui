@@ -98,14 +98,14 @@ export function mobileNav() {
         go(name) {
             this.stack = nextNavStack(this.stack, 'open', name);
             // Fokus auf den Zurück-Knopf der neuen Ebene, damit Tastatur und Screenreader dort weitermachen
-            this.$nextTick(() => this.$root.querySelector(`[data-milled-mobile-level="${CSS.escape(name)}"] [data-milled-mobile-back]`)?.focus());
+            this.$nextTick(() => this.$root.querySelector(`[data-milled-mobile-level="${CSS.escape(name)}"] [data-milled-mobile-back]`)?.focus({ preventScroll: true }));
         },
 
         back() {
             const closing = this.stack.at(-1);
             this.stack = nextNavStack(this.stack, 'back');
             // Fokus zurück auf den Eintrag, der die Ebene geöffnet hat
-            this.$nextTick(() => this.$root.querySelector(`[data-milled-mobile-open="${CSS.escape(closing ?? '')}"]`)?.focus());
+            this.$nextTick(() => this.$root.querySelector(`[data-milled-mobile-open="${CSS.escape(closing ?? '')}"]`)?.focus({ preventScroll: true }));
         },
 
         reset() {
