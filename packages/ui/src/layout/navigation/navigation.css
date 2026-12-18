@@ -337,14 +337,18 @@
     inset: 0;
     display: flex;
     flex-direction: column;
-    overflow-y: auto;
+    overflow: hidden;
     background: var(--milled-mobile-nav-bg);
     transition: visibility 0s;
 }
 
-/* Die Liste füllt die Ebene, so sitzt die Leiste mit "Zurück" (margin-top: auto) bei kurzen Listen unten */
+/* Nur die Liste scrollt, die Leiste mit "Zurück" ist fest und steht auch bei kurzen Listen ganz unten.
+   overscroll-behavior: Am Listenende wird nicht die Seite dahinter mitgezogen. */
 .milled-mobile-nav__level > .milled-mobile-nav__list {
-    flex: 1 0 auto;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     align-content: start;
 }
 
@@ -695,15 +699,12 @@ button.milled-mobile-nav__toggle:focus-visible { outline: 2px solid var(--color-
    (sie springen unter dem Finger weg); unten bleibt die Liste genau da, wo der Eintrag der Ebene davor war, und der Daumen
    erreicht "Zurück" leichter. Im Quelltext steht sie weiter zuerst (Tab-Reihenfolge, Screenreader), nur die Anzeige ist unten. */
 .milled-mobile-nav__head {
-    position: sticky;
-    bottom: 0;
-    z-index: 1;
+    flex: none;
     order: 2;
     display: flex;
     gap: 0.5rem;
     align-items: center;
     padding: 0.5rem 0.25rem;
-    margin-top: auto;
     background: var(--milled-mobile-nav-bg);
     border-top: 1px solid var(--color-milled-line);
 }
