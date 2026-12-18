@@ -85,7 +85,9 @@ class Seo
      */
     public static function description(?string $text): ?string
     {
-        $text = trim((string) preg_replace('/\s+/u', ' ', strip_tags((string) $text)));
+        // Echte HTML-Tags (<b>, <br/>) entfernen; Text wie "<milled:icon>" (kein HTML-Tag) bleibt als Text stehen
+        $text = preg_replace('~</?[a-zA-Z][a-zA-Z0-9]*(?:\s[^<>]*)?/?>~', '', (string) $text);
+        $text = trim((string) preg_replace('/\s+/u', ' ', (string) $text));
 
         return $text === '' ? null : Str::limit($text, self::DESCRIPTION_LIMIT, '…');
     }
@@ -127,6 +129,73 @@ class Seo
             'pt' => 'pt_PT',
             'pl' => 'pl_PL',
         ][strtolower($locale)] ?? $locale;
+    }
+
+    /**
+     * Sprachvarianten der Seite für <link rel="alternate" hreflang="…">: Liste aus [hreflang, Adresse].
+     * Ungültige Sprachcodes und Adressen fallen weg. Mit $self steht die aktuelle Sprache mit der aktuellen Adresse dabei, wenn
+     * sie nicht schon in $languages vorkommt; $default ist die Adresse für "x-default" (false = keine, null = bei nur einer Sprache
+     * die aktuelle Adresse).
+     *
+     * @param  array<string, string>  $languages  Sprachcode => Adresse, z. B. ['de' => 'https://example.com/de', 'en' => 'https://example.com/en']
+     * @return list<array{0: string, 1: string}>
+     */
+    public static function alternates(array $languages = [], string|false|null $default = null, bool $self = true): array
+    {
+        $entries = [];
+
+        foreach ($languages as $code => $address) {
+            $code = self::hreflang((string) $code);
+            $address = self::absoluteUrl(is_string($address) ? $address : null);
+
+            if ($code !== null && $address !== null) {
+                $entries[$code] = $address;
+            }
+        }
+
+        $current = self::hreflang(app()->getLocale());
+
+        if ($self && $current !== null && ! isset($entries[$current])) {
+            $entries[$current] = url()->current();
+        }
+
+        $defaultUrl = $default === false ? null : (self::absoluteUrl($default) ?? (count($entries) === 1 ? reset($entries) : null));
+
+        if ($defaultUrl !== null) {
+            $entries['x-default'] = $defaultUrl;
+        }
+
+        return array_map(fn (string $code, string $address) => [$code, $address], array_keys($entries), array_values($entries));
+    }
+
+    /**
+     * Sprachcode für hreflang ("de", "en-GB", "x-default") oder null; "de_DE" wird "de-DE".
+     */
+    public static function hreflang(string $code): ?string
+    {
+        $code = str_replace('_', '-', trim($code));
+
+        return preg_match('/^(x-default|[a-zA-Z]{2,3}(-[A-Za-z0-9]{2,8})*)$/', $code) === 1 ? $code : null;
+    }
+
+    /**
+     * Adresse eines Icons: eine ausdrücklich angegebene (absolut oder mit / beginnend), sonst der Standardpfad, wenn die Datei in
+     * public/ liegt, sonst null.
+     */
+    public static function icon(?string $path, string $default): ?string
+    {
+        if ($path !== null && trim($path) !== '') {
+            $path = trim($path);
+
+            // "/favicon.svg" bleibt ein Pfad der eigenen Website (kein Schema, keine Leerzeichen)
+            if (str_starts_with($path, '/') && ! str_starts_with($path, '//') && ! preg_match('/[\x00-\x1F\x7F\s]/', $path)) {
+                return $path;
+            }
+
+            return self::absoluteUrl($path);
+        }
+
+        return is_file(public_path(ltrim($default, '/'))) ? $default : null;
     }
 
     /**
