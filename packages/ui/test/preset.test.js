@@ -230,3 +230,16 @@ test('Look: Vorgabe flach, Anhang "l" ist vorbereitet, unbekannte Looks fallen z
 test('Styles: keine Premium-Styles im Angebot', () => {
     assert.deepEqual(presetStyles().filter((s) => s.premium), []);
 });
+
+test('Style Winter: Eisblau, eigene Primaerfarbe, gelber Akzent, Roboto und Heroicons', () => {
+    const winter = presetStyles().find((s) => s.id === 'winter');
+    assert.ok(winter);
+    assert.equal(encodePreset(winter.preset), 'm10z31803f5aa2xzf7e750');
+    assert.equal(matchStyle(winter.preset), 'winter');
+    const css = presetCss(winter.preset);
+    assert.ok(css.includes('--color-milled-primary: #3f5aa2;'));
+    assert.ok(css.includes('--color-milled-accent: #f7e750;'));
+    assert.ok(css.includes("--font-milled-sans: 'Roboto'"));
+    assert.equal(normalizePreset(winter.preset).icons, 'heroicons');
+    assert.ok(primaryContrastReport('#3f5aa2').every((row) => row.ok));
+});

@@ -103,6 +103,23 @@
                 "font": "dm-sans",
                 "heading": "dm-sans"
             }
+        },
+        {
+            "id": "winter",
+            "label": "Winter",
+            "description": "Eisblauer Grundton, Primärfarbe #3f5aa2 mit gelbem Akzent #f7e750, Roboto und Heroicons.",
+            "preset": {
+                "base": "eisblau",
+                "primary": "eigen",
+                "customPrimary": "#3f5aa2",
+                "accent": "eigen",
+                "customAccent": "#f7e750",
+                "radius": "rund",
+                "density": "normal",
+                "font": "roboto",
+                "heading": "gleich",
+                "icons": "heroicons"
+            }
         }
     ],
     "base": [
