@@ -13,17 +13,23 @@
       description  Untertitel
       size         sm | md | lg (Standard: md)
       closeable    false = nicht per Klick auf den Hintergrund/Esc schließbar (z. B. Pflicht-Dialog)
+      teleport     body | #id | .klasse | false: wohin der Overlay im Dokument verschoben wird (Standard: body). Am Ende des body wirken weder transform, filter,
+                   overflow noch z-index der Umgebung auf ihn; false lässt ihn an Ort und Stelle (z. B. in einer Vorschau mit eigenem Preset)
     Slots: Standard = Inhalt, "footer" = Aktionen unten.
 
     Slots:
       default  Inhalt des Dialogs
       footer  Aktionen unten
 --}}
-@props(['name', 'title' => null, 'description' => null, 'size' => 'md', 'closeable' => true])
+@props(['name', 'title' => null, 'description' => null, 'size' => 'md', 'closeable' => true, 'teleport' => 'body'])
 
 @php
     $size = in_array($size, ['sm', 'md', 'lg'], true) ? $size : 'md';
     $titleId = 'milled-modal-'.$name.'-title';
+    // Wohin der Overlay verschoben wird (Alpine x-teleport): nur body, #id oder .klasse; false = an Ort und Stelle
+    $teleportTarget = in_array($teleport, [false, 'false', '0', 0, null, ''], true) ? null : (preg_match('/^(body|[#.][A-Za-z][\w-]*)$/', (string) $teleport) ? (string) $teleport : 'body');
+    $teleportOpen = $teleportTarget ? '<template x-teleport="'.e($teleportTarget).'">' : '';
+    $teleportClose = $teleportTarget ? '</template>' : '';
 @endphp
 
 @php
@@ -40,6 +46,7 @@
     x-on:milled-modal-close.window="onClose($event)"
     @if ($closeable) x-on:keydown.escape.window="open && hide()" @endif
 >
+    {!! $teleportOpen !!}
     <div x-show="open" x-cloak x-transition.opacity.duration.150ms class="milled-overlay" @if ($closeable) x-on:click.self="hide()" @endif>
         <div
             x-ref="dialog"
@@ -68,4 +75,5 @@
             @endisset
         </div>
     </div>
+    {!! $teleportClose !!}
 </div>

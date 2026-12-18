@@ -15,6 +15,7 @@
     Es zählen nur Adressen, die mit /, #, ? oder http(s):// beginnen. Treffer werden nach group gruppiert.
 
     Props:
+      teleport     body | #id | .klasse | false: wohin der Overlay im Dokument verschoben wird (Standard: body); dort wirken weder transform, filter, overflow noch z-index der Umgebung auf ihn; false lässt ihn an Ort und Stelle (z. B. in einer Vorschau mit eigenem Preset)
       items        feste Trefferliste [['label' => …, 'href' => …, 'description' => …, 'group' => …]] (ohne source)
       source       Adresse für Treffer vom Server (JSON, Abfrage ?q=…); hat Vorrang vor items
       action       Ziel des Formulars, wenn Enter ohne gewählten Treffer gedrückt wird, z. B. eine Suchseite (optional)
@@ -30,9 +31,13 @@
     Slots:
       default  Inhalt unter dem Suchfeld, solange noch nichts eingegeben ist, z. B. beliebte Links
 --}}
-@props(['items' => [], 'source' => null, 'action' => null, 'method' => 'get', 'param' => 'q', 'min' => null, 'limit' => 8, 'name' => null, 'shortcut' => false, 'placeholder' => null, 'label' => null])
+@props(['items' => [], 'source' => null, 'action' => null, 'method' => 'get', 'param' => 'q', 'min' => null, 'limit' => 8, 'name' => null, 'shortcut' => false, 'placeholder' => null, 'label' => null, 'teleport' => 'body'])
 
 @php
+    // Wohin der Overlay verschoben wird (Alpine x-teleport): nur body, #id oder .klasse; false = an Ort und Stelle
+    $teleportTarget = in_array($teleport, [false, 'false', '0', 0, null, ''], true) ? null : (preg_match('/^(body|[#.][A-Za-z][\w-]*)$/', (string) $teleport) ? (string) $teleport : 'body');
+    $teleportOpen = $teleportTarget ? '<template x-teleport="'.e($teleportTarget).'">' : '';
+    $teleportClose = $teleportTarget ? '</template>' : '';
     $uid = 'milled-search-'.substr(md5(uniqid('', true)), 0, 8);
     $placeholder ??= __('milled::milled.search.placeholder');
     $label ??= __('milled::milled.search.label');
@@ -63,6 +68,7 @@
     x-on:milled-search-open.window="matches($event) && show()"
     {{ $attributes }}
 >
+    {!! $teleportOpen !!}
     <div x-show="open" x-cloak x-transition.opacity.duration.150ms class="milled-search-backdrop" x-on:click.self="close()" x-on:keydown.escape.window="open && close()">
         <div x-ref="panel" class="milled-search" role="dialog" aria-modal="true" aria-label="{{ $label }}" x-on:keydown.tab="trap($event)">
             <form role="search" class="milled-search__form" @if ($action) action="{{ $action }}" method="{{ $method }}" @else action="#" @endif x-on:submit="submit($event)">
@@ -128,4 +134,5 @@
             </div>
         </div>
     </div>
+    {!! $teleportClose !!}
 </div>

@@ -6,14 +6,19 @@
            x-on:click="$dispatch('milled-command-open')"
 
     Props:
+      teleport     body | #id | .klasse | false: wohin der Overlay im Dokument verschoben wird (Standard: body); dort wirken weder transform, filter, overflow noch z-index der Umgebung auf ihn; false lässt ihn an Ort und Stelle (z. B. in einer Vorschau mit eigenem Preset)
       placeholder  Platzhaltertext im Suchfeld
       shortcut     Taste zusammen mit Strg/Cmd (Standard: k); false = kein Kurzbefehl
       name         Name, falls mehrere Paletten auf einer Seite sind: öffnet dann nur bei $dispatch('milled-command-open', 'name')
       label        Zugänglicher Name des Dialogs (Standard: Befehlspalette)
 --}}
-@props(['placeholder' => __('milled::milled.command.placeholder'), 'shortcut' => 'k', 'name' => null, 'label' => __('milled::milled.command.label')])
+@props(['placeholder' => __('milled::milled.command.placeholder'), 'shortcut' => 'k', 'name' => null, 'label' => __('milled::milled.command.label'), 'teleport' => 'body'])
 
 @php
+    // Wohin der Overlay verschoben wird (Alpine x-teleport): nur body, #id oder .klasse; false = an Ort und Stelle
+    $teleportTarget = in_array($teleport, [false, 'false', '0', 0, null, ''], true) ? null : (preg_match('/^(body|[#.][A-Za-z][\w-]*)$/', (string) $teleport) ? (string) $teleport : 'body');
+    $teleportOpen = $teleportTarget ? '<template x-teleport="'.e($teleportTarget).'">' : '';
+    $teleportClose = $teleportTarget ? '</template>' : '';
     $listId = 'milled-command-list-'.substr(md5(uniqid('', true)), 0, 8);
 @endphp
 
@@ -24,6 +29,7 @@
     x-on:milled-command-open.window="({{ $name ? "'".$name."'" : 'null' }}) === (typeof $event.detail === 'string' ? $event.detail : null) && show()"
     {{ $attributes }}
 >
+    {!! $teleportOpen !!}
     <div x-show="open" x-cloak x-transition.opacity.duration.100ms class="milled-command-backdrop" x-on:click.self="close()" x-on:keydown.escape.window="open && close()">
         <div
             class="milled-command"
@@ -51,4 +57,5 @@
             <p x-show="empty" x-cloak class="milled-command__empty">{{ __('milled::milled.common.no_results') }}</p>
         </div>
     </div>
+    {!! $teleportClose !!}
 </div>

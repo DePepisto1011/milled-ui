@@ -14,18 +14,24 @@
       width        Breite als CSS-Wert (Standard: 26rem)
       floating     true = eigenständige Karte mit Abstand zum Rand und allseits runden Ecken (Standard); false = bündig am Rand über die volle Höhe
       hide-title   true = Titel nur für Screenreader (z. B. wenn der Inhalt selbst eine Marke/Logo zeigt)
+      teleport     body | #id | .klasse | false: wohin der Overlay im Dokument verschoben wird (Standard: body). Am Ende des body wirken weder transform, filter,
+                   overflow noch z-index der Umgebung auf ihn; false lässt ihn an Ort und Stelle (z. B. in einer Vorschau mit eigenem Preset)
     Slots: Standard = Inhalt, "footer" = Bereich unten (z. B. Einstellungen oder Aktionen).
 
     Slots:
       default  Inhalt
       footer  Bereich unten
 --}}
-@props(['name', 'title' => null, 'description' => null, 'icon' => null, 'side' => 'right', 'width' => '26rem', 'hideTitle' => false, 'floating' => true])
+@props(['name', 'title' => null, 'description' => null, 'icon' => null, 'side' => 'right', 'width' => '26rem', 'hideTitle' => false, 'floating' => true, 'teleport' => 'body'])
 
 @php
     $side = $side === 'left' ? 'left' : 'right';
     $titleId = 'milled-drawer-'.$name.'-title';
     $floating = filter_var($floating, FILTER_VALIDATE_BOOLEAN);
+    // Wohin der Overlay verschoben wird (Alpine x-teleport): nur body, #id oder .klasse; false = an Ort und Stelle
+    $teleportTarget = in_array($teleport, [false, 'false', '0', 0, null, ''], true) ? null : (preg_match('/^(body|[#.][A-Za-z][\w-]*)$/', (string) $teleport) ? (string) $teleport : 'body');
+    $teleportOpen = $teleportTarget ? '<template x-teleport="'.e($teleportTarget).'">' : '';
+    $teleportClose = $teleportTarget ? '</template>' : '';
     // schwebend: ganz aus dem Bild schieben, einschließlich des Abstands zum Rand
     $translate = $floating
         ? ($side === 'left' ? '-translate-x-[calc(100%+1rem)]' : 'translate-x-[calc(100%+1rem)]')
@@ -38,6 +44,7 @@
     x-on:milled-modal-close.window="onClose($event)"
     x-on:keydown.escape.window="open && hide()"
 >
+    {!! $teleportOpen !!}
     <div x-show="open" x-cloak x-transition.opacity.duration.150ms @class(['milled-overlay', 'milled-overlay--drawer-'.$side, 'milled-overlay--floating' => $floating]) x-on:click.self="hide()">
         <div
             x-ref="dialog"
@@ -73,4 +80,5 @@
             @endisset
         </div>
     </div>
+    {!! $teleportClose !!}
 </div>
