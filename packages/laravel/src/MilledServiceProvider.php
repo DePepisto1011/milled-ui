@@ -43,6 +43,22 @@ class MilledServiceProvider extends ServiceProvider
             });
         });
 
+        // Route::milledLocale('/sprache'): POST mit "locale" (aus <milled:language-switcher>) merkt die Sprache in einem Cookie
+        // (ein Jahr) und führt zur Seite davor zurück. Erlaubt sind nur die Sprachen aus config('milled.locales') (Standard de, en);
+        // zurück geht es nur auf eine Adresse derselben Website. Die Middleware Milled\Http\Middleware\SetLocale liest das Cookie.
+        Router::macro('milledLocale', function (string $uri = 'sprache') {
+            return $this->post($uri, function (Request $request) {
+                $locale = Locale::valid($request->input('locale'));
+
+                abort_if($locale === null, 422, 'Unbekannte Sprache.');
+
+                $previous = url()->previous();
+                $sameSite = parse_url($previous, PHP_URL_HOST) === $request->getHost();
+
+                return redirect()->to($sameSite ? $previous : url('/'))->withCookie(cookie(Locale::COOKIE, $locale, 60 * 24 * 365));
+            })->name('milled.locale');
+        });
+
         if ($this->app->runningInConsole()) {
             $this->commands([InstallCommand::class, WarmCommand::class]);
         }

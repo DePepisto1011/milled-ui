@@ -19,6 +19,7 @@ return [
         'back' => 'Back',
         'main_navigation' => 'Main navigation',
         'navigation' => 'Navigation',
+        'choose_language' => 'Choose language',
         'home' => 'Home',
         'open_navigation' => 'Open navigation',
         'close_navigation' => 'Close navigation',
