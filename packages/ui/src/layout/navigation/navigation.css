@@ -423,7 +423,18 @@
 .milled-mobile-nav__text {
     display: grid;
     flex: 1;
+    min-width: 0;
     gap: 0.0625rem;
+}
+
+/* Lange Namen im Drilldown: höchstens zwei Zeilen, der Rest wird abgeschnitten (der volle Name steht als Tooltip am Eintrag, siehe mobileNav) */
+.milled-mobile-nav:not(.milled-mobile-nav--accordion) .milled-mobile-nav__text > span:first-child {
+    display: -webkit-box;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
 }
 
 .milled-mobile-nav__description {
@@ -721,7 +732,7 @@ button.milled-mobile-nav__toggle:focus-visible { outline: 2px solid var(--color-
 .milled-mobile-nav__back {
     flex: none;
     width: auto;
-    padding-right: 1rem;
+    padding-right: 0.5rem;
 }
 
 .milled-mobile-nav__head--root .milled-mobile-nav__home {
@@ -742,7 +753,7 @@ button.milled-mobile-nav__toggle:focus-visible { outline: 2px solid var(--color-
     font-family: var(--font-milled-heading, inherit);
     font-size: 1.0625rem;
     font-weight: 600;
-    text-align: right;
+    text-align: left;
     text-overflow: ellipsis;
     white-space: nowrap;
     letter-spacing: -0.01em;

@@ -87,9 +87,41 @@ export function navMenu() {
     };
 }
 
+/** Namen im Handy-Menü, die abgeschnitten werden können: Name einer Ebene und Beschriftung der Einträge */
+const TRUNCATABLE = '.milled-mobile-nav__heading, .milled-mobile-nav__text > span:first-child';
+
+/** true, wenn der Text im Element nicht ganz hineinpasst (abgeschnittene Zeile oder Zeilen darüber hinaus) */
+export function isTruncated(element) {
+    return element.scrollWidth > element.clientWidth + 1 || element.scrollHeight > element.clientHeight + 1;
+}
+
 export function mobileNav() {
     return {
         stack: [],
+
+        init() {
+            this.onResize = () => this.markTruncated();
+            this.$nextTick(this.onResize);
+            window.addEventListener('resize', this.onResize);
+        },
+
+        destroy() {
+            window.removeEventListener('resize', this.onResize);
+        },
+
+        /** Setzt den vollen Namen als Tooltip (title) an abgeschnittene Namen und entfernt ihn sonst wieder */
+        markTruncated() {
+            this.$root.querySelectorAll(TRUNCATABLE).forEach((element) => {
+                if (element.offsetParent === null) {
+                    return;
+                }
+                if (isTruncated(element)) {
+                    element.title = element.textContent.trim();
+                } else if (element.title) {
+                    element.removeAttribute('title');
+                }
+            });
+        },
 
         isOpen(name) {
             return this.stack.includes(name);
@@ -97,6 +129,7 @@ export function mobileNav() {
 
         go(name) {
             this.stack = nextNavStack(this.stack, 'open', name);
+            this.$nextTick(() => this.markTruncated());
             // Fokus auf den Zurück-Knopf der neuen Ebene, damit Tastatur und Screenreader dort weitermachen
             this.$nextTick(() => this.$root.querySelector(`[data-milled-mobile-level="${CSS.escape(name)}"] [data-milled-mobile-back]`)?.focus({ preventScroll: true }));
         },

@@ -80,9 +80,8 @@
         x-bind:class="{ 'is-covered': stack.at(-1) !== @js($name) }"
     >
         <div class="milled-mobile-nav__head">
-            <button type="button" class="milled-mobile-nav__row milled-mobile-nav__back" data-milled-mobile-back x-on:click="back()">
+            <button type="button" class="milled-mobile-nav__row milled-mobile-nav__back" data-milled-mobile-back aria-label="{{ __('milled::milled.common.back') }}" title="{{ __('milled::milled.common.back') }}" x-on:click="back()">
                 <span class="milled-mobile-nav__icon" aria-hidden="true"><milled:icon name="chevron-left" class="size-5" /></span>
-                <span class="milled-mobile-nav__text"><span>{{ __('milled::milled.common.back') }}</span></span>
             </button>
             <p class="milled-mobile-nav__heading">{{ $label }}</p>
         </div>
