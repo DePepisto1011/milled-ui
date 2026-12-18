@@ -523,3 +523,18 @@ Ein Repository (GitHub `milled-ui`), zwei Pakete:
 - `<milled:scroll-area>` (components/scroll-area, ui/src/components/scroll-area): natives Scrollen, Leiste hover|always|hidden, Groessen xs-lg (Chrome/Safari ueber ::-webkit-scrollbar, Firefox nur thin/auto), Schatten per mask-image (@property-Laengen, nur wo Inhalt wartet), Pfeil-Knoepfe, stick (Chat), Steuerung ueber `milled-scroll-area-do` (name + action). Reine Rechnung `overflowState()` in scroll-area.js (JS-Tests).
 - **Einbau ohne Einpacken:** `milled-scroll-fade` + `x-data="milledScrollFade"` direkt am scrollenden Element gibt vorhandenen Bereichen dieselben weichen Raender (data-up/down/left/right, Resize- und MutationObserver). Eingebaut in: Modal- und Drawer-Inhalt, Handy-Menue-Listen (mobile-nav, mobile-nav-group), Befehlspalette, Suche, Docs-Navigation. NICHT bei Elementen, die selbst einen Hintergrund haben (Maske blendet ihn mit aus): Sidebar, Handy-Menue-Overlay und Akkordeon, Tabellen-Rahmen (sticky Spalten).
 - Gemeinsame Leiste: base.css `.milled-scrollbar` gilt jetzt auch fuer Sidebar, Dialog-Inhalt, Handy-Menue, Tabellen-Rahmen, Befehlspalette, Suche, Inset-Main.
+
+## OFFENE PUNKTE zum Tagesende (18.12.2026) - alles andere ist committet
+**Reihenfolge laut Nutzer unveraendert:** (1) Skeleton-Ladezustaende Runde 1 (card/widget, stat-card, avatar, item, table/data-table, chart; Freigabe und Entscheidung zu `<milled:lazy>` stehen aus), (2) Rest der Mehrsprachigkeit, (3) GANZ ZUM SCHLUSS Ladezeit-Optimierung (erst mit Messung und Recherche des Nutzers).
+
+**Neu heute gebaut (Nutzer soll noch durchsehen):** Carousel-Ziehen (drag), Bento-Grid, Image (Vite-Pfade, srcset, picture, fit, Mischmodus), Marquee + Marquee-Reihen, Scroll-Area + `milledScrollFade` im Layout, Mehrsprachigkeit Website/Docs (lang/en.json).
+
+**Noch nicht geprueft / bewusst offen:**
+- Echte Touch-Geraete: Carousel-Ziehen (nur Maus per CDP getestet), Scroll-Area-Pfeile/ausgeblendete Leiste, Marquee-Pause-Knopf.
+- `npm run build` mit `import.meta.glob(['../images/**'])` und `Vite::asset()` fuer `<milled:image>` (nur im Dev-Betrieb mit Hot-Datei geprueft); `placeholder="resources/..."` wird noch nicht ueber Vite aufgeloest.
+- Marquee-Reihen mit `vertical` (Spalten) nur im Test, nicht im Browser; Fades im Handy-Menue, in Befehlspalette und Suche nicht visuell geprueft (Beispiele laufen nicht ueber).
+- Scroll-Leiste in den Layouts ist dauerhaft leicht sichtbar; "nur bei Hover" gibt es nur in `<milled:scroll-area>`. Falls ueberall gewuenscht: kleine Aenderung in base.css (Daumen-Farbe nur bei :hover/:focus-within).
+- Weiche Raender fehlen bewusst bei Sidebar, Handy-Menue-Overlay/Akkordeon, Tabellen-Rahmen (sticky Spalten) und Chat-Verlauf; ggf. spaeter ueber eine Variante ohne Hintergrund-Maske loesen.
+- Docs: Code-Beispiele sind in rund 80 Bloecken absichtlich gekuerzt (Item 9, Table, Carousel, Dropdown, Nav-Menue). Falls der Nutzer volle Beispiele will: Seiten dort auf vollstaendigen Code umstellen (Werkzeug: Skripte docs-code-sync/docs-code-vs-demo, siehe Sitzung vom 18.12.).
+- Mehrsprachigkeit: englische Texte nur maschinell geprueft (Platzhalter/Entities); inhaltliche Durchsicht der 895 Docs-Texte und der Website-Texte steht aus. Noch Deutsch: Beispielinhalte und Code-Beispiele in den Demos, Prop-/Slot-Beschreibungen (Kommentare der Komponentendateien), `App\Support\Licenses`, JS-Meldungen des Preset-Baukastens, Zahlenformate ("1,5 s", "KW 1"), CLI-Meldungen von milled:install/milled:warm, Gallery-Screens (Beispieldaten). Aenderung eines deutschen Titels/einer Beschreibung = Schluessel in lang/en.json mitziehen (Waechter-Test meldet es).
+- Bento-Grid und Image/Marquee noch nicht in Galerie-Vorlagen verwendet.
