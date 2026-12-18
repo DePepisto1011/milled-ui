@@ -71,7 +71,7 @@
                     @endif
                 </div>
             @endif
-            <div class="milled-dialog__body">{{ $slot }}</div>
+            <div class="milled-dialog__body milled-scroll-fade" x-data="milledScrollFade">{{ $slot }}</div>
             @isset($footer)
                 <div class="milled-dialog__footer">{{ $footer }}</div>
             @endisset

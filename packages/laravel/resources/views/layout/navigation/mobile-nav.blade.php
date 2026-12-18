@@ -35,7 +35,7 @@
 
 @if ($variant === 'accordion')
     <nav aria-label="{{ $label }}" {{ $attributes->class(['milled-mobile-nav', 'milled-mobile-nav--accordion']) }}>
-        <div class="milled-mobile-nav__list">{{ $slot }}</div>
+        <div class="milled-mobile-nav__list milled-scroll-fade" x-data="milledScrollFade">{{ $slot }}</div>
         @isset($footer)
             <div class="milled-mobile-nav__footer">{{ $footer }}</div>
         @endisset
@@ -56,7 +56,7 @@
                         @endif
                     </div>
                 @endif
-                <div class="milled-mobile-nav__list">{{ $slot }}</div>
+                <div class="milled-mobile-nav__list milled-scroll-fade" x-data="milledScrollFade">{{ $slot }}</div>
             </div>
         </div>
         @isset($footer)

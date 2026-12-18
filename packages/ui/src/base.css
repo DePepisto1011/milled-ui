@@ -51,27 +51,59 @@
     }
 }
 
-/* Schmale, dezente Scrollleiste: z. B. f�r Seitenleisten und Navigationslisten (Klasse milled-scrollbar).
+/* Eine Scrollleiste für alle scrollenden Bereiche der Layouts (Seitenleiste, Dialoge, Listen, Tabellen) und für alles andere mit der Klasse milled-scrollbar. Wer Modus (hover/always/hidden), Größen und Schatten braucht, nimmt <milled:scroll-area>.
    Firefox nutzt scrollbar-width/-color, Chrome/Safari/Edge die ::-webkit-scrollbar-Regeln. */
 .milled-scrollbar,
-.milled-sidebar {
+.milled-sidebar,
+.milled-dialog__body,
+.milled-mobile-nav__list,
+.milled-mobile-nav--accordion,
+.milled-site-header__mobile--overlay,
+.milled-table-scroll,
+.milled-command__list,
+.milled-search__body,
+.milled-main--inset {
     scrollbar-width: thin;
     scrollbar-color: color-mix(in srgb, var(--color-milled-muted) 35%, transparent) transparent;
 }
 
 .milled-scrollbar::-webkit-scrollbar,
-.milled-sidebar::-webkit-scrollbar {
+.milled-sidebar::-webkit-scrollbar,
+.milled-dialog__body::-webkit-scrollbar,
+.milled-mobile-nav__list::-webkit-scrollbar,
+.milled-mobile-nav--accordion::-webkit-scrollbar,
+.milled-site-header__mobile--overlay::-webkit-scrollbar,
+.milled-table-scroll::-webkit-scrollbar,
+.milled-command__list::-webkit-scrollbar,
+.milled-search__body::-webkit-scrollbar,
+.milled-main--inset::-webkit-scrollbar {
     width: 8px;
     height: 8px;
 }
 
 .milled-scrollbar::-webkit-scrollbar-track,
-.milled-sidebar::-webkit-scrollbar-track {
+.milled-sidebar::-webkit-scrollbar-track,
+.milled-dialog__body::-webkit-scrollbar-track,
+.milled-mobile-nav__list::-webkit-scrollbar-track,
+.milled-mobile-nav--accordion::-webkit-scrollbar-track,
+.milled-site-header__mobile--overlay::-webkit-scrollbar-track,
+.milled-table-scroll::-webkit-scrollbar-track,
+.milled-command__list::-webkit-scrollbar-track,
+.milled-search__body::-webkit-scrollbar-track,
+.milled-main--inset::-webkit-scrollbar-track {
     background: transparent;
 }
 
 .milled-scrollbar::-webkit-scrollbar-thumb,
-.milled-sidebar::-webkit-scrollbar-thumb {
+.milled-sidebar::-webkit-scrollbar-thumb,
+.milled-dialog__body::-webkit-scrollbar-thumb,
+.milled-mobile-nav__list::-webkit-scrollbar-thumb,
+.milled-mobile-nav--accordion::-webkit-scrollbar-thumb,
+.milled-site-header__mobile--overlay::-webkit-scrollbar-thumb,
+.milled-table-scroll::-webkit-scrollbar-thumb,
+.milled-command__list::-webkit-scrollbar-thumb,
+.milled-search__body::-webkit-scrollbar-thumb,
+.milled-main--inset::-webkit-scrollbar-thumb {
     background: color-mix(in srgb, var(--color-milled-muted) 35%, transparent);
     border: 2px solid transparent;
     border-radius: 999px;

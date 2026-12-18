@@ -54,7 +54,7 @@
                 class="milled-command__input"
                 placeholder="{{ $placeholder }}"
             />
-            <div x-ref="list" id="{{ $listId }}" class="milled-command__list" role="listbox" aria-label="{{ __('milled::milled.command.list') }}">{{ $slot }}</div>
+            <div x-ref="list" id="{{ $listId }}" class="milled-command__list milled-scroll-fade" x-data="milledScrollFade" role="listbox" aria-label="{{ __('milled::milled.command.list') }}">{{ $slot }}</div>
             <p x-show="empty" x-cloak class="milled-command__empty">{{ __('milled::milled.common.no_results') }}</p>
         </div>
     </div>

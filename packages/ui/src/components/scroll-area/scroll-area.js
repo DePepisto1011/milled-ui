@@ -125,3 +125,46 @@ export function scrollArea({ name = '', stick = false, scroll = 'smooth' } = {})
         },
     };
 }
+
+/**
+ * Schatten für einen vorhandenen scrollenden Bereich, ohne Umbau: Klasse milled-scroll-fade und x-data="milledScrollFade" am Element,
+ * das selbst scrollt. Es setzt data-up/-down/-left/-right (und blendet die Ränder weich aus), wo noch Inhalt wartet. So bekommen
+ * Dialoge, Listen und Menüs den Schatten, ohne dass sie in eine Scroll-Area eingepackt werden müssen.
+ */
+export function scrollFade() {
+    return {
+        observer: null,
+        mutations: null,
+        frame: 0,
+        init() {
+            const el = this.$el;
+            const apply = () => {
+                this.frame = 0;
+                const state = overflowState(el, getComputedStyle(el).direction === 'rtl');
+                for (const side of ['up', 'down', 'left', 'right']) {
+                    el.toggleAttribute(`data-${side}`, state[side]);
+                }
+            };
+            this.schedule = () => {
+                if (!this.frame) {
+                    this.frame = requestAnimationFrame(apply);
+                }
+            };
+            el.addEventListener('scroll', this.schedule, { passive: true });
+            if ('ResizeObserver' in window) {
+                this.observer = new ResizeObserver(this.schedule);
+                this.observer.observe(el);
+            }
+            if ('MutationObserver' in window) {
+                this.mutations = new MutationObserver(this.schedule);
+                this.mutations.observe(el, { childList: true, subtree: true });
+            }
+            apply();
+        },
+        destroy() {
+            this.observer?.disconnect();
+            this.mutations?.disconnect();
+            cancelAnimationFrame(this.frame);
+        },
+    };
+}

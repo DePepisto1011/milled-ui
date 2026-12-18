@@ -104,7 +104,7 @@
                 </button>
             </form>
 
-            <div class="milled-search__body">
+            <div class="milled-search__body milled-scroll-fade" x-data="milledScrollFade">
                 <p class="milled-sr-only" role="status" aria-live="polite" x-text="status()"></p>
                 <p x-show="loading" x-cloak class="milled-search__message">{{ $texts['loading'] }} …</p>
                 <p x-show="done && !loading && results.length === 0" x-cloak class="milled-search__message milled-search__message--empty" x-text="failed ? @js($texts['error']) : @js($texts['none'])"></p>

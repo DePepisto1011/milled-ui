@@ -80,7 +80,8 @@
 .milled-scroll-area--hidden .milled-scroll-area__viewport::-webkit-scrollbar { display: none; }
 
 /* Schatten: weiche Ränder (Maske), nur dort, wo noch Inhalt wartet */
-.milled-scroll-area--shadow .milled-scroll-area__viewport {
+.milled-scroll-area--shadow .milled-scroll-area__viewport,
+.milled-scroll-fade {
     transition: --milled-fade-top 0.2s ease, --milled-fade-bottom 0.2s ease, --milled-fade-left 0.2s ease, --milled-fade-right 0.2s ease;
     -webkit-mask-image:
         linear-gradient(to bottom, transparent 0, #000 var(--milled-fade-top), #000 calc(100% - var(--milled-fade-bottom)), transparent 100%),
@@ -139,4 +140,15 @@
 @media (prefers-reduced-motion: reduce) {
     .milled-scroll-area__viewport,
     .milled-scroll-area__viewport::-webkit-scrollbar-thumb { transition: none; }
+}
+
+/* milled-scroll-fade: dieselben weichen Ränder direkt an einem vorhandenen scrollenden Element (Alpine: milledScrollFade) */
+.milled-scroll-fade { --milled-scroll-fade: 1.5rem; }
+.milled-scroll-fade[data-up] { --milled-fade-top: var(--milled-scroll-fade); }
+.milled-scroll-fade[data-down] { --milled-fade-bottom: var(--milled-scroll-fade); }
+.milled-scroll-fade[data-left] { --milled-fade-left: var(--milled-scroll-fade); }
+.milled-scroll-fade[data-right] { --milled-fade-right: var(--milled-scroll-fade); }
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-scroll-fade { transition: none; }
 }

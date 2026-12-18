@@ -23,7 +23,7 @@ import { tabs } from './components/tabs/tabs.js';
 import { toc } from './components/toc/toc.js';
 import { accordion } from './components/accordion/accordion.js';
 import { carousel, carouselControls } from './components/carousel/carousel.js';
-import { scrollArea } from './components/scroll-area/scroll-area.js';
+import { scrollArea, scrollFade } from './components/scroll-area/scroll-area.js';
 import { actionBar } from './components/action-bar/action-bar.js';
 import { map } from './components/map/map.js';
 import { table } from './components/table/table.js';
@@ -126,6 +126,7 @@ export default function milled(Alpine) {
     Alpine.data('milledNavGroup', navGroup);
     Alpine.data('milledCarousel', carousel);
     Alpine.data('milledScrollArea', scrollArea);
+    Alpine.data('milledScrollFade', scrollFade);
     // Charts: Animation startet, sobald das Diagramm sichtbar wird
     Alpine.data('milledChart', chart);
     // KI-Bausteine: automatisches Einklappen (Reasoning, Agent, Werkzeug) und Freigabe-Karte

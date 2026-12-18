@@ -76,7 +76,7 @@
                 </div>
                 <milled:close-button label="{{ __('milled::milled.common.close') }}" x-on:click="hide()" />
             </div>
-            <div class="milled-dialog__body">{{ $slot }}</div>
+            <div class="milled-dialog__body milled-scroll-fade" x-data="milledScrollFade">{{ $slot }}</div>
             @isset($footer)
                 <div class="milled-dialog__footer">{{ $footer }}</div>
             @endisset

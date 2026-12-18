@@ -85,7 +85,7 @@
             </button>
             <p class="milled-mobile-nav__heading">{{ $label }}</p>
         </div>
-        <div class="milled-mobile-nav__list">{{ $slot }}</div>
+        <div class="milled-mobile-nav__list milled-scroll-fade" x-data="milledScrollFade">{{ $slot }}</div>
     </div>
 </div>
 @endif
