@@ -40,8 +40,10 @@
     cursor: pointer;
 }
 
-.milled-editor__btn:hover {
-    background: var(--color-milled-sunken);
+@media (hover: hover) {
+    .milled-editor__btn:hover {
+        background: var(--color-milled-sunken);
+    }
 }
 
 .milled-editor__btn[aria-pressed='true'] {

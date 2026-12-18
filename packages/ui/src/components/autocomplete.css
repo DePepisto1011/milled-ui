@@ -33,9 +33,13 @@
 }
 
 /* Aktiver Vorschlag (Pfeiltasten) und Maus: gleiche Fläche */
-.milled-autocomplete__option:hover,
 .milled-autocomplete__option[aria-selected='true'] {
     background: var(--color-milled-sunken);
+}
+@media (hover: hover) {
+    .milled-autocomplete__option:hover {
+        background: var(--color-milled-sunken);
+    }
 }
 
 .milled-autocomplete__option[aria-selected='true'] {

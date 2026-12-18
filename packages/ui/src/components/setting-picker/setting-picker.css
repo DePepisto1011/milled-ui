@@ -37,8 +37,13 @@
     border-radius: var(--radius-milled-input);
 }
 
-.milled-setting__trigger:hover,
 .milled-setting__trigger[aria-expanded='true'] { background: var(--color-milled-sunken); }
+
+@media (hover: hover) {
+    .milled-setting__trigger:hover {
+        background: var(--color-milled-sunken);
+    }
+}
 .milled-setting__trigger:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: -2px; }
 .milled-setting__trigger:disabled { opacity: 0.5; cursor: not-allowed; }
 

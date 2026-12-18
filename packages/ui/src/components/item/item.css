@@ -34,7 +34,11 @@
     font-family: var(--font-milled-sans);
 }
 
-.milled-item--link:hover { background: var(--color-milled-sunken); }
+@media (hover: hover) {
+    .milled-item--link:hover {
+        background: var(--color-milled-sunken);
+    }
+}
 .milled-item--link:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: -2px; }
 
 .milled-item__media {

@@ -35,8 +35,10 @@
         border-color 120ms ease;
 }
 
-.milled-toc__link:hover {
-    color: var(--color-milled-ink);
+@media (hover: hover) {
+    .milled-toc__link:hover {
+        color: var(--color-milled-ink);
+    }
 }
 
 .milled-toc__link:focus-visible {
@@ -50,11 +52,18 @@
     padding-left: 1.5rem;
 }
 
-.milled-toc__link--active,
-.milled-toc__link--active:hover {
+.milled-toc__link--active {
     border-left-color: var(--color-milled-primary);
     color: var(--color-milled-primary-text);
     font-weight: 500;
+}
+
+@media (hover: hover) {
+    .milled-toc__link--active:hover {
+        border-left-color: var(--color-milled-primary);
+        color: var(--color-milled-primary-text);
+        font-weight: 500;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

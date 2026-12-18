@@ -29,8 +29,13 @@
 
 button.milled-trace__line,
 a.milled-trace__line { cursor: pointer; }
-button.milled-trace__line:hover,
-a.milled-trace__line:hover { color: var(--color-milled-ink); background: var(--color-milled-sunken); }
+@media (hover: hover) {
+    button.milled-trace__line:hover,
+a.milled-trace__line:hover {
+        color: var(--color-milled-ink);
+        background: var(--color-milled-sunken);
+    }
+}
 .milled-trace__line:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 1px; }
 
 .milled-trace__icon {

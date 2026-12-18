@@ -44,8 +44,17 @@
 .milled-toggle--ghost { color: var(--color-milled-ink); }
 .milled-toggle--subtle { color: var(--color-milled-muted); }
 
-.milled-toggle:hover:not(:disabled) { background: var(--color-milled-sunken); color: var(--color-milled-ink); }
-.milled-toggle--outline:hover:not(:disabled) { background: var(--color-milled-sunken); }
+@media (hover: hover) {
+    .milled-toggle:hover:not(:disabled) {
+        background: var(--color-milled-sunken);
+        color: var(--color-milled-ink);
+    }
+}
+@media (hover: hover) {
+    .milled-toggle--outline:hover:not(:disabled) {
+        background: var(--color-milled-sunken);
+    }
+}
 
 /* An: Fläche bleibt neutral, nur das Icon (und bei Text die Schrift) nimmt die Farbe an */
 .milled-toggle[aria-pressed='true'] { background: color-mix(in srgb, var(--milled-toggle-color) 12%, var(--color-milled-surface)); color: var(--color-milled-ink); }

@@ -19,10 +19,16 @@
         background-color 0.15s ease;
 }
 
-.milled-dropzone:hover,
 .milled-dropzone--active {
     border-color: var(--color-milled-primary);
     background: color-mix(in srgb, var(--color-milled-primary) 7%, var(--color-milled-surface));
+}
+
+@media (hover: hover) {
+    .milled-dropzone:hover {
+        border-color: var(--color-milled-primary);
+        background: color-mix(in srgb, var(--color-milled-primary) 7%, var(--color-milled-surface));
+    }
 }
 
 .milled-dropzone:focus-visible {

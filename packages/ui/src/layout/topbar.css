@@ -37,7 +37,12 @@
     border-radius: var(--radius-milled-input);
 }
 
-.milled-topbar__toggle:hover { color: var(--color-milled-ink); background: var(--color-milled-sunken); }
+@media (hover: hover) {
+    .milled-topbar__toggle:hover {
+        color: var(--color-milled-ink);
+        background: var(--color-milled-sunken);
+    }
+}
 .milled-topbar__toggle:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; }
 
 .milled-topbar__separator {

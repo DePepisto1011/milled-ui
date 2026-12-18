@@ -222,9 +222,11 @@
     border-radius: var(--radius-milled-small);
 }
 
-.milled-choices--cards .milled-check:hover,
+@media (hover: hover) {
+    .milled-choices--cards .milled-check:hover,
 .milled-choices--tiles .milled-check:hover {
-    border-color: var(--color-milled-line-strong);
+        border-color: var(--color-milled-line-strong);
+    }
 }
 
 .milled-choices--cards .milled-check:has(> input:checked),
@@ -314,8 +316,10 @@
         color 0.15s ease;
 }
 
-.milled-choices--pills .milled-check:hover {
-    border-color: var(--color-milled-muted);
+@media (hover: hover) {
+    .milled-choices--pills .milled-check:hover {
+        border-color: var(--color-milled-muted);
+    }
 }
 
 .milled-choices--pills .milled-check:has(> input:checked) {
@@ -358,8 +362,10 @@
     border-end-end-radius: var(--radius-milled-control);
 }
 
-.milled-choices--buttons .milled-check:hover {
-    background: var(--color-milled-sunken);
+@media (hover: hover) {
+    .milled-choices--buttons .milled-check:hover {
+        background: var(--color-milled-sunken);
+    }
 }
 
 .milled-choices--buttons .milled-check:has(> input:checked) {

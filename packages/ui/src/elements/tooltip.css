@@ -37,10 +37,16 @@
     transform: translate(-50%, -0.25rem);
 }
 
-.milled-tooltip:hover .milled-tooltip__bubble,
 .milled-tooltip:focus-within .milled-tooltip__bubble {
     opacity: 1;
     transform: translate(-50%, 0);
+}
+
+@media (hover: hover) {
+    .milled-tooltip:hover .milled-tooltip__bubble {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
 }
 
 /* Versteckte Blasen ganz aus dem Layout nehmen: sie zählen sonst zur Seitenbreite (Scrollbalken am Handy).
@@ -48,10 +54,15 @@
 .milled-tooltip:not(:hover, :focus-within) .milled-tooltip__bubble { display: none; }
 
 @starting-style {
-    .milled-tooltip:hover .milled-tooltip__bubble,
     .milled-tooltip:focus-within .milled-tooltip__bubble {
         opacity: 0;
         transform: translate(-50%, 0.25rem);
+    }
+    @media (hover: hover) {
+        .milled-tooltip:hover .milled-tooltip__bubble {
+            opacity: 0;
+            transform: translate(-50%, 0.25rem);
+        }
     }
 }
 

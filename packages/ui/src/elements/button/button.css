@@ -48,8 +48,10 @@
         transform 0.15s ease;
 }
 
-.milled-btn:hover {
-    background-color: var(--milled-btn-bg-hover);
+@media (hover: hover) {
+    .milled-btn:hover {
+        background-color: var(--milled-btn-bg-hover);
+    }
 }
 
 /* Hover-Effekt "fill" (hover="fill"): beim Überfahren schiebt sich die Hover-Farbe von links über den Button, statt dass er
@@ -70,12 +72,16 @@
     transition: width 0.3s ease;
 }
 
-.milled-btn--hover-fill:hover {
-    background-color: var(--milled-btn-bg);
+@media (hover: hover) {
+    .milled-btn--hover-fill:hover {
+        background-color: var(--milled-btn-bg);
+    }
 }
 
-.milled-btn--hover-fill:hover:not(:disabled):not([aria-disabled='true']):not([aria-busy='true'])::before {
-    width: 100%;
+@media (hover: hover) {
+    .milled-btn--hover-fill:hover:not(:disabled):not([aria-disabled='true']):not([aria-busy='true'])::before {
+        width: 100%;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -286,7 +292,11 @@
 }
 
 /* Gehoverter/fokussierter Button liegt oben, damit sein Rahmen nicht verdeckt wird. */
-.milled-btn-group > .milled-btn:hover,
 .milled-btn-group > .milled-btn:focus-visible {
     z-index: 1;
+}
+@media (hover: hover) {
+    .milled-btn-group > .milled-btn:hover {
+        z-index: 1;
+    }
 }

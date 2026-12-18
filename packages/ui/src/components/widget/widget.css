@@ -37,9 +37,11 @@
     place-items: center;
 }
 
-.milled-widget__grip:hover {
-    color: var(--color-milled-ink);
-    background: var(--color-milled-surface);
+@media (hover: hover) {
+    .milled-widget__grip:hover {
+        color: var(--color-milled-ink);
+        background: var(--color-milled-surface);
+    }
 }
 
 .milled-widget__grip:focus-visible {
@@ -87,9 +89,11 @@
     place-items: center;
 }
 
-.milled-widget__remove:hover {
-    color: var(--color-milled-danger-text);
-    background: var(--color-milled-surface);
+@media (hover: hover) {
+    .milled-widget__remove:hover {
+        color: var(--color-milled-danger-text);
+        background: var(--color-milled-surface);
+    }
 }
 
 .milled-widget__remove:focus-visible {
@@ -179,8 +183,10 @@
     border-radius: var(--radius-milled-small);
 }
 
-.milled-widget-board__catalog button:hover {
-    background: var(--color-milled-sunken);
+@media (hover: hover) {
+    .milled-widget-board__catalog button:hover {
+        background: var(--color-milled-sunken);
+    }
 }
 
 .milled-widget-board__reset:disabled {
@@ -205,10 +211,16 @@
     transition: color 0.15s ease, background-color 0.15s ease;
 }
 
-.milled-widget__edit-btn:hover,
 .milled-widget__edit-btn[aria-expanded='true'] {
     color: var(--color-milled-ink);
     background: var(--color-milled-surface);
+}
+
+@media (hover: hover) {
+    .milled-widget__edit-btn:hover {
+        color: var(--color-milled-ink);
+        background: var(--color-milled-surface);
+    }
 }
 
 .milled-widget__edit-btn:focus-visible {
@@ -282,8 +294,10 @@
     border-radius: var(--radius-milled-small);
 }
 
-.milled-widget__edit-options button:hover {
-    border-color: var(--color-milled-line-strong);
+@media (hover: hover) {
+    .milled-widget__edit-options button:hover {
+        border-color: var(--color-milled-line-strong);
+    }
 }
 
 .milled-widget__edit-options button[aria-pressed='true'] {
@@ -343,6 +357,8 @@
     border-radius: var(--radius-milled-small);
 }
 
-.milled-widget-board__reset:hover {
-    border-color: var(--color-milled-line-strong);
+@media (hover: hover) {
+    .milled-widget-board__reset:hover {
+        border-color: var(--color-milled-line-strong);
+    }
 }

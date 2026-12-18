@@ -72,8 +72,13 @@
     transition: opacity 0.15s ease;
 }
 
-.milled-code:hover .milled-code__floating,
 .milled-code:focus-within .milled-code__floating { opacity: 1; }
+
+@media (hover: hover) {
+    .milled-code:hover .milled-code__floating {
+        opacity: 1;
+    }
+}
 
 @media (hover: none) {
     .milled-code__floating { opacity: 1; }
@@ -94,9 +99,20 @@
 }
 
 .milled-code__floating .milled-code__action { background: var(--color-milled-surface); border: 1px solid var(--color-milled-line); }
-.milled-code__action:hover { color: var(--color-milled-ink); background: var(--color-milled-sunken); }
+@media (hover: hover) {
+    .milled-code__action:hover {
+        color: var(--color-milled-ink);
+        background: var(--color-milled-sunken);
+    }
+}
 .milled-code__action[aria-pressed='true'] { color: var(--color-milled-primary-text); }
 .milled-code__action:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 1px; }
+
+/* Touch: die Trefferfläche wächst auf 44 px, der Knopf selbst bleibt 32 px groß */
+@media (pointer: coarse) {
+    .milled-code__action { position: relative; }
+    .milled-code__action::after { content: ''; position: absolute; inset: -6px; }
+}
 
 /* Inhalt */
 .milled-code__pre {

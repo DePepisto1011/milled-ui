@@ -97,8 +97,13 @@
     transition: transform 0.12s ease;
 }
 
-.milled-map__pin:hover .milled-map__dot,
 .milled-map__pin[aria-expanded='true'] .milled-map__dot { transform: scale(1.25); }
+
+@media (hover: hover) {
+    .milled-map__pin:hover .milled-map__dot {
+        transform: scale(1.25);
+    }
+}
 
 /* Pulsierender Ring ("live") */
 .milled-map__pin--pulse::before {
@@ -147,8 +152,14 @@
     transition: opacity 0.12s ease, transform 0.12s ease;
 }
 
-.milled-map__pin:hover ~ .milled-map__tooltip,
 .milled-map__pin:focus-visible ~ .milled-map__tooltip { opacity: 1; transform: translate(-50%, 0); }
+
+@media (hover: hover) {
+    .milled-map__pin:hover ~ .milled-map__tooltip {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
 .milled-map__pin[aria-expanded='true'] ~ .milled-map__tooltip { display: none; }
 
 /* ---------- Fenster (MapLibre-Popup) ---------- */
@@ -175,7 +186,12 @@
     border-radius: var(--radius-milled-input);
 }
 
-.milled-map__popup .maplibregl-popup-close-button:hover { color: var(--color-milled-ink); background: var(--color-milled-sunken); }
+@media (hover: hover) {
+    .milled-map__popup .maplibregl-popup-close-button:hover {
+        color: var(--color-milled-ink);
+        background: var(--color-milled-sunken);
+    }
+}
 .milled-map__popup .maplibregl-popup-close-button:focus-visible { outline: 2px solid var(--color-milled-primary); }
 .milled-map__popup .maplibregl-popup-content:has(+ .maplibregl-popup-close-button),
 .milled-map__popup:has(.maplibregl-popup-close-button) .maplibregl-popup-content { padding-right: 2rem; }
@@ -227,7 +243,11 @@
 }
 
 .milled-map__control + .milled-map__control { border-top: 1px solid var(--color-milled-line); }
-.milled-map__control:hover:not(:disabled) { background: var(--color-milled-sunken); }
+@media (hover: hover) {
+    .milled-map__control:hover:not(:disabled) {
+        background: var(--color-milled-sunken);
+    }
+}
 .milled-map__control:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: -2px; }
 .milled-map__control:disabled { color: var(--color-milled-muted); cursor: default; opacity: 0.5; }
 

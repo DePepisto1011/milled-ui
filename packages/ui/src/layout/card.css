@@ -200,9 +200,11 @@
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.milled-card--linked:hover {
-    box-shadow: var(--shadow-milled-raised);
-    transform: translateY(-2px);
+@media (hover: hover) {
+    .milled-card--linked:hover {
+        box-shadow: var(--shadow-milled-raised);
+        transform: translateY(-2px);
+    }
 }
 
 .milled-card--linked:has(.milled-card__link:focus-visible) {
@@ -356,5 +358,9 @@
 
 @media (prefers-reduced-motion: reduce) {
     .milled-card--linked { transition: none; }
-    .milled-card--linked:hover { transform: none; }
+    @media (hover: hover) {
+        .milled-card--linked:hover {
+            transform: none;
+        }
+    }
 }

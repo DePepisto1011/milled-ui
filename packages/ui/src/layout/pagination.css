@@ -26,8 +26,10 @@
     border-radius: var(--radius-milled-pill);
 }
 
-a.milled-page:hover {
-    background: var(--color-milled-sunken);
+@media (hover: hover) {
+    a.milled-page:hover {
+        background: var(--color-milled-sunken);
+    }
 }
 
 a.milled-page:focus-visible {

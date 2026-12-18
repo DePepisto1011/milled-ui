@@ -59,7 +59,11 @@
     transition: opacity 0.15s ease, background-color 0.15s ease;
 }
 
-.milled-carousel__arrow:hover:not(:disabled) { background: var(--color-milled-sunken); }
+@media (hover: hover) {
+    .milled-carousel__arrow:hover:not(:disabled) {
+        background: var(--color-milled-sunken);
+    }
+}
 .milled-carousel__arrow:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; }
 .milled-carousel__arrow:disabled { opacity: 0.4; cursor: not-allowed; }
 

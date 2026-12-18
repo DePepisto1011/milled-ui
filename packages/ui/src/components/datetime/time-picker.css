@@ -61,15 +61,24 @@
     cursor: pointer;
 }
 
-.milled-time__option:hover {
-    background: var(--color-milled-sunken);
+@media (hover: hover) {
+    .milled-time__option:hover {
+        background: var(--color-milled-sunken);
+    }
 }
 
-.milled-time__option--selected,
-.milled-time__option--selected:hover {
+.milled-time__option--selected {
     font-weight: 600;
     color: var(--color-milled-primary-contrast);
     background: var(--color-milled-primary);
+}
+
+@media (hover: hover) {
+    .milled-time__option--selected:hover {
+        font-weight: 600;
+        color: var(--color-milled-primary-contrast);
+        background: var(--color-milled-primary);
+    }
 }
 
 .milled-time__footer {

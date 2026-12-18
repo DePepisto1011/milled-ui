@@ -83,8 +83,13 @@
 }
 
 .milled-search__close { border-radius: 50%; border-color: transparent; background: var(--color-milled-sunken); }
-.milled-search__button:hover,
-.milled-search__close:hover { color: var(--color-milled-ink); background: var(--color-milled-sunken); }
+@media (hover: hover) {
+    .milled-search__button:hover,
+.milled-search__close:hover {
+        color: var(--color-milled-ink);
+        background: var(--color-milled-sunken);
+    }
+}
 .milled-search__button:focus-visible,
 .milled-search__close:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 1px; }
 

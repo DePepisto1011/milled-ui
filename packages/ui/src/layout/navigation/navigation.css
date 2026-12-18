@@ -137,8 +137,10 @@
     transition: border-color 0.15s ease;
 }
 
-.milled-nav-feature__item:hover {
-    border-color: var(--color-milled-line-strong);
+@media (hover: hover) {
+    .milled-nav-feature__item:hover {
+        border-color: var(--color-milled-line-strong);
+    }
 }
 
 .milled-nav-feature__item:focus-visible {
@@ -191,8 +193,10 @@
     color: var(--color-milled-ink);
 }
 
-.milled-nav-feature__item:hover .milled-nav-feature__link {
-    text-decoration: underline;
+@media (hover: hover) {
+    .milled-nav-feature__item:hover .milled-nav-feature__link {
+        text-decoration: underline;
+    }
 }
 
 .milled-nav-menu__footer {
@@ -251,9 +255,14 @@
     padding-block: 0.5rem;
 }
 
-.milled-nav-link:hover,
 .milled-nav-link[aria-current='page'] {
     background: var(--color-milled-sunken);
+}
+
+@media (hover: hover) {
+    .milled-nav-link:hover {
+        background: var(--color-milled-sunken);
+    }
 }
 
 .milled-nav-link:focus-visible {
@@ -276,9 +285,11 @@
         background-color 0.15s ease;
 }
 
-.milled-nav-link:hover .milled-nav-link__icon {
-    color: var(--color-milled-primary-text);
-    background: var(--color-milled-surface);
+@media (hover: hover) {
+    .milled-nav-link:hover .milled-nav-link__icon {
+        color: var(--color-milled-primary-text);
+        background: var(--color-milled-surface);
+    }
 }
 
 .milled-nav-link__text {
@@ -365,9 +376,14 @@
     transition: background-color 0.15s ease;
 }
 
-.milled-mobile-nav__row:hover,
 .milled-mobile-nav__row:active {
     background: var(--color-milled-sunken);
+}
+
+@media (hover: hover) {
+    .milled-mobile-nav__row:hover {
+        background: var(--color-milled-sunken);
+    }
 }
 
 .milled-mobile-nav__row[aria-current='page'] {
@@ -520,17 +536,30 @@
 }
 
 /* Zeile: Hover farbig (Primärfarbe mit passender Schrift), die geöffnete Gruppe liegt auf einer eingelassenen Fläche */
-.milled-mobile-nav--accordion .milled-mobile-nav__row:hover,
 .milled-mobile-nav--accordion .milled-mobile-nav__row:active {
     color: var(--color-milled-primary-contrast);
     background: var(--color-milled-primary);
 }
+@media (hover: hover) {
+    .milled-mobile-nav--accordion .milled-mobile-nav__row:hover {
+        color: var(--color-milled-primary-contrast);
+        background: var(--color-milled-primary);
+    }
+}
 
-.milled-mobile-nav--accordion .milled-mobile-nav__row:hover .milled-mobile-nav__description,
+@media (hover: hover) {
+    .milled-mobile-nav--accordion .milled-mobile-nav__row:hover .milled-mobile-nav__description,
 .milled-mobile-nav--accordion .milled-mobile-nav__row:hover .milled-mobile-nav__icon,
-.milled-mobile-nav--accordion .milled-mobile-nav__row:hover .milled-mobile-nav__toggle { color: inherit; }
+.milled-mobile-nav--accordion .milled-mobile-nav__row:hover .milled-mobile-nav__toggle {
+        color: inherit;
+    }
+}
 
-.milled-mobile-nav--accordion .milled-mobile-nav__row:hover .milled-mobile-nav__description { opacity: 0.85; }
+@media (hover: hover) {
+    .milled-mobile-nav--accordion .milled-mobile-nav__row:hover .milled-mobile-nav__description {
+        opacity: 0.85;
+    }
+}
 
 /* Aktive Seite (aria-current): gut sichtbar, aber einheitlich auf jeder Ebene: gleiche Schrift wie alle Zeilen, dazu ein
    kräftiger Balken am linken Rand und eine zarte Tönung in der Primärfarbe. Beim Überfahren gilt der normale Hover. */
@@ -544,9 +573,11 @@
     background: color-mix(in srgb, var(--color-milled-primary) 18%, var(--color-milled-sunken));
 }
 
-.milled-mobile-nav--accordion .milled-mobile-nav__row[aria-current='page']:hover {
-    color: var(--color-milled-primary-contrast);
-    background: var(--color-milled-primary);
+@media (hover: hover) {
+    .milled-mobile-nav--accordion .milled-mobile-nav__row[aria-current='page']:hover {
+        color: var(--color-milled-primary-contrast);
+        background: var(--color-milled-primary);
+    }
 }
 
 /* Geteilte Zeile: Titel als Link und daneben das Plus/Minus */
@@ -557,8 +588,13 @@
 }
 
 .milled-mobile-nav__split .milled-mobile-nav__row,
-.milled-mobile-nav__split .milled-mobile-nav__row:hover,
 .milled-mobile-nav__split .milled-mobile-nav__row:active { background: transparent; }
+
+@media (hover: hover) {
+    .milled-mobile-nav__split .milled-mobile-nav__row:hover {
+        background: transparent;
+    }
+}
 
 .milled-mobile-nav__split[data-open='true'] { color: var(--color-milled-primary-contrast); background: var(--color-milled-primary); }
 
@@ -566,16 +602,33 @@
 .milled-mobile-nav__split[data-open='true'] .milled-mobile-nav__toggle,
 .milled-mobile-nav__split[data-open='true'] .milled-mobile-nav__description { color: inherit; }
 
-.milled-mobile-nav__split[data-open='true'] .milled-mobile-nav__row:hover { background: transparent; }
+@media (hover: hover) {
+    .milled-mobile-nav__split[data-open='true'] .milled-mobile-nav__row:hover {
+        background: transparent;
+    }
+}
 .milled-mobile-nav__split .milled-mobile-nav__row { flex: 1; width: auto; }
-.milled-mobile-nav__split:hover { color: var(--color-milled-primary-contrast); background: var(--color-milled-primary); }
+@media (hover: hover) {
+    .milled-mobile-nav__split:hover {
+        color: var(--color-milled-primary-contrast);
+        background: var(--color-milled-primary);
+    }
+}
 
 /* Über dem Plus/Minus färbt sich die ganze Zeile: auch der Titel (Link) übernimmt die Schriftfarbe */
-.milled-mobile-nav__split:hover .milled-mobile-nav__row,
+@media (hover: hover) {
+    .milled-mobile-nav__split:hover .milled-mobile-nav__row,
 .milled-mobile-nav__split:hover .milled-mobile-nav__description,
-.milled-mobile-nav__split:hover .milled-mobile-nav__icon { color: inherit; }
+.milled-mobile-nav__split:hover .milled-mobile-nav__icon {
+        color: inherit;
+    }
+}
 
-.milled-mobile-nav__split:hover .milled-mobile-nav__row { background: transparent; }
+@media (hover: hover) {
+    .milled-mobile-nav__split:hover .milled-mobile-nav__row {
+        background: transparent;
+    }
+}
 
 .milled-mobile-nav__toggle {
     display: grid;
@@ -591,7 +644,11 @@
 
 span.milled-mobile-nav__toggle { width: 1.5rem; }
 button.milled-mobile-nav__toggle:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: -2px; }
-.milled-mobile-nav__split:hover .milled-mobile-nav__toggle { color: inherit; }
+@media (hover: hover) {
+    .milled-mobile-nav__split:hover .milled-mobile-nav__toggle {
+        color: inherit;
+    }
+}
 
 /* Unterpunkte: klappen weich auf (Höhe 0 bis Inhalt), zu sind sie für Tastatur und Screenreader weg (inert) */
 .milled-mobile-nav__sub {
@@ -614,7 +671,11 @@ button.milled-mobile-nav__toggle:focus-visible { outline: 2px solid var(--color-
     background-clip: padding-box;
 }
 
-.milled-mobile-nav__sub .milled-mobile-nav__row:hover { background: var(--color-milled-primary); }
+@media (hover: hover) {
+    .milled-mobile-nav__sub .milled-mobile-nav__row:hover {
+        background: var(--color-milled-primary);
+    }
+}
 
 @media (prefers-reduced-motion: reduce) {
     .milled-mobile-nav__sub,
@@ -651,8 +712,10 @@ button.milled-mobile-nav__toggle:focus-visible { outline: 2px solid var(--color-
     border-radius: var(--radius-milled-control);
 }
 
-.milled-mobile-nav__back:hover {
-    background: var(--color-milled-sunken);
+@media (hover: hover) {
+    .milled-mobile-nav__back:hover {
+        background: var(--color-milled-sunken);
+    }
 }
 
 .milled-mobile-nav__heading {

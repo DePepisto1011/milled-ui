@@ -47,8 +47,16 @@
     border-right: 1px solid var(--color-milled-line);
 }
 
-.milled-phone__country:hover:not(:disabled) { background: var(--color-milled-sunken); }
-.milled-phone--filled .milled-phone__country:hover:not(:disabled) { background: color-mix(in srgb, var(--color-milled-ink) 6%, transparent); }
+@media (hover: hover) {
+    .milled-phone__country:hover:not(:disabled) {
+        background: var(--color-milled-sunken);
+    }
+}
+@media (hover: hover) {
+    .milled-phone--filled .milled-phone__country:hover:not(:disabled) {
+        background: color-mix(in srgb, var(--color-milled-ink) 6%, transparent);
+    }
+}
 .milled-phone__country:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: -2px; }
 .milled-phone__country:disabled { cursor: inherit; }
 

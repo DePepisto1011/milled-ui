@@ -55,9 +55,11 @@
 .milled-table--sticky-first tr > :first-child { left: 0; }
 .milled-table--sticky-last tr > :last-child { right: 0; }
 
-.milled-table--sticky-first tbody tr:hover > :first-child,
+@media (hover: hover) {
+    .milled-table--sticky-first tbody tr:hover > :first-child,
 .milled-table--sticky-last tbody tr:hover > :last-child {
-    background: color-mix(in srgb, var(--color-milled-sunken) 60%, var(--milled-table-bg));
+        background: color-mix(in srgb, var(--color-milled-sunken) 60%, var(--milled-table-bg));
+    }
 }
 
 /* Zelle mit geöffnetem Menü nach vorne, sonst überdecken die fixierten Zellen darunter das Menü */
@@ -109,8 +111,10 @@
     border-bottom: 0;
 }
 
-.milled-table tbody tr:hover {
-    background: color-mix(in srgb, var(--color-milled-sunken) 60%, transparent);
+@media (hover: hover) {
+    .milled-table tbody tr:hover {
+        background: color-mix(in srgb, var(--color-milled-sunken) 60%, transparent);
+    }
 }
 
 .milled-table__sort {
@@ -127,10 +131,15 @@
     cursor: pointer;
 }
 
-.milled-table__sort:hover,
 .milled-table th[aria-sort='ascending'] .milled-table__sort,
 .milled-table th[aria-sort='descending'] .milled-table__sort {
     color: var(--color-milled-ink);
+}
+
+@media (hover: hover) {
+    .milled-table__sort:hover {
+        color: var(--color-milled-ink);
+    }
 }
 
 .milled-table__sort-icon {
@@ -160,9 +169,13 @@
 }
 
 /* Ausgewählt gewinnt gegen Zebra und Hover */
-.milled-table--striped tbody tr[data-selected='true'],
-.milled-table tbody tr[data-selected='true']:hover {
+.milled-table--striped tbody tr[data-selected='true'] {
     background: color-mix(in srgb, var(--color-milled-primary) 12%, transparent);
+}
+@media (hover: hover) {
+    .milled-table tbody tr[data-selected='true']:hover {
+        background: color-mix(in srgb, var(--color-milled-primary) 12%, transparent);
+    }
 }
 
 .milled-table--header-gray thead th {

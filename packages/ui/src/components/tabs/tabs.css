@@ -53,8 +53,10 @@
     cursor: pointer;
 }
 
-.milled-tab:hover {
-    color: var(--color-milled-ink);
+@media (hover: hover) {
+    .milled-tab:hover {
+        color: var(--color-milled-ink);
+    }
 }
 
 .milled-tab:focus-visible {

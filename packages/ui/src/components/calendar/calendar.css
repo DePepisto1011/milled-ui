@@ -63,8 +63,10 @@
     cursor: pointer;
 }
 
-.milled-calendar__day:hover {
-    background: var(--color-milled-sunken);
+@media (hover: hover) {
+    .milled-calendar__day:hover {
+        background: var(--color-milled-sunken);
+    }
 }
 
 .milled-calendar__day:focus-visible {
@@ -82,10 +84,16 @@
     border-color: var(--color-milled-primary);
 }
 
-.milled-calendar__day--selected,
-.milled-calendar__day--selected:hover {
+.milled-calendar__day--selected {
     color: var(--color-milled-primary-contrast);
     background: var(--color-milled-primary);
+}
+
+@media (hover: hover) {
+    .milled-calendar__day--selected:hover {
+        color: var(--color-milled-primary-contrast);
+        background: var(--color-milled-primary);
+    }
 }
 
 .milled-calendar__day:disabled {

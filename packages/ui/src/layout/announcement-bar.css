@@ -53,8 +53,10 @@
     text-decoration: none;
 }
 
-.milled-announcement__link:hover {
-    text-decoration: underline;
+@media (hover: hover) {
+    .milled-announcement__link:hover {
+        text-decoration: underline;
+    }
 }
 
 .milled-announcement__link:focus-visible,
@@ -103,9 +105,11 @@
     transition: opacity 0.15s ease, background-color 0.15s ease;
 }
 
-.milled-announcement__btn:hover {
-    background: color-mix(in srgb, currentColor 16%, transparent);
-    opacity: 1;
+@media (hover: hover) {
+    .milled-announcement__btn:hover {
+        background: color-mix(in srgb, currentColor 16%, transparent);
+        opacity: 1;
+    }
 }
 
 /* Hinweis blendet beim Wechseln ein */

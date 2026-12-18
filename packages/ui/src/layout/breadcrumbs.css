@@ -25,9 +25,11 @@
     text-decoration: none;
 }
 
-.milled-breadcrumbs a:hover {
-    color: var(--color-milled-ink);
-    text-decoration: underline;
+@media (hover: hover) {
+    .milled-breadcrumbs a:hover {
+        color: var(--color-milled-ink);
+        text-decoration: underline;
+    }
 }
 
 .milled-breadcrumbs [aria-current='page'] {

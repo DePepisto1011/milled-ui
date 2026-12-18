@@ -9,7 +9,15 @@
     transition: text-decoration-color 0.15s ease, color 0.15s ease;
 }
 
-.milled-link:hover { text-decoration-color: currentColor; }
+@media (hover: hover) {
+    .milled-link:hover {
+        text-decoration-color: currentColor;
+    }
+}
 .milled-link:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; border-radius: 2px; }
 .milled-link--subtle { color: var(--color-milled-ink); text-decoration-color: color-mix(in srgb, var(--color-milled-ink) 25%, transparent); }
-.milled-link--subtle:hover { text-decoration-color: currentColor; }
+@media (hover: hover) {
+    .milled-link--subtle:hover {
+        text-decoration-color: currentColor;
+    }
+}

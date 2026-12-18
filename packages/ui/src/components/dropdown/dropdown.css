@@ -50,9 +50,14 @@
     cursor: pointer;
 }
 
-.milled-menu-item:hover,
 .milled-menu-item:focus-visible {
     background: var(--color-milled-sunken);
+}
+
+@media (hover: hover) {
+    .milled-menu-item:hover {
+        background: var(--color-milled-sunken);
+    }
 }
 
 .milled-menu-item:focus-visible {
@@ -87,9 +92,14 @@
     color: var(--color-milled-danger-text);
 }
 
-.milled-menu-item--danger:hover,
 .milled-menu-item--danger:focus-visible {
     background: color-mix(in srgb, var(--color-milled-danger) 10%, transparent);
+}
+
+@media (hover: hover) {
+    .milled-menu-item--danger:hover {
+        background: color-mix(in srgb, var(--color-milled-danger) 10%, transparent);
+    }
 }
 
 /* Icon vor dem Text eines Eintrags: gedämpft, wird beim Hover kräftiger */
@@ -106,15 +116,24 @@
     transition: color 0.15s ease;
 }
 
-.milled-menu-item:hover .milled-menu-item__icon,
 .milled-menu-item:focus-visible .milled-menu-item__icon {
     color: var(--color-milled-ink);
 }
 
+@media (hover: hover) {
+    .milled-menu-item:hover .milled-menu-item__icon {
+        color: var(--color-milled-ink);
+    }
+}
+
 /* Beim gefährlichen Eintrag erbt das Icon die rote Farbe */
-.milled-menu-item--danger .milled-menu-item__icon,
-.milled-menu-item--danger:hover .milled-menu-item__icon {
+.milled-menu-item--danger .milled-menu-item__icon {
     color: inherit;
+}
+@media (hover: hover) {
+    .milled-menu-item--danger:hover .milled-menu-item__icon {
+        color: inherit;
+    }
 }
 
 /* Kurzbefehl rechts im Eintrag (z. B. ⌘K) */

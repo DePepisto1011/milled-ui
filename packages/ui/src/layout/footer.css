@@ -47,8 +47,10 @@
     text-decoration: none;
 }
 
-.milled-footer__links a:hover {
-    color: var(--color-milled-primary-text);
+@media (hover: hover) {
+    .milled-footer__links a:hover {
+        color: var(--color-milled-primary-text);
+    }
 }
 
 .milled-footer__bottom {

@@ -105,7 +105,12 @@
     border-radius: var(--radius-milled-small);
 }
 
-.milled-color__action:hover:not(:disabled) { color: var(--color-milled-ink); background: var(--color-milled-sunken); }
+@media (hover: hover) {
+    .milled-color__action:hover:not(:disabled) {
+        color: var(--color-milled-ink);
+        background: var(--color-milled-sunken);
+    }
+}
 .milled-color__action:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 1px; }
 .milled-color__action:disabled { opacity: 0.4; cursor: not-allowed; }
 
@@ -186,7 +191,11 @@
     transition: transform 0.1s ease;
 }
 
-.milled-color__swatchbtn:hover { transform: scale(1.12); }
+@media (hover: hover) {
+    .milled-color__swatchbtn:hover {
+        transform: scale(1.12);
+    }
+}
 .milled-color__swatchbtn:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
