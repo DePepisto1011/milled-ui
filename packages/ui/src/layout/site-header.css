@@ -65,6 +65,18 @@
     border-top: 1px solid var(--color-milled-line);
 }
 
+/* Handy-Menü als Overlay am Ende des body (teleport, Standard): liegt unter der Leiste und schiebt die Seite nicht nach unten.
+   --milled-site-header-bottom (Unterkante der Leiste) setzt die Kopfzeile beim Öffnen. */
+.milled-site-header__mobile--overlay {
+    --milled-mobile-nav-height: calc(100dvh - var(--milled-site-header-bottom, 4.5rem) - 1.25rem);
+    position: fixed;
+    inset: var(--milled-site-header-bottom, 4.5rem) 0 0;
+    z-index: 39;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--color-milled-bg);
+}
+
 /* Ohne eigenes Handy-Menü: dieselbe Navigation klappt unter der Leiste auf, Nav-Menüs öffnen sich wie ein Akkordeon */
 @media (max-width: 767px) {
     .milled-site-header__bar {
@@ -172,6 +184,23 @@
 }
 
 .milled-site-header--floating .milled-mobile-nav {
+    --milled-mobile-nav-bg: var(--color-milled-surface);
+}
+
+/* Schwebende Kopfzeile mit Overlay am Ende des body: das Menü ist keine Kindelement der Kopfzeile mehr, also eigene Regeln */
+.milled-site-header__mobile--floating {
+    --milled-mobile-nav-height: calc(100dvh - var(--milled-site-header-bottom, 4.5rem) - 2.5rem);
+    inset: calc(var(--milled-site-header-bottom, 4.5rem) + 0.5rem) 0.75rem auto;
+    max-width: var(--milled-site-max, 72rem);
+    max-height: calc(100dvh - var(--milled-site-header-bottom, 4.5rem) - 1.25rem);
+    margin: 0 auto;
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-card);
+    box-shadow: var(--shadow-milled-raised);
+}
+
+.milled-site-header__mobile--floating .milled-mobile-nav {
     --milled-mobile-nav-bg: var(--color-milled-surface);
 }
 

@@ -12,6 +12,7 @@
       label     Zugänglicher Name der Navigation (Standard: Hauptnavigation); bei mehreren Kopfzeilen auf einer Seite eindeutig wählen
       toggle-variant  Aussehen des Menü-Knopfs auf kleinen Bildschirmen: ghost | primary | accent | secondary | outline (Standard: ghost);
                       primary ist der runde Farbknopf, der beim Öffnen zum Kreuz wird
+      teleport        body | #id | .klasse | false: wohin das Handy-Menü verschoben wird (Standard: body). Es liegt dann als Overlay unter der Leiste und schiebt die Seite beim Öffnen nicht nach unten; false lässt es in der Kopfzeile (die Seite rutscht dabei nach unten)
       toggle-icon     Symbol des Menü-Knopfs: three-lines | two-lines | dots (Standard: three-lines), siehe <milled:menu-toggle>
     Slots:
       brand    Logo oder Name
@@ -19,18 +20,28 @@
       actions  Buttons rechts
       mobile   eigenes Handy-Menü (z. B. <milled:mobile-nav>); ohne diesen Slot klappt die normale Navigation auf
 --}}
-@props(['sticky' => false, 'floating' => false, 'label' => __('milled::milled.common.main_navigation'), 'toggleVariant' => 'ghost', 'toggleIcon' => 'three-lines'])
+@props(['sticky' => false, 'floating' => false, 'label' => __('milled::milled.common.main_navigation'), 'toggleVariant' => 'ghost', 'toggleIcon' => 'three-lines', 'teleport' => 'body'])
 @php
     // Eindeutige ID des Mobil-Menüs, damit mehrere Kopfzeilen auf einer Seite sich nicht in die Quere kommen
     $menuId = 'milled-site-menu-'.substr(md5(uniqid('', true)), 0, 8);
     // Mit eigenem Handy-Menü steuert der Knopf dieses, sonst die normale Navigation (keine doppelten Einträge und IDs)
     $hasMobile = isset($mobile);
     $toggleVariant = in_array($toggleVariant, ['ghost', 'primary', 'accent', 'secondary', 'outline'], true) ? $toggleVariant : 'ghost';
+    // Handy-Menü als Overlay am Ende des body (Alpine x-teleport): schiebt die Seite beim Öffnen nicht nach unten und liegt unter der Leiste;
+    // nur body, #id oder .klasse; false = in der Kopfzeile (die Seite rutscht beim Öffnen nach unten)
+    $teleportTarget = $hasMobile && ! in_array($teleport, [false, 'false', '0', 0, null, ''], true) ? (preg_match('/^(body|[#.][A-Za-z][\w-]*)$/', (string) $teleport) ? (string) $teleport : 'body') : null;
+    $teleportOpen = $teleportTarget ? '<template x-teleport="'.e($teleportTarget).'">' : '';
+    $teleportClose = $teleportTarget ? '</template>' : '';
+    // Oberkante des Overlays = Unterkante der Leiste; beim Öffnen, Scrollen und Ändern der Fenstergröße nachführen
+    $placeMobile = $teleportTarget ? 'open && place()' : '';
+    $scrollHandler = trim(($floating ? 'scrolled = window.scrollY > 8; ' : '').$placeMobile);
 @endphp
 
 <header
-    x-data="{ open: false, scrolled: false }"
-    @if ($floating) x-init="scrolled = window.scrollY > 8" x-on:scroll.window.passive="scrolled = window.scrollY > 8" x-bind:data-scrolled="scrolled ? 'true' : 'false'" @endif
+    x-data="{ open: false, scrolled: false @if ($teleportTarget), place() { const panel = this.$refs.mobile; if (panel) { panel.style.setProperty('--milled-site-header-bottom', Math.max(0, this.$el.getBoundingClientRect().bottom) + 'px') } }@endif }"
+    @if ($floating) x-init="scrolled = window.scrollY > 8" x-bind:data-scrolled="scrolled ? 'true' : 'false'" @endif
+    @if ($teleportTarget) x-effect="open && $nextTick(() => place())" x-on:resize.window.passive="open && place()" @endif
+    @if ($scrollHandler !== '') x-on:scroll.window.passive="{{ $scrollHandler }}" @endif
     x-on:keydown.escape.window="open = false"
     x-bind:data-open="open ? 'true' : 'false'"
     {{ $attributes->class(['milled-site-header', 'milled-site-header--sticky' => $sticky || $floating, 'milled-site-header--floating' => $floating, 'milled-site-header--inline-menu' => ! $hasMobile]) }}
@@ -43,8 +54,10 @@
     </div>
     @if ($hasMobile)
         {{-- Eigenes Handy-Menü; ein Tipp auf einen Link schließt es (bei Seiten ohne Neuladen, z. B. wire:navigate) --}}
-        <div class="milled-site-header__mobile" id="{{ $menuId }}" x-show="open" x-cloak x-on:click="$event.target.closest('a') && (open = false)">
+        {!! $teleportOpen !!}
+        <div @class(['milled-site-header__mobile', 'milled-site-header__mobile--overlay' => $teleportTarget, 'milled-site-header__mobile--floating' => $floating && $teleportTarget]) id="{{ $menuId }}" @if ($teleportTarget) x-ref="mobile" @endif x-show="open" x-cloak x-on:click="$event.target.closest('a') && (open = false)">
             {{ $mobile }}
         </div>
+        {!! $teleportClose !!}
     @endif
 </header>
