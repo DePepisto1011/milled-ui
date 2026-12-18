@@ -48,6 +48,7 @@
 @import "./elements/tooltip.css";
 @import "./elements/avatar/avatar.css";
 @import "./elements/image/image.css";
+@import "./elements/marquee/marquee.css";
 @import "./components/table/table.css";
 @import "./components/action-bar/action-bar.css";
 @import "./components/widget/widget.css";

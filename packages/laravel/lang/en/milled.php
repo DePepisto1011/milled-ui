@@ -145,6 +145,11 @@ return [
         'failed' => 'Image could not be loaded',
     ],
 
+    'marquee' => [
+        'pause' => 'Pause',
+        'play' => 'Play',
+    ],
+
     'carousel' => [
         'label' => 'Carousel',
         'slide' => 'slide',

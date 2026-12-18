@@ -145,6 +145,11 @@ return [
         'failed' => 'Bild konnte nicht geladen werden',
     ],
 
+    'marquee' => [
+        'pause' => 'Anhalten',
+        'play' => 'Abspielen',
+    ],
+
     'carousel' => [
         'label' => 'Karussell',
         'slide' => 'Folie',
