@@ -150,6 +150,13 @@ return [
         'play' => 'Play',
     ],
 
+    'scroll_area' => [
+        'up' => 'Scroll up',
+        'down' => 'Scroll down',
+        'left' => 'Scroll left',
+        'right' => 'Scroll right',
+    ],
+
     'carousel' => [
         'label' => 'Carousel',
         'slide' => 'slide',

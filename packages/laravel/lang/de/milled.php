@@ -150,6 +150,13 @@ return [
         'play' => 'Abspielen',
     ],
 
+    'scroll_area' => [
+        'up' => 'Nach oben scrollen',
+        'down' => 'Nach unten scrollen',
+        'left' => 'Nach links scrollen',
+        'right' => 'Nach rechts scrollen',
+    ],
+
     'carousel' => [
         'label' => 'Karussell',
         'slide' => 'Folie',

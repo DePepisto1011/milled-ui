@@ -1,0 +1,142 @@
+/* Milled – scroll area */
+
+/* Ränder, die weich ausblenden; als echte Längen registriert, damit sie ein- und ausblenden können */
+@property --milled-fade-top { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --milled-fade-bottom { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --milled-fade-left { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --milled-fade-right { syntax: '<length>'; inherits: false; initial-value: 0px; }
+
+.milled-scroll-area {
+    --milled-scroll-size: 8px;
+    --milled-scroll-thumb: transparent;
+    --milled-scroll-fade: 2rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+.milled-scroll-area--xs { --milled-scroll-size: 4px; }
+.milled-scroll-area--sm { --milled-scroll-size: 6px; }
+.milled-scroll-area--lg { --milled-scroll-size: 12px; }
+
+/* Leiste: bei hover nur bei Hover, Fokus und beim Scrollen sichtbar; always dauerhaft; hidden gar nicht */
+.milled-scroll-area--always,
+.milled-scroll-area--hover:hover,
+.milled-scroll-area--hover:focus-within,
+.milled-scroll-area--hover[data-scrolling] {
+    --milled-scroll-thumb: color-mix(in srgb, var(--color-milled-muted) 45%, transparent);
+}
+
+.milled-scroll-area__viewport {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    outline: none;
+}
+
+.milled-scroll-area--vertical .milled-scroll-area__viewport { overflow-x: hidden; overflow-y: auto; }
+.milled-scroll-area--horizontal .milled-scroll-area__viewport { overflow-x: auto; overflow-y: hidden; }
+.milled-scroll-area--both .milled-scroll-area__viewport { overflow: auto; }
+
+/* Waagerecht: der Inhalt darf so breit sein, wie er will */
+.milled-scroll-area--horizontal .milled-scroll-area__content { width: max-content; min-width: 100%; }
+
+.milled-scroll-area__viewport:focus-visible {
+    outline: 2px solid var(--color-milled-primary);
+    outline-offset: -2px;
+    border-radius: var(--radius-milled-input);
+}
+
+/* Chrome, Safari, Edge: eigene Leiste in der gewählten Dicke */
+.milled-scroll-area__viewport::-webkit-scrollbar { width: var(--milled-scroll-size); height: var(--milled-scroll-size); }
+.milled-scroll-area__viewport::-webkit-scrollbar-track,
+.milled-scroll-area__viewport::-webkit-scrollbar-corner { background: transparent; }
+
+.milled-scroll-area__viewport::-webkit-scrollbar-thumb {
+    background-color: var(--milled-scroll-thumb);
+    background-clip: padding-box;
+    border: calc(var(--milled-scroll-size) * 0.25) solid transparent;
+    border-radius: 999px;
+    transition: background-color 0.2s ease;
+}
+
+@media (hover: hover) {
+    .milled-scroll-area__viewport::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--color-milled-muted) 70%, transparent); }
+}
+
+/* Firefox kennt keine Pseudo-Elemente: dünn oder normal und die Farbe des Daumens */
+@supports not selector(::-webkit-scrollbar) {
+    .milled-scroll-area__viewport {
+        scrollbar-width: thin;
+        scrollbar-color: var(--milled-scroll-thumb) transparent;
+    }
+
+    .milled-scroll-area--lg .milled-scroll-area__viewport { scrollbar-width: auto; }
+}
+
+.milled-scroll-area--hidden .milled-scroll-area__viewport { scrollbar-width: none; }
+.milled-scroll-area--hidden .milled-scroll-area__viewport::-webkit-scrollbar { display: none; }
+
+/* Schatten: weiche Ränder (Maske), nur dort, wo noch Inhalt wartet */
+.milled-scroll-area--shadow .milled-scroll-area__viewport {
+    transition: --milled-fade-top 0.2s ease, --milled-fade-bottom 0.2s ease, --milled-fade-left 0.2s ease, --milled-fade-right 0.2s ease;
+    -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0, #000 var(--milled-fade-top), #000 calc(100% - var(--milled-fade-bottom)), transparent 100%),
+        linear-gradient(to right, transparent 0, #000 var(--milled-fade-left), #000 calc(100% - var(--milled-fade-right)), transparent 100%);
+    mask-image:
+        linear-gradient(to bottom, transparent 0, #000 var(--milled-fade-top), #000 calc(100% - var(--milled-fade-bottom)), transparent 100%),
+        linear-gradient(to right, transparent 0, #000 var(--milled-fade-left), #000 calc(100% - var(--milled-fade-right)), transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+
+.milled-scroll-area--shadow[data-up] .milled-scroll-area__viewport { --milled-fade-top: var(--milled-scroll-fade); }
+.milled-scroll-area--shadow[data-down] .milled-scroll-area__viewport { --milled-fade-bottom: var(--milled-scroll-fade); }
+.milled-scroll-area--shadow[data-left] .milled-scroll-area__viewport { --milled-fade-left: var(--milled-scroll-fade); }
+.milled-scroll-area--shadow[data-right] .milled-scroll-area__viewport { --milled-fade-right: var(--milled-scroll-fade); }
+
+/* Pfeil-Knöpfe an den Rändern */
+.milled-scroll-area__button {
+    position: absolute;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    color: var(--color-milled-ink);
+    cursor: pointer;
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-pill);
+    box-shadow: var(--shadow-milled-control);
+    transition: background-color 0.15s ease;
+}
+
+.milled-scroll-area__button[x-cloak] { display: none; }
+
+@media (hover: hover) {
+    .milled-scroll-area__button:hover { background: var(--color-milled-sunken); }
+}
+.milled-scroll-area__button:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; }
+
+@media (pointer: coarse) {
+    .milled-scroll-area__button { width: 2.75rem; height: 2.75rem; }
+}
+
+.milled-scroll-area__button--up,
+.milled-scroll-area__button--down { left: 50%; transform: translateX(-50%); }
+.milled-scroll-area__button--up { top: 0.5rem; }
+.milled-scroll-area__button--down { bottom: 0.5rem; }
+.milled-scroll-area__button--left,
+.milled-scroll-area__button--right { top: 50%; transform: translateY(-50%); }
+.milled-scroll-area__button--left { left: 0.5rem; }
+.milled-scroll-area__button--right { right: 0.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-scroll-area__viewport,
+    .milled-scroll-area__viewport::-webkit-scrollbar-thumb { transition: none; }
+}

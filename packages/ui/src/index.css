@@ -87,6 +87,7 @@
 @import "./elements/toggle/toggle.css";
 @import "./components/item/item.css";
 @import "./components/carousel/carousel.css";
+@import "./components/scroll-area/scroll-area.css";
 @import "./components/phone.css";
 @import "./components/color-picker.css";
 @import "./elements/flag.css";
