@@ -28,6 +28,18 @@ export function overflowState(metrics, rtl = false, tolerance = 1) {
 }
 
 /**
+ * Ist eine berechnete CSS-Farbe durchsichtig (kein Hintergrund)? Reine Prüfung ohne DOM.
+ *
+ * @param {string} color
+ * @returns {boolean}
+ */
+export function isTransparentColor(color) {
+    const value = String(color || '').trim().toLowerCase().replace(/\s+/g, ' ');
+
+    return value === '' || value === 'transparent' || value === 'rgba(0, 0, 0, 0)' || /\/ 0(\.0+)?\)$/.test(value) || /,\s*0(\.0+)?\)$/.test(value);
+}
+
+/**
  * Scroll-Area: ein ganz normaler, nativ scrollender Bereich. Die Komponente liest nur mit, wo noch Inhalt wartet (für Schatten und
  * Knöpfe), blendet die Leiste ein, solange gescrollt wird, und kann am unteren Ende "kleben" (Chat).
  */
@@ -46,6 +58,7 @@ export function scrollArea({ name = '', stick = false, scroll = 'smooth' } = {})
         observer: null,
         init() {
             const viewport = this.$refs.viewport;
+            this.applyBackground();
             this.update();
             if (stick) {
                 this.$nextTick(() => this.toEnd(true));
@@ -66,6 +79,19 @@ export function scrollArea({ name = '', stick = false, scroll = 'smooth' } = {})
         destroy() {
             this.observer?.disconnect();
             clearTimeout(this.timer);
+        },
+        // Hintergrundfarbe der Umgebung (erste nicht durchsichtige Fläche nach oben): die Flächen an den Rändern mit den Knöpfen sind in dieser Farbe
+        applyBackground() {
+            let element = this.$el.parentElement;
+            while (element) {
+                const color = getComputedStyle(element).backgroundColor;
+                if (! isTransparentColor(color)) {
+                    this.$el.style.setProperty('--milled-scroll-bg', color);
+                    return;
+                }
+                element = element.parentElement;
+            }
+            this.$el.style.removeProperty('--milled-scroll-bg');
         },
         isRtl() {
             return getComputedStyle(this.$refs.viewport).direction === 'rtl';

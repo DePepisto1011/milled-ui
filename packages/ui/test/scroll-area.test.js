@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { overflowState } from '../src/components/scroll-area/scroll-area.js';
+import { overflowState, isTransparentColor } from '../src/components/scroll-area/scroll-area.js';
 
 const box = (extra) => ({ scrollTop: 0, scrollLeft: 0, scrollHeight: 400, scrollWidth: 200, clientHeight: 100, clientWidth: 200, ...extra });
 
@@ -26,4 +26,13 @@ test('Scroll-Area: waagerecht, auch von rechts nach links (scrollLeft ist dort n
     assert.deepEqual([overflowState(box({ ...wide, scrollLeft: 400 })).left, overflowState(box({ ...wide, scrollLeft: 400 })).right], [true, false]);
     assert.deepEqual([overflowState(box({ ...wide, scrollLeft: 0 }), true).left, overflowState(box({ ...wide, scrollLeft: 0 }), true).right], [true, false]);
     assert.deepEqual([overflowState(box({ ...wide, scrollLeft: -400 }), true).left, overflowState(box({ ...wide, scrollLeft: -400 }), true).right], [false, true]);
+});
+
+test('Scroll-Area: erkennt durchsichtige Hintergründe', () => {
+    for (const color of ['', 'transparent', 'rgba(0, 0, 0, 0)', 'rgb(10 10 10 / 0)', 'rgba(1, 2, 3, 0.0)']) {
+        assert.equal(isTransparentColor(color), true, color);
+    }
+    for (const color of ['rgb(244, 243, 239)', 'rgba(0, 0, 0, 0.5)', 'rgb(1 2 3 / 0.4)', '#fff']) {
+        assert.equal(isTransparentColor(color), false, color);
+    }
 });
