@@ -1,0 +1,19 @@
+/* Milled – masonry grid */
+
+/* CSS-Spalten: column-width ist die kleinste Spaltenbreite, column-count die höchste Anzahl; der Browser wählt nach der Breite des Rasters */
+.milled-masonry {
+    column-width: var(--milled-masonry-min, 16rem);
+    column-count: var(--milled-masonry-columns, 3);
+    column-gap: var(--milled-masonry-gap, 1rem);
+}
+
+/* Jede Kachel bleibt ganz in einer Spalte und hat unten den Abstand zur nächsten */
+.milled-masonry > * {
+    margin: 0 0 var(--milled-masonry-gap, 1rem);
+    break-inside: avoid;
+}
+
+/* Bilder und Medien füllen die Kachel in ihrer natürlichen Höhe */
+.milled-masonry > img,
+.milled-masonry > picture,
+.milled-masonry > .milled-image { display: block; width: 100%; }

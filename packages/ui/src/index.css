@@ -60,6 +60,7 @@
 @import "./layout/sections/hero.css";
 @import "./layout/sections/feature-grid.css";
 @import "./layout/sections/bento-grid.css";
+@import "./layout/sections/masonry-grid.css";
 @import "./layout/sections/logo-bar.css";
 @import "./layout/sections/stats-bar.css";
 @import "./layout/sections/cta-banner.css";
