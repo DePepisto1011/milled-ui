@@ -98,45 +98,51 @@
 .milled-scroll-area--shadow[data-left] .milled-scroll-area__viewport { --milled-fade-left: var(--milled-scroll-fade); }
 .milled-scroll-area--shadow[data-right] .milled-scroll-area__viewport { --milled-fade-right: var(--milled-scroll-fade); }
 
-/* Pfeil-Knöpfe an den Rändern */
+/* Pfeil-Knöpfe: zart und im Schattenbereich am Rand, dort ist der Inhalt ohnehin ausgeblendet, es wird also nichts verdeckt.
+   Mit Knöpfen wird der Schattenbereich etwas höher, damit ein Knopf hineinpasst. */
+.milled-scroll-area--buttons {
+    --milled-scroll-fade: 2.25rem;
+    --milled-scroll-button: 1.5rem;
+}
+
 .milled-scroll-area__button {
     position: absolute;
     z-index: 2;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: var(--milled-scroll-button, 1.5rem);
+    height: var(--milled-scroll-button, 1.5rem);
     padding: 0;
-    color: var(--color-milled-ink);
+    color: var(--color-milled-muted);
     cursor: pointer;
-    background: var(--color-milled-surface);
-    border: 1px solid var(--color-milled-line);
+    background: color-mix(in srgb, var(--color-milled-surface) 75%, transparent);
+    border: 0;
     border-radius: var(--radius-milled-pill);
-    box-shadow: var(--shadow-milled-control);
-    transition: background-color 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .milled-scroll-area__button[x-cloak] { display: none; }
 
 @media (hover: hover) {
-    .milled-scroll-area__button:hover { background: var(--color-milled-sunken); }
+    .milled-scroll-area__button:hover { color: var(--color-milled-ink); background: var(--color-milled-sunken); }
 }
-.milled-scroll-area__button:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; }
+.milled-scroll-area__button:focus-visible { color: var(--color-milled-ink); outline: 2px solid var(--color-milled-primary); outline-offset: 1px; }
 
+/* Touch: die Trefferfläche bleibt 44 px groß, sichtbar bleibt der kleine Knopf */
 @media (pointer: coarse) {
-    .milled-scroll-area__button { width: 2.75rem; height: 2.75rem; }
+    .milled-scroll-area--buttons { --milled-scroll-button: 2.75rem; }
+    .milled-scroll-area__button { background: transparent; }
 }
 
 .milled-scroll-area__button--up,
 .milled-scroll-area__button--down { left: 50%; transform: translateX(-50%); }
-.milled-scroll-area__button--up { top: 0.5rem; }
-.milled-scroll-area__button--down { bottom: 0.5rem; }
+.milled-scroll-area__button--up { top: calc((var(--milled-scroll-fade) - var(--milled-scroll-button, 1.5rem)) / 2); }
+.milled-scroll-area__button--down { bottom: calc((var(--milled-scroll-fade) - var(--milled-scroll-button, 1.5rem)) / 2); }
 .milled-scroll-area__button--left,
 .milled-scroll-area__button--right { top: 50%; transform: translateY(-50%); }
-.milled-scroll-area__button--left { left: 0.5rem; }
-.milled-scroll-area__button--right { right: 0.5rem; }
-
+.milled-scroll-area__button--left { left: calc((var(--milled-scroll-fade) - var(--milled-scroll-button, 1.5rem)) / 2); }
+.milled-scroll-area__button--right { right: calc((var(--milled-scroll-fade) - var(--milled-scroll-button, 1.5rem)) / 2); }
 @media (prefers-reduced-motion: reduce) {
     .milled-scroll-area__viewport,
     .milled-scroll-area__viewport::-webkit-scrollbar-thumb { transition: none; }

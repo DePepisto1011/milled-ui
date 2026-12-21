@@ -14,7 +14,7 @@
       variant      hover | always | hidden: Leiste bei Hover und Scrollen zeigen, immer zeigen oder ausblenden (Standard: hover)
       size         xs | sm | md | lg: Dicke der Leiste (Standard: md)
       shadow       true = weiche Ränder, wo noch Inhalt wartet (Standard: true)
-      buttons      true = Pfeil-Knöpfe an den Rändern, die eine Seite weiterscrollen (Standard: false)
+      buttons      true = zarte Pfeil-Knöpfe im Schattenbereich am Rand (sie verdecken keinen Inhalt), die eine Seite weiterscrollen (Standard: false)
       stick        true = bleibt unten kleben, wenn Inhalt dazukommt (Chat); löst sich beim Hochscrollen (Standard: false)
       scroll       smooth | instant: Verhalten der Knöpfe und Befehle (Standard: smooth, bei "Bewegung reduzieren" immer sofort)
       name         Name, damit sich der Bereich von außen steuern lässt: $dispatch('milled-scroll-area-do', { name: 'chat', action: 'bottom' }); Aktionen top, bottom, left, right, up, down
@@ -34,7 +34,7 @@
 @endphp
 
 <div
-    {{ $attributes->class(['milled-scroll-area', "milled-scroll-area--{$variant}", "milled-scroll-area--{$size}", "milled-scroll-area--{$orientation}", 'milled-scroll-area--shadow' => $shadow]) }}
+    {{ $attributes->class(['milled-scroll-area', "milled-scroll-area--{$variant}", "milled-scroll-area--{$size}", "milled-scroll-area--{$orientation}", 'milled-scroll-area--shadow' => $shadow, 'milled-scroll-area--buttons' => $buttons]) }}
     x-data="milledScrollArea({ name: @js((string) $name), stick: @js((bool) $stick), scroll: @js($scroll) })"
     x-bind:data-up="up ? '' : null"
     x-bind:data-down="down ? '' : null"
