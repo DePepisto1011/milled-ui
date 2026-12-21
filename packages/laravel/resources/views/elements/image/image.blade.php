@@ -35,7 +35,21 @@
 
 @php
     // Dateien aus resources/ laufen durch Vite (gehashter Dateiname, richtiger Pfad im Build); alles andere bleibt unverändert
-    $resolve = fn (?string $url) => $url !== null && str_starts_with($url, 'resources/') ? \Illuminate\Support\Facades\Vite::asset($url) : $url;
+    $resolve = function (?string $url): ?string {
+        if ($url === null || ! str_starts_with($url, 'resources/')) {
+            return $url;
+        }
+
+        try {
+            return \Illuminate\Support\Facades\Vite::asset($url);
+        } catch (\Exception $exception) {
+            // Fehlt die Datei im Build (oder der Build ganz), soll ein Bild nicht die ganze Seite mit einem 500 beenden: Der Fehler wird gemeldet,
+            // das Bild zeigt seine Ersatzfläche.
+            report($exception);
+
+            return asset($url);
+        }
+    };
     $fit = in_array($fit, ['cover', 'contain', 'fill', 'none', 'scale-down'], true) ? $fit : 'cover';
     $rounded = in_array($rounded, ['none', 'sm', 'md', 'lg', 'full'], true) ? $rounded : 'none';
     $blendModes = ['normal', 'multiply', 'screen', 'overlay', 'darken', 'lighten', 'color-dodge', 'color-burn', 'hard-light', 'soft-light', 'difference', 'exclusion', 'hue', 'saturation', 'color', 'luminosity'];
