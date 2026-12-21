@@ -8,6 +8,7 @@
     Props:
       arrows           true = Pfeile anzeigen (Standard: true)
       arrows-position   inside | overlap | outside (Standard: inside)
+      disabled-arrows  auto | show | hide: Pfeil am Anfang bzw. Ende der Spur, wo es nicht weitergeht: auto blendet ihn aus, außer bei outside (dort bleibt er gesperrt sichtbar, wie bei externen Pfeilen); show zeigt ihn immer (gesperrt, blasser), hide blendet ihn immer aus (Standard: auto)
       autoplay         true = Folien wechseln automatisch; pausiert bei Hover, Fokus und Bedienung, aus bei reduzierter Bewegung
       autoplay-interval  Millisekunden zwischen den Wechseln (Standard: 5000)
       indicators       true = Punkte unter dem Carousel (Standard: false)
@@ -25,10 +26,12 @@
     Slots:
       default  die <milled:carousel-slide>-Folien
 --}}
-@props(['arrows' => true, 'arrowsPosition' => 'inside', 'autoplay' => false, 'autoplayInterval' => 5000, 'indicators' => false, 'disabled' => false, 'fade' => false, 'bleed' => false, 'snap' => 'proximity', 'scroll' => 'smooth', 'advance' => 'slide', 'wrap' => 'none', 'drag' => true, 'name' => '', 'trackClass' => '', 'label' => __('milled::milled.carousel.label')])
+@props(['arrows' => true, 'arrowsPosition' => 'inside', 'disabledArrows' => 'auto', 'autoplay' => false, 'autoplayInterval' => 5000, 'indicators' => false, 'disabled' => false, 'fade' => false, 'bleed' => false, 'snap' => 'proximity', 'scroll' => 'smooth', 'advance' => 'slide', 'wrap' => 'none', 'drag' => true, 'name' => '', 'trackClass' => '', 'label' => __('milled::milled.carousel.label')])
 
 @php
     $arrowsPosition = in_array($arrowsPosition, ['inside', 'overlap', 'outside'], true) ? $arrowsPosition : 'inside';
+    $disabledArrows = in_array($disabledArrows, ['auto', 'show', 'hide'], true) ? $disabledArrows : 'auto';
+    $hideDisabledArrows = ! $disabled && ($disabledArrows === 'hide' || ($disabledArrows === 'auto' && $arrowsPosition !== 'outside'));
     $snap = $snap === 'mandatory' ? 'mandatory' : 'proximity';
     $advance = $advance === 'page' ? 'page' : 'slide';
     $wrap = $wrap === 'rewind' ? 'rewind' : 'none';
@@ -36,7 +39,7 @@
 @endphp
 
 <div
-    {{ $attributes->class(['milled-carousel', "milled-carousel--arrows-{$arrowsPosition}", 'milled-carousel--fade' => $fade, 'milled-carousel--bleed' => $bleed]) }}
+    {{ $attributes->class(['milled-carousel', "milled-carousel--arrows-{$arrowsPosition}", 'milled-carousel--fade' => $fade, 'milled-carousel--bleed' => $bleed, 'milled-carousel--hide-disabled' => $hideDisabledArrows]) }}
     role="region"
     aria-roledescription="{{ __('milled::milled.carousel.label') }}"
     aria-label="{{ $label }}"
