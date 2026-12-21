@@ -554,3 +554,6 @@ Ein Repository (GitHub `milled-ui`), zwei Pakete:
 - `<milled:main :inset>`: Flaeche (Rand/Rundung/Hintergrund) bleibt fest, der Inhalt scrollt in `<milled:scroll-area class="milled-main__scroll">`; Innenabstand liegt in `.milled-main__body`. Ohne inset und unter lg scrollt wie bisher die Seite.
 - Scroll-Area: Viewport ist nur fokussierbar (`tabindex=0`), solange er wirklich scrollt.
 - Regel des Nutzers: Milled-Komponenten sollen sich, wo noetig, selbst verwenden (Dogfooding). Weitere Kandidaten bei Bedarf: Tabellen-Rahmen (horizontal), Code-Block, Chat-Verlauf.
+
+## STAND 21.12.2026 - Scroll-Area: neue Standardwerte (schlicht)
+- Ohne Angaben ist die Scroll-Area schlicht: Leiste dauerhaft sichtbar (`variant="always"`), KEIN Schatten, KEINE Knoepfe. `hover`, `hidden`, `shadow`, `buttons` sind Optionen; `buttons` schaltet den Schatten immer ein (die Knoepfe liegen im Schattenbereich). Layout (Sidebar, Main-Flaeche) setzt `variant="hover"` und `shadow` ausdruecklich. Docs-Navigation links: `variant="hidden" buttons`; Sprungnavigation rechts: Standard. Test: MilledContentTest (scroll area looks plain by default).

@@ -11,9 +11,9 @@
 
     Props:
       orientation  vertical | horizontal | both: in welche Richtung der Bereich scrollt (Standard: vertical)
-      variant      hover | always | hidden: Leiste bei Hover und Scrollen zeigen, immer zeigen oder ausblenden (Standard: hover)
+      variant      always | hover | hidden: Leiste immer zeigen, nur bei Hover und Scrollen zeigen oder ausblenden (Standard: always)
       size         xs | sm | md | lg: Dicke der Leiste (Standard: md)
-      shadow       true = weiche Ränder, wo noch Inhalt wartet (Standard: true)
+      shadow       true = weiche Ränder, wo noch Inhalt wartet (Standard: false; mit buttons immer an, dort liegen die Knöpfe)
       buttons      true = zarte Pfeil-Knöpfe im Schattenbereich am Rand (sie verdecken keinen Inhalt), die eine Seite weiterscrollen (Standard: false)
       stick        true = bleibt unten kleben, wenn Inhalt dazukommt (Chat); löst sich beim Hochscrollen (Standard: false)
       scroll       smooth | instant: Verhalten der Knöpfe und Befehle (Standard: smooth, bei "Bewegung reduzieren" immer sofort)
@@ -22,11 +22,11 @@
     Slots:
       default  Der scrollende Inhalt
 --}}
-@props(['orientation' => 'vertical', 'variant' => 'hover', 'size' => 'md', 'shadow' => true, 'buttons' => false, 'stick' => false, 'scroll' => 'smooth', 'name' => '', 'label' => null])
+@props(['orientation' => 'vertical', 'variant' => 'always', 'size' => 'md', 'shadow' => false, 'buttons' => false, 'stick' => false, 'scroll' => 'smooth', 'name' => '', 'label' => null])
 
 @php
     $orientation = in_array($orientation, ['vertical', 'horizontal', 'both'], true) ? $orientation : 'vertical';
-    $variant = in_array($variant, ['hover', 'always', 'hidden'], true) ? $variant : 'hover';
+    $variant = in_array($variant, ['hover', 'always', 'hidden'], true) ? $variant : 'always';
     $size = in_array($size, ['xs', 'sm', 'md', 'lg'], true) ? $size : 'md';
     $scroll = $scroll === 'instant' ? 'instant' : 'smooth';
     $vertical = $orientation !== 'horizontal';
@@ -34,7 +34,7 @@
 @endphp
 
 <div
-    {{ $attributes->class(['milled-scroll-area', "milled-scroll-area--{$variant}", "milled-scroll-area--{$size}", "milled-scroll-area--{$orientation}", 'milled-scroll-area--shadow' => $shadow, 'milled-scroll-area--buttons' => $buttons]) }}
+    {{ $attributes->class(['milled-scroll-area', "milled-scroll-area--{$variant}", "milled-scroll-area--{$size}", "milled-scroll-area--{$orientation}", 'milled-scroll-area--shadow' => $shadow || $buttons, 'milled-scroll-area--buttons' => $buttons]) }}
     x-data="milledScrollArea({ name: @js((string) $name), stick: @js((bool) $stick), scroll: @js($scroll) })"
     x-bind:data-up="up ? '' : null"
     x-bind:data-down="down ? '' : null"
