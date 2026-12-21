@@ -12,7 +12,7 @@ import { htmlToMarkdown, markdownToHtml } from '../lib/markdown.js';
  */
 export function editor({ start = '', format = 'markdown' } = {}) {
     const markdown = format !== 'html';
-    const commands = ['bold', 'italic', 'underline', 'strikeThrough', 'insertUnorderedList', 'insertOrderedList', 'justifyLeft', 'justifyCenter', 'justifyRight', 'justifyFull'];
+    const commands = ['bold', 'italic', 'underline', 'strikeThrough', 'insertUnorderedList', 'insertOrderedList', 'justifyLeft', 'justifyCenter', 'justifyRight', 'justifyFull', 'subscript', 'superscript'];
 
     return {
         value: start,
@@ -29,8 +29,56 @@ export function editor({ start = '', format = 'markdown' } = {}) {
             }
             const state = {};
             commands.forEach((command) => (state[command] = document.queryCommandState(command)));
-            state.block = String(document.queryCommandValue('formatBlock') || '').toLowerCase();
+            state.block = String(document.queryCommandValue('formatBlock') || '').toLowerCase().replace(/[<>]/g, '');
+            state.code = this.inside('code');
+            state.mark = this.inside('mark');
             this.active = state;
+        },
+        // Liegt die Auswahl in einem Element dieser Art (innerhalb der Bearbeitungsansicht)?
+        inside(tag) {
+            const node = document.getSelection()?.anchorNode ?? null;
+            const element = node?.nodeType === 3 ? node.parentElement : node;
+            const found = element?.closest?.(tag) ?? null;
+
+            return !!found && this.$refs.content.contains(found);
+        },
+        // Wert der Absatzformat-Auswahl: Absatz oder Überschrift 1 bis 3 (alles andere zählt als Absatz)
+        blockValue() {
+            return /^h[1-3]$/.test(this.active.block ?? '') ? this.active.block : 'p';
+        },
+        setBlock(value) {
+            if (this.source) {
+                return;
+            }
+            this.$refs.content.focus();
+            document.execCommand('formatBlock', false, value === 'p' ? 'p' : value);
+            this.sync();
+        },
+        // Auswahl in ein Element wickeln oder daraus befreien (Code, Markierung)
+        mark(tag) {
+            if (this.source) {
+                return;
+            }
+            const content = this.$refs.content;
+            content.focus();
+            const selection = document.getSelection();
+            if (!selection?.rangeCount) {
+                return;
+            }
+            const existing = this.inside(tag) ? (selection.anchorNode.nodeType === 3 ? selection.anchorNode.parentElement : selection.anchorNode).closest(tag) : null;
+            if (existing) {
+                existing.replaceWith(...existing.childNodes);
+            } else if (!selection.isCollapsed) {
+                const range = selection.getRangeAt(0);
+                const wrapper = document.createElement(tag);
+                wrapper.appendChild(range.extractContents());
+                range.insertNode(wrapper);
+                selection.removeAllRanges();
+                const after = document.createRange();
+                after.selectNodeContents(wrapper);
+                selection.addRange(after);
+            }
+            this.sync();
         },
         run(command, argument = null) {
             if (this.source) {

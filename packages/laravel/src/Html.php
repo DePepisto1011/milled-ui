@@ -11,7 +11,7 @@ use DOMNode;
  *
  * Was: Macht gespeichertes HTML (etwa aus dem Editor im HTML-Modus) sicher zur Ausgabe, ohne zusätzliche Abhängigkeit.
  * Warum: HTML aus der Datenbank ist nur so vertrauenswürdig wie die Eingabe. Darum gilt eine Positivliste: Erlaubt sind Absätze, Überschriften, Fett,
- *        Kursiv, Unterstrichen, Durchgestrichen, Listen, Zitat, Code, Trennlinie und Links; alles andere wird entfernt (Skripte, Formulare, Rahmen, Bilder
+ *        Kursiv, Unterstrichen, Durchgestrichen, Hoch- und Tiefgestelltes, Markiertes, Listen, Zitat, Code, Trennlinie und Links; alles andere wird entfernt (Skripte, Formulare, Rahmen, Bilder
  *        samt Inhalt, unbekannte Tags nur als Hülle). Von allen Attributen bleiben nur der Link-Verweis (mit harmlosem Ziel) und die Textausrichtung.
  *        Wer lieber Markdown speichert, braucht das nicht: Milled\Markdown entfernt HTML im Text schon beim Umwandeln.
  */
@@ -20,7 +20,7 @@ class Html
     /** Erlaubte Tags */
     private const ALLOWED = [
         'p', 'br', 'hr', 'div', 'span', 'strong', 'b', 'em', 'i', 'u', 's', 'strike', 'del', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
-        'ul', 'ol', 'li', 'blockquote', 'a', 'code', 'pre',
+        'ul', 'ol', 'li', 'blockquote', 'a', 'code', 'pre', 'sub', 'sup', 'mark',
     ];
 
     /** Tags, die samt Inhalt entfernt werden */

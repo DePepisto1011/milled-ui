@@ -145,3 +145,12 @@
 .milled-editor__content pre { margin: 0.5rem 0; padding: 0.625rem 0.75rem; overflow-x: auto; background: var(--color-milled-sunken); border-radius: var(--radius-milled-small, 0.5rem); }
 .milled-editor__content pre code { padding: 0; background: transparent; }
 .milled-editor__content hr { margin: 0.75rem 0; border: 0; border-top: 1px solid var(--color-milled-line); }
+
+/* Textformat (Absatz, Überschriften): gestaltetes Dropdown mit Auswahl */
+.milled-editor__btn--select { min-width: 7.5rem; justify-content: space-between; padding-inline: 0.625rem; font-weight: 500; }
+.milled-editor__block .milled-menu-item > span { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 1rem; white-space: nowrap; }
+.milled-editor__check { margin-left: auto; color: var(--color-milled-primary-text); }
+
+.milled-editor__content mark { padding: 0 0.15rem; color: inherit; background: color-mix(in srgb, #facc15 45%, transparent); border-radius: 0.2rem; }
+.milled-editor__content sub,
+.milled-editor__content sup { font-size: 0.75em; }
