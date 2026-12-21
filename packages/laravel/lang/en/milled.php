@@ -81,6 +81,7 @@ return [
         'align_justify' => 'Justify',
         'link' => 'Insert link',
         'clear' => 'Remove formatting',
+        'source' => 'Markdown source',
     ],
     'color' => [
         'choose' => 'Choose color',

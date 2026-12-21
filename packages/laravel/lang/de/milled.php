@@ -81,6 +81,7 @@ return [
         'align_justify' => 'Blocksatz',
         'link' => 'Link einfügen',
         'clear' => 'Formatierung entfernen',
+        'source' => 'Markdown-Quelltext',
     ],
     'color' => [
         'choose' => 'Farbe wählen',

@@ -557,3 +557,9 @@ Ein Repository (GitHub `milled-ui`), zwei Pakete:
 
 ## STAND 21.12.2026 - Scroll-Area: neue Standardwerte (schlicht)
 - Ohne Angaben ist die Scroll-Area schlicht: Leiste dauerhaft sichtbar (`variant="always"`), KEIN Schatten, KEINE Knoepfe. `hover`, `hidden`, `shadow`, `buttons` sind Optionen; `buttons` schaltet den Schatten immer ein (die Knoepfe liegen im Schattenbereich). Layout (Sidebar, Main-Flaeche) setzt `variant="hover"` und `shadow` ausdruecklich. Docs-Navigation links: `variant="hidden" buttons`; Sprungnavigation rechts: Standard. Test: MilledContentTest (scroll area looks plain by default).
+
+## STAND 21.12.2026 - Editor mit Markdown, Ausgabe-Komponente `<milled:rich-text>`
+- **Editor** (`<milled:editor>`): neues Prop `format` = `markdown` (Standard) | `html`. Markdown-Modus speichert Markdown (hidden textarea), Werkzeugleiste nur mit dem, was Markdown kann (Fett, Kursiv, Durchgestrichen, H2, Zitat, Listen, Link, Formatierung entfernen) plus Schalter "Markdown" (Quelltext bearbeiten, zurueck in die formatierte Ansicht). HTML-Modus: zusaetzlich Unterstrichen und Ausrichtung; Start-HTML wird serverseitig bereinigt (`Milled\Html::sanitize`). Wegen des neuen Standards stehen Beispielwerte jetzt als Markdown (Galerie "produkt-anlegen", Docs-Vorschau).
+- **Umwandler im Browser:** `ui/src/lib/markdown.js` (`markdownToHtml`, `htmlToMarkdown`, ohne Abhaengigkeit, Eingaben werden maskiert; Tests `ui/test/markdown.test.js`). Nur fuer die Bearbeitungsansicht; die Ausgabe fuer Besucher erzeugt der Server.
+- **Ausgabe:** `<milled:rich-text :content="$text" />` (Markdown, Standard) bzw. `format="html"` (Positivliste, `Milled\Html`): gespeicherte Inhalte formatiert und sicher ausgeben; gleiche Gestaltung wie `<milled:markdown>` (Klasse milled-markdown). Docs-Seiten editor und rich-text.
+- Offen/Idee: Tabellen, Bilder und Code-Hervorhebung im Editor; Markdown-Vorschau neben dem Quelltext; Livewire-Beispiel zum Speichern/Laden.

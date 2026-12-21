@@ -106,3 +106,42 @@
     color: var(--color-milled-primary-hover);
     text-decoration: underline;
 }
+
+/* Knopf mit Beschriftung (Markdown-Schalter) und Platzhalter, der den Rest nach rechts schiebt */
+.milled-editor__btn { gap: 0.375rem; }
+.milled-editor__btn:disabled { cursor: not-allowed; opacity: 0.4; }
+.milled-editor__btn:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 1px; }
+.milled-editor__btn--text { font-size: 0.75rem; }
+.milled-editor__sep--grow { flex: 1; width: 0; margin: 0; background: transparent; }
+
+/* Markdown-Quelltext */
+.milled-editor__source {
+    display: block;
+    width: 100%;
+    min-height: 9rem;
+    padding: 0.75rem 0.875rem;
+    font-family: var(--font-milled-mono);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--color-milled-ink);
+    resize: vertical;
+    background: transparent;
+    border: 0;
+    outline: none;
+}
+
+.milled-editor__source[x-cloak] { display: none; }
+
+/* Weitere Elemente der Bearbeitungsansicht (Markdown kennt alle Überschriften, Zitate, Code und Trennlinien) */
+.milled-editor__content h1 { margin: 0.5rem 0 0.25rem; font-size: 1.5rem; font-weight: 600; }
+.milled-editor__content h3,
+.milled-editor__content h4,
+.milled-editor__content h5,
+.milled-editor__content h6 { margin: 0.5rem 0 0.25rem; font-size: 1.0625rem; font-weight: 600; }
+.milled-editor__content p { margin: 0 0 0.5rem; }
+.milled-editor__content a { color: var(--color-milled-primary-text); text-decoration: underline; }
+.milled-editor__content blockquote { margin: 0.5rem 0; padding-left: 0.875rem; color: var(--color-milled-muted); border-left: 3px solid var(--color-milled-line-strong); }
+.milled-editor__content code { padding: 0.1rem 0.3rem; font-family: var(--font-milled-mono); font-size: 0.85em; background: var(--color-milled-sunken); border-radius: 0.25rem; }
+.milled-editor__content pre { margin: 0.5rem 0; padding: 0.625rem 0.75rem; overflow-x: auto; background: var(--color-milled-sunken); border-radius: var(--radius-milled-small, 0.5rem); }
+.milled-editor__content pre code { padding: 0; background: transparent; }
+.milled-editor__content hr { margin: 0.75rem 0; border: 0; border-top: 1px solid var(--color-milled-line); }
