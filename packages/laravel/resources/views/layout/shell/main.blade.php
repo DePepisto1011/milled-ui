@@ -14,7 +14,18 @@
 @props(['inset' => false, 'container' => false])
 
 <main {{ $attributes->class(['milled-main', 'milled-main--inset' => $inset]) }}>
-    @if ($container)
+    @if ($inset)
+        {{-- Als Fläche scrollt der Inhalt (ab lg) in der Fläche: die Scroll-Area von Milled selbst; der Innenabstand liegt im Inhalt, damit die Leiste am Rand der Fläche sitzt --}}
+        <milled:scroll-area class="milled-main__scroll">
+            <div class="milled-main__body">
+                @if ($container)
+                    <div class="milled-main__container">{{ $slot }}</div>
+                @else
+                    {{ $slot }}
+                @endif
+            </div>
+        </milled:scroll-area>
+    @elseif ($container)
         <div class="milled-main__container">{{ $slot }}</div>
     @else
         {{ $slot }}

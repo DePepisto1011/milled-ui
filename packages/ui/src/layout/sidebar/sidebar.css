@@ -23,9 +23,15 @@
 
 .milled-sidebar__nav {
     display: flex;
-    flex: 1;
     flex-direction: column;
     gap: 1rem;
+}
+
+/* Scroll-Area um die Navigation: füllt den Platz zwischen Marke und Fußbereich, nur sie scrollt */
+.milled-sidebar__scroll {
+    --milled-scroll-fade: 1.25rem;
+    flex: 1 1 auto;
+    min-height: 0;
 }
 
 .milled-sidebar__group-label {

@@ -49,6 +49,7 @@
         x-ref="viewport"
         class="milled-scroll-area__viewport"
         tabindex="0"
+        x-bind:tabindex="(overflowX || overflowY) ? 0 : null"
         @if ($label) role="region" aria-label="{{ $label }}" @endif
         x-on:scroll.passive="onScroll()"
     >
