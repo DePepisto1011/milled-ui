@@ -2,13 +2,14 @@
  * Milled – editor (Alpine-Komponente)
  */
 import { publish } from '../lib/publish.js';
+import { t } from '../lib/i18n.js';
 
 /**
  * Rich-Text-Editor auf Basis von contenteditable.
  * Achtung: Der erzeugte HTML-Text ist NICHT bereinigt. Vor dem Speichern/Anzeigen serverseitig säubern.
  */
 export function editor({ html = '' } = {}) {
-    const commands = ['bold', 'italic', 'underline', 'strikeThrough', 'insertUnorderedList', 'insertOrderedList'];
+    const commands = ['bold', 'italic', 'underline', 'strikeThrough', 'insertUnorderedList', 'insertOrderedList', 'justifyLeft', 'justifyCenter', 'justifyRight', 'justifyFull'];
     return {
         html,
         active: {},
@@ -35,7 +36,7 @@ export function editor({ html = '' } = {}) {
             this.run('formatBlock', this.active.block === tag ? 'p' : tag);
         },
         link() {
-            const url = window.prompt('Link-Adresse (https://…)');
+            const url = window.prompt(t('editor.link_prompt'));
             // Nur harmlose Adressen zulassen (verhindert javascript:-Links).
             if (url && /^(https?:\/\/|mailto:|\/)/i.test(url.trim())) {
                 this.run('createLink', url.trim());

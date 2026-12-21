@@ -27,6 +27,9 @@
 }
 
 .milled-editor__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-width: 2rem;
     height: 2rem;
     padding: 0 0.5rem;

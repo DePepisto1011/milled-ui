@@ -39,6 +39,7 @@ const TEXTE = {
         'kanban.card_renamed': 'Karte umbenannt in :title',
         'kanban.card_added': ':title zu :column hinzugefügt',
         'kanban.card_deleted': ':title gelöscht',
+        'editor.link_prompt': 'Link-Adresse (https://…)',
     },
     en: {
         'upload.type': ':file: file type not allowed.',
@@ -73,6 +74,7 @@ const TEXTE = {
         'kanban.card_renamed': 'Card renamed to :title',
         'kanban.card_added': ':title added to :column',
         'kanban.card_deleted': ':title deleted',
+        'editor.link_prompt': 'Link address (https://…)',
     },
 };
 
