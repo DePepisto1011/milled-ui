@@ -9,8 +9,7 @@
            Sobald der Bereich scrollt, ist er per Tastatur fokussierbar (Pfeiltasten, Bild auf/ab).
 
     Knöpfe: Mit buttons erscheint am Rand, wo noch Inhalt wartet, eine Fläche in der Farbe der Umgebung (wird beim Laden aus dem ersten Elternelement mit
-            Hintergrund gelesen, oder mit --milled-scroll-bg gesetzt); der Inhalt scrollt darunter weg. Der Pfeil steht mittig (fein, ohne Fläche) oder
-            mit buttons-align="start" bzw. "end" in der Ecke als sichtbares Quadrat.
+            Hintergrund gelesen, oder mit --milled-scroll-bg gesetzt); der Inhalt scrollt darunter weg. Der Pfeil steht mittig und ist fein, ohne eigene Fläche.
 
     Höhe oder Breite legt der Aufrufer mit einer Klasse fest, z. B. class="max-h-64" (senkrecht) oder class="max-w-md" (waagerecht).
 
@@ -20,7 +19,6 @@
       size         xs | sm | md | lg: Dicke der Leiste (Standard: md)
       shadow       true = weiche Ränder, wo noch Inhalt wartet (Standard: false)
       buttons      true = Pfeil-Knöpfe auf einer Fläche am Rand in der Farbe der Umgebung; der Inhalt scrollt darunter weg (Standard: false)
-      buttons-align  center | start | end: Pfeil mittig (fein, ohne Fläche) oder in der Ecke (links bzw. rechts, bei waagerecht oben bzw. unten) als sichtbares Quadrat (Standard: center)
       stick        true = bleibt unten kleben, wenn Inhalt dazukommt (Chat); löst sich beim Hochscrollen (Standard: false)
       scroll       smooth | instant: Verhalten der Knöpfe und Befehle (Standard: smooth, bei "Bewegung reduzieren" immer sofort)
       name         Name, damit sich der Bereich von außen steuern lässt: $dispatch('milled-scroll-area-do', { name: 'chat', action: 'bottom' }); Aktionen top, bottom, left, right, up, down
@@ -28,20 +26,19 @@
     Slots:
       default  Der scrollende Inhalt
 --}}
-@props(['orientation' => 'vertical', 'variant' => 'always', 'size' => 'md', 'shadow' => false, 'buttons' => false, 'buttonsAlign' => 'center', 'stick' => false, 'scroll' => 'smooth', 'name' => '', 'label' => null])
+@props(['orientation' => 'vertical', 'variant' => 'always', 'size' => 'md', 'shadow' => false, 'buttons' => false, 'stick' => false, 'scroll' => 'smooth', 'name' => '', 'label' => null])
 
 @php
     $orientation = in_array($orientation, ['vertical', 'horizontal', 'both'], true) ? $orientation : 'vertical';
     $variant = in_array($variant, ['hover', 'always', 'hidden'], true) ? $variant : 'always';
     $size = in_array($size, ['xs', 'sm', 'md', 'lg'], true) ? $size : 'md';
-    $buttonsAlign = in_array($buttonsAlign, ['center', 'start', 'end'], true) ? $buttonsAlign : 'center';
     $scroll = $scroll === 'instant' ? 'instant' : 'smooth';
     $vertical = $orientation !== 'horizontal';
     $horizontal = $orientation !== 'vertical';
 @endphp
 
 <div
-    {{ $attributes->class(['milled-scroll-area', "milled-scroll-area--{$variant}", "milled-scroll-area--{$size}", "milled-scroll-area--{$orientation}", 'milled-scroll-area--shadow' => $shadow, 'milled-scroll-area--buttons' => $buttons, "milled-scroll-area--buttons-{$buttonsAlign}" => $buttons]) }}
+    {{ $attributes->class(['milled-scroll-area', "milled-scroll-area--{$variant}", "milled-scroll-area--{$size}", "milled-scroll-area--{$orientation}", 'milled-scroll-area--shadow' => $shadow, 'milled-scroll-area--buttons' => $buttons]) }}
     x-data="milledScrollArea({ name: @js((string) $name), stick: @js((bool) $stick), scroll: @js($scroll) })"
     x-bind:data-up="up ? '' : null"
     x-bind:data-down="down ? '' : null"

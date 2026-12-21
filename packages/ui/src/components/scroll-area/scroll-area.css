@@ -134,14 +134,6 @@
     --milled-scroll-button: 1.25rem;
 }
 
-/* Ecke: höhere Fläche, die bis dicht unter das Quadrat vollständig deckt, erst dann läuft sie aus */
-.milled-scroll-area--buttons-start,
-.milled-scroll-area--buttons-end {
-    --milled-scroll-bar: 3rem;
-    --milled-scroll-button: 1.75rem;
-    --milled-scroll-solid: 82%;
-}
-
 /* Platz für die Flächen: der Inhalt bekommt in Scrollrichtung einen Innenabstand in Höhe (bzw. Breite) der Fläche und der Bereich einen Scroll-Abstand,
    damit nichts dauerhaft darunter liegt und Sprünge (Fokus, Anker) nicht unter der Fläche landen. */
 .milled-scroll-area--buttons.milled-scroll-area--vertical .milled-scroll-area__content,
@@ -183,16 +175,6 @@
 .milled-scroll-area:not(.milled-scroll-area--hidden) .milled-scroll-area__bar--left,
 .milled-scroll-area:not(.milled-scroll-area--hidden) .milled-scroll-area__bar--right { bottom: var(--milled-scroll-size); }
 
-/* Ausrichtung: Mitte (Standard) oder Ecke; senkrecht links bzw. rechts, waagerecht oben bzw. unten */
-.milled-scroll-area--buttons-start .milled-scroll-area__bar--up,
-.milled-scroll-area--buttons-start .milled-scroll-area__bar--down { justify-content: flex-start; padding-inline: 0.5rem; }
-.milled-scroll-area--buttons-end .milled-scroll-area__bar--up,
-.milled-scroll-area--buttons-end .milled-scroll-area__bar--down { justify-content: flex-end; padding-inline: 0.5rem; }
-.milled-scroll-area--buttons-start .milled-scroll-area__bar--left,
-.milled-scroll-area--buttons-start .milled-scroll-area__bar--right { align-items: flex-start; padding-block: 0.5rem; }
-.milled-scroll-area--buttons-end .milled-scroll-area__bar--left,
-.milled-scroll-area--buttons-end .milled-scroll-area__bar--right { align-items: flex-end; padding-block: 0.5rem; }
-
 /* Knopf in der Mitte: nur ein feiner Pfeil, ruhig im Hintergrund, bei Hover und Fokus deutlicher */
 .milled-scroll-area__button {
     display: inline-flex;
@@ -213,24 +195,9 @@
 
 .milled-scroll-area__button .milled-icon { stroke-width: 1.25; }
 
-/* Knopf in der Ecke: sichtbares Quadrat */
-.milled-scroll-area--buttons-start .milled-scroll-area__button,
-.milled-scroll-area--buttons-end .milled-scroll-area__button {
-    color: var(--color-milled-ink);
-    background: var(--color-milled-surface);
-    border: 1px solid var(--color-milled-line);
-    border-radius: var(--radius-milled-small, 0.5rem);
-    opacity: 1;
-}
-
-.milled-scroll-area--buttons-start .milled-scroll-area__button .milled-icon,
-.milled-scroll-area--buttons-end .milled-scroll-area__button .milled-icon { stroke-width: 1.5; }
-
 @media (hover: hover) {
     .milled-scroll-area--buttons:hover .milled-scroll-area__button { opacity: 0.85; }
     .milled-scroll-area__button:hover { color: var(--color-milled-ink); opacity: 1; background: color-mix(in srgb, var(--color-milled-ink) 6%, transparent); }
-    .milled-scroll-area--buttons-start .milled-scroll-area__button:hover,
-    .milled-scroll-area--buttons-end .milled-scroll-area__button:hover { background: var(--color-milled-sunken); }
 }
 .milled-scroll-area__button:focus-visible { color: var(--color-milled-ink); opacity: 1; outline: 1.5px solid var(--color-milled-primary); outline-offset: 1px; }
 
@@ -238,9 +205,7 @@
 
 /* Touch: die Trefferfläche bleibt 44 px groß, sichtbar bleibt der feine Pfeil */
 @media (pointer: coarse) {
-    .milled-scroll-area--buttons-center { --milled-scroll-button: 2.75rem; }
-    .milled-scroll-area--buttons-start,
-    .milled-scroll-area--buttons-end { --milled-scroll-bar: 3.75rem; --milled-scroll-button: 2.75rem; }
+    .milled-scroll-area--buttons { --milled-scroll-button: 2.75rem; }
 }
 @media (prefers-reduced-motion: reduce) {
     .milled-scroll-area__viewport,
