@@ -72,3 +72,32 @@ export function typeahead(options, visible, current, typed) {
     const ordered = [...enabled.slice(start + 1), ...enabled.slice(0, start + 1)];
     return ordered.find((index) => normalize(options[index].label).startsWith(term)) ?? -1;
 }
+
+/**
+ * Optionen aus den gerenderten Listeneinträgen lesen (Audit C2-35).
+ *
+ * Was: Baut die Optionsliste aus data-index, data-value, data-label, data-group, data-href und aria-disabled der <li>.
+ * Warum: Ändert Livewire die Optionen (z. B. Land -> Stadt), morpht es die Einträge, aber die Liste in x-data bliebe alt.
+ *        Die Einträge im DOM sind nach dem Morph aktuell; so passen Wert, Anzeige und Tastatur wieder zusammen.
+ *
+ * @param {Iterable<{dataset: Record<string, string|undefined>, getAttribute: (name: string) => string|null}>} elements
+ * @returns {{value: string, label: string, disabled: boolean, group: string|null, href: string|null}[]}
+ */
+export function optionsFromElements(elements) {
+    const options = [];
+    for (const el of elements) {
+        const index = Number(el.dataset.index);
+        if (!Number.isInteger(index) || index < 0) {
+            continue;
+        }
+        options[index] = {
+            value: el.dataset.value ?? '',
+            label: el.dataset.label ?? '',
+            disabled: el.getAttribute('aria-disabled') === 'true',
+            group: el.dataset.group ?? null,
+            href: el.dataset.href ?? null,
+        };
+    }
+    // Lücken (fehlende Nummern) schließen, damit Nummer und Position übereinstimmen
+    return Array.from(options, (option) => option ?? { value: '', label: '', disabled: true, group: null, href: null });
+}

@@ -14,7 +14,7 @@
 @props(['count' => null, 'title' => null, 'open' => false])
 
 @php
-    $id = 'milled-toolgroup-'.substr(md5(uniqid('', true)), 0, 8);
+    $id = \Milled\Milled::id('toolgroup', $attributes).'-content';
     $text = $title ?? ($count !== null ? __('milled::milled.ai.tools_used', ['count' => $count]) : __('milled::milled.ai.tools_used', ['count' => '']));
 @endphp
 

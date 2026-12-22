@@ -24,7 +24,7 @@
     $status = in_array($status, ['streaming', 'complete', 'stopped', 'error'], true) ? $status : 'complete';
     $autoExpand = filter_var($autoExpand, FILTER_VALIDATE_BOOLEAN);
     $isOpen = $open ?? ($status === 'streaming' && $autoExpand);
-    $id = 'milled-reasoning-'.substr(md5(uniqid('', true)), 0, 8);
+    $id = \Milled\Milled::id('reasoning', $attributes).'-content';
     $text = $label ?? match ($status) {
         'streaming' => __('milled::milled.ai.thinking'),
         'stopped' => __('milled::milled.ai.reasoning_stopped'),

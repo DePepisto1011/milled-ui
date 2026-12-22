@@ -6,17 +6,21 @@
     Element mit data-milled-card-title; ohne dieses entfällt der Stift.
 
     Props:
-      id  Eindeutige Kennung, wird im Ereignis milled-kanban-move gemeldet
+      id   Eindeutige Kennung, wird im Ereignis milled-kanban-move gemeldet
+      key  wire:key der Karte (in @foreach z. B. :key="$card->getKey()"); ohne key gilt milled-kanban-card-{id}
     Slots:
       default  Inhalt der Karte
 
     Livewire: Die Karte bekommt aus id einen festen wire:key (milled-kanban-card-{id}), außer es ist schon ein eigener gesetzt.
     So ordnet Livewire die Karten nach einem Neurendern richtig zu (siehe Hinweis im Board).
 --}}
-@props(['id'])
+@props(['id', 'key' => null])
 
 @php
-    if (! $attributes->has('wire:key') && (string) $id !== '') {
+    // wire:key: eigener wire:key vor Prop key vor dem aus id abgeleiteten (ARCHITECTURE-CONTRACT 6.4)
+    if (! $attributes->has('wire:key') && (string) $key !== '') {
+        $attributes = $attributes->merge(['wire:key' => (string) $key]);
+    } elseif (! $attributes->has('wire:key') && (string) $id !== '') {
         $attributes = $attributes->merge(['wire:key' => 'milled-kanban-card-'.$id]);
     }
 @endphp

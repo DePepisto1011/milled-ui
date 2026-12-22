@@ -44,7 +44,8 @@
 
 @php
     $size = in_array($size, ['xs', 'sm', 'md', 'lg'], true) ? $size : 'md';
-    $listId = 'milled-select-menu-'.substr(md5(uniqid('', true)), 0, 8);
+    // Stabile IDs (Audit C2-34): gleiche IDs nach jedem Livewire-Update, damit aria-activedescendant trifft
+    $listId = \Milled\Milled::id('select-menu', $attributes, $id ? $id.'-list' : null);
     $triggerId = $id ?? $listId.'-trigger';
 
     // Eine Option vereinheitlichen: ['a' => 'A'] wird zu ['value' => 'a', 'label' => 'A']
@@ -139,6 +140,10 @@
                 <li
                     id="{{ $listId }}-{{ $index }}"
                     data-index="{{ $index }}"
+                    data-value="{{ $item['value'] }}"
+                    data-label="{{ $item['label'] }}"
+                    @if ($item['group'] !== null) data-group="{{ $item['group'] }}" @endif
+                    @if (! empty($item['href'])) data-href="{{ $item['href'] }}" @endif
                     role="option"
                     class="milled-select-menu__option"
                     x-show="isVisible({{ $index }})"

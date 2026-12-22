@@ -10,19 +10,23 @@
       name    Eindeutige Kennung der Spalte (Pflicht im Raster zum Anpassen: darunter wird Breite und Inhalt gemerkt)
       span    Breite in Spalten von 12 (Standard: 12)
       spans   Liste der wählbaren Breiten (Standard: [3, 4, 6, 8, 9, 12])
+      key     wire:key der Spalte (in @foreach z. B. :key="$column->getKey()"); ohne key gilt milled-widget-column-{name}
       label   Beschriftung der Leiste im Anpassen-Modus (Standard: Spalte)
     Slots:
       default  die <milled:widget>-Einträge
 
     Livewire: Mit name bekommt die Spalte einen festen wire:key (milled-widget-column-{name}), außer es ist schon ein eigener gesetzt.
 --}}
-@props(['name' => null, 'span' => 12, 'spans' => [3, 4, 6, 8, 9, 12], 'label' => null])
+@props(['name' => null, 'span' => 12, 'spans' => [3, 4, 6, 8, 9, 12], 'label' => null, 'key' => null])
 
 @php
     $span = min(12, max(1, (int) $span));
     $spans = collect((array) $spans)->map(fn ($s) => (int) $s)->filter(fn (int $s) => $s >= 1 && $s <= 12)->unique()->sort()->values()->all() ?: [12];
-    $id = 'milled-column-'.substr(md5(uniqid('', true)), 0, 8);
-    if (! $attributes->has('wire:key') && (string) $name !== '') {
+    $id = \Milled\Milled::id('column', $attributes);
+    // wire:key: eigener wire:key vor Prop key vor dem aus name abgeleiteten (ARCHITECTURE-CONTRACT 6.4)
+    if (! $attributes->has('wire:key') && (string) $key !== '') {
+        $attributes = $attributes->merge(['wire:key' => (string) $key]);
+    } elseif (! $attributes->has('wire:key') && (string) $name !== '') {
         $attributes = $attributes->merge(['wire:key' => 'milled-widget-column-'.$name]);
     }
 @endphp

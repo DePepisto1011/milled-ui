@@ -5,6 +5,7 @@
  * ins Bild kommt (eigener Baustein, nicht Teil des Haupt-Skripts).
  */
 import { arcCoordinates, lineFeature, pickStyle, resolveTheme, toPointCollection } from '../../lib/map.js';
+import { onMorphed } from '../../lib/livewire.js';
 
 let maplibre = null;
 
@@ -59,12 +60,19 @@ export function map({ center = [0, 20], zoom = 1, minZoom = 0, maxZoom = 18, pit
         markers: [],
         popups: [],
         observers: [],
+        /** Stand der Markierungen und Fenster (HTML), aus dem die gesetzten erzeugt wurden */
+        itemsSource: '',
+        /** true, während Markierungen und Fenster ersetzt werden (dann kein milled-map-popup-close) */
+        replacing: false,
 
         init() {
             this.root = this.$el;
             const onFullscreen = () => (this.fullscreen = document.fullscreenElement === this.root);
             document.addEventListener('fullscreenchange', onFullscreen);
             this.observers.push(() => document.removeEventListener('fullscreenchange', onFullscreen));
+            // Livewire: Die Kartenfläche steht in wire:ignore, die versteckten Vorlagen nicht. Ändert ein Update Markierungen
+            // oder Fenster, werden sie neu gesetzt (Befund C5-45). Routen, Bögen und Cluster bleiben beim Stand des Starts.
+            this.observers.push(onMorphed(this.root, () => this.refreshItems()));
             // Erst laden, wenn die Karte in die Nähe des Bildes kommt: spart Skript und Kacheln auf langen Seiten
             if (typeof IntersectionObserver === 'undefined') {
                 this.start();
@@ -240,8 +248,28 @@ export function map({ center = [0, 20], zoom = 1, minZoom = 0, maxZoom = 18, pit
 
         // ----- Markierungen und Fenster -----
         addItems() {
+            this.itemsSource = this.itemsSignature();
             this.items('marker').forEach((item) => this.addMarker(item));
             this.items('popup').forEach((item) => this.addPopup(item));
+        },
+
+        itemsSignature() {
+            return [...this.items('marker'), ...this.items('popup')].map((item) => item.outerHTML).join('\n');
+        },
+
+        /** Nach einem Livewire-Update: Markierungen und Fenster nur dann neu setzen, wenn sich ihre Vorlagen geändert haben. */
+        refreshItems() {
+            // Vor dem Laden liest addItems() ohnehin den aktuellen Stand
+            if (!this.ready || !this.instance || this.itemsSignature() === this.itemsSource) {
+                return;
+            }
+            this.replacing = true;
+            this.markers.forEach((marker) => marker.remove());
+            this.popups.forEach((popup) => popup.remove());
+            this.replacing = false;
+            this.markers = [];
+            this.popups = [];
+            this.addItems();
         },
 
         part(item, name) {
@@ -321,7 +349,11 @@ export function map({ center = [0, 20], zoom = 1, minZoom = 0, maxZoom = 18, pit
                 return;
             }
             const popup = this.createPopup(this.part(item, 'popup') ?? item, { closeButton: item.dataset.closeButton === 'true', closeOnClick: false, offset: 8 }).setLngLat(lngLat).addTo(this.instance);
-            popup.on('close', () => this.root.dispatchEvent(new CustomEvent('milled-map-popup-close', { bubbles: true, detail: { name: item.dataset.name } })));
+            popup.on('close', () => {
+                if (!this.replacing) {
+                    this.root.dispatchEvent(new CustomEvent('milled-map-popup-close', { bubbles: true, detail: { name: item.dataset.name } }));
+                }
+            });
             this.popups.push(popup);
         },
 

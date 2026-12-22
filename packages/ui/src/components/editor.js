@@ -1,7 +1,8 @@
 /**
  * Milled – editor (Alpine-Komponente)
  */
-import { publish } from '../lib/publish.js';
+import { boundValue } from '../lib/forms.js';
+import { bindHidden, publish } from '../lib/publish.js';
 import { t } from '../lib/i18n.js';
 import { htmlToMarkdown, markdownToHtml } from '../lib/markdown.js';
 
@@ -21,7 +22,36 @@ export function editor({ start = '', format = 'markdown' } = {}) {
         init() {
             // Markdown wird für die Bearbeitung in HTML umgewandelt (alles Eingegebene maskiert), HTML kommt bereits bereinigt vom Server
             this.$refs.content.innerHTML = markdown ? markdownToHtml(start) : start;
-            document.addEventListener('selectionchange', () => this.refreshState());
+            this.onSelection = () => this.refreshState();
+            document.addEventListener('selectionchange', this.onSelection);
+            // wire:model sitzt am versteckten Feld: Startwert und Livewire-Updates (z. B. Leeren nach dem Speichern) übernehmen
+            const adopt = () => {
+                const next = boundValue(this.$refs.hidden);
+                if (next === this.value) {
+                    return;
+                }
+                // Markdown wird beim Umwandeln maskiert. Fremdes HTML ungeprüft einzusetzen wäre unsicher (es kommt nicht durch
+                // die Bereinigung des Servers), daher übernimmt der HTML-Modus von außen nur das Leeren.
+                if (markdown) {
+                    this.$refs.content.innerHTML = markdownToHtml(next);
+                    if (this.$refs.source) {
+                        this.$refs.source.value = next;
+                    }
+                } else if (next === '') {
+                    this.$refs.content.innerHTML = '';
+                } else {
+                    return;
+                }
+                this.value = next;
+            };
+            this.stopHidden = bindHidden(this.$root, this.$refs.hidden, () => {
+                adopt();
+                this.$nextTick(adopt);
+            });
+        },
+        destroy() {
+            this.stopHidden?.();
+            document.removeEventListener('selectionchange', this.onSelection);
         },
         refreshState() {
             if (!this.$refs.content?.contains(document.getSelection()?.anchorNode ?? null)) {

@@ -39,17 +39,17 @@
 @endphp
 
 <div
-    x-data="milledOverlay({ name: @js($name), type: 'modal' })"
+    x-data="milledOverlay({ name: @js($name), type: 'modal', closeable: @js((bool) $closeable) })"
     x-modelable="open"
     {{ $outer }}
     x-on:milled-modal-open.window="onOpen($event)"
     x-on:milled-open.window="onOpen($event)"
     x-on:milled-modal-close.window="onClose($event)"
     x-on:milled-close.window="onClose($event)"
-    @if ($closeable) x-on:keydown.escape.window="open && hide()" @endif
 >
+    {{-- Esc schließt über den Overlay-Kern (nur das oberste Overlay), der Hintergrund ebenso --}}
     {!! $teleportOpen !!}
-    <div x-show="open" x-cloak x-transition.opacity.duration.150ms class="milled-overlay" @if ($closeable) x-on:click.self="hide()" @endif>
+    <div x-ref="backdrop" x-show="open" x-cloak x-transition.opacity.duration.150ms class="milled-overlay" @if ($closeable) x-on:click.self="outside($event)" @endif>
         <div
             x-ref="dialog"
             role="dialog"

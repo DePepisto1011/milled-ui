@@ -2,6 +2,8 @@
  * Milled – calendar (Alpine-Komponente)
  */
 import { addDays, buildMonth, clampToRange, focusInMonth, isOutOfRange, monthLabel, parseISODate, shiftMonth, toISODate, weekdayLabels } from '../../lib/calendar.js';
+import { boundValue } from '../../lib/forms.js';
+import { bindHidden, publish } from '../../lib/publish.js';
 
 /** Kalender: Monatsansicht mit Auswahl eines Tages und Tastatursteuerung. */
 export function calendar({ value = '', min = '', max = '', locale = 'de-DE', weekStart = 1 } = {}) {
@@ -18,6 +20,35 @@ export function calendar({ value = '', min = '', max = '', locale = 'de-DE', wee
         month: start.getMonth(),
         focused: initialFocus,
         today: toISODate(new Date()),
+        // wire:model sitzt am versteckten Feld: Startwert und Livewire-Updates von dort übernehmen (Audit A-09, C2-69).
+        // Der Datepicker erbt init/destroy.
+        init() {
+            const read = () => {
+                const iso = boundValue(this.$refs?.hidden);
+                if (iso !== this.value) {
+                    this.adopt(iso);
+                }
+            };
+            this.stopHidden = bindHidden(this.$root, this.$refs?.hidden, () => {
+                read();
+                this.$nextTick(read);
+            });
+        },
+        destroy() {
+            this.stopHidden?.();
+        },
+        // Wert von außen übernehmen (ohne Meldung): Monat und Fokus-Tag ziehen mit
+        adopt(iso) {
+            const date = parseISODate(iso);
+            if (!date) {
+                this.value = '';
+                return;
+            }
+            this.value = iso;
+            this.focused = iso;
+            this.year = date.getFullYear();
+            this.month = date.getMonth();
+        },
         weeks() {
             return buildMonth(this.year, this.month, this.weekStart);
         },
@@ -55,6 +86,7 @@ export function calendar({ value = '', min = '', max = '', locale = 'de-DE', wee
             }
             this.value = iso;
             this.focused = iso;
+            publish(this.$refs?.hidden, iso);
             this.$dispatch('milled-calendar-select', { value: iso });
         },
         // Bewegt den Tastaturfokus auf einen Tag und blättert bei Bedarf in den passenden Monat. An min/max bleibt er am Rand stehen.

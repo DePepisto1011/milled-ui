@@ -5,7 +5,10 @@ import { focusInMonth, formatDate, parseISODate } from '../../lib/calendar.js';
 import { publish } from '../../lib/publish.js';
 import { calendar } from '../calendar/calendar.js';
 
-/** Datepicker: Eingabefeld, das beim Öffnen einen Kalender zeigt. */
+/**
+ * Datepicker: Eingabefeld, das beim Öffnen einen Kalender zeigt.
+ * init/destroy kommen vom Kalender: Er liest den Wert aus dem versteckten Feld (wire:model) und meldet blur beim Verlassen.
+ */
 export function datePicker(options = {}) {
     const base = calendar(options);
     return {
@@ -37,8 +40,8 @@ export function datePicker(options = {}) {
             if (this.isDisabled(iso)) {
                 return;
             }
+            // Der Kalender setzt den Wert und meldet ihn am versteckten Feld
             base.pick.call(this, iso);
-            publish(this.$refs.hidden, iso);
             this.close();
         },
         clear() {

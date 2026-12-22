@@ -1,50 +1,61 @@
 /**
  * Milled - command (Alpine-Komponente)
  */
-import { overlayMatches } from '../dialog/dialog.js';
-import { trapFocus } from '../../lib/focus.js';
-import { lockScroll, unlockScroll } from '../../lib/scroll-lock.js';
+import { createOverlay, overlayMatches } from '../../lib/overlay.js';
 
 /**
  * Command-Palette: Suchfeld + filterbare Liste, Auswahl per Pfeiltasten und Enter.
  * Einträge sind Elemente mit data-milled-command-item (Text wird durchsucht).
- * Solange sie offen ist, bleibt Tab in der Palette (Fokus-Falle) und die Seite dahinter scrollt nicht.
+ * Solange sie offen ist, bleibt Tab in der Palette (Fokus-Falle) und die Seite dahinter scrollt nicht. Stapel, Esc,
+ * Fokus-Rückgabe und inert kommen aus dem Overlay-Kern (lib/overlay.js): über einem offenen Modal liegt sie oben.
  *
  * @param {{name?: string}} [options]  name = Name für die Ereignisse milled-open / milled-close (Standard: command)
  */
 export function command({ name = 'command' } = {}) {
+    let layer = null;
+
     return {
         open: false,
         query: '',
         active: 0,
         empty: false,
-        previous: null,
+        init() {
+            layer = createOverlay({
+                name,
+                type: 'command',
+                panel: () => this.$refs.dialog ?? null,
+                layer: () => this.$refs.backdrop ?? null,
+                initialFocus: () => this.$refs.input ?? null,
+                dismiss: () => this.close(),
+                inert: true,
+            });
+        },
         show() {
             if (this.open) {
                 return;
             }
-            this.previous = document.activeElement;
             this.open = true;
-            lockScroll();
+            layer?.opened();
             this.query = '';
             this.filter();
-            this.$nextTick(() => this.$refs.input?.focus());
+            this.$nextTick(() => layer?.focusFirst());
         },
         close() {
             if (!this.open) {
                 return;
             }
             this.open = false;
-            unlockScroll();
-            // Fokus zurück zu dem Element, das die Palette geöffnet hat.
-            this.previous?.focus?.();
+            // Sperre lösen und den Fokus zurück zu dem Element, das die Palette geöffnet hat.
+            layer?.closed();
         },
         destroy() {
             // Wird die Palette entfernt, während sie offen ist (z. B. Seitenwechsel), gibt sie die Seite wieder frei.
-            if (this.open) {
-                this.open = false;
-                unlockScroll();
-            }
+            this.open = false;
+            layer?.destroy();
+        },
+        /** Klick auf den Hintergrund: schließt nur, wenn die Palette zuoberst liegt. */
+        outside(event) {
+            layer?.outside(event);
         },
         /** Ereignis milled-open: öffnet, wenn Name (und ggf. Art "command") passen. */
         onOpen(event) {
@@ -60,7 +71,7 @@ export function command({ name = 'command' } = {}) {
         },
         /** Tab und Shift+Tab bleiben in der Palette. */
         trap(event) {
-            trapFocus(this.$refs.dialog, event);
+            layer?.trap(event);
         },
         items() {
             return Array.from(this.$refs.list?.querySelectorAll('[data-milled-command-item]') ?? []);

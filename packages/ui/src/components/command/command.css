@@ -4,7 +4,8 @@
 .milled-command-backdrop {
     position: fixed;
     inset: 0;
-    z-index: 60;
+    /* Gleiche Ebene wie Modal und Suche; der Stapel im Overlay-Kern legt das zuletzt geöffnete nach oben */
+    z-index: calc(var(--milled-z-modal) + var(--milled-overlay-layer, 0));
     display: flex;
     justify-content: center;
     align-items: flex-start;

@@ -31,16 +31,8 @@
     $variant = $variant === 'pills' ? 'pills' : 'line';
 
     // Instanz-ID (deterministisch, nie uniqid): id, dann wire:key, dann ein Zähler pro Request
-    $wireKey = preg_replace('/[^A-Za-z0-9_-]+/', '-', (string) $attributes->get('wire:key', ''));
-    if (filled($id)) {
-        $tabsId = (string) $id;
-    } elseif (trim($wireKey, '-') !== '') {
-        $tabsId = 'milled-tabs-'.trim($wireKey, '-');
-    } else {
-        $tabsCount = (int) request()->attributes->get('milled.tabs.count', 0) + 1;
-        request()->attributes->set('milled.tabs.count', $tabsCount);
-        $tabsId = 'milled-tabs-'.$tabsCount;
-    }
+    // (Milled::id: gleiche IDs nach einem Livewire-Update, der Zähler läuft pro Livewire-Komponente)
+    $tabsId = \Milled\Milled::id('tabs', $attributes, filled($id) ? (string) $id : null);
 
     // Reiter und Inhalte werden als Slots vor dieser Datei gerendert und kennen die ID noch nicht (@aware sieht nur
     // übergebene Werte, keine hier berechneten); sie schreiben einen Platzhalter, der hier durch die ID ersetzt wird

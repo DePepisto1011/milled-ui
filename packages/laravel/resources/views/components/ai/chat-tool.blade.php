@@ -42,7 +42,7 @@
     $input = $argsText ?? $input;
     $defaultApproval = $state === 'approval-requested' && ! isset($approval);
     $isOpen = $open ?? in_array($state, ['input-streaming', 'approval-requested', 'output-error'], true);
-    $id = 'milled-tool-'.substr(md5(uniqid('', true)), 0, 8);
+    $id = \Milled\Milled::id('tool', $attributes).'-content';
     $pretty = fn ($value) => is_string($value) ? $value : json_encode($value, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     $hasBody = $input !== null || $output !== null || $error !== null || isset($approval) || $defaultApproval || $callId !== null || trim((string) $slot) !== '';
 @endphp

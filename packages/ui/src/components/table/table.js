@@ -2,6 +2,7 @@
  * Milled – table (Alpine-Komponente)
  */
 import { readStored, writeStored } from '../../lib/storage.js';
+import { onMorphed } from '../../lib/livewire.js';
 import { matchesQuery, sortRows } from '../../lib/feedback.js';
 import { columnKey, hiddenColumnsCss, rowMatchesFilters, selectionState, stripePattern, toggleSelection, toggleVisible, uniqueValues } from '../../lib/table.js';
 
@@ -41,12 +42,32 @@ export function table({ remember = null, selectable = '', id = null, striped = f
             this.restripe();
             this.$nextTick(() => this.updateScroll());
             // Neue oder ersetzte Zeilen (z. B. Livewire): Suche und Filter erneut anwenden, Auswahl bereinigen
-            new MutationObserver(() => {
-                this.revision++;
-                this.assignKeys();
-                this.pruneSelection();
-                this.filter();
-            }).observe(this.$refs.body, { childList: true });
+            this.observer = new MutationObserver(() => this.rowsChanged());
+            this.observer.observe(this.$refs.body, { childList: true });
+            // Livewire-Morph ändert Zeilen oft an Ort und Stelle (kein childList) und stellt die Server-Reihenfolge wieder her:
+            // die Sortierung erneut anwenden, damit Zeilen, Pfeil und aria-sort zusammenpassen (Befund C5-01)
+            this.stopMorph = onMorphed(this.$el, () => this.afterMorph());
+        },
+        destroy() {
+            this.observer?.disconnect();
+            this.stopMorph?.();
+        },
+        rowsChanged() {
+            this.revision++;
+            this.assignKeys();
+            this.pruneSelection();
+            this.filter();
+        },
+        /** Nach einem Livewire-Update: Sortierung mit gleicher Richtung erneut anwenden, Suche/Filter/Auswahl nachziehen. */
+        afterMorph() {
+            const headCells = this.$refs.head?.querySelectorAll('tr:last-child > th').length ?? 0;
+            if (this.sortIndex >= headCells) {
+                // Die sortierte Spalte gibt es nicht mehr: Sortierung zurücksetzen (aria-sort zeigt dann "none")
+                this.sortIndex = -1;
+                this.direction = 'asc';
+            }
+            this.applySort();
+            this.rowsChanged();
         },
         rows() {
             return Array.from(this.$refs.body?.querySelectorAll('tr[data-milled-row]') ?? []);
@@ -161,7 +182,14 @@ export function table({ remember = null, selectable = '', id = null, striped = f
         sortBy(index) {
             this.direction = this.sortIndex === index && this.direction === 'asc' ? 'desc' : 'asc';
             this.sortIndex = index;
-            const keyed = this.rows().map((el) => ({ el, value: this.cellValue(el, index) }));
+            this.applySort();
+        },
+        /** Aktuelle Sortierung (sortIndex, direction) auf die Zeilen anwenden; ohne Sortierung bleibt die Reihenfolge des Servers. */
+        applySort() {
+            if (this.sortIndex < 0) {
+                return;
+            }
+            const keyed = this.rows().map((el) => ({ el, value: this.cellValue(el, this.sortIndex) }));
             // Zeilen in der neuen Reihenfolge wieder einhängen (verschiebt, statt neu zu erzeugen).
             sortRows(keyed, this.direction).forEach(({ el }) => this.$refs.body.appendChild(el));
             this.restripe();

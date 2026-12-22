@@ -28,6 +28,40 @@
     - **Pixelvergleich gegen Welle 1:** Erwartete Änderungen sind Link-Unterstreichung, Pausenknopf im Carousel und neuer `id`-Prop in der Tabs-Props-Tabelle. Sonst ist alles identisch, die Sidebar auch eingeklappt.
     - **Tests:** JS 239 bestanden, 1 todo (A-18). Pest 600 bestanden, 2 übersprungen. Lint-Ausgangslage aktualisiert: raw-color 99, outline-none 19.
     - **Hinweise für später:** sidebar-search nutzt noch `size-4 shrink-0`; nav-group, site-header und command nutzen noch `uniqid` (Welle 3). Tooltip noch mit `random_int` und `x-init`+`setAttribute` (Welle 3). Docs Tabs: Prop `id` erscheint automatisch in der Props-Tabelle.
+    - **Korrektur:** `galerie/dashboard` gibt es nicht (404). Die Pixelvergleiche dieser Seite in Welle 1 und 2 waren deshalb ohne Aussage. Gültige Galerie-Namen stehen in config/milled-gallery.php (analytics, datentabelle, ki-chat, kanban, …).
+  - **Welle 3 (gemeinsame Kerne, Livewire-Vertrag) erledigt:**
+    - **Kerne (vom Haupt-Agenten gebaut):**
+      - `Milled::id($prefix, $attributes, $explicit)`: Vorrang hat die ausdrückliche ID, dann das id-Attribut, dann wire:key, sonst ein Zähler pro Request bzw. pro Livewire-Komponente. Der Zähler wird vor jedem Livewire-Render zurückgesetzt (`Livewire::listen('render')` im ServiceProvider). Tests in MilledIdTest.
+      - `lib/livewire.js` → `onMorphed(el, cb)`: hört auf `morphed` und `island.morphed`.
+      - `lib/publish.js` → `bindHidden(root, input, read)`: liest über `boundValue` (Bindung statt zurückgesetztem value-Attribut) und meldet `blur` am versteckten Feld beim Verlassen der Komponente.
+    - **Formulare:**
+      - C2-01: Neue Klasse `Milled\FieldMarkup::describe()` setzt aria-describedby/-invalid/-errormessage/-required serverseitig am Element mit id=for; das x-init entfällt.
+      - C2-21, C2-63, A-09: bindHidden in Toggle, OTP, Phone, Color-Picker, Kalender/Date-Picker, Time-Picker, Editor, Model-Selector, Select-Menu, Setting-Picker. Der Slider liest nach dem Morph neu.
+      - C2-34/35 Select-Menu: stabile IDs, Optionen nach dem Morph neu aus data-* gelesen.
+      - C2-69: Kalender ruft publish auf.
+      - Model-Selector gibt wire:model aus.
+      - checkbox-/radio-group: `FieldMarkup::bindGroup()` reicht wire:model an die Eingabefelder weiter.
+      - Teilweise: Editor im HTML-Modus übernimmt Livewire-Werte nur beim Leeren (kein HTML-Bereiniger im UI-Paket).
+    - **Overlays:**
+      - A-10: Neuer Kern `lib/overlay.js` mit Stapel (nur das oberste reagiert auf Esc und Klick außen), Fokusfalle, Scroll-Sperre mit Zähler, Fokus-Rückgabe, optional inert, Ereignis `milled-overlay-state`, Alpine-Hilfe `milledOverlayTrigger`.
+      - Nutzer des Kerns: Modal, Drawer, Command, Search, Handy-Menü des Site-Headers, Layout-Sidebar.
+      - C3-04/05/07/09: gemeinsame Ebene `calc(var(--milled-z-modal) + var(--milled-overlay-layer))`.
+      - C4-04: Sidebar wird nur einmal gerendert und ist unter 64rem selbst der Off-Canvas-Dialog; die Eingeklappt-Regeln gelten erst ab 64rem.
+      - Trigger und Tooltip setzen ARIA im Server-HTML; Trigger haben einen neuen Prop `controls`.
+    - **Daten:**
+      - C5-01: Tabelle sortiert nach dem Morph erneut; table-row mit Prop `key` gibt wire:key aus.
+      - C5-14: Chart-Tooltip-Daten stehen in `data-milled-chart-tip`.
+      - C5-24 und C5-36 sind fertig: Kanban-Zähler und Widget-Grid-Layout nach dem Morph, Prop `key` als Alias.
+      - C5-45 weitgehend: Map zieht Marker und Popups nach; Routen, Bögen und Cluster bewusst nicht.
+    - **A-11 abgeschlossen:** blade-uniqid 0, blade-x-init-aria 0. Alle IDs kommen aus `Milled::id`.
+    - **Offen:**
+      - C3-08 (Drawer ohne x-modelable), C3-10/11/12 (Scrim-Farben fest im CSS: dialog/command/search).
+      - Widget-Grid ist Inline-Alpine mit nachgebautem Morph-Hook; sollte nach `components/widget/widget-grid.js` umziehen.
+      - Toggle-Group: verstecktes name-Feld wird beim Morph zurückgesetzt.
+      - Docs Layout spricht noch von „Drawer“ (inhaltlich korrekt).
+    - **Pixelvergleich gegen Welle 2:** Desktop (Docs, Layout, Select-Menu, Tabs, Modal, Galerie datentabelle/einstellungen/kanban/ki-chat) identisch. Galerie analytics weicht nur durch den Zeitpunkt der Diagramm-Animation ab. Mobil 430 px analytics identisch.
+    - **Beobachtung (schon vorher so):** In Edge headless bei 430 px wirken die Karten in Galerie analytics rechts abgeschnitten. In Welle 5 (Responsive) im echten Browser prüfen.
+    - **Tests:** JS 280 bestanden, 1 todo (A-18). Pest 636 bestanden, 2 übersprungen. Lint-Ausgangslage aktualisiert.
 
 - **Stand 16.12. abends (Aufräumlauf, Map, Card, Hinweise):** Erledigt und committet: Anpassen-Schalter = <milled:switch>; x-milled-dismiss (Esc/Klick aussen) in 10 Komponenten; .milled-panel (Optik schwebender Flaechen); close-button; lib/storage.js; menu-item/command-item ein Element; setting-picker ueberspringt gesperrte Optionen, Modell-Auswahl nutzt lib/select-menu.js (Pille statt Haken); Prompt-Input voice (halten zum Sprechen, Wellenanzeige mit Mikrofonpegel in der Werkzeugzeile); Docs-Gruppe Navigation, Seite heisst Mega-Menü; Map = MapLibre GL + OpenFreeMap (lazy, Hell/Dunkel, Marker/Popup/Route/Arc/Cluster, Handy geprueft); Card zusammengelegt (image, href, inset, container queries; article-card/media-card entfernt; Widget = Huelle um card inset); Badges auf getoenten Karten lesbar; Alert = box/bar/card (callout, alert-card entfernt), Toast = schwebendes Alert; Statusfarben als feste Tokens (info blau, success gruen, warning gelb, danger rot) mit info-Variante bei Badge/Progress/Loader/Sidebar-Badge, Abschnitt auf der Theme-Seite. Installationsanleitung fuer eine andere Herd-Instanz: INSTALLATION.md im Projektstamm.
 - **Noch offen (aus dem Audit):** Icon-Kaestchen in >=10 Varianten vereinheitlichen; Overlay-Basis (Fokusfalle in dialog.js/search.js/command, modal/drawer nahezu gleich); Esc/Klick-aussen in Modal, Drawer, Search, Command, Autocomplete, Sidebar-Flyout, Widget, Navbar, Menu-Toggle, Action-Bar, Map noch mit eigener Logik; Hover-/Aktiv-Toene uneinheitlich; Auswahl-Komponenten abgrenzen (Entscheidungsblock in den Docs); Markierung gewaehlter Eintrag bei Select-Menue/Setting-Picker wie bei der Modell-Auswahl.

@@ -2,7 +2,8 @@
  * Milled – color picker (Alpine-Komponente)
  */
 import { COLOR_FORMATS, formatColor, formatHasAlpha, formatPlaceholder, hsvToRgb, parseColor, rgbToHsv } from '../lib/color.js';
-import { publish } from '../lib/publish.js';
+import { boundValue } from '../lib/forms.js';
+import { bindHidden, publish } from '../lib/publish.js';
 
 /**
  * Color Picker: Farbfläche (Sättigung/Helligkeit), Farbton- und Transparenz-Regler, Farbfelder, Eingabe.
@@ -22,6 +23,35 @@ export function colorPicker({ value = '', format = 'hex' } = {}) {
         has: !!initial,
         text: initial ? formatColor(initial, fmt) : '',
         copied: false,
+        // wire:model sitzt am versteckten Feld: Startwert und Livewire-Updates von dort übernehmen (Audit A-09)
+        init() {
+            const read = () => {
+                const value = boundValue(this.$refs.hidden);
+                // Eigener, schon gemeldeter Wert: nichts tun (sonst springt eine laufende Eingabe)
+                const typed = parseColor(this.text);
+                if (value === this.output() || (typed && formatColor(typed, this.format) === value)) {
+                    return;
+                }
+                this.apply(value);
+            };
+            this.stopHidden = bindHidden(this.$root, this.$refs.hidden, () => {
+                read();
+                this.$nextTick(read);
+            });
+        },
+        destroy() {
+            this.stopHidden?.();
+        },
+        // Wert von außen übernehmen, ohne ihn erneut zu melden
+        apply(value) {
+            const parsed = parseColor(value);
+            if (!parsed) {
+                Object.assign(this, { has: false, text: '', h: 0, s: 0, v: 0, a: 1 });
+                return;
+            }
+            Object.assign(this, rgbToHsv(parsed), { a: parsed.a, has: true });
+            this.text = this.output();
+        },
         rgb() {
             return hsvToRgb({ h: this.h, s: this.s, v: this.v });
         },

@@ -61,7 +61,7 @@
     $hasMeta = $category || $date || isset($meta);
     $hasBody = $slot->isNotEmpty();
     $hasHeader = isset($header) || $title || $description || $hasMeta || $author || isset($legend) || isset($actions);
-    $id = 'milled-card-'.substr(md5(uniqid('', true)), 0, 8);
+    $id = $attributes->get('id') ? $attributes->get('id').'-title' : \Milled\Milled::id('card', $attributes);
     $labelled = $title && in_array($tag, ['section', 'article'], true);
     $classes = [
         'milled-card',

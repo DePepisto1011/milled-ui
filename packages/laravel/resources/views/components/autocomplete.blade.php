@@ -51,7 +51,7 @@
     $filter = in_array($filter, ['server', 'remote'], true) ? $filter : 'client';
     // ohne Adresse gibt es nichts zu holen
     $filter = $filter === 'remote' && ! $url ? 'client' : $filter;
-    $listId = 'milled-autocomplete-'.substr(md5(uniqid('', true)), 0, 8);
+    $listId = \Milled\Milled::id('autocomplete', $attributes, $id ? $id.'-list' : null);
 
     // Vorschläge vereinheitlichen: Text, [schlüssel => text] oder ['label' => …, 'description' => …, 'value' => …]
     $vorschlaege = collect($options)->map(fn ($option) => is_array($option)

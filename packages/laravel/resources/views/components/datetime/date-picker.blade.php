@@ -10,10 +10,11 @@
       id                                   ID des sichtbaren Eingabefelds (damit ein Label per for darauf zeigen kann)
       clearable                            true = zeigt "Löschen" im Kalender
 --}}
-@php
-    $panelId = 'milled-picker-'.substr(md5(uniqid('', true)), 0, 8);
-@endphp
 @props(['value' => '', 'min' => '', 'max' => '', 'size' => 'md', 'locale' => str_replace('_', '-', app()->getLocale()), 'weekStart' => 1, 'placeholder' => __('milled::milled.date.choose'), 'invalid' => false, 'id' => null, 'clearable' => true])
+
+@php
+    $panelId = \Milled\Milled::id('date-picker', $attributes, $id ? $id.'-panel' : null);
+@endphp
 
 <div
     class="milled-picker"

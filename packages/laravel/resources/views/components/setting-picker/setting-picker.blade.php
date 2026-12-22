@@ -24,7 +24,8 @@
 @php
     // Optionen vereinheitlichen: ['a' => 'A'] wird zu [['value' => 'a', 'label' => 'A']]
     $items = collect($options)->map(fn ($option, $key) => is_array($option) ? $option + ['value' => $key] : ['value' => $key, 'label' => $option])->values()->all();
-    $listId = 'milled-picker-list-'.substr(md5(uniqid('', true)), 0, 8);
+    // Das id-Attribut gehört dem versteckten Feld; die Liste bekommt eine eigene, stabile ID
+    $listId = \Milled\Milled::id('setting-picker', $attributes).'-list';
     $outer = $attributes->filter(fn ($v, $k) => preg_match('/^(wire:|x-|@|:)/', $k) || $k === 'class');
     $inner = $attributes->filter(fn ($v, $k) => ! preg_match('/^(wire:|x-|@|:)/', $k) && $k !== 'class');
     $clientItems = collect($items)->map(fn ($o) => ['value' => (string) $o['value'], 'label' => $o['label'], 'disabled' => (bool) ($o['disabled'] ?? false)])->all();

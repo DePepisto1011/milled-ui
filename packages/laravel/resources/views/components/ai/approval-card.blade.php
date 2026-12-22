@@ -33,7 +33,7 @@
         'options' => array_values($q['options'] ?? []),
     ])->all();
     $total = count($questions);
-    $uid = 'milled-approval-'.substr(md5(uniqid('', true)), 0, 8);
+    $uid = \Milled\Milled::id('approval', $attributes);
 @endphp
 
 @if ($total > 0)

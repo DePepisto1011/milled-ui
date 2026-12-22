@@ -46,7 +46,7 @@
     $variant = $variant === 'secondary' ? 'secondary' : 'primary';
     $layout = $layout === 'inline' ? 'inline' : 'stacked';
     $options = ['submitOnEnter' => (bool) $submitOnEnter, 'maxRows' => (int) $maxRows, 'accept' => (string) $accept, 'maxFiles' => (int) $maxFiles, 'maxSize' => (int) $maxSize, 'queue' => (bool) $queue, 'voice' => (bool) $voice, 'voiceLang' => (string) $voiceLang];
-    $id = 'milled-prompt-'.substr(md5(uniqid('', true)), 0, 8);
+    $id = \Milled\Milled::id('prompt', $attributes).'-field';
 @endphp
 
 <div {{ $attributes->whereDoesntStartWith('wire:model')->class(['milled-prompt-input', "milled-prompt-input--{$size}" => $size !== 'md', 'milled-prompt-input--secondary' => $variant === 'secondary', 'milled-prompt-input--inline' => $layout === 'inline', 'milled-prompt-input--error' => $status === 'error']) }}

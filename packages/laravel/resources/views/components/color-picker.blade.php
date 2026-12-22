@@ -26,7 +26,7 @@
     $size = match ($size) { 'xs', 'sm', 'lg' => $size, default => 'base' };
     $type = $type === 'button' ? 'button' : 'input';
     $format = in_array($format, ['hex', 'hexa', 'rgb', 'rgba', 'hsl', 'hsla'], true) ? $format : 'hex';
-    $panelId = 'milled-color-'.substr(md5(uniqid('', true)), 0, 8);
+    $panelId = \Milled\Milled::id('color', $attributes, $id ? $id.'-panel' : null);
 
     // Standard-Farbfelder; Einträge sind eine Farbe oder [Farbe, Beschriftung]
     $defaultSwatches = ['#ef4444', '#f97316', '#f59e0b', '#eab308', '#84cc16', '#22c55e', '#14b8a6', '#06b6d4', '#3b82f6', '#6366f1', '#8b5cf6', '#d946ef', '#ec4899', '#f43f5e', '#64748b', '#111827'];

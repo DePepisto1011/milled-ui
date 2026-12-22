@@ -12,11 +12,34 @@
 @props(['text', 'shortcut' => null, 'placement' => 'top'])
 
 @php
-    $id = 'milled-tip-'.substr(md5($text.$placement.random_int(0, PHP_INT_MAX)), 0, 8);
+    // Stabile ID (gleich nach einem Livewire-Update); ein id-Attribut gehört dem Wurzelelement, die Blase hängt -tip an
+    $id = $attributes->get('id') ? $attributes->get('id').'-tip' : \Milled\Milled::id('tip', $attributes);
+
+    // aria-describedby steht im Server-HTML (Vertrag 3.3): am ersten fokussierbaren Element im Slot (Button, Link, Feld oder
+    // Element mit tabindex), eine vorhandene Beschreibung bleibt davor stehen; ohne solches Element am Umschlag selbst
+    $describedOnSlot = false;
+    $slotHtml = preg_replace_callback(
+        '/<([a-z][\w:-]*)((?:\s+[^\s=>\/"\']+(?:\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s"\'>]+))?)*)(\s*\/?>)/i',
+        function (array $tag) use ($id, &$describedOnSlot): string {
+            $focusable = in_array(strtolower($tag[1]), ['button', 'input', 'select', 'textarea'], true)
+                || (strtolower($tag[1]) === 'a' && preg_match('/\shref\s*=/i', $tag[2]))
+                || preg_match('/\stabindex\s*=/i', $tag[2]);
+            if ($describedOnSlot || ! $focusable) {
+                return $tag[0];
+            }
+            $describedOnSlot = true;
+            if (preg_match('/\saria-describedby\s*=\s*"([^"]*)"/i', $tag[2])) {
+                return '<'.$tag[1].preg_replace('/(\saria-describedby\s*=\s*")([^"]*)"/i', '$1$2 '.e($id).'"', $tag[2], 1).$tag[3];
+            }
+
+            return '<'.$tag[1].' aria-describedby="'.e($id).'"'.$tag[2].$tag[3];
+        },
+        (string) $slot,
+    );
 @endphp
 
-<span x-data="{ dismissed: false }" x-bind:data-dismissed="dismissed ? 'true' : null" x-on:keydown.escape.window="dismissed = true" x-on:mouseenter="dismissed = false" x-on:focusin="dismissed = false" x-init="($el.querySelector('button, a[href], input, select, textarea, [tabindex]') ?? $el).setAttribute('aria-describedby', '{{ $id }}')" {{ $attributes->class(['milled-tooltip', 'milled-tooltip--bottom' => $placement === 'bottom']) }}>
-    {{ $slot }}
+<span x-data="{ dismissed: false }" x-bind:data-dismissed="dismissed ? 'true' : null" x-on:keydown.escape.window="dismissed = true" x-on:mouseenter="dismissed = false" x-on:focusin="dismissed = false" @unless ($describedOnSlot) aria-describedby="{{ $id }}" @endunless {{ $attributes->class(['milled-tooltip', 'milled-tooltip--bottom' => $placement === 'bottom']) }}>
+    {!! $slotHtml !!}
     <span id="{{ $id }}" role="tooltip" class="milled-tooltip__bubble">
         <span>{{ $text }}</span>
         @if ($shortcut)

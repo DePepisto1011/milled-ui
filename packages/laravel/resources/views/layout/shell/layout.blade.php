@@ -1,11 +1,13 @@
 {{--
     Milled – Layout (Seitengerüst)
 
-    Das Gerüst einer App: optional eine Sidebar links (ab lg fest, darunter als Drawer), eine Kopfzeile (Header) und der
+    Das Gerüst einer App: optional eine Sidebar links (ab lg fest, darunter als Off-Canvas), eine Kopfzeile (Header) und der
     Hauptbereich. Beides lässt sich kombinieren: Sidebar-Layout, Header-Layout oder beides (z. B. Sidebar mit zweiter Kopfzeile).
 
     Sidebar-Layout:  Slot "sidebar" mit <milled:sidebar> (oder nur deren Inhalt). Auf kleinen Bildschirmen erscheint eine
-                     schmale Leiste mit Menü-Knopf (und dem Slot "mobile") und die Sidebar als Drawer.
+                     schmale Leiste mit Menü-Knopf (und dem Slot "mobile"); dieselbe Sidebar fährt dann als Off-Canvas-Dialog
+                     von links herein (sie wird nur einmal gerendert, IDs und Livewire-Kinder stehen nicht doppelt im DOM).
+                     Öffnen auch per Ereignis milled-open mit dem Namen (name), Schließen mit milled-close.
     Header-Layout:   Slot "header" mit <milled:navbar variant="flat" :sticky="true" :collapsible="true">.
     Einklappen:      Mit collapsible lässt sich die Sidebar am Desktop zu einer schmalen Leiste einklappen
                      (<milled:sidebar-toggle> im Kopf der Sidebar). Elemente mit der Klasse milled-collapse-hide
@@ -17,8 +19,8 @@
       inset        true = Hauptbereich als Fläche mit Rand und runden Ecken (ab lg)
       container    true = Inhalt auf Containerbreite begrenzt und zentriert
       collapsible  true = Sidebar am Desktop einklappbar (Zustand wird im Browser gemerkt)
-      name         Name des Mobil-Menüs (Drawer), Standard: milled-menu; nötig, wenn mehrere Layouts vorkommen
-      title        Titel im Kopf des Mobil-Menüs (Standard: Menü)
+      name         Name des Mobil-Menüs (Off-Canvas, Art drawer), Standard: milled-menu; nötig, wenn mehrere Layouts vorkommen
+      title        Zugänglicher Name des Mobil-Menüs (Standard: Menü)
     Slots:
       sidebar  Sidebar (Desktop) und Inhalt des Mobil-Menüs
       topbar   Leiste über dem Hauptbereich (<milled:topbar>: Sidebar-Knopf, Brotkrumen, Status); ersetzt die Leiste
@@ -32,21 +34,44 @@
 @php
     $hasSidebar = isset($sidebar) && trim((string) $sidebar) !== '';
     $hasTopbar = isset($topbar) && trim((string) $topbar) !== '';
+    // Stabile ID der Sidebar (aria-controls der Menü-Knöpfe); ein id-Attribut gehört dem Wurzelelement
+    $sidebarId = $attributes->get('id') ? $attributes->get('id').'-sidebar' : \Milled\Milled::id('shell-sidebar', $attributes);
 @endphp
 
 <div
     {{ $attributes->class(['milled-shell', 'milled-shell--inset' => $inset, 'milled-shell--has-sidebar' => $hasSidebar]) }}
-    x-data="milledShell({ collapsible: @js((bool) $collapsible), name: @js($name) })"
+    x-data="milledShell({ collapsible: @js((bool) $collapsible), name: @js($name), sidebar: @js($hasSidebar ? $sidebarId : null) })"
     x-bind:data-collapsed="collapsed ? 'true' : 'false'"
     data-collapsed="false"
     x-on:milled-sidebar-collapse.window="toggle()"
+    @if ($hasSidebar)
+        x-on:milled-open.window="onOpen($event)"
+        x-on:milled-modal-open.window="onOpen($event)"
+        x-on:milled-close.window="onClose($event)"
+        x-on:milled-modal-close.window="onClose($event)"
+    @endif
 >
     @if ($hasSidebar)
-        <div class="milled-shell__sidebar">{{ $sidebar }}</div>
-
-        <milled:drawer :name="$name" side="left" :title="$title" :hide-title="true" width="18rem" class="milled-shell__drawer">
+        {{-- Die Sidebar steht nur einmal im Dokument (C4-04): ab 64rem fest neben dem Inhalt, darunter wird sie selbst zum
+             Off-Canvas-Dialog mit Hintergrund und Schließen-Knopf (Overlay-Kern: Fokusfalle, Esc, Scroll-Sperre, inert) --}}
+        <div
+            id="{{ $sidebarId }}"
+            x-ref="sidebar"
+            class="milled-shell__sidebar"
+            data-open="false"
+            x-bind:data-open="menuOpen ? 'true' : 'false'"
+            x-bind:role="compact ? 'dialog' : null"
+            x-bind:aria-modal="compact ? 'true' : null"
+            x-bind:aria-label="compact ? @js($title) : null"
+            x-bind:tabindex="compact ? '-1' : null"
+            x-on:keydown="trap($event)"
+        >
+            <div class="milled-shell__scrim" aria-hidden="true" x-on:click="outside($event)"></div>
+            <div class="milled-shell__close">
+                <milled:close-button label="{{ __('milled::milled.common.close') }}" x-on:click="closeMenu()" />
+            </div>
             {{ $sidebar }}
-        </milled:drawer>
+        </div>
     @endif
 
     <div class="milled-shell__body">
@@ -54,7 +79,7 @@
             {{ $topbar }}
         @elseif ($hasSidebar)
             <div class="milled-shell__mobilebar">
-                <milled:button :icon="true" variant="ghost" :label="__('milled::milled.common.open_menu')" x-data x-on:click="$dispatch('milled-modal-open', '{{ $name }}')">
+                <milled:button :icon="true" variant="ghost" :label="__('milled::milled.common.open_menu')" aria-haspopup="dialog" aria-controls="{{ $sidebarId }}" aria-expanded="false" x-bind:aria-expanded="menuOpen ? 'true' : 'false'" x-on:click="openMenu()">
                     <milled:icon name="bars-3" class="size-5" />
                 </milled:button>
                 @isset($mobile){{ $mobile }}@endisset

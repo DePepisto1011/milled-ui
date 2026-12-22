@@ -3,16 +3,20 @@
 
     Props:
       id     Eindeutige Kennung der Spalte
+      key    wire:key der Spalte (in @foreach z. B. :key="$column->getKey()"); ohne key gilt milled-kanban-column-{id}
       title  Überschrift der Spalte
     Slots:
       default  Karten (kanban-card)
     Im Board mit editable zeigt die Spalte Griff, Stift (umbenennen), Löschen und unten "Karte hinzufügen".
     Livewire: Die Spalte bekommt aus id einen festen wire:key (milled-kanban-column-{id}), außer es ist schon ein eigener gesetzt.
 --}}
-@props(['id', 'title'])
+@props(['id', 'title', 'key' => null])
 
 @php
-    if (! $attributes->has('wire:key') && (string) $id !== '') {
+    // wire:key: eigener wire:key vor Prop key vor dem aus id abgeleiteten (ARCHITECTURE-CONTRACT 6.4)
+    if (! $attributes->has('wire:key') && (string) $key !== '') {
+        $attributes = $attributes->merge(['wire:key' => (string) $key]);
+    } elseif (! $attributes->has('wire:key') && (string) $id !== '') {
         $attributes = $attributes->merge(['wire:key' => 'milled-kanban-column-'.$id]);
     }
 @endphp

@@ -18,5 +18,5 @@
     @class(['milled-calendar', 'milled-calendar--standalone' => $standalone])
 >
     <milled:calendar-body />
-    <input type="hidden" x-bind:value="value" {{ $attributes }} />
+    <input type="hidden" x-ref="hidden" {{ $attributes }} value="{{ $value }}" />
 </div>

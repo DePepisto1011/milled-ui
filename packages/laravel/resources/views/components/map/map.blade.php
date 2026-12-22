@@ -35,8 +35,9 @@
     milled-map-locate { longitude, latitude }, milled-map-marker-drag { name, longitude, latitude }, milled-map-popup-close { name }.
     Die MapLibre-Karte selbst steht am Element als element.milledMap (für eigene Aufrufe wie flyTo).
 
-    Livewire: Die Kartenfläche steht in wire:ignore und bleibt beim Neurendern erhalten. Markierungen, Fenster und Ebenen werden
-    nur beim Start gelesen; geänderte Orte setzt man über element.milledMap oder mit einem neuen wire:key an der Karte.
+    Livewire: Die Kartenfläche steht in wire:ignore und bleibt beim Neurendern erhalten. Markierungen und Fenster werden nach
+    jedem Update neu gesetzt, wenn sich ihre Vorlagen geändert haben (Ausschnitt und Zoom bleiben). Routen, Bögen und Cluster
+    werden nur beim Start gelesen; geänderte Ebenen setzt man über element.milledMap oder mit einem neuen wire:key an der Karte.
 --}}
 @props(['center' => null, 'zoom' => 1, 'minZoom' => 0, 'maxZoom' => 18, 'pitch' => 0, 'bearing' => 0, 'style' => null, 'styles' => null, 'theme' => null, 'ratio' => '16/9', 'height' => null, 'controls' => 'bottom-right', 'tools' => ['zoom', 'compass', 'locate', 'fullscreen'], 'interactive' => true, 'cooperative' => true, 'label' => null])
 

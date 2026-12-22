@@ -2,8 +2,7 @@
  * Milled – search (Alpine-Komponente): Such-Overlay mit Ergebnisliste
  */
 import { cleanResults, filterResults, groupResults, moveIndex } from '../../lib/search.js';
-import { lockScroll, unlockScroll } from '../../lib/scroll-lock.js';
-import { overlayMatches } from '../dialog/dialog.js';
+import { createOverlay, overlayMatches } from '../../lib/overlay.js';
 
 /**
  * Such-Overlay: Eingabe, Treffer aus einer festen Liste (items) oder von einer Adresse (source), Auswahl per Pfeiltasten
@@ -14,6 +13,9 @@ import { overlayMatches } from '../dialog/dialog.js';
  *   shortcut: "/" (Taste außerhalb von Eingabefeldern) oder "mod+k" (Strg/Cmd + Taste), auch als Liste oder mit Komma getrennt; false = keiner
  */
 export function search({ items = [], source = null, min = 1, limit = 8, name = null, shortcut = false, texts = {}, uid = 'milled-search' } = {}) {
+    // Stapel, Fokusfalle, Scroll-Sperre, Esc und Fokus-Rückgabe kommen aus dem Overlay-Kern (lib/overlay.js)
+    let layer = null;
+
     return {
         open: false,
         query: '',
@@ -22,9 +24,29 @@ export function search({ items = [], source = null, min = 1, limit = 8, name = n
         loading: false,
         done: false,
         failed: false,
-        previous: null,
         timer: null,
         controller: null,
+
+        init() {
+            layer = createOverlay({
+                name: name ?? 'search',
+                type: 'search',
+                panel: () => this.$refs.panel ?? null,
+                layer: () => this.$refs.backdrop ?? null,
+                initialFocus: () => this.$refs.input ?? null,
+                dismiss: () => this.close(),
+                inert: true,
+            });
+        },
+        destroy() {
+            this.cancel();
+            this.open = false;
+            layer?.destroy();
+        },
+        /** Klick auf den Hintergrund: schließt nur, wenn die Suche zuoberst liegt. */
+        outside(event) {
+            layer?.outside(event);
+        },
 
         /** Auf das Ereignis milled-search-open hören (mit name nur, wenn der Name passt). */
         matches(event) {
@@ -72,11 +94,10 @@ export function search({ items = [], source = null, min = 1, limit = 8, name = n
             if (this.open) {
                 return;
             }
-            this.previous = document.activeElement;
             this.open = true;
             this.reset();
-            lockScroll();
-            this.$nextTick(() => this.$refs.input?.focus());
+            layer?.opened();
+            this.$nextTick(() => layer?.focusFirst());
         },
         close() {
             // Nur ein offenes Overlay gibt seine Scroll-Sperre frei (milled-close ohne Namen trifft auch geschlossene).
@@ -85,8 +106,7 @@ export function search({ items = [], source = null, min = 1, limit = 8, name = n
             }
             this.open = false;
             this.cancel();
-            unlockScroll();
-            this.previous?.focus?.();
+            layer?.closed();
         },
         reset() {
             this.query = '';
@@ -184,21 +204,9 @@ export function search({ items = [], source = null, min = 1, limit = 8, name = n
             return (this.results.length === 1 ? texts.one : texts.many ?? '').replace(':count', String(this.results.length));
         },
 
-        /** Tab bleibt im Overlay (Eingabe, Absenden, Schließen). */
+        /** Tab bleibt im Overlay (Eingabe, Absenden, Schließen, Links im Intro-Slot). */
         trap(event) {
-            const focusable = Array.from(this.$refs.panel?.querySelectorAll('input, button:not([disabled]), a[href]') ?? []).filter((el) => el.offsetParent !== null);
-            if (focusable.length === 0) {
-                return;
-            }
-            const first = focusable[0];
-            const last = focusable[focusable.length - 1];
-            if (event.shiftKey && document.activeElement === first) {
-                event.preventDefault();
-                last.focus();
-            } else if (!event.shiftKey && document.activeElement === last) {
-                event.preventDefault();
-                first.focus();
-            }
+            layer?.trap(event);
         },
     };
 }

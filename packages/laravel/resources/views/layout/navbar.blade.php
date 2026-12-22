@@ -24,7 +24,7 @@
     $align = in_array($align, ['start', 'center', 'end'], true) ? $align : 'start';
     // Senkrecht gibt es nichts einzuklappen
     $collapsible = $collapsible && ! $vertical;
-    $navId = 'milled-navbar-'.substr(md5(uniqid('', true)), 0, 8);
+    $navId = $attributes->get('id') ? $attributes->get('id').'-nav' : \Milled\Milled::id('navbar', $attributes);
 @endphp
 
 <header

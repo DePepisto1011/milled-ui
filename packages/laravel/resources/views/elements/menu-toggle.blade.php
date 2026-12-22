@@ -42,7 +42,7 @@
     x-data="{ milledOpen: @js($open) }"
     x-modelable="milledOpen"
     x-on:click="milledOpen = !milledOpen"
-    x-on:keydown.escape.window="if (milledOpen) { milledOpen = false; $el.focus() }"
+    x-on:keydown.escape.window="if (milledOpen && ! $event.defaultPrevented) { milledOpen = false; $el.focus() }"
     x-bind:aria-expanded="milledOpen ? 'true' : 'false'"
     x-bind:aria-label="milledOpen ? @js($labelOpen) : @js($label)"
     x-bind:data-open="milledOpen ? 'true' : 'false'"

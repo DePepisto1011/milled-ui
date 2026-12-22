@@ -3,7 +3,9 @@
 
     Gruppiert ein Eingabeelement mit seiner Beschriftung, einem Hilfetext und einer Fehlermeldung.
     Das Label zeigt per "for" auf die ID der Eingabe. Beschreibung und Fehler werden dem Eingabeelement per
-    aria-describedby zugeordnet, bei einem Fehler wird es zusätzlich als ungültig (aria-invalid) markiert.
+    aria-describedby zugeordnet, bei einem Fehler wird es zusätzlich als ungültig (aria-invalid, aria-errormessage) markiert.
+    Diese Attribute stehen im Server-HTML des Eingabeelements (Milled\FieldMarkup): Sie überleben jedes Livewire-Update
+    und wirken auch ohne JavaScript. Vorhandene Werte (z. B. ein eigenes aria-describedby) werden ergänzt, nicht ersetzt.
 
     Props:
       label        Beschriftung
@@ -15,30 +17,24 @@
 @props(['label' => null, 'for' => null, 'description' => null, 'error' => null, 'required' => false])
 
 @php
-    $ids = collect([$description ? $for.'-description' : null, $error ? $for.'-error' : null])->filter()->implode(' ');
+    $descriptionId = $description && $for ? $for.'-description' : null;
+    $errorId = $error && $for ? $for.'-error' : null;
+    $content = $slot->toHtml();
+
+    if ($for) {
+        $content = \Milled\FieldMarkup::describe($content, (string) $for, array_values(array_filter([$descriptionId, $errorId])), $errorId, (bool) $required);
+    }
 @endphp
 
-<div
-    @if ($for)
-        x-data
-        x-init="(() => {
-            const el = document.getElementById(@js($for));
-            if (!el) { return; }
-            @if ($ids !== '') el.setAttribute('aria-describedby', @js($ids)); @endif
-            @if ($error) el.setAttribute('aria-invalid', 'true'); @endif
-            @if ($required) el.setAttribute('aria-required', 'true'); @endif
-        })()"
-    @endif
-    {{ $attributes->class('milled-field') }}
->
+<div {{ $attributes->class('milled-field') }}>
     @if ($label)
         <label @if ($for) for="{{ $for }}" @endif class="milled-label">{{ $label }}@if ($required)<span class="milled-label__required" aria-hidden="true">*</span>@endif</label>
     @endif
     @if ($description)
-        <p class="milled-description" @if ($for) id="{{ $for }}-description" @endif>{{ $description }}</p>
+        <p class="milled-description" @if ($descriptionId) id="{{ $descriptionId }}" @endif>{{ $description }}</p>
     @endif
-    {{ $slot }}
+    {!! $content !!}
     @if ($error)
-        <p class="milled-error" role="alert" @if ($for) id="{{ $for }}-error" @endif>{{ $error }}</p>
+        <p class="milled-error" role="alert" @if ($errorId) id="{{ $errorId }}" @endif>{{ $error }}</p>
     @endif
 </div>

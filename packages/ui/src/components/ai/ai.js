@@ -5,7 +5,9 @@
  * approval:     Freigabe-Karte, die Fragen nacheinander stellt (Approval Card).
  */
 import { formatFileSize, validateFiles } from '../../lib/calendar.js';
+import { boundValue } from '../../lib/forms.js';
 import { t } from '../../lib/i18n.js';
+import { bindHidden } from '../../lib/publish.js';
 import { moveActive, visibleOptions } from '../../lib/select-menu.js';
 import { joinSpoken, levelsFromBytes, speechRecognitionClass, voiceErrorKey } from '../../lib/voice.js';
 
@@ -733,6 +735,22 @@ export function modelSelector({ models = [], value = '', effort = '' } = {}) {
             if (effort && this.selected) {
                 this.levels[this.selected] = effort;
             }
+            // wire:model sitzt am Modell-Feld: Startwert und Livewire-Updates von dort übernehmen (Audit A-09)
+            const input = this.$refs.modelInput;
+            const read = () => {
+                const id = boundValue(input);
+                if (id !== '' && id !== this.selected && models.some((model) => model.id === id)) {
+                    this.selected = id;
+                }
+            };
+            this.stopHidden = bindHidden(this.$root, input, () => {
+                read();
+                this.$nextTick(read);
+            });
+        },
+
+        destroy() {
+            this.stopHidden?.();
         },
 
         get current() {

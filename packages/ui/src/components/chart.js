@@ -3,8 +3,11 @@
  *
  * Was: (1) Startet die Einblend-Animation, sobald das Diagramm ins Bild kommt (Linie zeichnet sich, Balken wachsen …).
  *      (2) Tooltip: findet zum Zeiger den nächsten Wert, zeigt Hilfslinie, aktiven Punkt und eine Karte mit den Werten.
- * Warum: Das SVG kommt fertig vom Server; die Positionen der Werte und die formatierten Texte stehen in `tip`
- *        (aus chart.blade.php), hier wird nur noch gerechnet und angezeigt.
+ * Warum: Das SVG kommt fertig vom Server; die Positionen der Werte und die formatierten Texte stehen als JSON in
+ *        data-milled-chart-tip am <figure> (aus chart.blade.php), hier wird nur noch gerechnet und angezeigt.
+ *        Livewire: Der Morph aktualisiert SVG und data-milled-chart-tip, die Alpine-Komponente bleibt aber bestehen. Deshalb wird
+ *        tip bei jeder Zeigerbewegung und nach jedem Morph aus dem Attribut gelesen statt aus einer beim Start kopierten Variable
+ *        (Befund C5-14).
  *        Animation hängt am Zustand data-chart-state: wait = noch versteckt, play = läuft bzw. fertig.
  *        Ohne JavaScript oder bei "Bewegung reduzieren" bleibt der Zustand leer: das Diagramm ist sofort fertig da.
  *
@@ -14,9 +17,30 @@
  *   tip (Radar): { radar: {cx, cy, n, width}, titles: string[] (je Achse), series }
  *   tip (rund): { slices: {name, color, value: string}[] }
  */
-export function chart({ animate = true, tip = null } = {}) {
+import { onMorphed } from '../lib/livewire.js';
+
+export function chart({ animate = true, tip: fallbackTip = null } = {}) {
+    // Zuletzt gelesener Text aus data-milled-chart-tip und das Ergebnis (nur neu parsen, wenn sich der Text ändert)
+    let tipSource;
+    let tipCache = fallbackTip;
     return {
         observer: null,
+        stopMorph: null,
+
+        /** Tooltip-Daten: aus data-milled-chart-tip am <figure>, sonst der Wert aus den Optionen (oder null). */
+        tipData() {
+            const raw = this.$el?.dataset?.milledChartTip;
+            if (raw === undefined || raw === tipSource) {
+                return tipCache;
+            }
+            tipSource = raw;
+            try {
+                tipCache = JSON.parse(raw);
+            } catch {
+                tipCache = null;
+            }
+            return tipCache;
+        },
         /** Index des Werts unter dem Zeiger (null = keiner) */
         active: null,
         /** x-Position der Hilfslinie in Einheiten der Zeichenfläche */
@@ -24,6 +48,11 @@ export function chart({ animate = true, tip = null } = {}) {
         tipStyle: '',
 
         init() {
+            // Nach einem Livewire-Update können Werte und Positionen andere sein: Karte schließen, tip neu lesen
+            this.stopMorph = onMorphed(this.$el, () => {
+                this.active = null;
+                this.tipData();
+            });
             const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
             if (!animate || reduced || typeof IntersectionObserver === 'undefined') {
                 return;
@@ -40,7 +69,8 @@ export function chart({ animate = true, tip = null } = {}) {
 
         /** Zeiger bewegt sich über das Diagramm: nächsten Wert suchen und die Karte neben ihm platzieren. */
         move(event) {
-            if (!tip || !this.$refs.svg) {
+            const tip = this.tipData();
+            if (!tip?.xs || !this.$refs.svg) {
                 return;
             }
             const svg = this.$refs.svg.getBoundingClientRect();
@@ -75,6 +105,7 @@ export function chart({ animate = true, tip = null } = {}) {
 
         /** Radar: Achse suchen, deren Richtung dem Zeiger am nächsten ist; die Karte folgt dem Zeiger. */
         moveRadar(event) {
+            const tip = this.tipData();
             if (!tip?.radar || !this.$refs.svg) {
                 return;
             }
@@ -96,6 +127,7 @@ export function chart({ animate = true, tip = null } = {}) {
 
         /** Runde Diagramme: Zeiger über Segment i; die Karte folgt dem Zeiger. */
         hover(index, event) {
+            const tip = this.tipData();
             if (!tip?.slices) {
                 return;
             }
@@ -110,19 +142,25 @@ export function chart({ animate = true, tip = null } = {}) {
         },
 
         get title() {
-            return this.active === null || !tip.titles ? '' : tip.titles[this.active];
+            const tip = this.tipData();
+            return this.active === null || !tip?.titles ? '' : (tip.titles[this.active] ?? '');
         },
 
         /** Zeilen der Karte: je Reihe Farbe, Name und formatierter Wert */
         get rows() {
-            if (this.active === null) {
+            const tip = this.tipData();
+            if (this.active === null || !tip) {
                 return [];
             }
-            return tip.slices ? [tip.slices[this.active]] : tip.series.map((s) => ({ name: s.name, color: s.color, value: s.values[this.active] }));
+            if (tip.slices) {
+                return tip.slices[this.active] ? [tip.slices[this.active]] : [];
+            }
+            return (tip.series ?? []).map((s) => ({ name: s.name, color: s.color, value: s.values[this.active] }));
         },
 
         destroy() {
             this.observer?.disconnect();
+            this.stopMorph?.();
         },
     };
 }

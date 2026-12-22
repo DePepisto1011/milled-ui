@@ -20,7 +20,8 @@
     $teleportTarget = in_array($teleport, [false, 'false', '0', 0, null, ''], true) ? null : (preg_match('/^(body|[#.][A-Za-z][\w-]*)$/', (string) $teleport) ? (string) $teleport : 'body');
     $teleportOpen = $teleportTarget ? '<template x-teleport="'.e($teleportTarget).'">' : '';
     $teleportClose = $teleportTarget ? '</template>' : '';
-    $listId = 'milled-command-list-'.substr(md5(uniqid('', true)), 0, 8);
+    // Stabile ID der Liste (gleich nach einem Livewire-Update); ein id-Attribut gehört dem Wurzelelement, die Liste hängt -list an
+    $listId = $attributes->get('id') ? $attributes->get('id').'-list' : \Milled\Milled::id('command-list', $attributes);
 @endphp
 
 <div
@@ -34,7 +35,8 @@
     {{ $attributes }}
 >
     {!! $teleportOpen !!}
-    <div x-show="open" x-cloak x-transition.opacity.duration.100ms class="milled-command-backdrop" x-on:click.self="close()" x-on:keydown.escape.window="open && close()">
+    {{-- Esc und Klick auf den Hintergrund schließen über den Overlay-Kern (nur das oberste Overlay) --}}
+    <div x-ref="backdrop" x-show="open" x-cloak x-transition.opacity.duration.100ms class="milled-command-backdrop" x-on:click.self="outside($event)">
         <div
             x-ref="dialog"
             class="milled-command"

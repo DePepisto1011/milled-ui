@@ -24,7 +24,7 @@
     // md ist der Standard; base bleibt als älterer Name dafür erlaubt
     $size = match ($size) { 'xs', 'sm', 'lg' => $size, default => 'base' };
     $variant = $variant === 'filled' ? 'filled' : 'outline';
-    $listId = 'milled-phone-'.substr(md5(uniqid('', true)), 0, 8);
+    $listId = \Milled\Milled::id('phone', $attributes, $id ? $id.'-countries' : null);
     $locked = $disabled || $readonly;
 @endphp
 

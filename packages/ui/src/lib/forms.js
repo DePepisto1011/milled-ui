@@ -51,6 +51,33 @@ export function sliderPercent(value, min, max) {
 }
 
 /**
+ * Aktueller Wert eines versteckten Felds mit wire:model / x-model (Audit A-09).
+ *
+ * Was: Liefert den Wert der Bindung (Alpine stellt sie als el._x_model bereit; Livewire nutzt sie für wire:model) und
+ *      zieht das Feld nach, falls es abweicht. Ohne Bindung gilt einfach input.value.
+ * Warum: Bei <input type="hidden"> ist der Wert das value-Attribut. Ein Livewire-Morph setzt es auf das Server-HTML zurück
+ *        (dort steht nur der Startwert), ohne dass die Bindung neu schreibt, denn ihre Eigenschaft hat sich nicht geändert.
+ *        Wer nach dem Morph nur input.value liest, verliert den Wert.
+ *
+ * @param {{value?: string, _x_model?: {get: () => unknown}}|null|undefined} input
+ * @returns {string}
+ */
+export function boundValue(input) {
+    if (!input) {
+        return '';
+    }
+    if (typeof input._x_model?.get === 'function') {
+        const bound = input._x_model.get();
+        const value = bound === null || bound === undefined ? '' : String(bound);
+        if (input.value !== value) {
+            input.value = value;
+        }
+        return value;
+    }
+    return input.value ?? '';
+}
+
+/**
  * Zustand einer "Alle auswählen"-Checkbox aus der Zahl der angehakten Einträge.
  * Keiner = aus, alle = an, einige = teilweise (Strich). Ohne Einträge bleibt sie aus.
  * @param {number} checked Zahl der angehakten Einträge

@@ -23,7 +23,9 @@
             class="milled-topbar__toggle"
             aria-label="{{ $label }}"
             title="{{ $label }}"
-            x-bind:aria-expanded="typeof collapsed === 'undefined' ? null : (collapsed ? 'false' : 'true')"
+            {{-- Desktop: ist die Sidebar ausgeklappt? Unter 64rem: ist das Off-Canvas offen? --}}
+            x-bind:aria-expanded="typeof collapsed === 'undefined' ? null : (typeof compact !== 'undefined' && compact ? (menuOpen ? 'true' : 'false') : (collapsed ? 'false' : 'true'))"
+            x-bind:aria-controls="typeof sidebarId === 'undefined' ? null : sidebarId"
             x-on:click="typeof toggleSidebar === 'function' ? toggleSidebar() : $dispatch('milled-sidebar-collapse')"
         >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true">

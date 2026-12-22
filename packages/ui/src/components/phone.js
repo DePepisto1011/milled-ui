@@ -2,7 +2,8 @@
  * Milled – phone (Alpine-Komponente)
  */
 import { countryList, formatNational, splitE164, toE164 } from '../lib/phone.js';
-import { publish } from '../lib/publish.js';
+import { boundValue } from '../lib/forms.js';
+import { bindHidden, publish } from '../lib/publish.js';
 
 /** Phone: Länderauswahl plus Nummernfeld. Der Wert (E.164) steht im versteckten Feld. */
 export function phone({ value = '', country = '', countries = null, first = [] } = {}) {
@@ -17,6 +18,30 @@ export function phone({ value = '', country = '', countries = null, first = [] }
         open: false,
         query: '',
         active: 0,
+        // wire:model sitzt am versteckten Feld (E.164): Startwert und Livewire-Updates von dort übernehmen.
+        // Nur bei echter Abweichung, damit eine angefangene Eingabe nicht umformatiert wird.
+        init() {
+            const read = () => {
+                const value = boundValue(this.$refs.hidden);
+                if (value === toE164(this.number.trim(), this.country)) {
+                    return;
+                }
+                const found = splitE164(value, this.list.map((c) => c.code));
+                if (found) {
+                    this.country = found.country;
+                    this.number = formatNational(found.national);
+                } else {
+                    this.number = value;
+                }
+            };
+            this.stopHidden = bindHidden(this.$root, this.$refs.hidden, () => {
+                read();
+                this.$nextTick(read);
+            });
+        },
+        destroy() {
+            this.stopHidden?.();
+        },
         selected() {
             return this.list.find((c) => c.code === this.country) ?? null;
         },

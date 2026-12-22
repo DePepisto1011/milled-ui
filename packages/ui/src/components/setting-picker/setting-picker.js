@@ -1,7 +1,7 @@
 /**
  * Milled – setting picker (Alpine-Komponente)
  */
-import { publish } from '../../lib/publish.js';
+import { bindHidden, publish } from '../../lib/publish.js';
 import { edgeActive, moveActive } from '../../lib/select-menu.js';
 
 export function settingPicker({ value = '', options = [] } = {}) {
@@ -12,6 +12,17 @@ export function settingPicker({ value = '', options = [] } = {}) {
         active: 0,
         init() {
             this.$watch('value', (next) => publish(this.$refs.hidden, next ?? ''));
+            // wire:model sitzt mit x-modelable an der Wurzel. Nach jedem Livewire-Update das versteckte Feld (name) nachziehen,
+            // das der Morph auf den Startwert zurücksetzt; verlässt der Fokus die Komponente, bekommt die Wurzel "blur".
+            this.stopHidden = bindHidden(this.$root, this.$root, () => {
+                const hidden = this.$refs.hidden;
+                if (hidden && hidden.value !== (this.value ?? '')) {
+                    hidden.value = this.value ?? '';
+                }
+            });
+        },
+        destroy() {
+            this.stopHidden?.();
         },
         selected() {
             return this.options.find((o) => o.value === this.value) ?? null;

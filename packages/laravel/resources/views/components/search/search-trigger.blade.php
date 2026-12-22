@@ -12,17 +12,26 @@
       <milled:search :items="$treffer" />
 
     Props:
-      name  Name der Suche, falls mehrere auf einer Seite sind (wie name="…" an <milled:search>); ohne Angabe die Suche ohne Namen
+      name      Name der Suche, falls mehrere auf einer Seite sind (wie name="…" an <milled:search>); ohne Angabe die Suche ohne Namen
+      controls  id des Dialogs (aria-controls am Knopf, optional)
     Slots: Standard = der Knopf (oder Link).
 
     Slots:
       default  der Knopf oder Link
 --}}
-@props(['name' => null])
+@props(['name' => null, 'controls' => null])
+
+@php
+    // ARIA steht im Server-HTML (Vertrag 3.3): der erste Knopf oder Link im Slot bekommt aria-haspopup, aria-expanded
+    // (per x-bind aus dem Ereignis milled-overlay-state) und, falls bekannt, aria-controls
+    $aria = ' aria-haspopup="dialog" aria-expanded="false" x-bind:aria-expanded="milledExpanded ? \'true\' : \'false\'"'.($controls ? ' aria-controls="'.e($controls).'"' : '');
+    // Nur der erste Knopf oder Link; bringt er schon aria-haspopup mit, bleibt er unverändert
+    $trigger = preg_replace_callback('/<(button|a)(?=[\s>])((?:\s+[^\s=>\/"\']+(?:\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s"\'>]+))?)*)/i', fn (array $tag): string => preg_match('/\saria-haspopup\s*=/i', $tag[2]) ? $tag[0] : '<'.$tag[1].$aria.$tag[2], (string) $slot, 1);
+@endphp
 
 <span
-    x-data
-    x-init="$el.querySelector('button, a[href], [role=button]')?.setAttribute('aria-haspopup', 'dialog')"
+    x-data="milledOverlayTrigger({ name: @js($name ?? 'search'), type: 'search' })"
+    x-on:milled-overlay-state.window="onState($event)"
     x-on:click="$event.target.closest('a[href]') && $event.preventDefault(); $dispatch('milled-open', { name: @js($name ?? 'search'), type: 'search' })"
     {{ $attributes->class('contents') }}
->{{ $slot }}</span>
+>{!! $trigger !!}</span>

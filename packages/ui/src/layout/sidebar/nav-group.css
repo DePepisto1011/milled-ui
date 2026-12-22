@@ -18,33 +18,36 @@
 .milled-nav-group[data-open='true'] > .milled-nav-group__items { display: flex; }
 .milled-nav-group__title { display: none; }
 
-/* Eingeklappte Sidebar: Unterpunkte als schwebende Liste neben dem Symbol */
-.milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-nav-group > .milled-nav-group__items {
-    position: absolute;
-    top: 0;
-    left: calc(100% + 0.75rem);
-    z-index: 60;
-    display: none;
-    min-width: 13rem;
-    margin: 0;
-    padding: 0.375rem;
-    background: var(--color-milled-surface);
-    border: 1px solid var(--color-milled-line);
-    border-radius: var(--radius-milled-card);
-    box-shadow: var(--shadow-milled-raised);
-}
+/* Eingeklappte Sidebar: Unterpunkte als schwebende Liste neben dem Symbol. Nur ab 64rem: darunter ist die Sidebar das
+   Off-Canvas des Layouts und klappt Gruppen ganz normal auf (wie nav-group.js floating()). */
+@media (min-width: 64rem) {
+    .milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-nav-group > .milled-nav-group__items {
+        position: absolute;
+        top: 0;
+        left: calc(100% + 0.75rem);
+        z-index: 60;
+        display: none;
+        min-width: 13rem;
+        margin: 0;
+        padding: 0.375rem;
+        background: var(--color-milled-surface);
+        border: 1px solid var(--color-milled-line);
+        border-radius: var(--radius-milled-card);
+        box-shadow: var(--shadow-milled-raised);
+    }
 
-.milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-nav-group[data-flyout='true'] > .milled-nav-group__items { display: flex; }
-.milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-nav-group__chevron { display: none; }
-.milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-nav-group__items .milled-nav-item { justify-content: flex-start; padding-inline: 0.75rem; }
-.milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-nav-group__title {
-    display: block;
-    padding: 0.25rem 0.75rem 0.375rem;
-    font-family: var(--font-milled-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--color-milled-muted);
+    .milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-nav-group[data-flyout='true'] > .milled-nav-group__items { display: flex; }
+    .milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-nav-group__chevron { display: none; }
+    .milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-nav-group__items .milled-nav-item { justify-content: flex-start; padding-inline: 0.75rem; }
+    .milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-nav-group__title {
+        display: block;
+        padding: 0.25rem 0.75rem 0.375rem;
+        font-family: var(--font-milled-mono);
+        font-size: 0.6875rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--color-milled-muted);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -21,6 +21,7 @@
       name         Kennung des Widgets: merkt die gewählte Breite im Browser (localStorage) und macht das Widget im Raster mit editable
                    verschiebbar, auch in andere Spalten, und entfernbar (steht dann im Katalog "Widget hinzufügen"); muss im Raster eindeutig sein
       spans        Liste der wählbaren Breiten (Standard: [3, 4, 6, 8, 9, 12])
+      key          wire:key des Widgets (in @foreach z. B. :key="$widget->getKey()"); ohne key gilt milled-widget-{name}
     Slots:
       default  der Inhalt: Diagramm, Tabelle, Kennzahlen …
       legend   Legende rechts oben, z. B. <milled:widget-legend-item color="var(--color-milled-primary)">Besucher</milled:widget-legend-item>
@@ -29,11 +30,11 @@
 
     Livewire: Mit name bekommt das Widget einen festen wire:key (milled-widget-{name}), außer es ist schon ein eigener gesetzt.
 --}}
-@props(['title' => null, 'description' => null, 'flush' => false, 'heading' => 'h3', 'tone' => 'default', 'glow' => false, 'span' => 12, 'resizable' => false, 'name' => null, 'spans' => [3, 4, 6, 8, 9, 12]])
+@props(['title' => null, 'description' => null, 'flush' => false, 'heading' => 'h3', 'tone' => 'default', 'glow' => false, 'span' => 12, 'resizable' => false, 'name' => null, 'spans' => [3, 4, 6, 8, 9, 12], 'key' => null])
 
 @php
     $heading = in_array($heading, ['h2', 'h3', 'h4'], true) ? $heading : 'h3';
-    $id = 'milled-widget-'.substr(md5(uniqid('', true)), 0, 8);
+    $id = \Milled\Milled::id('widget', $attributes);
     $resizable = filter_var($resizable, FILTER_VALIDATE_BOOLEAN);
     $spans = collect((array) $spans)->map(fn ($s) => (int) $s)->filter(fn (int $s) => $s >= 1 && $s <= 12)->unique()->sort()->values()->all() ?: [12];
     $span = min(12, max(1, (int) $span));
@@ -44,9 +45,13 @@
     if ($name) {
         $attributes = $attributes->merge(['data-widget' => $name, 'data-widget-title' => $title]);
         // Fester wire:key aus name: Livewire ordnet das Widget nach dem Neurendern zu, auch wenn es im Browser verschoben wurde
-        if (! $attributes->has('wire:key')) {
+        if (! $attributes->has('wire:key') && (string) $key === '') {
             $attributes = $attributes->merge(['wire:key' => 'milled-widget-'.$name]);
         }
+    }
+    // Prop key (ARCHITECTURE-CONTRACT 6.4): gilt vor dem aus name abgeleiteten, ein eigener wire:key gilt vor beiden
+    if (! $attributes->has('wire:key') && (string) $key !== '') {
+        $attributes = $attributes->merge(['wire:key' => (string) $key]);
     }
     if ($resizable) {
         $attributes = $attributes->merge([

@@ -5,9 +5,9 @@
  *      Tastatursteuerung (Pfeile, Home/Ende, Enter, Esc, Tippen springt zum Eintrag).
  * Warum: Das native <select> sieht auf jedem System anders aus und lässt sich kaum gestalten (z. B. auf dem Handy).
  */
-import { publish } from '../lib/publish.js';
+import { bindHidden, publish } from '../lib/publish.js';
 import { floatingPosition } from '../lib/table.js';
-import { edgeActive, moveActive, typeahead, visibleOptions } from '../lib/select-menu.js';
+import { edgeActive, moveActive, optionsFromElements, typeahead, visibleOptions } from '../lib/select-menu.js';
 
 /**
  * @param {{value?: string|null, listId?: string, options?: {value: string, label: string, disabled?: boolean, group?: string|null, href?: string|null}[]}} config
@@ -23,6 +23,10 @@ export function selectMenu({ value = null, options = [], listId = 'milled-select
         typedTimer: null,
         init() {
             this.$watch('value', (next) => publish(this.$refs.hidden, next ?? ''));
+            // wire:model sitzt mit x-modelable an der Wurzel, Livewire liest den Wert dort. Nach jedem Update:
+            // Optionen neu aus den Einträgen lesen (Audit C2-35) und das versteckte Feld (name) nachziehen, das der Morph
+            // auf den Startwert zurücksetzt. Verlässt der Fokus die Komponente, bekommt die Wurzel "blur" (wire:model.blur).
+            this.stopHidden = bindHidden(this.$root, this.$root, () => this.refresh());
             // Suchtext ändert die sichtbaren Einträge: erste passende Option aktiv setzen
             this.$watch('query', () => {
                 const visible = this.visible();
@@ -30,6 +34,27 @@ export function selectMenu({ value = null, options = [], listId = 'milled-select
                     this.active = edgeActive(this.options, visible);
                 }
             });
+        },
+        destroy() {
+            this.stopHidden?.();
+            this.close(false);
+            clearTimeout(this.typedTimer);
+        },
+        // Zustand mit dem (evtl. neu gerenderten) DOM abgleichen
+        refresh() {
+            const items = this.$refs.list?.querySelectorAll('[role="option"][data-index]');
+            if (items?.length) {
+                this.options = optionsFromElements(items);
+            } else if (items) {
+                this.options = [];
+            }
+            if (this.active >= this.options.length) {
+                this.active = -1;
+            }
+            const hidden = this.$refs.hidden;
+            if (hidden && hidden.value !== (this.value ?? '')) {
+                hidden.value = this.value ?? '';
+            }
         },
         visible() {
             return visibleOptions(this.options, this.query);

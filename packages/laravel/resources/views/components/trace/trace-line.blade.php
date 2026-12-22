@@ -21,7 +21,7 @@
 @php
     $status = in_array($status, ['done', 'running', 'error', 'pending'], true) ? $status : 'done';
     $hasDetail = isset($detail) && $detail->isNotEmpty();
-    $detailId = 'milled-trace-'.substr(md5(uniqid('', true)), 0, 8);
+    $detailId = \Milled\Milled::id('trace', $attributes).'-detail';
     $statusText = in_array($status, ['running', 'error', 'pending'], true) ? __('milled::milled.trace.'.$status) : null;
 @endphp
 

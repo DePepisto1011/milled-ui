@@ -23,7 +23,7 @@
 @props(['sticky' => false, 'floating' => false, 'label' => __('milled::milled.common.main_navigation'), 'toggleVariant' => 'ghost', 'toggleIcon' => 'three-lines', 'teleport' => 'body'])
 @php
     // Eindeutige ID des Mobil-Menüs, damit mehrere Kopfzeilen auf einer Seite sich nicht in die Quere kommen
-    $menuId = 'milled-site-menu-'.substr(md5(uniqid('', true)), 0, 8);
+    $menuId = ($attributes->get('id') ? $attributes->get('id').'-menu' : \Milled\Milled::id('site-menu', $attributes));
     // Mit eigenem Handy-Menü steuert der Knopf dieses, sonst die normale Navigation (keine doppelten Einträge und IDs)
     $hasMobile = isset($mobile);
     $toggleVariant = in_array($toggleVariant, ['ghost', 'primary', 'accent', 'secondary', 'outline'], true) ? $toggleVariant : 'ghost';
@@ -42,7 +42,8 @@
     @if ($floating) x-bind:data-scrolled="scrolled ? 'true' : 'false'" @endif
     @if ($teleportTarget) x-on:resize.window.passive="onResize()" @endif
     @if ($floating || $teleportTarget) x-on:scroll.window.passive="onScroll()" @endif
-    x-on:keydown.escape.window="open = false"
+    {{-- Esc, das schon ein Overlay darüber geschlossen hat (Overlay-Kern), lässt das Menü offen --}}
+    x-on:keydown.escape.window="$event.defaultPrevented || (open = false)"
     x-bind:data-open="open ? 'true' : 'false'"
     {{ $attributes->class(['milled-site-header', 'milled-site-header--sticky' => $sticky || $floating, 'milled-site-header--floating' => $floating, 'milled-site-header--inline-menu' => ! $hasMobile]) }}
 >

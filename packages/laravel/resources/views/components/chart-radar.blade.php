@@ -68,7 +68,7 @@
         ] : null;
     @endphp
 
-    <figure @if ($animate || $tipOn) x-data="milledChart(@js(['animate' => (bool) $animate, 'tip' => $tip]))" @endif @if ($tipOn) x-bind:data-hover="active !== null" @endif style="--milled-chart-stroke: {{ (float) $stroke }}; {{ $palette }}" {{ $attributes->class(['milled-chart', 'milled-chart--radar', 'milled-chart--dots' => $dots]) }}>
+    <figure @if ($animate || $tipOn) x-data="milledChart(@js(['animate' => (bool) $animate]))" @endif @if ($tipOn) data-milled-chart-tip="{{ json_encode($tip) }}" x-bind:data-hover="active !== null" @endif style="--milled-chart-stroke: {{ (float) $stroke }}; {{ $palette }}" {{ $attributes->class(['milled-chart', 'milled-chart--radar', 'milled-chart--dots' => $dots]) }}>
         <svg @if ($tipOn) x-ref="svg" x-on:pointermove="moveRadar($event)" x-on:pointerdown="moveRadar($event)" x-on:pointerleave="leave()" @endif viewBox="0 0 {{ $width }} {{ $viewHeight }}" role="img" aria-label="{{ $label }}" style="max-width: {{ $width }}px; margin-inline: auto">
             {{-- Netz: Ringe, Speichen, Werte an der senkrechten Achse --}}
             @for ($l = 1; $l <= $levels; $l++)

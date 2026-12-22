@@ -37,7 +37,7 @@
     // (zugänglicher Name), der Tooltip (title) zeigt sie beim Zeigen mit der Maus (nicht in der Liste einer Nav-Group, dort steht sie sichtbar)
     $labelText = $icon ? trim(preg_replace('/\s+/', ' ', strip_tags((string) $slot))) : '';
     $collapsedTitle = $labelText !== ''
-        ? "typeof collapsed !== 'undefined' && collapsed && \$el.closest('.milled-shell__sidebar') && ! \$el.closest('.milled-nav-group__items') ? ".\Illuminate\Support\Js::from($labelText).' : null'
+        ? "typeof collapsed !== 'undefined' && collapsed && ! (typeof compact !== 'undefined' && compact) && \$el.closest('.milled-shell__sidebar') && ! \$el.closest('.milled-nav-group__items') ? ".\Illuminate\Support\Js::from($labelText).' : null'
         : null;
 @endphp
 

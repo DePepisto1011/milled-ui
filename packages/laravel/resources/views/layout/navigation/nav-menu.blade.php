@@ -20,7 +20,7 @@
 @props(['label', 'mega' => false, 'icon' => null, 'current' => false, 'align' => 'start'])
 
 @php
-    $panelId = 'milled-nav-menu-'.substr(md5(uniqid('', true)), 0, 8);
+    $panelId = $attributes->get('id') ? $attributes->get('id').'-panel' : \Milled\Milled::id('nav-menu', $attributes);
 @endphp
 
 <div

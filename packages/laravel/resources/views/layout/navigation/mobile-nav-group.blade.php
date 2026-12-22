@@ -18,7 +18,7 @@
 @props(['label', 'icon' => null, 'description' => null, 'href' => null, 'open' => false])
 
 @php
-    $name = \Illuminate\Support\Str::slug($label).'-'.substr(md5(uniqid('', true)), 0, 6);
+    $name = ($attributes->get('id') ? $attributes->get('id').'-sub' : \Milled\Milled::id('mobile-nav-'.(\Illuminate\Support\Str::slug($label) ?: 'group'), $attributes));
     $accordion = $variant === 'accordion';
 @endphp
 

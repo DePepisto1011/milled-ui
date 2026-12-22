@@ -2,7 +2,8 @@
     Milled – Radio-Gruppe
 
     Fasst Radios mit gleichem name als fieldset mit Legende zusammen und bestimmt ihr Aussehen.
-    Die Pfeiltasten wechseln wie gewohnt zwischen den Radios einer Gruppe.
+    Die Pfeiltasten wechseln wie gewohnt zwischen den Radios einer Gruppe. Steht wire:model bzw. x-model an der Gruppe,
+    gibt sie es an jedes Radio ohne eigenes weiter (dort liest Livewire den Wert).
 
     Props:
       label        Legende der Gruppe
@@ -19,15 +20,17 @@
 
 @php
     $variant = in_array($variant, ['default', 'cards', 'pills', 'buttons', 'tiles'], true) ? $variant : 'default';
-    $descriptionId = $description ? 'milled-choices-'.substr(md5(uniqid('', true)), 0, 8) : null;
+    $descriptionId = $description ? \Milled\Milled::id('choices', $attributes).'-description' : null;
+    // wire:model / x-model gehören an die Eingabeelemente: Livewire liest den Wert dort, nicht am fieldset
+    $items = \Milled\FieldMarkup::bindGroup($slot->toHtml(), 'radio', $attributes);
 @endphp
 
 <fieldset
     @if ($descriptionId) aria-describedby="{{ $descriptionId }}" @endif
     @if ($columns) style="--milled-choices-columns: {{ (int) $columns }}" @endif
-    {{ $attributes->class(['milled-choices', "milled-choices--{$variant}", 'milled-choices--horizontal' => $horizontal, 'milled-choices--columns' => $columns]) }}
+    {{ $attributes->filter(fn ($value, $key) => ! \Milled\FieldMarkup::isModel((string) $key))->class(['milled-choices', "milled-choices--{$variant}", 'milled-choices--horizontal' => $horizontal, 'milled-choices--columns' => $columns]) }}
 >
     @if ($label)<legend class="milled-choices__legend">{{ $label }}</legend>@endif
     @if ($description)<p id="{{ $descriptionId }}" class="milled-description milled-choices__description">{{ $description }}</p>@endif
-    <div class="milled-choices__items">{{ $slot }}</div>
+    <div class="milled-choices__items">{!! $items !!}</div>
 </fieldset>

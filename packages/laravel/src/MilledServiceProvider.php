@@ -59,6 +59,13 @@ class MilledServiceProvider extends ServiceProvider
             })->name('milled.locale');
         });
 
+        // Stabile IDs (Milled::id): vor jedem Rendern einer Livewire-Komponente zählt sie wieder von vorn
+        if (class_exists(\Livewire\Livewire::class)) {
+            \Livewire\Livewire::listen('render', function ($component): void {
+                Milled::resetIds($component->getId());
+            });
+        }
+
         if ($this->app->runningInConsole()) {
             $this->commands([InstallCommand::class, WarmCommand::class]);
         }

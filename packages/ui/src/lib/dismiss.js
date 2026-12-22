@@ -4,6 +4,7 @@
  * Statt in jeder Komponente eigene Esc- und click.outside-Attribute zu schreiben, meldet die Directive nur noch, DASS
  * etwas geschlossen werden soll und WARUM; was dabei passiert (schließen, Fokus zurück), entscheidet die Komponente.
  */
+import { claimEscape, escapeClaimed, registerDismissLayer } from './overlay.js';
 
 /**
  * Hört auf Esc und Klicks außerhalb von el, solange isOpen() wahr ist, und ruft dann dismiss(reason, event) auf
@@ -21,16 +22,23 @@ export function onDismiss(el, { isOpen, dismiss, escape = true, outside = true, 
     if (escape) {
         const target = onWindow ? win : el;
         const onKey = (event) => {
-            if (event.key !== 'Escape' || !isOpen()) {
+            // Hat schon eine andere Ebene (z. B. ein Overlay darüber) auf dieses Esc geschlossen, bleibt diese offen
+            if (event.key !== 'Escape' || !isOpen() || escapeClaimed(event)) {
                 return;
             }
             if (stop) {
                 event.stopPropagation();
             }
+            claimEscape(event);
             dismiss('escape', event);
         };
         target.addEventListener('keydown', onKey);
         cleanups.push(() => target.removeEventListener('keydown', onKey));
+        // Beim Overlay-Kern anmelden: liegt diese Ebene offen in einem Modal, schließt Esc nur sie und nicht das Modal (C3-05)
+        // (Nur Ebenen mit .window: alle anderen bekommen Esc am Element, also vor dem Kern am document, und melden es dort als erledigt.)
+        if (onWindow) {
+            cleanups.push(registerDismissLayer({ el, isOpen }));
+        }
     }
 
     if (outside) {

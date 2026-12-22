@@ -7,6 +7,7 @@
  */
 import { t } from '../../lib/i18n.js';
 import { insertionIndex } from '../../lib/sort.js';
+import { onMorphed } from '../../lib/livewire.js';
 
 export function kanban() {
     return {
@@ -19,6 +20,8 @@ export function kanban() {
         editing: false,
         init() {
             this.refreshCounts();
+            // Nach einem Livewire-Update stimmen Zähler und gemerkte Elemente evtl. nicht mehr (Befund C5-24)
+            this.stopMorph = onMorphed(this.$root, () => this.afterMorph());
             // Beim Ausschalten von "Anpassen": offene Eingaben, Rückfragen und Formulare schließen
             this.$watch('editing', (on) => {
                 if (on) {
@@ -40,6 +43,23 @@ export function kanban() {
                     }
                 });
             });
+        },
+        destroy() {
+            this.stopMorph?.();
+        },
+        /**
+         * Nach einem Livewire-Update: Zähler neu berechnen. Hat der Morph die gezogene Karte/Spalte oder das offene Eingabefeld
+         * ersetzt, den Zustand dazu verwerfen (der Server hat dann den Titel bzw. die Reihenfolge vorgegeben).
+         */
+        afterMorph() {
+            const gone = (el) => el && !this.$root.contains(el);
+            if (gone(this.dragging) || gone(this.draggingColumn)) {
+                this.end();
+            }
+            if (this.editor && gone(this.editor.input)) {
+                this.editor = null;
+            }
+            this.refreshCounts();
         },
         // Spalten stehen im Container "board" (mit Schalter "Anpassen") oder direkt im Wurzelelement
         board() {

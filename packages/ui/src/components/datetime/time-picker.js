@@ -2,7 +2,8 @@
  * Milled – time picker (Alpine-Komponente)
  */
 import { formatTime, parseTime, timeSlots } from '../../lib/calendar.js';
-import { publish } from '../../lib/publish.js';
+import { boundValue } from '../../lib/forms.js';
+import { bindHidden, publish } from '../../lib/publish.js';
 
 /**
  * Timepicker: wählbare Zeiten von "min" bis "max" im Abstand "step" (Minuten).
@@ -17,6 +18,17 @@ export function timePicker({ value = '', step = 30, min = '00:00', max = '23:59'
         mode,
         slots,
         init() {
+            // wire:model sitzt am versteckten Feld: Startwert und Livewire-Updates von dort übernehmen (Audit A-09)
+            const read = () => {
+                const time = boundValue(this.$refs.hidden);
+                if (time !== this.value) {
+                    this.value = time;
+                }
+            };
+            this.stopHidden = bindHidden(this.$root, this.$refs.hidden, () => {
+                read();
+                this.$nextTick(read);
+            });
             // Beim Öffnen die gewählte Zeit in die Mitte der Liste scrollen und fokussieren.
             this.$watch('open', (isOpen) => {
                 if (!isOpen) {
@@ -31,6 +43,9 @@ export function timePicker({ value = '', step = 30, min = '00:00', max = '23:59'
                     (selected[0] ?? this.$root.querySelector('.milled-time__option'))?.focus({ preventScroll: true });
                 });
             });
+        },
+        destroy() {
+            this.stopHidden?.();
         },
         hour() {
             return parseTime(this.value)?.hour ?? null;

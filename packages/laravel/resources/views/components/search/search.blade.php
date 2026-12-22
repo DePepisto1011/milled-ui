@@ -38,7 +38,8 @@
     $teleportTarget = in_array($teleport, [false, 'false', '0', 0, null, ''], true) ? null : (preg_match('/^(body|[#.][A-Za-z][\w-]*)$/', (string) $teleport) ? (string) $teleport : 'body');
     $teleportOpen = $teleportTarget ? '<template x-teleport="'.e($teleportTarget).'">' : '';
     $teleportClose = $teleportTarget ? '</template>' : '';
-    $uid = 'milled-search-'.substr(md5(uniqid('', true)), 0, 8);
+    // Stabile ID (gleich nach einem Livewire-Update); ein id-Attribut gehört dem Wurzelelement, die Suche hängt -search an
+    $uid = $attributes->get('id') ? $attributes->get('id').'-search' : \Milled\Milled::id('search', $attributes);
     $placeholder ??= __('milled::milled.search.placeholder');
     $label ??= __('milled::milled.search.label');
     $min ??= $source ? 2 : 1;
@@ -72,7 +73,8 @@
     {{ $attributes }}
 >
     {!! $teleportOpen !!}
-    <div x-show="open" x-cloak x-transition.opacity.duration.150ms class="milled-search-backdrop" x-on:click.self="close()" x-on:keydown.escape.window="open && close()">
+    {{-- Esc und Klick auf den Hintergrund schließen über den Overlay-Kern (nur das oberste Overlay) --}}
+    <div x-ref="backdrop" x-show="open" x-cloak x-transition.opacity.duration.150ms class="milled-search-backdrop" x-on:click.self="outside($event)">
         <div x-ref="panel" class="milled-search" role="dialog" aria-modal="true" aria-label="{{ $label }}" x-on:keydown.tab="trap($event)">
             <form role="search" class="milled-search__form" @if ($action) action="{{ $action }}" method="{{ $method }}" @else action="#" @endif x-on:submit="submit($event)">
                 <milled:icon name="magnifying-glass" variant="micro" class="milled-search__icon" />

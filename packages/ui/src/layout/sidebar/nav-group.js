@@ -1,6 +1,7 @@
 /**
  * Milled – nav group (Alpine-Komponente)
  */
+import { SHELL_DESKTOP } from '../shell/shell.js';
 
 /**
  * Navigationsgruppe: klappt Unterpunkte auf (open). Ist ein Unterpunkt die aktuelle Seite, ist die Gruppe beim Laden offen.
@@ -16,8 +17,9 @@ export function navGroup({ open = false } = {}) {
                 this.open = true;
             }
         },
+        /** Schwebende Liste nur in der eingeklappten Sidebar am Desktop; im Off-Canvas (unter 64rem) klappt die Gruppe auf. */
         floating() {
-            return !!this.$root.closest('.milled-shell[data-collapsed="true"] .milled-shell__sidebar');
+            return !!this.$root.closest('.milled-shell[data-collapsed="true"] .milled-shell__sidebar') && window.matchMedia?.(SHELL_DESKTOP).matches !== false;
         },
         toggle() {
             if (this.floating()) {

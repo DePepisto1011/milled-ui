@@ -44,10 +44,10 @@
     x-on:milled-open.window="onOpen($event)"
     x-on:milled-modal-close.window="onClose($event)"
     x-on:milled-close.window="onClose($event)"
-    x-on:keydown.escape.window="open && hide()"
 >
+    {{-- Esc schließt über den Overlay-Kern (nur das oberste Overlay), der Hintergrund ebenso --}}
     {!! $teleportOpen !!}
-    <div x-show="open" x-cloak x-transition.opacity.duration.150ms @class(['milled-overlay', 'milled-overlay--drawer-'.$side, 'milled-overlay--floating' => $floating]) x-on:click.self="hide()">
+    <div x-ref="backdrop" x-show="open" x-cloak x-transition.opacity.duration.150ms @class(['milled-overlay', 'milled-overlay--drawer-'.$side, 'milled-overlay--floating' => $floating]) x-on:click.self="outside($event)">
         <div
             x-ref="dialog"
             role="dialog"

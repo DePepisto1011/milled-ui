@@ -11,7 +11,7 @@
 @props(['title' => null])
 
 @php
-    $titleId = $title ? 'milled-nav-column-'.substr(md5(uniqid('', true)), 0, 8) : null;
+    $titleId = $title ? ($attributes->get('id') ? $attributes->get('id').'-title' : \Milled\Milled::id('nav-column', $attributes)) : null;
 @endphp
 
 <div role="group" @if ($titleId) aria-labelledby="{{ $titleId }}" @endif {{ $attributes->class('milled-nav-menu__column') }}>

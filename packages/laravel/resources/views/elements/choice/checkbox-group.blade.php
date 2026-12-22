@@ -2,7 +2,8 @@
     Milled – Checkbox-Gruppe
 
     Fasst zusammengehörige Checkboxen als fieldset mit Legende zusammen und bestimmt ihr Aussehen.
-    wire:model/x-model gehören an die einzelnen Checkboxen (gleicher name, z. B. name="themen[]").
+    wire:model/x-model gehören an die einzelnen Checkboxen (gleicher name, z. B. name="themen[]"). Steht wire:model bzw.
+    x-model an der Gruppe, gibt sie es an jede Checkbox ohne eigenes weiter; der Wert ist dann eine Liste (Array).
 
     Props:
       label        Legende der Gruppe
@@ -19,16 +20,18 @@
 
 @php
     $variant = in_array($variant, ['default', 'cards', 'pills', 'buttons', 'tiles'], true) ? $variant : 'default';
-    $descriptionId = $description ? 'milled-choices-'.substr(md5(uniqid('', true)), 0, 8) : null;
+    $descriptionId = $description ? \Milled\Milled::id('choices', $attributes).'-description' : null;
+    // wire:model / x-model gehören an die Eingabeelemente: Livewire liest den Wert dort, nicht am fieldset
+    $items = \Milled\FieldMarkup::bindGroup($slot->toHtml(), 'checkbox', $attributes);
 @endphp
 
 <fieldset
     data-milled-check-group
     @if ($descriptionId) aria-describedby="{{ $descriptionId }}" @endif
     @if ($columns) style="--milled-choices-columns: {{ (int) $columns }}" @endif
-    {{ $attributes->class(['milled-choices', "milled-choices--{$variant}", 'milled-choices--horizontal' => $horizontal, 'milled-choices--columns' => $columns]) }}
+    {{ $attributes->filter(fn ($value, $key) => ! \Milled\FieldMarkup::isModel((string) $key))->class(['milled-choices', "milled-choices--{$variant}", 'milled-choices--horizontal' => $horizontal, 'milled-choices--columns' => $columns]) }}
 >
     @if ($label)<legend class="milled-choices__legend">{{ $label }}</legend>@endif
     @if ($description)<p id="{{ $descriptionId }}" class="milled-description milled-choices__description">{{ $description }}</p>@endif
-    <div class="milled-choices__items">{{ $slot }}</div>
+    <div class="milled-choices__items">{!! $items !!}</div>
 </fieldset>

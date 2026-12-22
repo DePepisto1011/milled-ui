@@ -4,15 +4,15 @@
     "offgrid-spacing": 285,
     "raw-color": 99,
     "font-size-literal": 268,
-    "z-index-literal": 59,
+    "z-index-literal": 54,
     "duration-literal": 106,
     "outline-none": 19,
     "color-mix": 101,
     "no-reduced-motion": 16,
     "blade-utility": 196,
-    "blade-uniqid": 29,
+    "blade-uniqid": 0,
     "blade-inline-style": 52,
-    "blade-x-init-aria": 5
+    "blade-x-init-aria": 0
   },
   "files": {
     "ui/src/base.css": {
@@ -96,7 +96,6 @@
       "z-index-literal": 1
     },
     "ui/src/components/command/command.css": {
-      "z-index-literal": 1,
       "raw-color": 2,
       "font-size-literal": 2,
       "outline-none": 1
@@ -116,7 +115,6 @@
       "color-mix": 1
     },
     "ui/src/components/dialog/dialog.css": {
-      "z-index-literal": 1,
       "raw-color": 2,
       "outline-none": 1,
       "font-size-literal": 4,
@@ -195,7 +193,6 @@
       "z-index-literal": 1
     },
     "ui/src/components/search/search.css": {
-      "z-index-literal": 1,
       "raw-color": 2,
       "offgrid-spacing": 6,
       "font-size-literal": 7,
@@ -451,9 +448,9 @@
       "font-size-literal": 2
     },
     "ui/src/layout/shell/shell.css": {
-      "z-index-literal": 3,
       "font-size-literal": 1,
       "duration-literal": 1,
+      "z-index-literal": 1,
       "no-reduced-motion": 1
     },
     "ui/src/layout/sidebar/nav-group.css": {
@@ -493,12 +490,10 @@
       "blade-utility": 5
     },
     "laravel/resources/views/components/ai/agent-progress.blade.php": {
-      "blade-uniqid": 1,
       "blade-utility": 2,
       "blade-inline-style": 2
     },
     "laravel/resources/views/components/ai/approval-card.blade.php": {
-      "blade-uniqid": 1,
       "blade-utility": 6,
       "blade-inline-style": 3
     },
@@ -532,32 +527,24 @@
       "blade-inline-style": 1
     },
     "laravel/resources/views/components/ai/chat-tool-group.blade.php": {
-      "blade-uniqid": 1,
       "blade-utility": 2,
       "blade-inline-style": 1
     },
     "laravel/resources/views/components/ai/chat-tool.blade.php": {
-      "blade-uniqid": 1,
       "blade-utility": 2,
       "blade-inline-style": 1
     },
     "laravel/resources/views/components/ai/model-selector.blade.php": {
-      "blade-uniqid": 1,
       "blade-utility": 4,
       "blade-inline-style": 3
     },
     "laravel/resources/views/components/ai/prompt-input.blade.php": {
-      "blade-uniqid": 1,
       "blade-inline-style": 7,
       "blade-utility": 9
     },
     "laravel/resources/views/components/ai/reasoning.blade.php": {
-      "blade-uniqid": 1,
       "blade-utility": 2,
       "blade-inline-style": 1
-    },
-    "laravel/resources/views/components/autocomplete.blade.php": {
-      "blade-uniqid": 1
     },
     "laravel/resources/views/components/calendar/calendar-body.blade.php": {
       "blade-utility": 2
@@ -591,31 +578,12 @@
       "blade-inline-style": 2
     },
     "laravel/resources/views/components/color-picker.blade.php": {
-      "blade-uniqid": 1,
       "blade-utility": 4,
       "blade-inline-style": 1
-    },
-    "laravel/resources/views/components/command/command-trigger.blade.php": {
-      "blade-x-init-aria": 1
-    },
-    "laravel/resources/views/components/command/command.blade.php": {
-      "blade-uniqid": 1
-    },
-    "laravel/resources/views/components/datetime/date-picker.blade.php": {
-      "blade-uniqid": 1
-    },
-    "laravel/resources/views/components/datetime/time-picker.blade.php": {
-      "blade-uniqid": 1
-    },
-    "laravel/resources/views/components/dialog/drawer-trigger.blade.php": {
-      "blade-x-init-aria": 1
     },
     "laravel/resources/views/components/dialog/drawer.blade.php": {
       "blade-inline-style": 1,
       "blade-utility": 9
-    },
-    "laravel/resources/views/components/dialog/modal-trigger.blade.php": {
-      "blade-x-init-aria": 1
     },
     "laravel/resources/views/components/editor.blade.php": {
       "blade-utility": 4
@@ -639,25 +607,16 @@
       "blade-utility": 4,
       "blade-inline-style": 1
     },
-    "laravel/resources/views/components/phone.blade.php": {
-      "blade-uniqid": 1
-    },
     "laravel/resources/views/components/scroll-area/scroll-area.blade.php": {
       "blade-utility": 4
     },
-    "laravel/resources/views/components/search/search-trigger.blade.php": {
-      "blade-x-init-aria": 1
-    },
     "laravel/resources/views/components/search/search.blade.php": {
-      "blade-uniqid": 1,
       "blade-utility": 3
     },
     "laravel/resources/views/components/select-menu.blade.php": {
-      "blade-uniqid": 1,
       "blade-utility": 1
     },
     "laravel/resources/views/components/setting-picker/setting-picker.blade.php": {
-      "blade-uniqid": 1,
       "blade-inline-style": 2,
       "blade-utility": 1
     },
@@ -678,17 +637,10 @@
       "blade-utility": 16
     },
     "laravel/resources/views/components/trace/trace-line.blade.php": {
-      "blade-uniqid": 1,
       "blade-utility": 2
-    },
-    "laravel/resources/views/components/widget/widget-column.blade.php": {
-      "blade-uniqid": 1
     },
     "laravel/resources/views/components/widget/widget-legend-item.blade.php": {
       "blade-inline-style": 1
-    },
-    "laravel/resources/views/components/widget/widget.blade.php": {
-      "blade-uniqid": 1
     },
     "laravel/resources/views/elements/alert.blade.php": {
       "blade-utility": 1
@@ -696,14 +648,8 @@
     "laravel/resources/views/elements/avatar/avatar-group.blade.php": {
       "blade-inline-style": 1
     },
-    "laravel/resources/views/elements/choice/checkbox-group.blade.php": {
-      "blade-uniqid": 1
-    },
     "laravel/resources/views/elements/choice/checkbox.blade.php": {
       "blade-utility": 1
-    },
-    "laravel/resources/views/elements/choice/radio-group.blade.php": {
-      "blade-uniqid": 1
     },
     "laravel/resources/views/elements/choice/radio.blade.php": {
       "blade-utility": 1
@@ -724,20 +670,10 @@
     "laravel/resources/views/elements/skeleton.blade.php": {
       "blade-utility": 2
     },
-    "laravel/resources/views/elements/tooltip.blade.php": {
-      "blade-x-init-aria": 1
-    },
     "laravel/resources/views/layout/announcement-bar.blade.php": {
       "blade-inline-style": 1
     },
-    "laravel/resources/views/layout/card.blade.php": {
-      "blade-uniqid": 1
-    },
-    "laravel/resources/views/layout/navbar.blade.php": {
-      "blade-uniqid": 1
-    },
     "laravel/resources/views/layout/navigation/mobile-nav-group.blade.php": {
-      "blade-uniqid": 1,
       "blade-utility": 8
     },
     "laravel/resources/views/layout/navigation/mobile-nav-item.blade.php": {
@@ -751,12 +687,6 @@
     },
     "laravel/resources/views/layout/navigation/nav-link.blade.php": {
       "blade-utility": 1
-    },
-    "laravel/resources/views/layout/navigation/nav-menu-column.blade.php": {
-      "blade-uniqid": 1
-    },
-    "laravel/resources/views/layout/navigation/nav-menu.blade.php": {
-      "blade-uniqid": 1
     },
     "laravel/resources/views/layout/pagination.blade.php": {
       "blade-utility": 4
@@ -776,20 +706,11 @@
     "laravel/resources/views/layout/shell/layout.blade.php": {
       "blade-utility": 1
     },
-    "laravel/resources/views/layout/sidebar/nav-group.blade.php": {
-      "blade-uniqid": 1
-    },
-    "laravel/resources/views/layout/sidebar/sidebar-group.blade.php": {
-      "blade-uniqid": 1
-    },
     "laravel/resources/views/layout/sidebar/sidebar-search.blade.php": {
       "blade-utility": 2
     },
     "laravel/resources/views/layout/sidebar/sidebar-toggle.blade.php": {
       "blade-utility": 1
-    },
-    "laravel/resources/views/layout/site-header.blade.php": {
-      "blade-uniqid": 1
     },
     "laravel/resources/views/layout/topbar.blade.php": {
       "blade-utility": 1

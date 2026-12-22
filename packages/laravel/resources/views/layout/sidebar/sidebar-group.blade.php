@@ -14,7 +14,7 @@
 
 @if ($expandable && $label)
     @php
-        $bodyId = 'milled-group-'.substr(md5(uniqid('', true)), 0, 8);
+        $bodyId = $attributes->get('id') ? $attributes->get('id').'-body' : \Milled\Milled::id('group', $attributes);
     @endphp
     <div class="milled-sidebar__group" x-data="{ open: @js((bool) $expanded) }" {{ $attributes }}>
         <button type="button" class="milled-sidebar__group-toggle" aria-controls="{{ $bodyId }}" aria-expanded="{{ $expanded ? 'true' : 'false' }}" x-bind:aria-expanded="open ? 'true' : 'false'" x-on:click="open = !open">

@@ -2,6 +2,9 @@
 
 namespace Milled;
 
+use ArrayObject;
+use Illuminate\Support\Str;
+use Illuminate\View\ComponentAttributeBag;
 use Livewire\Livewire;
 
 /**
@@ -23,6 +26,9 @@ class Milled
 
     /** Schlüssel in der Session für vorgemerkte Hinweise (Flash). */
     public const ALERT_SESSION_KEY = 'milled_alerts';
+
+    /** Container-Schlüssel des ID-Zählers (lebt einen Request lang). */
+    private const ID_COUNTER = 'milled.id-counter';
 
     /**
      * Eine Meldung zeigen.
@@ -103,6 +109,63 @@ class Milled
      * Laravels Seitenzahlen ($users->links()) in Milled darstellen (einmal im AppServiceProvider::boot()).
      * Ohne diesen Aufruf geht es pro Aufruf: $users->links('milled::paginator') bzw. 'milled::paginator-simple'.
      */
+    /**
+     * Stabile ID für eine Komponenten-Instanz (ARCHITECTURE-CONTRACT 5, Audit A-11).
+     *
+     * Reihenfolge: ausdrücklich übergebene ID, id-Attribut, wire:key, sonst ein Zähler. Der Zähler läuft pro Request und
+     * innerhalb einer Livewire-Komponente pro Komponente: So erzeugt ein Livewire-Update dieselben IDs wie das erste Rendern,
+     * und aria-controls / aria-labelledby zeigen nach dem Morph weiter auf das richtige Element. uniqid() tat das nicht.
+     *
+     * @param  string  $prefix  Komponentenname, z. B. "tabs" oder "select-menu"
+     */
+    public static function id(string $prefix, ?ComponentAttributeBag $attributes = null, ?string $explicit = null): string
+    {
+        foreach ([$explicit, $attributes?->get('id'), $attributes?->get('wire:key')] as $candidate) {
+            if (is_scalar($candidate) && trim((string) $candidate) !== '') {
+                return $candidate === $attributes?->get('wire:key')
+                    ? 'milled-'.$prefix.'-'.Str::slug((string) $candidate)
+                    : (string) $candidate;
+            }
+        }
+
+        $scope = 'page';
+
+        if (class_exists(Livewire::class)) {
+            // Außerhalb einer Komponente liefert current() false (leerer Stapel)
+            $component = Livewire::current();
+            $scope = is_object($component) && method_exists($component, 'getId') ? $component->getId() : 'page';
+        }
+
+        if (! app()->bound(self::ID_COUNTER)) {
+            app()->instance(self::ID_COUNTER, new ArrayObject);
+        }
+
+        $counter = app(self::ID_COUNTER);
+        $key = $scope.'|'.$prefix;
+        $counter[$key] = ($counter[$key] ?? 0) + 1;
+
+        return 'milled-'.$prefix.'-'.($scope === 'page' ? '' : Str::lower(substr($scope, 0, 8)).'-').$counter[$key];
+    }
+
+    /**
+     * Setzt die ID-Zählung einer Livewire-Komponente zurück. Der Service-Provider ruft das vor jedem Rendern einer
+     * Komponente auf, damit jedes Rendern (auch zweimal im selben Prozess, z. B. in Tests) dieselben IDs vergibt.
+     */
+    public static function resetIds(string $scope): void
+    {
+        if (! app()->bound(self::ID_COUNTER)) {
+            return;
+        }
+
+        $counter = app(self::ID_COUNTER);
+
+        foreach (array_keys($counter->getArrayCopy()) as $key) {
+            if (str_starts_with($key, $scope.'|')) {
+                unset($counter[$key]);
+            }
+        }
+    }
+
     public static function usePagination(): void
     {
         \Illuminate\Pagination\Paginator::defaultView('milled::paginator');

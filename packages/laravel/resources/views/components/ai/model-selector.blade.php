@@ -11,6 +11,7 @@
       models     Liste der Modelle: [['id' => 'aurora-pro', 'name' => 'Aurora Pro', 'provider' => 'Aurora', 'description' => 'Für schwierige Aufgaben',
                  'badge' => '€€€', 'efforts' => ['Niedrig', 'Mittel', 'Hoch'], 'defaultEffort' => 'Mittel'], …]
                  Mit 'disabled' => true ist ein Modell sichtbar, aber nicht wählbar; die Pfeiltasten überspringen es.
+                 Ohne Modelle bleibt die Komponente leer; mit wire:model stehen dann nur die versteckten Felder da.
       value      id des gewählten Modells (Standard: das erste)
       effort     gewählte Stufe des Modells (Standard: defaultEffort)
       name       Name der versteckten Felder: name (Modell) und name_effort (Aufwand) (Standard: model)
@@ -36,14 +37,18 @@
     $selected = collect($models)->firstWhere('id', $selectedId) ?? ($models[0] ?? null);
     $selectedEffort = $effort ?? ($selected['defaultEffort'] ?? null);
     $groups = collect($models)->groupBy('provider');
-    $uid = 'milled-model-'.substr(md5(uniqid('', true)), 0, 8);
+    // Ein eigenes id-Attribut gehört der Wurzel; die Liste bekommt eine davon abgeleitete, stabile ID
+    $uid = \Milled\Milled::id('model', $attributes).'-list';
+    // Mit wire:model bleibt das Feld auch ohne Modelle im HTML, sonst ginge die Bindung verloren
+    $hasBinding = $attributes->whereStartsWith('wire:model')->getAttributes() !== [];
     $js = array_map(fn ($m) => collect($m)->only(['id', 'name', 'provider', 'efforts', 'defaultEffort', 'disabled'])->all(), $models);
 @endphp
 
-@if (count($models) > 0)
+@if (count($models) > 0 || $hasBinding)
     <div {{ $attributes->whereDoesntStartWith('wire:model')->class('milled-model') }} x-data="milledModelSelector(@js(['models' => $js, 'value' => $selectedId, 'effort' => $selectedEffort]))" x-on:keydown.escape.window="open && close(true)" x-on:click.outside="open && close()">
         <input type="hidden" name="{{ $name }}" value="{{ $selectedId }}" x-ref="modelInput" x-bind:value="selected" {{ $attributes->whereStartsWith('wire:model') }}>
         <input type="hidden" name="{{ $name }}_effort" value="{{ $selectedEffort }}" x-ref="effortInput" x-bind:value="effortName">
+        @if (count($models) > 0)
 
         <button type="button" x-ref="trigger" class="milled-model__trigger" aria-haspopup="listbox" aria-expanded="false" x-bind:aria-expanded="open ? 'true' : 'false'" aria-controls="{{ $uid }}" aria-label="{{ $label ?? __('milled::milled.ai.model_label') }}" x-on:click="toggle()">
             <milled:icon name="cpu-chip" class="size-4 shrink-0" />
@@ -86,5 +91,6 @@
                 <div class="milled-model__effort-captions"><span>{{ __('milled::milled.ai.effort_faster') }}</span><span>{{ __('milled::milled.ai.effort_smarter') }}</span></div>
             </div>
         </div>
+        @endif
     </div>
 @endif

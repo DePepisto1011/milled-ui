@@ -36,7 +36,7 @@
     $size = $size === 'sm' ? 'sm' : 'md';
     $collapseOnComplete = filter_var($collapseOnComplete, FILTER_VALIDATE_BOOLEAN);
     $isOpen = $open ?? ! ($status === 'complete' && $collapseOnComplete);
-    $id = 'milled-agent-'.substr(md5(uniqid('', true)), 0, 8);
+    $id = \Milled\Milled::id('agent', $attributes).'-content';
     $statusWord = $statusLabel ?? __('milled::milled.ai.agent_'.str_replace('-', '_', $status));
     // Das Statuswort eines laufenden Plans wird nur vorgelesen, außer man gibt ein eigenes an
     $wordHidden = $status === 'running' && $statusLabel === null;

@@ -17,7 +17,8 @@
         min="{{ $min }}"
         max="{{ $max }}"
         step="{{ $step }}"
-        x-model.number="value"
+        x-ref="range"
+        x-on:input="onInput($event)"
         x-bind:style="`--milled-fill:${percent}%`"
         {{ $attributes->class('milled-slider')->merge(['value' => $value]) }}
     />

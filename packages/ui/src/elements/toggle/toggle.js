@@ -1,10 +1,35 @@
 /**
  * Milled – toggle (Alpine-Komponente)
  */
-/** Toggle: knopfförmiger Schalter (aria-pressed). Der Zustand steht in einer versteckten Checkbox. */
+import { bindHidden } from '../../lib/publish.js';
+/**
+ * Toggle: knopfförmiger Schalter (aria-pressed). Der Zustand steht in einer versteckten Checkbox.
+ * wire:model sitzt an der Checkbox: Beim Start und nach jedem Livewire-Update gilt ihr Haken (Audit C2-21),
+ * sonst zeigte der Toggle "aus", obwohl die Eigenschaft true ist, und der erste Klick ginge verloren.
+ */
 export function toggle({ checked = false } = {}) {
     return {
         on: !!checked,
+        init() {
+            const box = this.$refs.box;
+            const read = () => {
+                if (box) {
+                    this.on = box.checked;
+                }
+            };
+            this.stopHidden = bindHidden(this.$root, box, () => {
+                read();
+                // Livewire setzt den Haken evtl. erst nach diesem Aufruf (wire:model wird nach dem Toggle initialisiert)
+                this.$nextTick(read);
+            });
+            // Fremde Änderungen an der Checkbox (z. B. "Alle auswählen") übernehmen
+            this.onBoxChange = read;
+            box?.addEventListener('change', this.onBoxChange);
+        },
+        destroy() {
+            this.stopHidden?.();
+            this.$refs.box?.removeEventListener('change', this.onBoxChange);
+        },
         flip() {
             this.on = !this.on;
             const box = this.$refs.box;

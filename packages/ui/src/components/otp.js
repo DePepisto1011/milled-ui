@@ -1,8 +1,8 @@
 /**
  * Milled – otp (Alpine-Komponente)
  */
-import { fillDigits } from '../lib/forms.js';
-import { publish } from '../lib/publish.js';
+import { boundValue, fillDigits } from '../lib/forms.js';
+import { bindHidden, publish } from '../lib/publish.js';
 
 /** OTP/PIN: mehrere Einzelzellen, automatisches Weiterspringen, Einfügen eines ganzen Codes. */
 export function otp({ length = 6, value = '', numeric = true } = {}) {
@@ -12,6 +12,23 @@ export function otp({ length = 6, value = '', numeric = true } = {}) {
         digits: Array.from({ length }, (_, i) => (value[i] ?? '').trim()),
         get code() {
             return this.digits.join('');
+        },
+        // wire:model sitzt am versteckten Feld: Startwert und Livewire-Updates (z. B. Zurücksetzen) von dort übernehmen
+        init() {
+            const read = () => {
+                const value = boundValue(this.$refs.hidden);
+                if (value !== this.code) {
+                    this.digits = Array.from({ length: this.length }, (_, i) => (value[i] ?? '').trim());
+                    this.cells().forEach((cell, i) => (cell.value = this.digits[i]));
+                }
+            };
+            this.stopHidden = bindHidden(this.$root, this.$refs.hidden, () => {
+                read();
+                this.$nextTick(read);
+            });
+        },
+        destroy() {
+            this.stopHidden?.();
         },
         cells() {
             return Array.from(this.$root.querySelectorAll('.milled-otp__cell'));

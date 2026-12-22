@@ -17,13 +17,11 @@
       invalid      true = roter Rahmen
       id           ID des sichtbaren Eingabefelds (damit ein Label per for darauf zeigen kann)
 --}}
-@php
-    $panelId = 'milled-picker-'.substr(md5(uniqid('', true)), 0, 8);
-@endphp
 @props(['value' => '', 'step' => 30, 'size' => 'md', 'min' => '00:00', 'max' => '23:59', 'mode' => 'list', 'clearable' => false, 'placeholder' => __('milled::milled.time.choose'), 'invalid' => false, 'id' => null])
 
 @php
     $mode = $mode === 'columns' ? 'columns' : 'list';
+    $panelId = \Milled\Milled::id('time-picker', $attributes, $id ? $id.'-panel' : null);
 @endphp
 
 <div

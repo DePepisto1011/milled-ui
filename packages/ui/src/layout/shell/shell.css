@@ -15,13 +15,95 @@
     position: sticky;
     top: 0;
     /* Eigene Ebene über dem Inhalt: aufklappende Menüs der Sidebar (Benutzermenü, Unterpunkte) liegen sonst darunter */
-    z-index: 30;
-    display: none;
+    z-index: var(--milled-z-header);
     flex: none;
     height: var(--milled-shell-height);
 }
 
 .milled-shell__sidebar > .milled-sidebar { height: 100%; overflow: hidden; }
+
+/*
+ * Unter 64rem wird dieselbe Sidebar zum Off-Canvas-Dialog (sie steht nur einmal im Dokument, Befund C4-04): schwebende Karte
+ * links mit Abstand zum Rand, Hintergrund (Scrim) und Schließen-Knopf oben rechts, wie früher der Drawer des Mobil-Menüs.
+ * Zustand data-open setzt shell.js; Ebene, Fokusfalle, Esc und Scroll-Sperre kommen aus dem Overlay-Kern.
+ */
+.milled-shell { --milled-shell-drawer-width: 18rem; }
+
+@media (width < 64rem) {
+    .milled-shell__sidebar {
+        position: fixed;
+        inset: 0;
+        z-index: calc(var(--milled-z-modal) + var(--milled-overlay-layer, 0));
+        display: grid;
+        grid-template-rows: minmax(0, 1fr);
+        grid-template-columns: minmax(0, var(--milled-shell-drawer-width));
+        height: auto;
+        padding: var(--spacing-milled-3);
+        /* Geschlossen unsichtbar (auch für Tastatur und Screenreader), erst nach dem Hinausgleiten */
+        visibility: hidden;
+        transition: visibility 0s linear var(--milled-duration-base);
+    }
+
+    .milled-shell__sidebar[data-open='true'] {
+        visibility: visible;
+        transition-delay: 0s;
+    }
+
+    .milled-shell__sidebar > * { grid-area: 1 / 1; }
+
+    .milled-shell__scrim {
+        position: fixed;
+        inset: 0;
+        background: var(--color-milled-scrim);
+        -webkit-backdrop-filter: blur(var(--milled-overlay-blur, 6px));
+        backdrop-filter: blur(var(--milled-overlay-blur, 6px));
+        opacity: 0;
+        transition: opacity var(--milled-duration-base) var(--ease-milled-standard);
+    }
+
+    .milled-shell__sidebar[data-open='true'] > .milled-shell__scrim { opacity: 1; }
+
+    /* Karte und Schließen-Knopf gleiten zusammen ganz aus dem Bild (Breite der Karte plus Abstand zum Rand) */
+    .milled-shell__sidebar > :not(.milled-shell__scrim) {
+        position: relative;
+        transform: translateX(calc(-1 * (var(--milled-shell-drawer-width) + 2 * var(--spacing-milled-3))));
+        transition: transform var(--milled-duration-base) var(--ease-milled-exit);
+    }
+
+    .milled-shell__sidebar[data-open='true'] > :not(.milled-shell__scrim) {
+        transform: none;
+        transition: transform var(--milled-duration-medium) var(--ease-milled-enter);
+    }
+
+    /* Die Karte: Fläche, Rand und Schatten wie der schwebende Drawer; die Sidebar darin ohne eigenen Rand */
+    .milled-shell__sidebar > :not(.milled-shell__scrim, .milled-shell__close) {
+        width: auto;
+        min-width: 0;
+        padding: var(--spacing-milled-2) var(--spacing-milled-4) var(--spacing-milled-4);
+        background: var(--color-milled-bg);
+        border: 1px solid var(--color-milled-line);
+        border-radius: var(--radius-milled-card);
+        box-shadow: var(--shadow-milled-raised);
+    }
+
+    .milled-shell__close {
+        z-index: var(--milled-z-raised);
+        align-self: start;
+        justify-self: end;
+        margin: var(--spacing-milled-3);
+    }
+
+    /* Platz für den Schließen-Knopf neben der Marke */
+    .milled-shell__sidebar .milled-sidebar__brand { padding-right: var(--spacing-milled-10); }
+}
+
+@media (width < 40rem) {
+    .milled-shell__sidebar { padding: var(--spacing-milled-2); }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .milled-shell__scrim { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
 
 .milled-shell__body {
     display: flex;
@@ -39,7 +121,8 @@
 }
 
 @media (min-width: 64rem) {
-    .milled-shell__sidebar { display: block; }
+    .milled-shell__scrim,
+    .milled-shell__close,
     .milled-shell__mobilebar { display: none; }
 }
 
@@ -87,31 +170,35 @@
     }
 }
 
-/* Eingeklappte Sidebar: schmale Leiste, nur Symbole */
+/* Eingeklappte Sidebar: schmale Leiste, nur Symbole. Nur ab 64rem: darunter ist die Sidebar das Off-Canvas und zeigt
+   immer alle Beschriftungen, auch wenn der Zustand "eingeklappt" gespeichert ist. */
 .milled-shell { --milled-sidebar-width: 16rem; }
-.milled-shell[data-collapsed='true'] > .milled-shell__sidebar > .milled-sidebar { width: 4.5rem; padding-inline: 0.75rem; align-items: center; }
-/* Beschriftungen nur visuell verstecken (Regeln von .milled-sr-only), nie mit display: none: sie bleiben der zugängliche
-   Name der Symbol-Knöpfe (nav-item, nav-group, sidebar-search). Die Liste einer Nav-Group (Flyout) zeigt ihre Beschriftungen. */
-.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-collapse-hide,
-.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-nav-item__label:not(.milled-nav-group__items .milled-nav-item__label),
-.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-nav-item__badge,
-.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__group-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    clip: rect(0 0 0 0);
-    clip-path: inset(50%);
-    border: 0;
-}
 
-.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-nav-item { justify-content: center; padding-inline: 0.5rem; }
-.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__nav,
-.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__group,
-.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__footer { align-items: center; }
+@media (min-width: 64rem) {
+    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar > .milled-sidebar { width: 4.5rem; padding-inline: 0.75rem; align-items: center; }
+    /* Beschriftungen nur visuell verstecken (Regeln von .milled-sr-only), nie mit display: none: sie bleiben der zugängliche
+       Name der Symbol-Knöpfe (nav-item, nav-group, sidebar-search). Die Liste einer Nav-Group (Flyout) zeigt ihre Beschriftungen. */
+    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-collapse-hide,
+    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-nav-item__label:not(.milled-nav-group__items .milled-nav-item__label),
+    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-nav-item__badge,
+    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__group-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        border: 0;
+    }
+
+    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-nav-item { justify-content: center; padding-inline: 0.5rem; }
+    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__nav,
+    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__group,
+    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__footer { align-items: center; }
+}
 
 .milled-sidebar-toggle {
     display: none;
@@ -134,7 +221,10 @@
     }
 }
 .milled-sidebar-toggle:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; }
-.milled-shell[data-collapsible='true'] .milled-shell__sidebar .milled-sidebar-toggle { display: inline-flex; }
+/* Nur am Desktop: im Off-Canvas gibt es nichts einzuklappen */
+@media (min-width: 64rem) {
+    .milled-shell[data-collapsible='true'] .milled-shell__sidebar .milled-sidebar-toggle { display: inline-flex; }
+}
 
 .milled-sidebar-search {
     display: flex;
@@ -160,11 +250,13 @@
 }
 .milled-sidebar-search:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; }
 .milled-sidebar-search__key { margin-left: auto; }
-.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar-search { justify-content: center; padding-inline: 0.5rem; }
+@media (min-width: 64rem) {
+    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar-search { justify-content: center; padding-inline: 0.5rem; }
 
-/* Eingeklappt: Marke und Knopf stehen untereinander, nichts wird abgeschnitten */
-.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__brand { padding-inline: 0; }
-.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__brand > * { flex-direction: column; align-items: center; justify-content: center; }
+    /* Eingeklappt: Marke und Knopf stehen untereinander, nichts wird abgeschnitten */
+    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__brand { padding-inline: 0; }
+    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__brand > * { flex-direction: column; align-items: center; justify-content: center; }
+}
 
 /* Sidebar im Mobil-Men� (Drawer): der Drawer liefert Fl�che, Titel und Rahmen selbst, daher die Sidebar dort ohne Rahmen,
    eigene Breite und Marke zeigen (sonst entsteht ein senkrechter Strich und die Marke doppelt) */
@@ -175,21 +267,18 @@
     border: 0;
 }
 
-/* Im Mobil-Menü des Layouts steht die Marke der Sidebar oben (wie am Desktop); der Kopf des Drawers zeigt nur den Schließen-Knopf */
-.milled-shell__drawer { position: relative; }
-.milled-shell__drawer .milled-dialog__header { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 1; padding: 0; border: 0; }
-.milled-shell__drawer .milled-sidebar__brand { padding-right: 2.5rem; }
-
 /* Pfeil im Einklapp-Knopf: eingeklappt zeigt er nach rechts (ausklappen) */
 .milled-sidebar-toggle__arrow { transform-origin: 14.5px 12px; transition: transform 0.15s ease; }
-.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar-toggle__arrow { transform: scaleX(-1); }
 
 /* Eingeklappt: kein waagerechter Scrollbalken. Die schmale Leiste schneidet nichts ab (overflow sichtbar),
    damit aufklappende Men�s (z. B. Benutzermen�) neben die Leiste ragen d�rfen statt einen Scrollbalken zu erzeugen. */
-.milled-shell[data-collapsed='true'] > .milled-shell__sidebar > .milled-sidebar { overflow: visible; }
-.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__scroll .milled-scroll-area__viewport {
-    overflow: visible;
-    -webkit-mask-image: none;
-    mask-image: none;
+@media (min-width: 64rem) {
+    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar-toggle__arrow { transform: scaleX(-1); }
+    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar > .milled-sidebar { overflow: visible; }
+    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__scroll .milled-scroll-area__viewport {
+        overflow: visible;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-menu { z-index: 60; }
 }
-.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-menu { z-index: 60; }

@@ -99,7 +99,7 @@
         $tip = $tipOn ? ['slices' => array_map(fn ($s) => ['name' => $s['name'], 'color' => $s['color'], 'value' => $s['text']], $slices)] : null;
     @endphp
 
-    <figure @if ($animate || $tipOn) x-data="milledChart(@js(['animate' => (bool) $animate, 'tip' => $tip]))" @endif @if ($tipOn) x-bind:data-hover="active !== null" @endif @if ($palette !== '') style="{{ $palette }}" @endif {{ $attributes->class(['milled-chart', 'milled-chart--round', "milled-chart--{$type}"]) }}>
+    <figure @if ($animate || $tipOn) x-data="milledChart(@js(['animate' => (bool) $animate]))" @endif @if ($tipOn) data-milled-chart-tip="{{ json_encode($tip) }}" x-bind:data-hover="active !== null" @endif @if ($palette !== '') style="{{ $palette }}" @endif {{ $attributes->class(['milled-chart', 'milled-chart--round', "milled-chart--{$type}"]) }}>
         <svg @if ($tipOn) x-ref="svg" @endif viewBox="0 0 {{ $size }} {{ round($viewHeight, 2) }}" role="img" aria-label="{{ $label }}" style="max-width: {{ $size }}px; margin-inline: auto">
             <g class="milled-chart__plot">
                 @foreach ($slices as $i => $slice)

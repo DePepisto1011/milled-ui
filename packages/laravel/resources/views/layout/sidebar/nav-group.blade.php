@@ -16,7 +16,8 @@
 @props(['label', 'icon' => null, 'open' => false, 'badge' => null])
 
 @php
-    $itemsId = 'milled-nav-group-'.substr(md5(uniqid('', true)), 0, 8);
+    // Stabile ID (gleich nach einem Livewire-Update); ein id-Attribut gehört dem Wurzelelement, die Unterpunkte hängen -items an
+    $itemsId = $attributes->get('id') ? $attributes->get('id').'-items' : \Milled\Milled::id('nav-group', $attributes);
 @endphp
 
 <div
@@ -36,7 +37,7 @@
         aria-expanded="{{ $open ? 'true' : 'false' }}"
         x-bind:aria-expanded="expanded() ? 'true' : 'false'"
         {{-- Eingeklappt bleibt nur das Symbol: Beschriftung nur für Screenreader (zugänglicher Name), Tooltip für die Maus --}}
-        x-bind:title="typeof collapsed !== 'undefined' && collapsed && $el.closest('.milled-shell__sidebar') ? @js($label) : null"
+        x-bind:title="typeof collapsed !== 'undefined' && collapsed && ! (typeof compact !== 'undefined' && compact) && $el.closest('.milled-shell__sidebar') ? @js($label) : null"
         x-on:click="toggle()"
     >
         @if ($icon)<milled:icon :name="$icon" class="milled-nav-item__icon" />@endif

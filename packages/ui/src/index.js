@@ -18,6 +18,7 @@ import { dropdown, contextMenu } from './components/dropdown/dropdown.js';
 import { command } from './components/command/command.js';
 import { search } from './components/search/search.js';
 import { overlay } from './components/dialog/dialog.js';
+import { overlayTrigger } from './lib/overlay.js';
 import { popover } from './components/popover.js';
 import { tabs } from './components/tabs/tabs.js';
 import { toc } from './components/toc/toc.js';
@@ -107,6 +108,7 @@ export default function milled(Alpine) {
 
     // M5: Layout & Navigation
     Alpine.data('milledOverlay', overlay);
+    Alpine.data('milledOverlayTrigger', overlayTrigger);
     Alpine.data('milledTabs', tabs);
     Alpine.data('milledToc', toc);
     Alpine.data('milledAccordion', accordion);

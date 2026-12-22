@@ -20,8 +20,9 @@
       catalog  Widgets, die anfangs nicht angezeigt werden, aber über "Widget hinzufügen" einsetzbar sind (nur mit editable; brauchen name und title)
 
     Livewire: Widgets und Spalten mit name tragen einen festen wire:key, so landen Inhalte nach dem Neurendern in der richtigen Karte.
-              Die Anordnung aus dem Browser kennt der Server aber nicht. Wer die Komponente neu rendert, setzt wire:ignore an das Raster
-              und legt bewegliche Inhalte in eigene Livewire-Kinder, oder speichert das Layout selbst und rendert es so.
+              Die Anordnung aus dem Browser kennt der Server nicht: Nach jedem Livewire-Update wendet das Raster das gemerkte Layout
+              (localStorage bzw. ohne name das bis zum Neuladen gemerkte) erneut an. Inhalte mit eigenem Alpine-Zustand bleiben
+              trotzdem am sichersten in eigenen Livewire-Kindern; wer das Layout selbst speichert, rendert es so.
 --}}
 @props(['editable' => false, 'name' => null, 'label' => null])
 
@@ -49,12 +50,30 @@
             widgetsIn(col) { return [...col.querySelectorAll(':scope > [data-widget]')] },
             find(id) { return this.$root.querySelector('[data-widget=&quot;' + CSS.escape(id) + '&quot;]') },
             storageKey() { return this.name ? 'milled-widget-grid-' + this.name : null },
+            stopMorph: null,
+            memory: null,
             init() {
+                this.applyLayout();
+                this.$watch('editing', (on) => {
+                    this.openColumn = null;
+                    this.addOpen = false;
+                    this.markDraggable();
+                });
+                {{-- Livewire stellt beim Morph die Anordnung des Servers wieder her: danach das gemerkte Layout erneut anwenden --}}
+                {{-- (gleicher Vertrag wie onMorphed() aus lib/livewire.js im UI-Paket; ohne Livewire passiert nichts) --}}
+                const stop = window.Livewire?.hook?.('morphed', ({ el }) => { if (el && (el === this.$root || el.contains(this.$root))) { this.applyLayout(); this.markDraggable() } });
+                this.stopMorph = typeof stop === 'function' ? stop : null;
+            },
+            destroy() { if (this.stopMorph) { this.stopMorph(); this.stopMorph = null } },
+            markDraggable() { this.$root.querySelectorAll('[data-widget]').forEach((w) => this.editing ? w.setAttribute('draggable', 'true') : w.removeAttribute('draggable')) },
+            applyLayout() {
+                this.spans = {};
+                this.removed = [];
                 this.columns().forEach((col) => { this.spans[col.dataset.column] = parseInt(col.dataset.span) || 12 });
                 const key = this.storageKey();
-                if (key) {
+                if (key || this.memory) {
                     try {
-                        const saved = JSON.parse(localStorage.getItem(key) || 'null');
+                        const saved = key ? JSON.parse(localStorage.getItem(key) || 'null') : this.memory;
                         if (saved) {
                             this.removed = saved.removed || [];
                             this.removed.forEach((id) => {
@@ -72,11 +91,6 @@
                     } catch (e) {}
                 }
                 this.refresh();
-                this.$watch('editing', (on) => {
-                    this.openColumn = null;
-                    this.addOpen = false;
-                    this.$root.querySelectorAll('[data-widget]').forEach((w) => on ? w.setAttribute('draggable', 'true') : w.removeAttribute('draggable'));
-                });
             },
             newColumn(id, span) {
                 const col = this.$refs.newColumn.content.firstElementChild.cloneNode(true);
@@ -112,10 +126,11 @@
             save() {
                 this.refresh();
                 const key = this.storageKey();
-                if (! key) { return }
-                const layout = { columns: {}, removed: this.removed, catalog: this.hidden.map((h) => h.id) };
+                const layout = { columns: {}, removed: [...this.removed], catalog: this.hidden.map((h) => h.id) };
                 this.columns().forEach((col) => { layout.columns[col.dataset.column] = { span: this.spans[col.dataset.column], widgets: this.widgetsIn(col).map((w) => w.dataset.widget) } });
-                localStorage.setItem(key, JSON.stringify(layout));
+                {{-- Ohne name gilt das Layout bis zum Neuladen: im Speicher halten, damit es einen Livewire-Morph übersteht --}}
+                this.memory = layout;
+                if (key) { localStorage.setItem(key, JSON.stringify(layout)) }
             },
             reset() {
                 const key = this.storageKey();
