@@ -58,10 +58,23 @@
     padding: 1rem 1.25rem;
     font-size: 0.9375rem;
     line-height: 1.6;
+    position: relative;
+    padding-left: 2rem;
     background: color-mix(in srgb, var(--milled-alert-color) 7%, var(--color-milled-surface));
     border: 0;
-    border-left: 3px solid var(--milled-alert-color);
-    border-radius: 0 var(--radius-milled-input) var(--radius-milled-input) 0;
+    border-radius: var(--radius-milled-input);
+}
+
+/* Die Linie liegt innerhalb des Kastens, mit Abstand zum Rand und abgerundet */
+.milled-alert--bar::before {
+    content: '';
+    position: absolute;
+    top: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    width: 3px;
+    background: var(--milled-alert-color);
+    border-radius: 999px;
 }
 
 .milled-alert--bar .milled-alert__icon { margin-top: 0.1875rem; }

@@ -15,8 +15,7 @@
       dismissible  true = mit Schließen-Knopf (nicht bei bar)
       icon         Name eines anderen Symbols; false = ohne Symbol
     Slots:
-      default  Der Text
-      actions  Knöpfe unter dem Text
+      default  Der Text; darin <milled:alert-actions> für Knöpfe unter dem Text
 --}}
 @props(['variant' => 'info', 'title' => null, 'appearance' => 'box', 'dismissible' => false, 'icon' => null])
 
@@ -52,7 +51,6 @@
     <div class="milled-alert__body">
         @if ($title)<p class="milled-alert__title">{{ $title }}</p>@endif
         @if ($slot->isNotEmpty())<div class="milled-alert__text">{{ $slot }}</div>@endif
-        @isset($actions)<div class="milled-alert__actions">{{ $actions }}</div>@endisset
     </div>
     @if ($dismissible)
         <milled:close-button label="{{ __('milled::milled.common.dismiss_alert') }}" x-on:click="shown = false" />
