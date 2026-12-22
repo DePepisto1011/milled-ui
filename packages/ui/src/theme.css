@@ -33,10 +33,13 @@
     /* Akzentfarbe: sparsam eingesetzte Zusatzfarbe für Hervorhebungen (einzelne Badges, Buttons, Zahlen), z. B. Gelb zu einer
        blauen Primärfarbe. Standard: wie die Primärfarbe, es ändert sich also nichts, solange sie nicht gesetzt wird.
        Eigene Farbe: alle vier Werte überschreiben oder im Preset-Baukasten wählen. */
-    --color-milled-accent: var(--color-milled-primary);
-    --color-milled-accent-hover: var(--color-milled-primary-hover);
-    --color-milled-accent-contrast: var(--color-milled-primary-contrast); /* Textfarbe auf der Akzentfarbe */
-    --color-milled-accent-text: var(--color-milled-primary-text); /* Akzentfarbe als Schrift: mindestens 4,5 : 1 auf allen Flächen */
+    /* Eigene Akzentfarbe ohne Preset: --milled-accent, --milled-accent-hover, --milled-accent-contrast, --milled-accent-text setzen.
+       Die Akzent-Tokens stehen auch in den Hell- und Dunkel-Blöcken unten: var() wird dort aufgelöst, wo es deklariert ist.
+       Stünden sie nur hier (:root), erbte ein dunkler Bereich die HELLE Primärfarbe (Audit A-04: accent-text 3,04 : 1). */
+    --color-milled-accent: var(--milled-accent, var(--color-milled-primary));
+    --color-milled-accent-hover: var(--milled-accent-hover, var(--color-milled-primary-hover));
+    --color-milled-accent-contrast: var(--milled-accent-contrast, var(--color-milled-primary-contrast)); /* Textfarbe auf der Akzentfarbe */
+    --color-milled-accent-text: var(--milled-accent-text, var(--color-milled-primary-text)); /* Akzentfarbe als Schrift: mindestens 4,5 : 1 auf allen Flächen */
 
     /* Gefahr: für destruktive Aktionen (Löschen, Fehler). Eigener Wert, damit er nicht von der Primärfarbe abhängt. */
     --color-milled-danger: #dc2626;
@@ -57,6 +60,34 @@
     --color-milled-info-contrast: #ffffff;
     --color-milled-warning: #ca8a04;
     --color-milled-warning-contrast: #1a1204;
+    /* Warnfarbe ist nur als Fläche (mit warning-contrast) gedacht: als Symbol auf surface nur 2,94 : 1. Symbole nutzen warning-text. */
+    --color-milled-success-hover: #166534;
+    --color-milled-info-hover: #1d4ed8;
+    --color-milled-warning-hover: #a16207;
+
+    /* ---------- Flächen- und Interaktions-Rollen (Design-System Welle 1, DESIGN-GUIDELINES 5.1) ---------- */
+    --color-milled-raised: #ffffff; /* schwebende Flächen: Menü, Popover, Dialog, Toast (im Dunkeln heller als surface) */
+    --color-milled-field: #ebe9e3; /* Fläche gefüllter Eingabefelder (heute gleich sunken; im Dunkeln getrennt, sobald sunken dunkler wird) */
+    --color-milled-scrim: rgb(17 17 20 / 0.48); /* Abdunklung hinter Dialog, Drawer, Command, Suche, Handy-Menü */
+    --color-milled-line-control: #878683; /* Rahmen von Bedienelementen: ≥ 3 : 1 auf bg, surface, sunken (WCAG 1.4.11) */
+    --color-milled-hover: color-mix(in oklab, var(--color-milled-ink) 6%, transparent);
+    --color-milled-active: color-mix(in oklab, var(--color-milled-ink) 10%, transparent);
+    --color-milled-selected: color-mix(in oklab, var(--color-milled-primary) 12%, transparent);
+    --color-milled-selected-text: var(--color-milled-primary-text); /* 4,95 : 1 auf selected über surface */
+    --color-milled-ring: var(--color-milled-primary); /* Fokus-Ring */
+    /* Getönte Flächen und Linien je Status (12 % / 32 % über surface); Text darauf: *-text */
+    --color-milled-primary-subtle: color-mix(in srgb, var(--color-milled-primary) 12%, var(--color-milled-surface));
+    --color-milled-primary-line: color-mix(in srgb, var(--color-milled-primary) 32%, var(--color-milled-surface));
+    --color-milled-accent-subtle: color-mix(in srgb, var(--color-milled-accent) 12%, var(--color-milled-surface));
+    --color-milled-accent-line: color-mix(in srgb, var(--color-milled-accent) 32%, var(--color-milled-surface));
+    --color-milled-info-subtle: color-mix(in srgb, var(--color-milled-info) 12%, var(--color-milled-surface));
+    --color-milled-info-line: color-mix(in srgb, var(--color-milled-info) 32%, var(--color-milled-surface));
+    --color-milled-success-subtle: color-mix(in srgb, var(--color-milled-success) 12%, var(--color-milled-surface));
+    --color-milled-success-line: color-mix(in srgb, var(--color-milled-success) 32%, var(--color-milled-surface));
+    --color-milled-warning-subtle: color-mix(in srgb, var(--color-milled-warning) 12%, var(--color-milled-surface));
+    --color-milled-warning-line: color-mix(in srgb, var(--color-milled-warning) 32%, var(--color-milled-surface));
+    --color-milled-danger-subtle: color-mix(in srgb, var(--color-milled-danger) 12%, var(--color-milled-surface));
+    --color-milled-danger-line: color-mix(in srgb, var(--color-milled-danger) 32%, var(--color-milled-surface));
 
     /* ---------- Formen ---------- */
     --radius-milled-pill: 999px; /* Buttons, Badges, Tabs: voll rund */
@@ -65,6 +96,8 @@
     --radius-milled-control: 999px; /* einzeilige Bedienelemente: Input, Select, Picker, Toggle – wie Buttons (bei Preset "Rund" voll rund) */
     --radius-milled-small: 8px; /* kleine Elemente: Icon-Knöpfe in Feldern, Farbfelder, Toasts */
     --radius-milled-check: 999px; /* Checkboxen: eckig 0, klein 4, mittel 6 px, rund = Kreis */
+    --radius-milled-panel: var(--radius-milled-input); /* schwebende Panels (Menü, Popover, Listbox); Einträge darin: small */
+    --radius-milled-none: 0px;
 
     /* ---------- Abstände (4-px-Raster) ----------
      * Innerhalb von Komponenten (Buttons, Karten, Formulare, Innenabstände) nimmt jeder padding, margin und gap einen dieser Werte bis 64 px (1 px Linien ausgenommen). Gruppen: Abstand zwischen Gruppen mindestens
@@ -82,6 +115,26 @@
     /* Große Sprünge zwischen Inhaltsblöcken (Abschnitte, Seitenränder): nach Augenmaß aus dieser Reihe, 144 liegt auch in der Fibonacci-Reihe */
     --milled-space-24: 6rem; /* 96px */
     --milled-space-36: 9rem; /* 144px */
+    /* Dieselbe Skala im Tailwind-Namespace (p-milled-4, gap-milled-2 …). 2 px (0-5) nur für optischen Ausgleich. */
+    --spacing-milled-0-5: 0.125rem;
+    --spacing-milled-1: var(--milled-space-1);
+    --spacing-milled-2: var(--milled-space-2);
+    --spacing-milled-3: var(--milled-space-3);
+    --spacing-milled-4: var(--milled-space-4);
+    --spacing-milled-5: var(--milled-space-5);
+    --spacing-milled-6: var(--milled-space-6);
+    --spacing-milled-8: var(--milled-space-8);
+    --spacing-milled-10: var(--milled-space-10);
+    --spacing-milled-12: var(--milled-space-12);
+    --spacing-milled-16: var(--milled-space-16);
+    --spacing-milled-24: var(--milled-space-24);
+    --spacing-milled-36: var(--milled-space-36);
+    /* Innenabstände von Flächen */
+    --milled-inset-panel: 0.25rem; /* 4: Menü/Listbox-Rand um Einträge */
+    --milled-inset-sm: 0.75rem; /* 12: Toast, kleine Karte */
+    --milled-inset-md: 1rem; /* 16: Karte kompakt, Popover */
+    --milled-inset-lg: 1.5rem; /* 24: Karte Standard, Dialog */
+    --milled-inset-xl: 2rem; /* 32: Hero-Karte, Pricing */
 
     /* ---------- Höhen der Bedienelemente ----------
      * Gilt für Buttons, Eingabefelder, Selects, Autocomplete, Picker, Phone, Color Picker und Toggles, damit sie
@@ -90,6 +143,25 @@
     --milled-control-sm: 2rem; /* 32px */
     --milled-control-md: 2.5rem; /* 40px */
     --milled-control-lg: 3rem; /* 48px */
+    --milled-control-xl: 3.5rem; /* 56px */
+    /* Seitlicher Innenabstand je Größe (Text-Bedienelemente) */
+    --milled-control-pad-xs: 0.5rem;
+    --milled-control-pad-sm: 0.75rem;
+    --milled-control-pad-md: 1rem;
+    --milled-control-pad-lg: 1.25rem;
+    --milled-control-pad-xl: 1.5rem;
+    /* Zeilen in Listen, Menüs, Tabellen, Sidebar: Höhe vor Padding (min-height, padding-block 0) */
+    --milled-row-sm: 2rem; /* 32 */
+    --milled-row-md: 2.5rem; /* 40 */
+    --milled-row-lg: 3rem; /* 48 */
+    /* Icon-Größe je Control-Größe */
+    --milled-icon-xs: 0.75rem;
+    --milled-icon-sm: 1rem;
+    --milled-icon-md: 1rem;
+    --milled-icon-lg: 1.25rem;
+    --milled-icon-xl: 1.5rem;
+    /* Dichte als Pixelschritt (kompakt -4px, luftig +4px): Ziel für Welle 4, dann ersetzt er die Multiplikation mit --milled-density */
+    --milled-density-step: 0px;
 
     /* ---------- Schatten (weich, leicht bläulich) ---------- */
     /* Bewusst ohne negativen Spread-Wert: manche Renderer zeichnen die Karte damit fehlerhaft. */
@@ -99,6 +171,12 @@
     /* Schatten kleiner Bedienelemente (aktive Navigationspunkte, Tabs-Pillen); im Preset "aus" entfällt er */
     --shadow-milled-control: 0 1px 2px rgb(16 24 39 / 0.05), 0 4px 14px rgb(59 130 246 / 0.08);
     --shadow-milled-raised: 0 1px 2px rgb(16 24 39 / 0.06), 0 10px 28px rgb(16 24 39 / 0.14);
+    /* Elevation 0–4 (DESIGN-GUIDELINES 5.2): 1 Karte, 2 gehoben/sticky, 3 Menü/Popover/Toast, 4 Dialog/Drawer */
+    --shadow-milled-0: none;
+    --shadow-milled-1: 0 1px 2px rgb(16 24 39 / 0.05), 0 4px 14px rgb(59 130 246 / 0.08);
+    --shadow-milled-2: 0 1px 2px rgb(16 24 39 / 0.06), 0 10px 28px rgb(16 24 39 / 0.14);
+    --shadow-milled-3: 0 2px 4px rgb(16 24 39 / 0.06), 0 12px 32px rgb(16 24 39 / 0.16);
+    --shadow-milled-4: 0 4px 8px rgb(16 24 39 / 0.08), 0 24px 64px rgb(16 24 39 / 0.22);
 
     /* ---------- Schriften ----------
      * Inter und JetBrains Mono werden NICHT mitgeliefert (keine Drittanbieter-Dateien im Paket).
@@ -108,6 +186,83 @@
     /* Überschriften: standardmäßig Inter Tight (Schrift des Milled-Logos); fehlt sie, gilt die Textschrift.
      * Ein Preset kann eine andere setzen (z. B. eine Serifenschrift). */
     --font-milled-heading: 'Inter Tight', var(--font-milled-sans);
+
+    --font-weight-milled-regular: 400;
+    --font-weight-milled-medium: 500; /* Bedienelemente, Labels */
+    --font-weight-milled-semibold: 600; /* Überschriften, Werte, aktive Zustände */
+
+    /* ---------- Typo-Skala (DESIGN-GUIDELINES 2.1): Größe mit gekoppelter Zeilenhöhe im 4-px-Raster ---------- */
+    --text-milled-2xs: 0.6875rem; /* 11px nur Großbuchstaben-Labels, Badge xs, Zähler */
+    --text-milled-2xs--line-height: 1rem;
+    --text-milled-xs: 0.75rem; /* 12px */
+    --text-milled-xs--line-height: 1rem;
+    --text-milled-sm: 0.8125rem; /* 13px dichte UI */
+    --text-milled-sm--line-height: 1.25rem;
+    --text-milled-base: 0.875rem; /* 14px UI-Standard */
+    --text-milled-base--line-height: 1.25rem;
+    --text-milled-md: 1rem; /* 16px Fließtext */
+    --text-milled-md--line-height: 1.5rem;
+    --text-milled-lg: 1.125rem; /* 18px Karten-/Dialogtitel */
+    --text-milled-lg--line-height: 1.75rem;
+    --text-milled-xl: 1.25rem; /* 20px */
+    --text-milled-xl--line-height: 1.75rem;
+    --text-milled-2xl: 1.5rem; /* 24px Seitentitel */
+    --text-milled-2xl--line-height: 2rem;
+    --text-milled-3xl: 1.875rem; /* 30px Sektionstitel */
+    --text-milled-3xl--line-height: 2.25rem;
+    --text-milled-4xl: 2.25rem; /* 36px */
+    --text-milled-4xl--line-height: 2.5rem;
+    --text-milled-display: clamp(2.25rem, 1.75rem + 2.5vw, 3.75rem); /* Hero */
+    --text-milled-display--line-height: 1.05;
+
+    --leading-milled-none: 1;
+    --leading-milled-tight: 1.25;
+    --leading-milled-snug: 1.4;
+    --leading-milled-normal: 1.5;
+    --leading-milled-relaxed: 1.6;
+
+    --tracking-milled-display: -0.03em;
+    --tracking-milled-heading: -0.02em;
+    --tracking-milled-tight: -0.01em;
+    --tracking-milled-caps: 0.05em;
+
+    /* ---------- Motion (DESIGN-GUIDELINES 6) ---------- */
+    --ease-milled-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-milled-enter: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-milled-exit: cubic-bezier(0.4, 0, 1, 1);
+    --ease-milled-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --milled-duration-fast: 120ms; /* Hover, Farbe, Druck */
+    --milled-duration-base: 150ms; /* Standard-Zustandswechsel */
+    --milled-duration-medium: 200ms; /* Menü, Popover, Tooltip ein */
+    --milled-duration-slow: 300ms; /* Dialog, Drawer, Akkordeon */
+    --milled-duration-exit: 120ms; /* Schließen */
+    --milled-duration-loop: 700ms; /* Spinner (läuft auch bei reduzierter Bewegung) */
+
+    /* ---------- Ebenen (z-index) ---------- */
+    --milled-z-base: 0;
+    --milled-z-raised: 1;
+    --milled-z-sticky: 20;
+    --milled-z-header: 30;
+    --milled-z-dropdown: 40;
+    --milled-z-overlay: 50;
+    --milled-z-modal: 60;
+    --milled-z-toast: 70;
+    --milled-z-tooltip: 80;
+
+    /* ---------- Fokus ---------- */
+    --milled-ring-width: 2px;
+    --milled-ring-offset: 2px;
+}
+
+/* Reduzierte Bewegung: alle Komponenten, die die Dauer-Tokens nutzen, stehen damit still (Spinner ausgenommen) */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --milled-duration-fast: 0ms;
+        --milled-duration-base: 0ms;
+        --milled-duration-medium: 0ms;
+        --milled-duration-slow: 0ms;
+        --milled-duration-exit: 0ms;
+    }
 }
 
 /*
@@ -127,7 +282,8 @@
  *          direkt die Variablen (var(--shadow-milled-soft)), damit auch die Schatten im Dunkelmodus passen.
  */
 .milled-light,
-[data-milled-theme='light'] {
+[data-milled-theme='light'],
+[data-theme='frost'] {
     color-scheme: light;
     --color-milled-bg: #f4f3ef;
     --color-milled-surface: #ffffff;
@@ -157,17 +313,53 @@
     --color-milled-success-text: #166534;
     --color-milled-info-text: #1d4ed8;
     --color-milled-warning-text: #854d0e;
+    --color-milled-success-hover: #166534;
+    --color-milled-info-hover: #1d4ed8;
+    --color-milled-warning-hover: #a16207;
+    --color-milled-raised: #ffffff;
+    --color-milled-field: #ebe9e3;
+    --color-milled-scrim: rgb(17 17 20 / 0.48);
+    --color-milled-line-control: #878683;
+    --color-milled-hover: color-mix(in oklab, var(--color-milled-ink) 6%, transparent);
+    --color-milled-active: color-mix(in oklab, var(--color-milled-ink) 10%, transparent);
+    --color-milled-selected: color-mix(in oklab, var(--color-milled-primary) 12%, transparent);
+    --color-milled-selected-text: var(--color-milled-primary-text);
+    --color-milled-ring: var(--color-milled-primary);
+    --color-milled-accent: var(--milled-accent, var(--color-milled-primary));
+    --color-milled-accent-hover: var(--milled-accent-hover, var(--color-milled-primary-hover));
+    --color-milled-accent-contrast: var(--milled-accent-contrast, var(--color-milled-primary-contrast));
+    --color-milled-accent-text: var(--milled-accent-text, var(--color-milled-primary-text));
+    --color-milled-primary-subtle: color-mix(in srgb, var(--color-milled-primary) 12%, var(--color-milled-surface));
+    --color-milled-primary-line: color-mix(in srgb, var(--color-milled-primary) 32%, var(--color-milled-surface));
+    --color-milled-accent-subtle: color-mix(in srgb, var(--color-milled-accent) 12%, var(--color-milled-surface));
+    --color-milled-accent-line: color-mix(in srgb, var(--color-milled-accent) 32%, var(--color-milled-surface));
+    --color-milled-info-subtle: color-mix(in srgb, var(--color-milled-info) 12%, var(--color-milled-surface));
+    --color-milled-info-line: color-mix(in srgb, var(--color-milled-info) 32%, var(--color-milled-surface));
+    --color-milled-success-subtle: color-mix(in srgb, var(--color-milled-success) 12%, var(--color-milled-surface));
+    --color-milled-success-line: color-mix(in srgb, var(--color-milled-success) 32%, var(--color-milled-surface));
+    --color-milled-warning-subtle: color-mix(in srgb, var(--color-milled-warning) 12%, var(--color-milled-surface));
+    --color-milled-warning-line: color-mix(in srgb, var(--color-milled-warning) 32%, var(--color-milled-surface));
+    --color-milled-danger-subtle: color-mix(in srgb, var(--color-milled-danger) 12%, var(--color-milled-surface));
+    --color-milled-danger-line: color-mix(in srgb, var(--color-milled-danger) 32%, var(--color-milled-surface));
     --shadow-milled-soft: 0 1px 2px rgb(16 24 39 / 0.05), 0 4px 14px rgb(59 130 246 / 0.08);
     /* Schatten der Flächen (Karten, Kacheln, Items); das Preset stellt ihn auf aus, soft oder raised */
     --shadow-milled-surface: 0 1px 2px rgb(16 24 39 / 0.05), 0 4px 14px rgb(59 130 246 / 0.08);
     /* Schatten kleiner Bedienelemente (aktive Navigationspunkte, Tabs-Pillen); im Preset "aus" entfällt er */
     --shadow-milled-control: 0 1px 2px rgb(16 24 39 / 0.05), 0 4px 14px rgb(59 130 246 / 0.08);
     --shadow-milled-raised: 0 1px 2px rgb(16 24 39 / 0.06), 0 10px 28px rgb(16 24 39 / 0.14);
+    --shadow-milled-0: none;
+    --shadow-milled-1: 0 1px 2px rgb(16 24 39 / 0.05), 0 4px 14px rgb(59 130 246 / 0.08);
+    --shadow-milled-2: 0 1px 2px rgb(16 24 39 / 0.06), 0 10px 28px rgb(16 24 39 / 0.14);
+    --shadow-milled-3: 0 2px 4px rgb(16 24 39 / 0.06), 0 12px 32px rgb(16 24 39 / 0.16);
+    --shadow-milled-4: 0 4px 8px rgb(16 24 39 / 0.08), 0 24px 64px rgb(16 24 39 / 0.22);
 }
 
-.dark:not(.milled-light, [data-milled-theme='light']),
-.milled-dark:not(.milled-light, [data-milled-theme='light']),
-[data-milled-theme='dark'] {
+/* Graphite: [data-theme='graphite'] ist der kanonische Schalter; .dark, .milled-dark und data-milled-theme bleiben gültig.
+   Frost (hell) gewinnt auf demselben Element. */
+.dark:not(.milled-light, [data-milled-theme='light'], [data-theme='frost']),
+.milled-dark:not(.milled-light, [data-milled-theme='light'], [data-theme='frost']),
+[data-milled-theme='dark'],
+[data-theme='graphite']:not(.milled-light, [data-milled-theme='light']) {
     color-scheme: dark;
     --color-milled-bg: #111114; /* Graphit (Milled) */
     --color-milled-surface: #19191d;
@@ -193,17 +385,54 @@
     --color-milled-info-contrast: #08101f;
     --color-milled-warning: #eab308;
     --color-milled-warning-contrast: #1a1204;
-        --color-milled-danger-text: #f48280;
+    --color-milled-danger-text: #f48280;
     --color-milled-success-text: #5fd68a;
     --color-milled-info-text: #93c5fd;
     --color-milled-warning-text: #facc15;
+    --color-milled-success-hover: #5fd68a;
+    --color-milled-info-hover: #93c5fd;
+    --color-milled-warning-hover: #facc15;
+    --color-milled-raised: #222227; /* im Dunkeln trägt die hellere Fläche die Höhe */
+    --color-milled-field: #202025;
+    --color-milled-scrim: rgb(0 0 0 / 0.64);
+    --color-milled-line-control: #6b6a67; /* 3,4 surface / 3,7 bg / 3,1 sunken */
+    --color-milled-hover: color-mix(in oklab, var(--color-milled-ink) 8%, transparent);
+    --color-milled-active: color-mix(in oklab, var(--color-milled-ink) 12%, transparent);
+    --color-milled-selected: color-mix(in oklab, var(--color-milled-primary) 16%, transparent);
+    --color-milled-selected-text: var(--color-milled-primary-text);
+    --color-milled-ring: var(--color-milled-primary);
+    --color-milled-accent: var(--milled-accent, var(--color-milled-primary));
+    --color-milled-accent-hover: var(--milled-accent-hover, var(--color-milled-primary-hover));
+    --color-milled-accent-contrast: var(--milled-accent-contrast, var(--color-milled-primary-contrast));
+    --color-milled-accent-text: var(--milled-accent-text, var(--color-milled-primary-text));
+    --color-milled-primary-subtle: color-mix(in srgb, var(--color-milled-primary) 12%, var(--color-milled-surface));
+    --color-milled-primary-line: color-mix(in srgb, var(--color-milled-primary) 32%, var(--color-milled-surface));
+    --color-milled-accent-subtle: color-mix(in srgb, var(--color-milled-accent) 12%, var(--color-milled-surface));
+    --color-milled-accent-line: color-mix(in srgb, var(--color-milled-accent) 32%, var(--color-milled-surface));
+    --color-milled-info-subtle: color-mix(in srgb, var(--color-milled-info) 12%, var(--color-milled-surface));
+    --color-milled-info-line: color-mix(in srgb, var(--color-milled-info) 32%, var(--color-milled-surface));
+    --color-milled-success-subtle: color-mix(in srgb, var(--color-milled-success) 12%, var(--color-milled-surface));
+    --color-milled-success-line: color-mix(in srgb, var(--color-milled-success) 32%, var(--color-milled-surface));
+    --color-milled-warning-subtle: color-mix(in srgb, var(--color-milled-warning) 12%, var(--color-milled-surface));
+    --color-milled-warning-line: color-mix(in srgb, var(--color-milled-warning) 32%, var(--color-milled-surface));
+    --color-milled-danger-subtle: color-mix(in srgb, var(--color-milled-danger) 12%, var(--color-milled-surface));
+    --color-milled-danger-line: color-mix(in srgb, var(--color-milled-danger) 32%, var(--color-milled-surface));
     --shadow-milled-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.25);
     /* Schatten der Flächen (Karten, Kacheln, Items); das Preset stellt ihn auf aus, soft oder raised */
     --shadow-milled-surface: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.25);
     /* Schatten kleiner Bedienelemente (aktive Navigationspunkte, Tabs-Pillen); im Preset "aus" entfällt er */
     --shadow-milled-control: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.25);
     --shadow-milled-raised: 0 1px 2px rgb(0 0 0 / 0.5), 0 10px 28px rgb(0 0 0 / 0.5);
+    --shadow-milled-0: none;
+    --shadow-milled-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.25);
+    --shadow-milled-2: 0 1px 2px rgb(0 0 0 / 0.5), 0 10px 28px rgb(0 0 0 / 0.5);
+    --shadow-milled-3: 0 0 0 1px var(--color-milled-line), 0 12px 32px rgb(0 0 0 / 0.55);
+    --shadow-milled-4: 0 0 0 1px var(--color-milled-line), 0 24px 64px rgb(0 0 0 / 0.65);
 }
+
+/* Dark-Variante für Tailwind-Utilities (dark:…): gilt bei allen Dunkel-Schaltern, ein heller Bereich schaltet zurück.
+   Kommt aus dem Paket, damit dark: und die Milled-Tokens immer dasselbe meinen (Audit A-19). */
+@custom-variant dark (&:where([data-theme='graphite'], [data-theme='graphite'] *, [data-milled-theme='dark'], [data-milled-theme='dark'] *, .milled-dark, .milled-dark *, .dark, .dark *):not(:where([data-theme='frost'], [data-theme='frost'] *, [data-milled-theme='light'], [data-milled-theme='light'] *, .milled-light *, .milled-light)));
 
 /* Weißer Text auf Farbflächen (Badges, Alert-Icons …) bleibt im Dunkelmodus lesbar */
 .dark .milled-avatar[style],

@@ -3,7 +3,9 @@
 // sowie die Standardwerte in theme.css ohne Preset.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { contrastRatio, PRESET_OPTIONS, presetVariables } from '../src/lib/preset.js';
 
 const SURFACES = ['bg', 'surface', 'sunken'];
@@ -72,18 +74,17 @@ function block(selectorPattern) {
 const frost = block('@theme static');
 const graphite = block("\\.dark:not");
 
-/** Löst var(--x) innerhalb desselben Blocks auf (so, wie es an :root passiert) */
-function resolve(vars, fallback = {}) {
-    const out = {};
-    for (const name of Object.keys({ ...fallback, ...vars })) {
-        let value = vars[name] ?? fallback[name];
-        for (let i = 0; i < 5 && /^var\(/.test(value); i++) {
-            const ref = value.match(/^var\((--[\w-]+)\)/)[1];
-            value = vars[ref] ?? fallback[ref];
+/** Löst var(--x) und var(--x, Ersatz) innerhalb desselben Blocks auf (so, wie es an der Theme-Wurzel passiert) */
+function resolve(vars) {
+    const lookup = (value, depth = 0) => {
+        const match = typeof value === 'string' && value.match(/^var\((--[\w-]+)\s*(?:,\s*(.+))?\)$/);
+        if (!match || depth > 5) {
+            return value;
         }
-        out[name] = value;
-    }
-    return out;
+        const [, ref, fallback] = match;
+        return ref in vars ? lookup(vars[ref], depth + 1) : lookup(fallback, depth + 1);
+    };
+    return Object.fromEntries(Object.keys(vars).map((name) => [name, lookup(vars[name])]));
 }
 
 const STATUS_CHECKS = ['danger', 'success', 'info', 'warning'].flatMap((status) => [
@@ -95,26 +96,36 @@ test('theme.css Frost: Text-, Status- und Fokus-Kontraste', () => {
     assert.deepEqual(violations(resolve(frost), [...TEXT_CHECKS, ...STATUS_CHECKS, ...UI_CHECKS]), []);
 });
 
-test('theme.css Graphite: Text-, Status- und Fokus-Kontraste der Werte im Dunkel-Block', () => {
-    const checks = [...TEXT_CHECKS, ...STATUS_CHECKS, ...UI_CHECKS].filter(([fg]) => !fg.startsWith('accent'));
-    assert.deepEqual(violations(resolve(graphite), checks), []);
+test('theme.css Graphite: Text-, Status-, Akzent- und Fokus-Kontraste der Werte im Dunkel-Block', () => {
+    assert.deepEqual(violations(resolve(graphite), [...TEXT_CHECKS, ...STATUS_CHECKS, ...UI_CHECKS]), []);
 });
 
-// Bekannte Befunde aus UI-UX-AUDIT.md. Sie laufen mit und melden "todo", bis die Welle sie behebt.
-
-test('theme.css Graphite: abgeleitete Akzent-Tokens werden im Dunkel-Block neu deklariert (A-04)', { todo: 'Welle 1: accent erbt sonst Frost-Werte, accent-text 3,04 : 1' }, () => {
-    for (const name of ['--color-milled-accent', '--color-milled-accent-text', '--color-milled-accent-contrast']) {
-        assert.ok(name in graphite, `${name} fehlt im Dunkel-Block`);
+test('theme.css: Akzent- und abgeleitete Tokens werden im Hell- und Dunkel-Block neu deklariert (A-04)', () => {
+    const light = block("\\.milled-light,");
+    const derived = ['accent', 'accent-hover', 'accent-contrast', 'accent-text', 'ring', 'selected-text', 'hover', 'selected', 'primary-subtle', 'danger-subtle', 'warning-line'];
+    for (const vars of [light, graphite]) {
+        for (const name of derived) {
+            assert.ok(`--color-milled-${name}` in vars, `--color-milled-${name} fehlt`);
+        }
     }
 });
 
-test('theme.css: Rahmen für Bedienelemente erreicht 3 : 1 auf allen Flächen (A-16)', { todo: 'Welle 1: Token --color-milled-line-control fehlt, line-strong 1,98 / 1,63 : 1' }, () => {
+test('theme.css: Rahmen für Bedienelemente erreicht 3 : 1 auf allen Flächen (A-16)', () => {
     for (const vars of [resolve(frost), resolve(graphite)]) {
         assert.ok(color(vars, 'line-control'), '--color-milled-line-control fehlt');
-        assert.deepEqual(violations(vars, [['line-control', SURFACES, 3]]), []);
+        assert.deepEqual(violations(vars, [['line-control', [...SURFACES, 'field'], 3]]), []);
     }
 });
 
-test('theme.css Frost: Warnfarbe als Symbol erreicht 3 : 1 (A-07)', { todo: 'Welle 1/2: Symbole auf warning-text umstellen, warning auf surface 2,94 : 1' }, () => {
-    assert.deepEqual(violations(resolve(frost), [['warning', SURFACES, 3]]), []);
+// Bekannter Befund aus UI-UX-AUDIT.md: läuft mit und meldet "todo", bis die Welle ihn behebt.
+test('Komponenten färben Text und Symbole nie mit der Warn-Grundfarbe (A-07, 2,94 : 1 auf surface)', { todo: 'Welle 2: auf --color-milled-warning-text umstellen' }, () => {
+    const offenders = cssFiles().filter(({ source }) => /(^|[\s;{])(color|fill|stroke)\s*:\s*var\(--color-milled-warning\)/m.test(source)).map(({ name }) => name);
+    assert.deepEqual(offenders, []);
 });
+
+/** Alle Komponenten-CSS-Dateien (ohne theme.css) */
+function cssFiles() {
+    const root = fileURLToPath(new URL('../src/', import.meta.url));
+    const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? walk(join(dir, entry.name)) : entry.name.endsWith('.css') && entry.name !== 'theme.css' ? [join(dir, entry.name)] : []));
+    return walk(root).map((path) => ({ name: path.slice(root.length), source: readFileSync(path, 'utf8') }));
+}

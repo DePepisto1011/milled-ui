@@ -126,7 +126,10 @@ export function lintCss(source, name) {
             colors.forEach(() => add('raw-color', number));
         }
 
-        (line.match(/color-mix\(/g) ?? []).forEach(() => add('color-mix', number));
+        // In theme.css entstehen die Interaktions- und Status-Tokens per color-mix: dort ist es gewollt
+        if (name !== 'theme.css') {
+            (line.match(/color-mix\(/g) ?? []).forEach(() => add('color-mix', number));
+        }
     });
 
     const stripped = lines.join('\n');

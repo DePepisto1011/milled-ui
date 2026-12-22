@@ -167,6 +167,7 @@
             '--radius-milled-pill' => $radius['pill'],
             '--radius-milled-card' => $radius['card'],
             '--radius-milled-input' => $radius['input'],
+            '--radius-milled-panel' => $radius['panel'] ?? $radius['input'],
             '--radius-milled-small' => $radius['small'],
             // Checkboxen: bei "rund" ein Kreis wie die Buttons; ältere Preset-Daten ohne check nutzen small
             '--radius-milled-check' => $radius['check'] ?? $radius['small'],
