@@ -87,27 +87,26 @@
     @isset($footer)
         <x-slot:footer>{{ $footer }}</x-slot:footer>
     @endisset
-    <x-slot:head>
-        <tr>
-            @foreach ($columns as $column)
-                <milled:th :sortable="$column->sortable" :key="$column->key" :label="$column->label" :hideable="$column->hideable" :hidden="$column->hidden" :class="$column->headerClass()">{{ $column->label }}</milled:th>
-            @endforeach
-        </tr>
-    </x-slot:head>
-
-    @foreach ($rows as $row)
-        <milled:tr :key="$rowKey ? data_get($row, $rowKey) : null">
-            @foreach ($columns as $column)
-                <milled:td :sort="$column->sortValue($row)" :filter="$column->filterValue($row)" :class="$column->cellClass()">
-                    @if ($column->hasCell())
-                        {{ $column->cellHtml($row) }}
-                    @elseif ($column->hasBadge())
-                        <milled:badge :variant="$column->badgeVariant($row)" :dot="true">{{ $column->text($row) }}</milled:badge>
-                    @else
-                        {{ $column->text($row) }}
-                    @endif
-                </milled:td>
-            @endforeach
-        </milled:tr>
-    @endforeach
+    <milled:table-columns>
+        @foreach ($columns as $column)
+            <milled:table-column :sortable="$column->sortable" :key="$column->key" :label="$column->label" :hideable="$column->hideable" :hidden="$column->hidden" :class="$column->headerClass()">{{ $column->label }}</milled:table-column>
+        @endforeach
+    </milled:table-columns>
+    <milled:table-rows>
+        @foreach ($rows as $row)
+            <milled:table-row :key="$rowKey ? data_get($row, $rowKey) : null">
+                @foreach ($columns as $column)
+                    <milled:table-cell :sort="$column->sortValue($row)" :filter="$column->filterValue($row)" :class="$column->cellClass()">
+                        @if ($column->hasCell())
+                            {{ $column->cellHtml($row) }}
+                        @elseif ($column->hasBadge())
+                            <milled:badge :variant="$column->badgeVariant($row)" :dot="true">{{ $column->text($row) }}</milled:badge>
+                        @else
+                            {{ $column->text($row) }}
+                        @endif
+                    </milled:table-cell>
+                @endforeach
+            </milled:table-row>
+        @endforeach
+    </milled:table-rows>
 </milled:table>

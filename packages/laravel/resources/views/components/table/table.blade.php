@@ -6,10 +6,14 @@
           <x-slot:filters>
               <milled:table-filter column="rolle" label="Rolle" />
           </x-slot:filters>
-          <x-slot:head>
-              <tr><milled:th sortable>Name</milled:th><milled:th key="rolle">Rolle</milled:th><milled:th label="Aktionen" :hideable="false" /></tr>
-          </x-slot:head>
-          <milled:tr><milled:td>Anna</milled:td><milled:td>Admin</milled:td><milled:td>…</milled:td></milled:tr>
+          <milled:table-columns>
+              <milled:table-column sortable>Name</milled:table-column>
+              <milled:table-column key="rolle">Rolle</milled:table-column>
+              <milled:table-column label="Aktionen" :hideable="false" />
+          </milled:table-columns>
+          <milled:table-rows>
+              <milled:table-row><milled:table-cell>Anna</milled:table-cell><milled:table-cell>Admin</milled:table-cell><milled:table-cell>…</milled:table-cell></milled:table-row>
+          </milled:table-rows>
       </milled:table>
 
     Sortieren, Suchen und Filtern passieren im Browser auf den gelieferten Zeilen. Für große Datenmengen
@@ -24,8 +28,8 @@
       placeholder  Platzhalter des Suchfelds
       empty        Text, wenn keine Zeile zu Suche und Filtern passt
       caption      Beschriftung der Tabelle für Screenreader (nicht sichtbar)
-      selectable   multiple | single: Zeilen auswählen. Kästchen in jeder Zeile (<milled:tr key="…">), bei multiple im Kopf "Alle sichtbaren
-                   auswählen". Jede Änderung meldet milled-table-selection { id, keys, count } an window (z. B. für <milled:action-bar for="…">)
+      selectable   multiple | single: Zeilen auswählen. Kästchen in jeder Zeile (<milled:table-row key="…">), bei multiple im Kopf "Alle sichtbaren
+                   auswählen". Jede Änderung meldet milled-table-selection { id, keys, count } an window (z. B. für <milled:action-bar table="…">)
       id           Name der Tabelle in den Ereignissen der Auswahl (Standard: automatisch)
       striped      true = jede zweite sichtbare Zeile getönt (Zebra-Streifen)
       header       default | gray: grau getönter Tabellenkopf (Standard: default)
@@ -33,8 +37,7 @@
       max-height   höchste Höhe des Tabellenbereichs als CSS-Wert, z. B. 24rem; darüber scrollt er senkrecht
 
     Slots:
-      head     Kopfzeile (tr mit th)
-      default  Zeilen (tr)
+      default  <milled:table-columns> (Kopf) und <milled:table-rows> (Zeilen)
       filters  Filter links in der Leiste, z. B. <milled:table-filter>
       actions  Eigene Knöpfe rechts in der Leiste (z. B. "Exportieren")
       footer   Zeile unter der Tabelle, z. B. Seitenzahlen oder eine Summe
@@ -63,13 +66,13 @@
     $striped = filter_var($striped, FILTER_VALIDATE_BOOLEAN);
     $stickyHeader = filter_var($stickyHeader, FILTER_VALIDATE_BOOLEAN);
 
-    // Auswahl: Kopfzelle mit "Alle sichtbaren auswählen" (nur bei multiple) vorn in die erste Kopfzeile setzen
-    $head = (string) $head;
+    // Auswahl: Kopfzelle mit "Alle sichtbaren auswählen" (nur bei multiple) vorn in die Kopfzeile setzen
+    $content = (string) $slot;
     if ($selectable !== '') {
         $selectAll = $selectable === 'multiple'
             ? '<input type="checkbox" class="milled-checkbox" aria-label="'.e(__('milled::milled.table.select_all')).'" x-bind:checked="headState === \'all\'" x-effect="$el.indeterminate = headState === \'some\'" x-on:change="toggleAll()">'
             : '<span class="milled-sr-only">'.e(__('milled::milled.table.selection')).'</span>';
-        $head = preg_replace('/(<tr\b[^>]*>)/', '$1<th scope="col" class="milled-table__select">'.$selectAll.'</th>', $head, 1) ?? $head;
+        $content = preg_replace('/(<thead\b[^>]*>\s*<tr\b[^>]*>)/', '$1<th scope="col" class="milled-table__select">'.$selectAll.'</th>', $content, 1) ?? $content;
     }
 @endphp
 
@@ -132,8 +135,7 @@
     >
         <table {{ $attributes->class(['milled-table', 'milled-table--selectable' => $selectable !== '', 'milled-table--striped' => $striped, 'milled-table--header-gray' => $header === 'gray', 'milled-table--sticky-header' => $stickyHeader, 'milled-table--sticky-first' => in_array($sticky, ['first', 'both'], true), 'milled-table--sticky-last' => in_array($sticky, ['last', 'both'], true)]) }}>
             @if ($caption)<caption class="milled-sr-only">{{ $caption }}</caption>@endif
-            <thead x-ref="head">{!! $head !!}</thead>
-            <tbody x-ref="body">{{ $slot }}</tbody>
+            {!! $content !!}
         </table>
     </div>
     <p x-show="visible === 0" x-cloak class="milled-table__empty">{{ $empty }}</p>

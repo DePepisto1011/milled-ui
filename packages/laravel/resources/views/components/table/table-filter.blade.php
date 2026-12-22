@@ -5,10 +5,10 @@
     mehrere Filter zusammen mit "und". Ohne options werden alle Werte der Spalte automatisch angeboten (mit Anzahl).
 
     Props:
-      column   Schlüssel der Spalte (key am th, sonst aus der Beschriftung, z. B. "rolle")
+      column   Schlüssel der Spalte (key an table-column, sonst aus der Beschriftung, z. B. "rolle")
       label    Beschriftung des Knopfs, z. B. "Rolle"
       options  Feste Optionen: ['Admin', 'Design'] oder ['wert' => 'Beschriftung']; verglichen wird mit dem Text der
-               Zelle bzw. ihrem data-filter (Prop filter an <milled:td>)
+               Zelle bzw. ihrem data-filter (Prop filter an <milled:table-cell>)
       icon     Icon im Knopf (Standard: funnel)
 --}}
 @props(['column', 'label' => null, 'options' => [], 'icon' => 'funnel'])
