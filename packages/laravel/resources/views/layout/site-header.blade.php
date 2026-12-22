@@ -32,16 +32,16 @@
     $teleportTarget = $hasMobile && ! in_array($teleport, [false, 'false', '0', 0, null, ''], true) ? (preg_match('/^(body|[#.][A-Za-z][\w-]*)$/', (string) $teleport) ? (string) $teleport : 'body') : null;
     $teleportOpen = $teleportTarget ? '<template x-teleport="'.e($teleportTarget).'">' : '';
     $teleportClose = $teleportTarget ? '</template>' : '';
-    // Oberkante des Overlays = Unterkante der Leiste; beim Öffnen, Scrollen und Ändern der Fenstergröße nachführen
-    $placeMobile = $teleportTarget ? 'open && place()' : '';
-    $scrollHandler = trim(($floating ? 'scrolled = window.scrollY > 8; ' : '').$placeMobile);
 @endphp
 
+{{-- Als Overlay verhält sich das Handy-Menü beim Öffnen wie ein Dialog (milledSiteHeader): Fokus auf den ersten Link, Tab bleibt
+     zwischen Menü-Knopf und Menü, die Seite dahinter scrollt nicht, Esc schließt und der Fokus geht zurück auf den Knopf.
+     Oberkante des Overlays = Unterkante der Leiste (beim Öffnen, Scrollen und Ändern der Fenstergröße nachgeführt). --}}
 <header
-    x-data="{ open: false, scrolled: false @if ($teleportTarget), place() { const panel = this.$refs.mobile; if (panel) { panel.style.setProperty('--milled-site-header-bottom', Math.max(0, this.$el.getBoundingClientRect().bottom) + 'px') } }@endif }"
-    @if ($floating) x-init="scrolled = window.scrollY > 8" x-bind:data-scrolled="scrolled ? 'true' : 'false'" @endif
-    @if ($teleportTarget) x-effect="open && $nextTick(() => place())" x-on:resize.window.passive="open && place()" @endif
-    @if ($scrollHandler !== '') x-on:scroll.window.passive="{{ $scrollHandler }}" @endif
+    x-data="milledSiteHeader({ floating: @js((bool) $floating), overlay: @js((bool) $teleportTarget), menu: @js($menuId) })"
+    @if ($floating) x-bind:data-scrolled="scrolled ? 'true' : 'false'" @endif
+    @if ($teleportTarget) x-on:resize.window.passive="onResize()" @endif
+    @if ($floating || $teleportTarget) x-on:scroll.window.passive="onScroll()" @endif
     x-on:keydown.escape.window="open = false"
     x-bind:data-open="open ? 'true' : 'false'"
     {{ $attributes->class(['milled-site-header', 'milled-site-header--sticky' => $sticky || $floating, 'milled-site-header--floating' => $floating, 'milled-site-header--inline-menu' => ! $hasMobile]) }}
@@ -50,12 +50,12 @@
         @isset($brand)<div class="milled-site-header__brand">{{ $brand }}</div>@endisset
         <nav @unless ($hasMobile) id="{{ $menuId }}" x-on:click="$event.target.closest('a') && (open = false)" @endunless class="milled-site-header__nav" aria-label="{{ $label }}">{{ $slot }}</nav>
         @isset($actions)<div class="milled-site-header__actions">{{ $actions }}</div>@endisset
-        <milled:menu-toggle :icon="$toggleIcon" :variant="$toggleVariant" :controls="$menuId" x-model="open" class="milled-site-header__toggle" />
+        <milled:menu-toggle :icon="$toggleIcon" :variant="$toggleVariant" :controls="$menuId" x-model="open" x-on:keydown.tab="trap($event)" class="milled-site-header__toggle" />
     </div>
     @if ($hasMobile)
         {{-- Eigenes Handy-Menü; ein Tipp auf einen Link schließt es (bei Seiten ohne Neuladen, z. B. wire:navigate) --}}
         {!! $teleportOpen !!}
-        <div @class(['milled-site-header__mobile', 'milled-site-header__mobile--overlay' => $teleportTarget, 'milled-site-header__mobile--floating' => $floating && $teleportTarget]) id="{{ $menuId }}" @if ($teleportTarget) x-ref="mobile" @endif x-show="open" x-cloak x-on:click="$event.target.closest('a') && (open = false)">
+        <div @class(['milled-site-header__mobile', 'milled-site-header__mobile--overlay' => $teleportTarget, 'milled-site-header__mobile--floating' => $floating && $teleportTarget]) id="{{ $menuId }}" @if ($teleportTarget) x-on:keydown.tab="trap($event)" @endif x-show="open" x-cloak x-on:click="$event.target.closest('a') && (open = false)">
             {{ $mobile }}
         </div>
         {!! $teleportClose !!}

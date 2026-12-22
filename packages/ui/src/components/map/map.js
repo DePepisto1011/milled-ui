@@ -310,7 +310,8 @@ export function map({ center = [0, 20], zoom = 1, minZoom = 0, maxZoom = 18, pit
         createPopup(source, options) {
             const content = document.createElement('div');
             content.className = 'milled-map__popup-body';
-            content.append(...Array.from(source.childNodes));
+            // Kopieren statt verschieben: die Vorlage im versteckten Bereich bleibt so, wie der Server sie geliefert hat
+            content.append(...Array.from(source.childNodes, (node) => node.cloneNode(true)));
             return new this.library.Popup({ maxWidth: '18rem', className: 'milled-map__popup', ...options }).setDOMContent(content);
         },
 

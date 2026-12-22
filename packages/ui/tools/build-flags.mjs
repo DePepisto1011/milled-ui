@@ -38,7 +38,8 @@ const encode = (svg) =>
 // Bei 20–48 px Breite ist das Wappen ohnehin kaum zu erkennen, die Datei bleibt dafür klein.
 const stripes = (...bands) => {
     const [first, second, third, vertical] = [...bands, false];
-    const parts = [first, second, third].map((color, i) => (vertical ? `<rect x=' + i * 400 + ' width='400' height='800' fill=' + color + '/>` : `<rect y=' + i * 267 + ' width='1200' height='267' fill=' + color + '/>`));
+    // Template-Literal mit ${…}: Position und Farbe werden wirklich eingesetzt (Befund C1-01)
+    const parts = [first, second, third].map((color, i) => (vertical ? `<rect x='${i * 400}' width='400' height='800' fill='${color}'/>` : `<rect y='${i * 267}' width='1200' height='267' fill='${color}'/>`));
     return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'>` + parts.join('') + `</svg>`;
 };
 const SIMPLE = {
@@ -67,6 +68,12 @@ for (const code of Object.keys(COUNTRIES).sort()) {
         svg = SIMPLE[code];
     }
     css += `.milled-flag--${code.toLowerCase()} { background-image: url("data:image/svg+xml,${encode(svg)}"); }\n`;
+}
+
+// Nicht ausgewertete JS-Ausdrücke im SVG machen die Flagge ungültig (Befund C1-01)
+if (css.includes("' + ")) {
+    console.error('flags.css enthält nicht ausgewertete Ausdrücke (\' + ) – Abbruch.');
+    process.exit(1);
 }
 
 const target = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'elements', 'flags.css');

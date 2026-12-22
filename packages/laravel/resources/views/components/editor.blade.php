@@ -17,6 +17,9 @@
       Nur Markdown-Modus: source (Schalter für den Markdown-Quelltext)
     Beispiel: tools="heading|bold,italic,link|undo,redo"  oder  :tools="['bold', 'italic', '|', 'bullet']"
 
+    Livewire: Die Bearbeitungsfläche und der Markdown-Quelltext füllt das Skript selbst; beide tragen wire:ignore, damit ein Render der Eltern-Komponente sie nicht leert.
+              wire:model gehört an das versteckte Feld (über die Attribute des Editors) und läuft weiter.
+
     Barrierefreiheit: Die Werkzeugleiste hat role="toolbar", jeder Knopf einen Namen und (bei Umschaltern) aria-pressed.
 
     Props:
@@ -118,6 +121,7 @@
     </div>
     <div
         x-ref="content"
+        wire:ignore
         x-show="! source"
         class="milled-editor__content"
         contenteditable="true"
@@ -131,7 +135,7 @@
         x-on:mouseup="refreshState()"
     ></div>
     @if ($isMarkdown)
-        <textarea x-ref="source" x-show="source" x-cloak class="milled-editor__source" spellcheck="false" aria-label="{{ __('milled::milled.editor.source') }}" x-on:input="syncSource()"></textarea>
+        <textarea x-ref="source" wire:ignore x-show="source" x-cloak class="milled-editor__source" spellcheck="false" aria-label="{{ __('milled::milled.editor.source') }}" x-on:input="syncSource()"></textarea>
     @endif
     <textarea x-ref="hidden" hidden {{ $attributes }}>{{ $value }}</textarea>
 </div>

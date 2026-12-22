@@ -1,6 +1,8 @@
 {{--
     Milled – Inhalt eines Reiters
 
+    IDs: {tabs-id}-panel-{name} und {tabs-id}-tab-{name}; den Platzhalter __milled-tabs-id__ ersetzt <milled:tabs> durch seine Instanz-ID.
+
     Props:
       name  Muss zum Namen des passenden tab passen
     Slots:
@@ -11,8 +13,8 @@
 <div
     role="tabpanel"
     tabindex="0"
-    id="milled-panel-{{ $name }}"
-    aria-labelledby="milled-tab-{{ $name }}"
+    id="__milled-tabs-id__-panel-{{ $name }}"
+    aria-labelledby="__milled-tabs-id__-tab-{{ $name }}"
     x-show="active === @js($name)"
     x-cloak
     {{ $attributes->class('milled-tab-panel') }}

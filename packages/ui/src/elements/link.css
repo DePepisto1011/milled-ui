@@ -1,10 +1,15 @@
 /* Milled – link */
 
-/* ---------- Link ---------- */
+/* ---------- Link ----------
+   Standard: immer unterstrichen. Die Farbe allein reicht nicht, um einen Link im Fließtext zu erkennen
+   (WCAG 1.4.1, primary-text gegen ink nur 2,2 bis 3,3 : 1, Befund C1-03). Beim Hover wird die Linie kräftiger.
+   variant="plain" (.milled-link--plain) nur dort, wo der Kontext den Link eindeutig macht (Navigation, allein stehende
+   Links wie „Alle Artikel ansehen“): dort erscheint die Linie erst beim Hover. */
 .milled-link {
     color: var(--color-milled-primary-text);
     text-decoration: underline;
-    text-decoration-color: transparent;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 1px;
     text-underline-offset: 4px;
     transition: text-decoration-color 0.15s ease, color 0.15s ease;
 }
@@ -12,12 +17,15 @@
 @media (hover: hover) {
     .milled-link:hover {
         text-decoration-color: currentColor;
+        text-decoration-thickness: 2px; /* optisch */
     }
 }
 .milled-link:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; border-radius: 2px; }
 .milled-link--subtle { color: var(--color-milled-ink); text-decoration-color: color-mix(in srgb, var(--color-milled-ink) 25%, transparent); }
+.milled-link--plain { text-decoration-color: transparent; }
 @media (hover: hover) {
-    .milled-link--subtle:hover {
+    .milled-link--subtle:hover,
+    .milled-link--plain:hover {
         text-decoration-color: currentColor;
     }
 }

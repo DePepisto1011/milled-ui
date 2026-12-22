@@ -3,10 +3,10 @@
 
     Eine Zeile mit Icon, Titel und optionaler Beschreibung (z. B. Dauer, Diff-Zahlen, Anzahl). Mit Slot detail klappt
     die Zeile auf (Knopf mit aria-expanded), mit href wird sie zum Link. Der Status steuert Icon und Farbe:
-    ohne Status = erledigt, running = läuft (Ladekreis, schimmernder Titel), error = fehlgeschlagen, pending = noch offen.
+    ohne Status = erledigt, running = läuft (Ladekreis, schimmernder Titel), error = fehlgeschlagen, pending = noch offen (leerer Kreis).
 
     Props:
-      icon         Icon-Name (bei running/error ersetzt durch Ladekreis bzw. Warnsymbol)
+      icon         Icon-Name (bei running/error/pending ersetzt durch Ladekreis, Warnsymbol bzw. leeren Kreis)
       title        Titel des Schritts (alternativ der Slot)
       description  Zusatztext nach dem Titel, z. B. "14s" oder "+48 −12"
       status       done | running | error | pending (Standard: done)
@@ -39,6 +39,8 @@
                 <span class="milled-trace__spinner"></span>
             @elseif ($status === 'error')
                 <milled:icon name="exclamation-circle" class="size-4" />
+            @elseif ($status === 'pending')
+                <span class="milled-trace__circle"></span>
             @elseif ($icon)
                 <milled:icon :name="$icon" class="size-4" />
             @else

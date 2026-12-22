@@ -2,11 +2,11 @@
   "generated": "2026-12-22",
   "totals": {
     "offgrid-spacing": 285,
-    "raw-color": 101,
+    "raw-color": 99,
     "font-size-literal": 268,
     "z-index-literal": 59,
     "duration-literal": 106,
-    "outline-none": 22,
+    "outline-none": 19,
     "color-mix": 101,
     "no-reduced-motion": 16,
     "blade-utility": 196,
@@ -34,13 +34,13 @@
       "font-size-literal": 2
     },
     "ui/src/components/ai/ai.css": {
-      "raw-color": 4,
       "duration-literal": 35,
       "font-size-literal": 54,
       "color-mix": 16,
       "offgrid-spacing": 81,
       "z-index-literal": 8,
-      "outline-none": 3
+      "raw-color": 2,
+      "outline-none": 1
     },
     "ui/src/components/autocomplete.css": {
       "offgrid-spacing": 4,
@@ -165,7 +165,6 @@
       "z-index-literal": 5,
       "font-size-literal": 6,
       "duration-literal": 7,
-      "outline-none": 1,
       "color-mix": 2,
       "offgrid-spacing": 7,
       "raw-color": 1

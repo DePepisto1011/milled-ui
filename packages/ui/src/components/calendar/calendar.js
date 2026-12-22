@@ -1,11 +1,13 @@
 /**
  * Milled – calendar (Alpine-Komponente)
  */
-import { addDays, buildMonth, isOutOfRange, monthLabel, parseISODate, shiftMonth, toISODate, weekdayLabels } from '../../lib/calendar.js';
+import { addDays, buildMonth, clampToRange, focusInMonth, isOutOfRange, monthLabel, parseISODate, shiftMonth, toISODate, weekdayLabels } from '../../lib/calendar.js';
 
 /** Kalender: Monatsansicht mit Auswahl eines Tages und Tastatursteuerung. */
 export function calendar({ value = '', min = '', max = '', locale = 'de-DE', weekStart = 1 } = {}) {
-    const start = parseISODate(value) ?? new Date();
+    // Ohne Wert liegt der Fokus auf heute, aber nie außerhalb von min/max (ein gesperrter Tag wäre nicht erreichbar)
+    const initialFocus = value || clampToRange(toISODate(new Date()), min, max);
+    const start = parseISODate(value) ?? parseISODate(initialFocus) ?? new Date();
     return {
         value,
         min,
@@ -14,7 +16,7 @@ export function calendar({ value = '', min = '', max = '', locale = 'de-DE', wee
         weekStart,
         year: start.getFullYear(),
         month: start.getMonth(),
-        focused: value || toISODate(new Date()),
+        focused: initialFocus,
         today: toISODate(new Date()),
         weeks() {
             return buildMonth(this.year, this.month, this.weekStart);
@@ -35,11 +37,17 @@ export function calendar({ value = '', min = '', max = '', locale = 'de-DE', wee
                 ? new Intl.DateTimeFormat(this.locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(date)
                 : iso;
         },
+        // Monatswechsel per Pfeil: der Fokus-Tag zieht mit, damit im neuen Monat ein Tag tabindex=0 hat
         prevMonth() {
-            Object.assign(this, shiftMonth(this.year, this.month, -1));
+            this.showMonth(shiftMonth(this.year, this.month, -1));
         },
         nextMonth() {
-            Object.assign(this, shiftMonth(this.year, this.month, 1));
+            this.showMonth(shiftMonth(this.year, this.month, 1));
+        },
+        showMonth({ year, month }) {
+            this.year = year;
+            this.month = month;
+            this.focused = focusInMonth(this.focused, year, month, this.min, this.max);
         },
         pick(iso) {
             if (this.isDisabled(iso)) {
@@ -49,8 +57,9 @@ export function calendar({ value = '', min = '', max = '', locale = 'de-DE', wee
             this.focused = iso;
             this.$dispatch('milled-calendar-select', { value: iso });
         },
-        // Bewegt den Tastaturfokus auf einen Tag und blättert bei Bedarf in den passenden Monat.
-        focusDay(iso) {
+        // Bewegt den Tastaturfokus auf einen Tag und blättert bei Bedarf in den passenden Monat. An min/max bleibt er am Rand stehen.
+        focusDay(target) {
+            const iso = clampToRange(target, this.min, this.max);
             this.focused = iso;
             const date = parseISODate(iso);
             if (date && (date.getFullYear() !== this.year || date.getMonth() !== this.month)) {
@@ -67,7 +76,7 @@ export function calendar({ value = '', min = '', max = '', locale = 'de-DE', wee
             } else if (event.key === 'PageUp' || event.key === 'PageDown') {
                 event.preventDefault();
                 const moved = shiftMonth(this.year, this.month, event.key === 'PageUp' ? -1 : 1);
-                this.focusDay(toISODate(new Date(moved.year, moved.month, 1)));
+                this.focusDay(focusInMonth(this.focused, moved.year, moved.month));
             }
         },
     };

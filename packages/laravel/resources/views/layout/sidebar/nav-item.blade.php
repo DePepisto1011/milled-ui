@@ -32,12 +32,19 @@
     $isCurrent = (bool) $isCurrent;
 
     $classes = \Illuminate\Support\Arr::toCssClasses(['milled-nav-item', 'milled-nav-item--disabled' => $disabled]);
+
+    // In der eingeklappten Sidebar bleibt nur das Symbol: die Beschriftung ist dann nur noch für Screenreader da
+    // (zugänglicher Name), der Tooltip (title) zeigt sie beim Zeigen mit der Maus (nicht in der Liste einer Nav-Group, dort steht sie sichtbar)
+    $labelText = $icon ? trim(preg_replace('/\s+/', ' ', strip_tags((string) $slot))) : '';
+    $collapsedTitle = $labelText !== ''
+        ? "typeof collapsed !== 'undefined' && collapsed && \$el.closest('.milled-shell__sidebar') && ! \$el.closest('.milled-nav-group__items') ? ".\Illuminate\Support\Js::from($labelText).' : null'
+        : null;
 @endphp
 
 @if ($href)
-    <a href="{{ $disabled ? '#' : $href }}" {{ $attributes->class($classes)->merge(['aria-current' => $isCurrent ? 'page' : null, 'aria-disabled' => $disabled ? 'true' : null, 'tabindex' => $disabled ? '-1' : null]) }}>
+    <a href="{{ $disabled ? '#' : $href }}" @if ($collapsedTitle) x-bind:title="{{ $collapsedTitle }}" @endif {{ $attributes->class($classes)->merge(['aria-current' => $isCurrent ? 'page' : null, 'aria-disabled' => $disabled ? 'true' : null, 'tabindex' => $disabled ? '-1' : null]) }}>
 @else
-    <button type="button" @disabled($disabled) {{ $attributes->class($classes)->merge(['aria-current' => $isCurrent ? 'page' : null]) }}>
+    <button type="button" @disabled($disabled) @if ($collapsedTitle) x-bind:title="{{ $collapsedTitle }}" @endif {{ $attributes->class($classes)->merge(['aria-current' => $isCurrent ? 'page' : null]) }}>
 @endif
     @if ($icon)<milled:icon :name="$icon" class="milled-nav-item__icon" />@endif
     <span class="milled-nav-item__label">{{ $slot }}</span>

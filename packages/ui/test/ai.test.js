@@ -435,6 +435,30 @@ test('autoCollapse: collapseDelay -1 klappt nie von selbst zu', () => {
     assert.equal(instance.open, true);
 });
 
+test('autoCollapse und agentProgress: destroy() läuft ohne Fehler, stoppt den Zuklapp-Timer und trennt alle Beobachter', () => {
+    mock.timers.enable({ apis: ['setTimeout'] });
+    try {
+        let disconnected = 0;
+        const { instance, change } = mount(autoCollapse({ open: true, status: 'streaming', collapseOn: ['complete'], collapseDelay: 1000 }));
+        globalThis.MutationObserver.prototype.disconnect = () => disconnected++;
+        change('complete');
+        assert.doesNotThrow(() => instance.destroy());
+        assert.equal(instance.timer, null);
+        mock.timers.tick(2000);
+        assert.equal(instance.open, true, 'nach destroy() klappt nichts mehr zu');
+        assert.equal(disconnected, 1);
+
+        const root = { dataset: { status: 'running' }, querySelectorAll: () => [], contains: () => false };
+        const progress = Object.assign(agentProgress({ open: true, status: 'running' }), { $el: root });
+        progress.init();
+        disconnected = 0;
+        assert.doesNotThrow(() => progress.destroy());
+        assert.equal(disconnected, 2, 'Status- und Aufgaben-Beobachter');
+    } finally {
+        mock.timers.reset();
+    }
+});
+
 test('conversation: weiche Ränder nur, wo oben oder unten noch Inhalt liegt; initial und resize steuern das Scrollen', () => {
     const props = {};
     const viewport = { scrollHeight: 1000, clientHeight: 300, scrollTop: 0, style: { setProperty: (name, value) => (props[name] = value) }, scrollTo: (o) => (viewport.last = o) };

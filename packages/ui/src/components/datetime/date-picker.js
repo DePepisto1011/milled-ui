@@ -1,7 +1,7 @@
 /**
  * Milled – date picker (Alpine-Komponente)
  */
-import { formatDate, parseISODate } from '../../lib/calendar.js';
+import { focusInMonth, formatDate, parseISODate } from '../../lib/calendar.js';
 import { publish } from '../../lib/publish.js';
 import { calendar } from '../calendar/calendar.js';
 
@@ -23,6 +23,10 @@ export function datePicker(options = {}) {
             if (date) {
                 this.year = date.getFullYear();
                 this.month = date.getMonth();
+                // Fokus-Tag mitnehmen: sonst hat nach vorherigem Blättern kein Tag tabindex=0
+                this.focused = this.value;
+            } else {
+                this.focused = focusInMonth(this.focused, this.year, this.month, this.min, this.max);
             }
             this.$nextTick(() => this.$root.querySelector(`[data-iso="${this.focused}"]`)?.focus());
         },

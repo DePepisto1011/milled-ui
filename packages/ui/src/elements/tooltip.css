@@ -53,6 +53,9 @@
    Beim Einblenden startet die Animation dank @starting-style trotzdem. */
 .milled-tooltip:not(:hover, :focus-within) .milled-tooltip__bubble { display: none; }
 
+/* Mit Escape geschlossen (WCAG 1.4.13, Befund C1-04): bleibt aus, bis Zeiger oder Fokus neu hineinkommen */
+.milled-tooltip[data-dismissed='true'] .milled-tooltip__bubble { display: none; }
+
 @starting-style {
     .milled-tooltip:focus-within .milled-tooltip__bubble {
         opacity: 0;

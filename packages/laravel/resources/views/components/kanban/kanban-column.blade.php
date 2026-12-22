@@ -7,8 +7,15 @@
     Slots:
       default  Karten (kanban-card)
     Im Board mit editable zeigt die Spalte Griff, Stift (umbenennen), Löschen und unten "Karte hinzufügen".
+    Livewire: Die Spalte bekommt aus id einen festen wire:key (milled-kanban-column-{id}), außer es ist schon ein eigener gesetzt.
 --}}
 @props(['id', 'title'])
+
+@php
+    if (! $attributes->has('wire:key') && (string) $id !== '') {
+        $attributes = $attributes->merge(['wire:key' => 'milled-kanban-column-'.$id]);
+    }
+@endphp
 
 <section class="milled-column" data-milled-column data-id="{{ $id }}" aria-label="{{ $title }}" {{ $attributes }}>
     <header class="milled-column__header">

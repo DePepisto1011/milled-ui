@@ -1,9 +1,12 @@
 /**
- * Milled – carousel (Alpine-Komponente)
+ * Milled - carousel (Alpine-Komponente)
  */
+import { autoplayRuns, toggleAutoplay } from '../../lib/carousel.js';
+
 /**
  * Carousel: waagerecht scrollende Folien mit Einrasten (CSS scroll-snap).
  * Pfeile, Indikatoren und externe Bedienelemente (Name) steuern nur das Scrollen der Spur.
+ * Autoplay: läuft nur ohne userPaused (Knopf "Anhalten" oder eigene Bedienung, bleibt) und ohne Maus oder Fokus im Carousel.
  */
 export function carousel({ name = '', advance = 'slide', scroll = 'smooth', wrap = 'none', autoplay = false, interval = 5000, drag = true } = {}) {
     return {
@@ -13,20 +16,45 @@ export function carousel({ name = '', advance = 'slide', scroll = 'smooth', wrap
         current: 0,
         count: 0,
         timer: null,
-        paused: false,
+        autoplayActive: false,
+        userPaused: false,
+        hovered: false,
+        focused: false,
+        onResize: null,
         init() {
             this.$nextTick(() => this.update());
             if (drag) {
                 this.$nextTick(() => this.enableDrag());
             }
-            window.addEventListener('resize', () => this.update());
+            this.onResize = () => this.update();
+            window.addEventListener('resize', this.onResize);
             if (autoplay && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                this.autoplayActive = true;
                 this.timer = setInterval(() => {
-                    if (!this.paused) {
+                    if (autoplayRuns(this)) {
                         this.next(true);
                     }
                 }, Math.max(1000, Number(interval) || 5000));
             }
+        },
+        destroy() {
+            clearInterval(this.timer);
+            this.timer = null;
+            window.removeEventListener('resize', this.onResize);
+        },
+        // Knopf Anhalten/Abspielen
+        toggleAutoplay() {
+            Object.assign(this, toggleAutoplay({ userPaused: this.userPaused, hovered: this.hovered, focused: this.focused }));
+        },
+        // Eigene Bedienung (Pfeile, Tasten, Punkte, Ziehen) hält das Autoplay dauerhaft an, bis man wieder "Abspielen" wählt
+        pauseByUser() {
+            if (this.autoplayActive) {
+                this.userPaused = true;
+            }
+        },
+        // Fokus verlässt das Carousel erst, wenn das neue Ziel außerhalb liegt
+        focusOut(event) {
+            this.focused = this.$root.contains(event.relatedTarget);
         },
         /**
          * Ziehen mit Maus und Stift (wie eine Hand): Touch scrollt schon von selbst, hier kommt dasselbe Gefühl für Maus und Stift.
@@ -71,7 +99,7 @@ export function carousel({ name = '', advance = 'slide', scroll = 'smooth', wrap
                         return;
                     }
                     state.moved = true;
-                    this.paused = true;
+                    this.pauseByUser();
                     track.setPointerCapture(event.pointerId);
                     track.classList.add('is-dragging');
                     track.style.scrollSnapType = 'none';
@@ -170,7 +198,7 @@ export function carousel({ name = '', advance = 'slide', scroll = 'smooth', wrap
         },
         next(fromTimer = false) {
             if (!fromTimer) {
-                this.paused = true;
+                this.pauseByUser();
             }
             const track = this.$refs.track;
             if (!this.canNext) {
@@ -188,7 +216,7 @@ export function carousel({ name = '', advance = 'slide', scroll = 'smooth', wrap
             this.goTo(target === -1 ? slides.length - 1 : target);
         },
         prev() {
-            this.paused = true;
+            this.pauseByUser();
             const track = this.$refs.track;
             if (!this.canPrev) {
                 if (wrap === 'rewind') {

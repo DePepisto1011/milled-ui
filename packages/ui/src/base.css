@@ -20,6 +20,15 @@
     outline-offset: 2px;
 }
 
+/* Grundgröße aller Icons (<milled:icon>): 20 px, solange nichts anderes gesetzt ist. ":where" hat die Spezifität 0 und
+   steht in der Ebene base, deshalb gewinnt jede Komponentenregel und jede Tailwind-Klasse (z. B. size-4). Komponenten
+   steuern die Größe über --milled-icon-size (Befund C1-02). */
+:where(.milled-icon) {
+    flex: none;
+    width: var(--milled-icon-size, 1.25rem);
+    height: var(--milled-icon-size, 1.25rem);
+}
+
 /* Elemente im Dialog-/Menü-Inneren, die den Fokus per Skript bekommen, brauchen keinen sichtbaren Rahmen am Container */
 .milled-dialog:focus,
 .milled-dialog:focus-visible {

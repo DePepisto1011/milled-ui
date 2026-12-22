@@ -34,6 +34,9 @@
     Ereignisse (an die Karte, mit bubbles): milled-map-move { zoom, center, bearing, pitch } nach jeder Bewegung,
     milled-map-locate { longitude, latitude }, milled-map-marker-drag { name, longitude, latitude }, milled-map-popup-close { name }.
     Die MapLibre-Karte selbst steht am Element als element.milledMap (für eigene Aufrufe wie flyTo).
+
+    Livewire: Die Kartenfläche steht in wire:ignore und bleibt beim Neurendern erhalten. Markierungen, Fenster und Ebenen werden
+    nur beim Start gelesen; geänderte Orte setzt man über element.milledMap oder mit einem neuen wire:key an der Karte.
 --}}
 @props(['center' => null, 'zoom' => 1, 'minZoom' => 0, 'maxZoom' => 18, 'pitch' => 0, 'bearing' => 0, 'style' => null, 'styles' => null, 'theme' => null, 'ratio' => '16/9', 'height' => null, 'controls' => 'bottom-right', 'tools' => ['zoom', 'compass', 'locate', 'fullscreen'], 'interactive' => true, 'cooperative' => true, 'label' => null])
 
@@ -80,7 +83,8 @@
     x-data="milledMap(@js($options))"
     x-on:keydown.escape="closePopups()"
 >
-    <div x-ref="canvas" class="milled-map__canvas"></div>
+    {{-- MapLibre setzt hier Canvas, Markierungen und Fenster ein: Livewire darf das beim Neurendern nicht leeren --}}
+    <div x-ref="canvas" class="milled-map__canvas" wire:ignore></div>
 
     {{-- Markierungen, Fenster, Routen, Bögen und Cluster als Daten: MapLibre übernimmt sie, sobald die Karte bereit ist --}}
     <div class="milled-map__items" hidden>{{ $slot }}</div>

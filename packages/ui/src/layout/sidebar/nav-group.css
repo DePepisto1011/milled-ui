@@ -36,7 +36,6 @@
 
 .milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-nav-group[data-flyout='true'] > .milled-nav-group__items { display: flex; }
 .milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-nav-group__chevron { display: none; }
-.milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-nav-group__items .milled-nav-item__label { display: inline; }
 .milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-nav-group__items .milled-nav-item { justify-content: flex-start; padding-inline: 0.75rem; }
 .milled-shell[data-collapsed='true'] .milled-shell__sidebar .milled-nav-group__title {
     display: block;

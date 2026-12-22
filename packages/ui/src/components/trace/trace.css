@@ -50,12 +50,14 @@ a.milled-trace__line:hover {
 .milled-trace__dot { width: 0.375rem; height: 0.375rem; background: currentColor; border-radius: 50%; opacity: 0.6; }
 
 .milled-trace__title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.milled-trace__description { flex: none; font-size: 0.8125rem; color: var(--color-milled-muted); opacity: 0.85; }
+.milled-trace__description { flex: none; font-size: 0.8125rem; color: var(--color-milled-muted); }
 .milled-trace__chevron { flex: none; width: 0.875rem; height: 0.875rem; margin-left: auto; transition: transform 0.15s ease; }
 .milled-trace__chevron[data-open='true'] { transform: rotate(90deg); }
 
 .milled-trace__item--error .milled-trace__line { color: var(--color-milled-danger-text); }
-.milled-trace__item--pending .milled-trace__line { opacity: 0.6; }
+/* Offen: leerer Kreis als Symbol, Text bleibt in --color-milled-muted mit voller Deckkraft (Inhalt, kein gesperrtes Element) */
+.milled-trace__item--pending .milled-trace__line { color: var(--color-milled-muted); }
+.milled-trace__circle { width: var(--spacing-milled-2); height: var(--spacing-milled-2); border: 1px solid currentColor; border-radius: 50%; }
 
 /* L�uft: Ladekreis und schimmernder Titel */
 .milled-trace__spinner {

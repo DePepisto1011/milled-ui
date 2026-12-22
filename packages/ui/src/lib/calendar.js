@@ -75,6 +75,27 @@ export function shiftMonth(year, month, delta) {
     return { year: date.getFullYear(), month: date.getMonth() };
 }
 
+/** Hält ein ISO-Datum in [min, max]: davor wird es min, danach max (leere Grenze = offen). */
+export function clampToRange(iso, min, max) {
+    if (min && iso < min) {
+        return min;
+    }
+    if (max && iso > max) {
+        return max;
+    }
+    return iso;
+}
+
+/**
+ * Welcher Tag hat nach einem Monatswechsel den Tastaturfokus (tabindex=0)? Derselbe Tag im Zielmonat, auf die Monatslänge
+ * begrenzt (31. Januar => 28./29. Februar), ohne gültigen Ausgangstag der 1. Liegt er außerhalb von min/max, gilt der Rand.
+ */
+export function focusInMonth(focused, year, month, min = '', max = '') {
+    const day = parseISODate(focused)?.getDate() ?? 1;
+    const length = new Date(year, month + 1, 0).getDate();
+    return clampToRange(toISODate(new Date(year, month, Math.min(day, length))), min, max);
+}
+
 /** Kurze Wochentagsnamen in der gewünschten Sprache, beginnend mit weekStart. */
 export function weekdayLabels(locale = 'de-DE', weekStart = 1) {
     const formatter = new Intl.DateTimeFormat(locale, { weekday: 'short' });

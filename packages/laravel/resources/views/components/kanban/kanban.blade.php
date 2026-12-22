@@ -32,6 +32,11 @@
       milled-kanban-column-move    { id, index }                        Spalte verschoben
       milled-kanban-column-delete  { id, to, moved }                    Spalte gelöscht, moved Karten nach to verschoben
     Von außen eine neue Karte in der ersten Spalte beginnen: window.dispatchEvent(new CustomEvent('milled-kanban-new-card')).
+
+    Livewire: Spalten und Karten tragen aus ihrer id einen festen wire:key. Das Board ändert die Reihenfolge nur im Browser.
+    Entweder speichern die Handler jede Änderung (move, add, rename, delete) und die Komponente rendert die neue Ordnung,
+    oder das Board steht bei rein clientseitiger Nutzung in wire:ignore. Sonst springen Karten nach dem Neurendern zurück,
+    und im Browser angelegte Karten verschwinden.
 --}}
 @props(['editable' => false])
 

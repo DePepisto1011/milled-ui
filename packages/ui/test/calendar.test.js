@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {
     toISODate, parseISODate, buildMonth, isOutOfRange, addDays, shiftMonth,
     weekdayLabels, formatDate, minuteOptions, timeSlots, formatTime, parseTime, formatFileSize, validateFiles,
+    clampToRange, focusInMonth,
 } from '../src/lib/calendar.js';
+import { calendar } from '../src/components/calendar/calendar.js';
 
 test('toISODate / parseISODate: Hin- und Rückweg', () => {
     assert.equal(toISODate(new Date(2025, 2, 5)), '2025-03-05');
@@ -110,4 +112,39 @@ test('validateFiles: Endung als Regel (.pdf) und ohne Regeln', () => {
     const f = [{ name: 'X.PDF', size: 1, type: '' }];
     assert.equal(validateFiles(f, { accept: '.pdf' }).ok.length, 1);
     assert.equal(validateFiles(f, {}).ok.length, 1);
+});
+
+test('clampToRange / focusInMonth: gleicher Tag im Zielmonat, auf Monatslänge und min/max begrenzt', () => {
+    assert.equal(clampToRange('2025-03-01', '2025-03-05', ''), '2025-03-05');
+    assert.equal(clampToRange('2025-03-10', '', '2025-03-05'), '2025-03-05');
+    assert.equal(clampToRange('2025-03-03', '', ''), '2025-03-03');
+    assert.equal(focusInMonth('2025-03-14', 2025, 3), '2025-04-14');
+    assert.equal(focusInMonth('2025-01-31', 2025, 1), '2025-02-28');
+    assert.equal(focusInMonth('2024-01-31', 2024, 1), '2024-02-29');
+    assert.equal(focusInMonth('kaputt', 2025, 5), '2025-06-01');
+    assert.equal(focusInMonth('2025-03-14', 2025, 3, '', '2025-04-10'), '2025-04-10');
+});
+
+test('calendar: nach Monatswechsel liegt der Fokus-Tag (tabindex=0) im neuen Monat', () => {
+    const inMonth = (c) => c.weeks().flat().some((day) => day.inMonth && day.iso === c.focused);
+    const c = calendar({ value: '2025-01-31' });
+    c.nextMonth();
+    assert.equal(c.focused, '2025-02-28');
+    assert.ok(inMonth(c));
+    c.prevMonth();
+    c.prevMonth();
+    assert.equal(c.focused, '2024-12-28');
+    assert.ok(inMonth(c));
+});
+
+test('calendar: Fokus springt nie auf gesperrte Tage, sondern bleibt an min/max stehen', () => {
+    const c = Object.assign(calendar({ value: '2025-03-10', min: '2025-03-05', max: '2025-03-20' }), { $nextTick: () => {}, $root: null });
+    c.focusDay('2025-03-01');
+    assert.equal(c.focused, '2025-03-05');
+    c.focusDay('2025-04-02');
+    assert.equal(c.focused, '2025-03-20');
+    assert.equal(c.month, 2, 'kein Sprung in einen Monat außerhalb der Grenzen');
+    const ohneWert = calendar({ min: '2999-01-10' });
+    assert.equal(ohneWert.focused, '2999-01-10', 'heute liegt vor min: Fokus auf min');
+    assert.equal(ohneWert.year, 2999);
 });

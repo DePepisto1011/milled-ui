@@ -3,7 +3,8 @@
 
     Was: Suchfeld mit filterbarer Liste (Strg/Cmd + K). Einträge sind <milled:command-item>.
     Warum: Schneller Zugriff auf Aktionen per Tastatur. Öffnen geht auch mit <milled:command-trigger> um einen Knopf
-           oder per Ereignis (milled-open, Name "command")
+           oder per Ereignis (milled-open, Name "command"); milled-close mit diesem Namen oder ohne Namen schließt sie.
+           Offen bleibt Tab in der Palette und die Seite dahinter scrollt nicht.
 
     Props:
       teleport     body | #id | .klasse | false: wohin der Overlay im Dokument verschoben wird (Standard: body); dort wirken weder transform, filter, overflow noch z-index der Umgebung auf ihn; false lässt ihn an Ort und Stelle (z. B. in einer Vorschau mit eigenem Preset)
@@ -23,20 +24,24 @@
 @endphp
 
 <div
-    x-data="milledCommand"
+    x-data="milledCommand({ name: @js($name ?? 'command') })"
     @if ($shortcut) x-on:keydown.window="($event.ctrlKey || $event.metaKey) && $event.key.toLowerCase() === '{{ $shortcut }}' && ($event.preventDefault(), show())" @endif
     {{-- Mit name öffnet nur das passende Ereignis; ohne name jedes Ereignis ohne Namen --}}
     x-on:milled-command-open.window="({{ $name ? "'".$name."'" : 'null' }}) === (typeof $event.detail === 'string' ? $event.detail : null) && show()"
-    x-on:milled-open.window="((d) => { const n = typeof d === 'string' ? d : (d?.name ?? d?.[0] ?? null); const t = d?.type ?? null; return n === @js($name ?? 'command') && (t === null || t === 'command') })($event.detail) && show()"
+    {{-- milled-open / milled-close: Name (Standard "command") und optional die Art "command"; milled-close ohne Namen schließt alle --}}
+    x-on:milled-open.window="onOpen($event)"
+    x-on:milled-close.window="onClose($event)"
     {{ $attributes }}
 >
     {!! $teleportOpen !!}
     <div x-show="open" x-cloak x-transition.opacity.duration.100ms class="milled-command-backdrop" x-on:click.self="close()" x-on:keydown.escape.window="open && close()">
         <div
+            x-ref="dialog"
             class="milled-command"
             role="dialog"
             aria-modal="true"
             aria-label="{{ $label }}"
+            x-on:keydown.tab="trap($event)"
             x-on:keydown.arrow-down.prevent="move(1)"
             x-on:keydown.arrow-up.prevent="move(-1)"
             x-on:keydown.enter.prevent="choose()"

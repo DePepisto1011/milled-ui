@@ -16,12 +16,18 @@
 
 @php
     $eventName = $event === 'search' ? 'milled-search-open' : 'milled-command-open';
+    $shortcutKey = $shortcut ? strtoupper((string) $shortcut) : null;
 @endphp
 
+{{-- Fester zugänglicher Name: eingeklappt ist die Beschriftung nur noch für Screenreader da, die Lupe ist dekorativ;
+     der Tooltip (title) erscheint nur in der eingeklappten Sidebar --}}
 <button
     type="button"
     x-data
     x-on:click="$dispatch('{{ $eventName }}'{{ $target ? ", '".$target."'" : '' }})"
+    x-bind:title="typeof collapsed !== 'undefined' && collapsed && $el.closest('.milled-shell__sidebar') ? @js($placeholder) : null"
+    aria-label="{{ $placeholder }}"
+    @if ($shortcutKey) aria-keyshortcuts="Control+{{ $shortcutKey }} Meta+{{ $shortcutKey }}" @endif
     {{ $attributes->class('milled-sidebar-search') }}
 >
     <milled:icon name="magnifying-glass" class="size-4 shrink-0" />

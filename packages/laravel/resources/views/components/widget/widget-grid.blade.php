@@ -18,6 +18,10 @@
     Slots:
       default  die <milled:widget-column>-Einträge (oder Widgets direkt, ohne Anpassen-Modus)
       catalog  Widgets, die anfangs nicht angezeigt werden, aber über "Widget hinzufügen" einsetzbar sind (nur mit editable; brauchen name und title)
+
+    Livewire: Widgets und Spalten mit name tragen einen festen wire:key, so landen Inhalte nach dem Neurendern in der richtigen Karte.
+              Die Anordnung aus dem Browser kennt der Server aber nicht. Wer die Komponente neu rendert, setzt wire:ignore an das Raster
+              und legt bewegliche Inhalte in eigene Livewire-Kinder, oder speichert das Layout selbst und rendert es so.
 --}}
 @props(['editable' => false, 'name' => null, 'label' => null])
 
@@ -79,6 +83,7 @@
                 col.dataset.column = id;
                 col.dataset.span = span;
                 col.dataset.dynamic = 'true';
+                if (col.hasAttribute('wire:key')) { col.setAttribute('wire:key', 'milled-widget-column-' + id) }
                 col.querySelectorAll('[id]').forEach((el) => { el.id = el.id + '-' + id });
                 col.querySelectorAll('[aria-controls]').forEach((el) => { el.setAttribute('aria-controls', el.getAttribute('aria-controls') + '-' + id) });
                 this.spans[id] = span;

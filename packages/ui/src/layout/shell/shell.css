@@ -90,11 +90,22 @@
 /* Eingeklappte Sidebar: schmale Leiste, nur Symbole */
 .milled-shell { --milled-sidebar-width: 16rem; }
 .milled-shell[data-collapsed='true'] > .milled-shell__sidebar > .milled-sidebar { width: 4.5rem; padding-inline: 0.75rem; align-items: center; }
+/* Beschriftungen nur visuell verstecken (Regeln von .milled-sr-only), nie mit display: none: sie bleiben der zugängliche
+   Name der Symbol-Knöpfe (nav-item, nav-group, sidebar-search). Die Liste einer Nav-Group (Flyout) zeigt ihre Beschriftungen. */
 .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-collapse-hide,
-.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-nav-item__label,
+.milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-nav-item__label:not(.milled-nav-group__items .milled-nav-item__label),
 .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-nav-item__badge,
 .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__group-label {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    border: 0;
 }
 
 .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-nav-item { justify-content: center; padding-inline: 0.5rem; }

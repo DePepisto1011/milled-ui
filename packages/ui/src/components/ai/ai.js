@@ -99,7 +99,6 @@ export function autoCollapse({ open = false, status = '', collapseOn = [], openO
 
         destroy() {
             this.observer?.disconnect();
-            this.stopMeter();
             this.cancelCollapse();
         },
     };

@@ -136,10 +136,11 @@
     --milled-btn-bg-hover: color-mix(in srgb, var(--color-milled-primary) 10%, transparent);
 }
 
-/* Outline in Gefahr-Farbe, z. B. für "Konto löschen" */
+/* Outline in Gefahr-Farbe, z. B. für "Konto löschen". Schrift in danger-text (≥ 4,5 : 1 auf allen Flächen, Befund C1-05),
+   der Rahmen bleibt in der Grundfarbe. */
 .milled-btn--outline-danger {
     --milled-btn-bg: transparent;
-    --milled-btn-fg: var(--color-milled-danger);
+    --milled-btn-fg: var(--color-milled-danger-text);
     --milled-btn-border: var(--color-milled-danger);
     --milled-btn-bg-hover: color-mix(in srgb, var(--color-milled-danger) 10%, transparent);
 }

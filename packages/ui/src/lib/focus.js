@@ -45,3 +45,36 @@ export function nextFocusIndex(current, length, backwards = false) {
     }
     return (current + (backwards ? -1 : 1) + length) % length;
 }
+
+/**
+ * Fokus-Falle: hält Tab und Shift+Tab innerhalb von root (mit Umbruch an den Enden). Andere Tasten bleiben unberührt.
+ * Gibt es in root nichts Fokussierbares, bekommt root selbst den Fokus (braucht dann tabindex="-1").
+ *
+ * @param {HTMLElement|null} root
+ * @param {KeyboardEvent} event
+ * @param {Document} [doc]
+ */
+export function trapFocus(root, event, doc = globalThis.document) {
+    if (!root) {
+        return;
+    }
+    cycleFocus(focusables(root), event, root, doc);
+}
+
+/**
+ * Fokus-Falle über eine feste Liste: Tab und Shift+Tab wandern nur zwischen items (mit Umbruch an den Enden), z. B. zwischen
+ * dem Menü-Knopf in der Kopfzeile und den Links eines Handy-Menüs, das am Ende des body liegt.
+ *
+ * @param {HTMLElement[]} items     fokussierbare Elemente in Tab-Reihenfolge
+ * @param {KeyboardEvent} event
+ * @param {HTMLElement|null} [fallback] bekommt den Fokus, wenn items leer ist
+ * @param {Document} [doc]
+ */
+export function cycleFocus(items, event, fallback = null, doc = globalThis.document) {
+    if (event.key !== 'Tab') {
+        return;
+    }
+    event.preventDefault();
+    const next = nextFocusIndex(items.indexOf(doc.activeElement), items.length, event.shiftKey);
+    (items[next] ?? fallback)?.focus();
+}

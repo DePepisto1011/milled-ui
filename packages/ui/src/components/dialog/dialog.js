@@ -21,6 +21,26 @@ export function overlayTarget(detail) {
 }
 
 /**
+ * Gilt ein Ereignis milled-open / milled-close für dieses Overlay? Der Name muss passen, eine angegebene Art ebenfalls.
+ * Beim Schließen (closing) gilt ein Ereignis ohne Namen für alle Overlays (wie bei Modal und Drawer).
+ *
+ * @param {unknown} detail  event.detail
+ * @param {string} name     Name des Overlays
+ * @param {string|null} type Art des Overlays (modal | drawer | search | command)
+ * @param {boolean} [closing]
+ * @returns {boolean}
+ */
+export function overlayMatches(detail, name, type, closing = false) {
+    const target = overlayTarget(detail);
+
+    if (closing && target.name === null) {
+        return true;
+    }
+
+    return target.name === name && (target.type === null || target.type === type);
+}
+
+/**
  * Overlay (Modal und Drawer): öffnet per Ereignis, hält den Fokus im Dialog, schließt mit Esc.
  * Öffnen:    $dispatch('milled-open', { name: 'name', type: 'modal' })  oder wie früher $dispatch('milled-modal-open', 'name')
  * Schließen: $dispatch('milled-close', { name: 'name' })  (ohne Namen = alle)

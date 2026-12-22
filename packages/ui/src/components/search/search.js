@@ -3,6 +3,7 @@
  */
 import { cleanResults, filterResults, groupResults, moveIndex } from '../../lib/search.js';
 import { lockScroll, unlockScroll } from '../../lib/scroll-lock.js';
+import { overlayMatches } from '../dialog/dialog.js';
 
 /**
  * Such-Overlay: Eingabe, Treffer aus einer festen Liste (items) oder von einer Adresse (source), Auswahl per Pfeiltasten
@@ -30,6 +31,18 @@ export function search({ items = [], source = null, min = 1, limit = 8, name = n
             const detail = typeof event.detail === 'string' ? event.detail : null;
             return detail === name;
         },
+        /** Ereignis milled-open: öffnet, wenn Name (Standard "search") und ggf. die Art "search" passen. */
+        onOpen(event) {
+            if (overlayMatches(event.detail, name ?? 'search', 'search')) {
+                this.show();
+            }
+        },
+        /** Ereignis milled-close: schließt bei passendem Namen oder ohne Namen (dann alle Overlays). */
+        onClose(event) {
+            if (overlayMatches(event.detail, name ?? 'search', 'search', true)) {
+                this.close();
+            }
+        },
 
         /** Kurzbefehle: "/" außerhalb von Eingabefeldern, "mod+k" mit Strg oder Cmd (auch mehrere, z. B. ["/", "mod+k"]). */
         onKey(event) {
@@ -55,6 +68,10 @@ export function search({ items = [], source = null, min = 1, limit = 8, name = n
         },
 
         show() {
+            // Schon offen: nicht noch einmal sperren (die Sperre zählt mit)
+            if (this.open) {
+                return;
+            }
             this.previous = document.activeElement;
             this.open = true;
             this.reset();
@@ -62,6 +79,10 @@ export function search({ items = [], source = null, min = 1, limit = 8, name = n
             this.$nextTick(() => this.$refs.input?.focus());
         },
         close() {
+            // Nur ein offenes Overlay gibt seine Scroll-Sperre frei (milled-close ohne Namen trifft auch geschlossene).
+            if (!this.open) {
+                return;
+            }
             this.open = false;
             this.cancel();
             unlockScroll();

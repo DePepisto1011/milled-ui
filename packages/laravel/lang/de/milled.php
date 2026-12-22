@@ -178,6 +178,8 @@ return [
         'previous' => 'Vorherige Folie',
         'next' => 'Nächste Folie',
         'slide_of' => 'Folie :current von :total',
+        'pause_autoplay' => 'Automatisches Abspielen anhalten',
+        'start_autoplay' => 'Automatisch abspielen',
     ],
     'pagination' => [
         'label' => 'Seitennavigation',
@@ -258,6 +260,10 @@ return [
         'hint_select' => 'zum Auswählen',
         'hint_navigate' => 'zum Navigieren',
         'hint_close' => 'zum Schließen',
+    ],
+    'markdown' => [
+        'image' => 'Bild: :alt',
+        'image_untitled' => 'Bild',
     ],
     'ai' => [
         'conversation' => 'Unterhaltung',

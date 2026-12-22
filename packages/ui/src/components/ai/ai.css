@@ -1,40 +1,39 @@
 /* Milled – KI-Bausteine (Text Shimmer, Loader, Chat Message, Quellen, Prompt-Vorschläge, Thread-Liste) */
 
 /* ---------- Text Shimmer ----------
-   Der Text steht blass (45 %); eine Kopie darüber in voller Farbe wird von einem wandernden Streifen sichtbar gemacht.
-   Nur die Maske bewegt sich (keine Neuberechnung des Layouts). Die Farbe kommt vom Text (currentColor). */
+   Der Text steht immer in voller Farbe (nie per opacity abgeschwächt, C6-03). Hinter ihm wandert ein heller Streifen aus
+   --color-milled-hover (ink 6 % bzw. 8 %); nur die Hintergrund-Position bewegt sich (keine Neuberechnung des Layouts).
+   Kontrast rechnerisch, ungünstigster Fall muted-Text (Reasoning-Trigger):
+   Frost    muted #65645d auf surface #fff 5,9 : 1, mitten im Streifen (≈ #f0f0f0) ≈ 5,2 : 1, auf sunken #ebe9e3 ≈ 4,6 : 1;
+   Graphite muted #a3a199 auf surface #19191d 6,8 : 1, mitten im Streifen (≈ #2b2b2e) ≈ 5,5 : 1. Alles ≥ 4,5 : 1. */
 .milled-shimmer {
     position: relative;
     display: inline-block;
 }
 
+/* Der Text liegt über dem Streifen: positioniert und im Baum nach ::before */
 .milled-shimmer__base {
-    opacity: 0.45;
+    position: relative;
 }
 
-.milled-shimmer::after {
+.milled-shimmer::before {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    content: attr(data-text);
-    content: attr(data-text) / '';
-    -webkit-mask-image: linear-gradient(100deg, transparent 35%, #000 50%, transparent 65%);
-    mask-image: linear-gradient(100deg, transparent 35%, #000 50%, transparent 65%);
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-size: 250% 100%;
-    mask-size: 250% 100%;
-    animation: milled-shimmer 2.2s linear infinite;
+    content: '';
+    background: linear-gradient(100deg, transparent 35%, var(--color-milled-hover) 50%, transparent 65%) no-repeat;
+    background-size: 250% 100%;
+    border-radius: var(--radius-milled-small);
+    animation: milled-shimmer-band 2.2s linear infinite;
 }
 
-@keyframes milled-shimmer {
-    from { -webkit-mask-position: 150% 0; mask-position: 150% 0; }
-    to { -webkit-mask-position: -50% 0; mask-position: -50% 0; }
+@keyframes milled-shimmer-band {
+    from { background-position: 150% 0; }
+    to { background-position: -50% 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .milled-shimmer::after { display: none; }
-    .milled-shimmer__base { opacity: 1; }
+    .milled-shimmer::before { display: none; }
 }
 
 /* ---------- Loader ---------- */
@@ -1617,15 +1616,16 @@ button.milled-chat-source {
     border-radius: var(--radius-milled-input);
 }
 
+/* Fokus mit Ring (C6-05): eine Fläche allein wäre schwächer als die gewählte Option und erreicht keine 3 : 1 */
 .milled-model__option:focus-visible {
     background: color-mix(in srgb, var(--color-milled-sunken) 60%, transparent);
-    outline: 0;
+    outline: 2px solid var(--color-milled-ring);
+    outline-offset: -2px;
 }
 
 @media (hover: hover) {
     .milled-model__option:hover {
         background: color-mix(in srgb, var(--color-milled-sunken) 60%, transparent);
-        outline: 0;
     }
 }
 
@@ -1707,9 +1707,10 @@ button.milled-chat-source {
     animation: milled-ai-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
-/* Läuft ein Agent, atmet seine Kopfzeile leicht */
-@keyframes milled-ai-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
-.milled-agent--running .milled-agent__summary { animation: milled-ai-breathe 2s ease-in-out infinite; }
+/* Läuft ein Agent, atmet seine Marke in der Kopfzeile leicht (Größe statt Deckkraft). Der Zusammenfassungstext bleibt in
+   voller Farbe (C6-04): muted auf surface 5,9 : 1 (Frost) bzw. 6,8 : 1 (Graphite), Statuswort in ink deutlich darüber. */
+@keyframes milled-ai-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.8); } }
+.milled-agent--running > .milled-agent__header .milled-agent__mark { animation: milled-ai-breathe 2s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
     .milled-chat-message,
@@ -1730,7 +1731,7 @@ button.milled-chat-source {
     .milled-agent__mark > svg,
     .milled-cot__mark > svg,
     .milled-tool__state > svg,
-    .milled-agent--running .milled-agent__summary {
+    .milled-agent--running > .milled-agent__header .milled-agent__mark {
         animation: none !important;
     }
 }

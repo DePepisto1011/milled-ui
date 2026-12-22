@@ -87,6 +87,13 @@ export function kanban() {
         fromTemplate(selector) {
             return this.$root.querySelector(selector)?.content.firstElementChild?.cloneNode(true) ?? null;
         },
+        // Neue Kennung für einen Klon aus der Vorlage; ein wire:key aus der Vorlage wird mitgeführt, damit er eindeutig bleibt
+        assignId(element, id, keyPrefix) {
+            element.dataset.id = id;
+            if (element.hasAttribute('wire:key')) {
+                element.setAttribute('wire:key', keyPrefix + id);
+            }
+        },
 
         // ---------- Karten ziehen ----------
         start(event) {
@@ -332,7 +339,7 @@ export function kanban() {
             if (!column) {
                 return;
             }
-            column.dataset.id = this.uid('spalte');
+            this.assignId(column, this.uid('spalte'), 'milled-kanban-column-');
             this.board().insertBefore(column, this.board().querySelector('[data-milled-add-column]'));
             this.refreshCounts();
             this.status = t('kanban.column_added');
@@ -425,7 +432,7 @@ export function kanban() {
             if (!card) {
                 return;
             }
-            card.dataset.id = this.uid('karte');
+            this.assignId(card, this.uid('karte'), 'milled-kanban-card-');
             (card.querySelector('[data-milled-card-title]') ?? card.querySelector('.milled-card-item__body') ?? card).textContent = title;
             const list = this.listOf(column);
             list.appendChild(card);

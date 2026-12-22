@@ -103,7 +103,7 @@
 }
 
 .milled-bento__item--primary .milled-bento__text,
-.milled-bento__item--accent .milled-bento__text { color: inherit; opacity: 0.85; }
+.milled-bento__item--accent .milled-bento__text { color: inherit; } /* *-contrast in voller Deckkraft (C7-01): Frost #fff auf #2f7f73 4,8 : 1, Graphite #0b1513 auf #5fb3a5 7,5 : 1 */
 
 .milled-bento__item--primary .milled-bento__icon,
 .milled-bento__item--accent .milled-bento__icon { color: inherit; background: color-mix(in srgb, currentColor 18%, transparent); }

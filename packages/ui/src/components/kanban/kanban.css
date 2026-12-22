@@ -326,6 +326,12 @@
     outline-offset: 2px;
 }
 
+/* Fokus schlägt den gestrichelten Umriss: sonst ist die fokussierte Karte im Modus "Anpassen" nicht zu erkennen */
+.milled-kanban--editable .milled-card-item:focus-visible {
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: var(--milled-ring-offset);
+}
+
 .milled-kanban--editable .milled-card-item__actions {
     display: inline-flex;
 }

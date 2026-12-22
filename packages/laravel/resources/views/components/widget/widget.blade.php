@@ -26,6 +26,8 @@
       legend   Legende rechts oben, z. B. <milled:widget-legend-item color="var(--color-milled-primary)">Besucher</milled:widget-legend-item>
       actions  Aktionen rechts oben, z. B. ein Zeitraum-Auswahlfeld oder ein Menü
       footer   Zeile unter der Inhaltsfläche, z. B. "Zuletzt aktualisiert vor 5 Minuten"
+
+    Livewire: Mit name bekommt das Widget einen festen wire:key (milled-widget-{name}), außer es ist schon ein eigener gesetzt.
 --}}
 @props(['title' => null, 'description' => null, 'flush' => false, 'heading' => 'h3', 'tone' => 'default', 'glow' => false, 'span' => 12, 'resizable' => false, 'name' => null, 'spans' => [3, 4, 6, 8, 9, 12]])
 
@@ -41,6 +43,10 @@
     $attributes = $attributes->class(['milled-widget', 'milled-widget--resizable' => $resizable])->merge(['style' => '--milled-span: '.$span]);
     if ($name) {
         $attributes = $attributes->merge(['data-widget' => $name, 'data-widget-title' => $title]);
+        // Fester wire:key aus name: Livewire ordnet das Widget nach dem Neurendern zu, auch wenn es im Browser verschoben wurde
+        if (! $attributes->has('wire:key')) {
+            $attributes = $attributes->merge(['wire:key' => 'milled-widget-'.$name]);
+        }
     }
     if ($resizable) {
         $attributes = $attributes->merge([

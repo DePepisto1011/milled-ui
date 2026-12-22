@@ -9,7 +9,7 @@
     Header-Layout:   Slot "header" mit <milled:navbar variant="flat" :sticky="true" :collapsible="true">.
     Einklappen:      Mit collapsible lässt sich die Sidebar am Desktop zu einer schmalen Leiste einklappen
                      (<milled:sidebar-toggle> im Kopf der Sidebar). Elemente mit der Klasse milled-collapse-hide
-                     verschwinden dabei (z. B. Namen und Beschriftungen).
+                     werden dabei nur visuell versteckt (z. B. Namen und Beschriftungen); Screenreader lesen sie weiter.
     Fläche:          inset zeigt den Hauptbereich als abgesetzte Fläche; container begrenzt die Breite.
     Höhe:            Standard ist die volle Fensterhöhe; in Vorschauen lässt sie sich mit der Variable --milled-shell-height setzen.
 

@@ -4,10 +4,15 @@ namespace Milled;
 
 use Illuminate\Support\Facades\Blade;
 use League\CommonMark\Environment\Environment;
+use League\CommonMark\Event\DocumentParsedEvent;
 use League\CommonMark\Extension\CommonMark\CommonMarkCoreExtension;
+use League\CommonMark\Extension\CommonMark\Node\Inline\Image;
+use League\CommonMark\Extension\CommonMark\Node\Inline\Link;
 use League\CommonMark\Extension\ExternalLink\ExternalLinkExtension;
 use League\CommonMark\Extension\GithubFlavoredMarkdownExtension;
 use League\CommonMark\MarkdownConverter;
+use League\CommonMark\Node\Inline\Text;
+use League\CommonMark\Node\StringContainerInterface;
 
 /**
  * Milled - Markdown
@@ -19,14 +24,19 @@ use League\CommonMark\MarkdownConverter;
  *        Aufgabenlisten, automatische Links). Codeblöcke werden zu <milled:code-block> mit der Sprache als Titel.
  *        Beim Streaming (Text noch unvollständig) werden offene Codeblöcke, Inline-Code und Fettdruck geschlossen und ein Cursor
  *        angehängt, damit die Darstellung nicht flackert.
+ *        Bilder lädt der Text nur mit Freigabe (images): Eine Bild-URL in einer KI-Antwort kann Daten an fremde Server tragen
+ *        (Prompt-Injection), und der Browser lüde sie sofort. Ohne Freigabe wird ein Bild deshalb ein Link "Bild: alt", mit Freigabe
+ *        ein <img loading="lazy" referrerpolicy="no-referrer">. Statt true geht auch eine Liste erlaubter Hosts.
  */
 class Markdown
 {
     /**
      * @param  bool  $streaming  Antwort ist noch unvollständig: Offenes reparieren und einen Cursor anhängen
      * @param  bool  $newTab  externe Links in einem neuen Tab öffnen
+     * @param  bool|list<string>  $images  Bilder anzeigen: false = als Link (Standard), true = alle, Liste = nur von diesen Hosts
+     *                                     (eine relative Adresse zählt als Host der App)
      */
-    public static function toHtml(string $text, bool $streaming = false, bool $newTab = true): string
+    public static function toHtml(string $text, bool $streaming = false, bool $newTab = true, bool|array $images = false): string
     {
         $text = str_replace("\r\n", "\n", $text);
 
@@ -34,7 +44,7 @@ class Markdown
             $text = self::repair($text);
         }
 
-        $html = trim(self::converter($newTab)->convert($text)->getContent());
+        $html = trim(self::converter($newTab, $images)->convert($text)->getContent());
         $html = self::codeBlocks($html);
         $html = preg_replace('~<table>.*?</table>~s', '<div class="milled-markdown__table">$0</div>', $html) ?? $html;
 
@@ -86,7 +96,10 @@ class Markdown
         return $text;
     }
 
-    protected static function converter(bool $newTab): MarkdownConverter
+    /**
+     * @param  bool|list<string>  $images
+     */
+    protected static function converter(bool $newTab, bool|array $images = false): MarkdownConverter
     {
         $host = parse_url((string) config('app.url'), PHP_URL_HOST);
 
@@ -106,8 +119,85 @@ class Markdown
         $environment->addExtension(new CommonMarkCoreExtension);
         $environment->addExtension(new GithubFlavoredMarkdownExtension);
         $environment->addExtension(new ExternalLinkExtension);
+        // Läuft vor der Link-Kennzeichnung (Priorität -50), damit ein zum Link gewordenes Bild wie jeder externe Link behandelt wird
+        $environment->addEventListener(DocumentParsedEvent::class, fn (DocumentParsedEvent $event) => self::guardImages($event, $images, $host ?: null));
 
         return new MarkdownConverter($environment);
+    }
+
+    /**
+     * Freigegebene Bilder laden träge und ohne Referrer; alle anderen werden ein Link "Bild: alt" auf dieselbe Adresse.
+     *
+     * @param  bool|list<string>  $images
+     */
+    protected static function guardImages(DocumentParsedEvent $event, bool|array $images, ?string $appHost): void
+    {
+        $found = [];
+        foreach ($event->getDocument()->iterator() as $node) {
+            if ($node instanceof Image) {
+                $found[] = $node;
+            }
+        }
+
+        foreach ($found as $image) {
+            if (self::imageAllowed($image->getUrl(), $images, $appHost)) {
+                $image->data->set('attributes/loading', 'lazy');
+                $image->data->set('attributes/referrerpolicy', 'no-referrer');
+
+                continue;
+            }
+
+            $alt = self::altText($image);
+            $label = new Text($alt === '' ? __('milled::milled.markdown.image_untitled') : __('milled::milled.markdown.image', ['alt' => $alt]));
+            // Steht das Bild schon in einem Link ([![…](bild)](ziel)), bleibt nur der Text: Links lassen sich nicht verschachteln
+            if (self::insideLink($image)) {
+                $image->replaceWith($label);
+
+                continue;
+            }
+            $link = new Link($image->getUrl(), null, $image->getTitle());
+            $link->appendChild($label);
+            $image->replaceWith($link);
+        }
+    }
+
+    /**
+     * @param  bool|list<string>  $images
+     */
+    protected static function imageAllowed(string $url, bool|array $images, ?string $appHost): bool
+    {
+        if (is_bool($images)) {
+            return $images;
+        }
+
+        $host = parse_url($url, PHP_URL_HOST) ?: $appHost;
+        $allowed = array_map(fn ($entry) => strtolower(trim((string) $entry)), $images);
+
+        return $host !== null && in_array(strtolower($host), $allowed, true);
+    }
+
+    protected static function insideLink(Image $image): bool
+    {
+        for ($parent = $image->parent(); $parent !== null; $parent = $parent->parent()) {
+            if ($parent instanceof Link) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /** Alternativtext eines Bildes: der reine Text seiner Kinder (Hervorhebungen und Code eingeschlossen). */
+    protected static function altText(Image $image): string
+    {
+        $text = '';
+        foreach ($image->iterator() as $node) {
+            if ($node instanceof StringContainerInterface && $node !== $image) {
+                $text .= $node->getLiteral();
+            }
+        }
+
+        return trim($text);
     }
 
     /**

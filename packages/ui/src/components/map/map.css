@@ -47,7 +47,10 @@
 @keyframes milled-map-spin { to { transform: rotate(360deg); } }
 
 /* MapLibre: eigene Bedienelemente und Hinweise an die Milled-Optik anpassen */
+/* Ersatz: Das Canvas ist per Tab fokussierbar (Pfeile verschieben, +/- zoomen); den Ring trägt die ganze Karte */
 .milled-map .maplibregl-canvas { outline: 0; }
+.milled-map:has(.maplibregl-canvas:focus-visible) { outline: var(--milled-ring-width) solid var(--color-milled-ring); outline-offset: var(--milled-ring-offset); }
+.milled-map:fullscreen:has(.maplibregl-canvas:focus-visible) { outline-offset: calc(var(--milled-ring-width) * -1); }
 .milled-map .maplibregl-canvas-container.maplibregl-interactive { cursor: grab; }
 .milled-map .maplibregl-canvas-container.maplibregl-interactive:active { cursor: grabbing; }
 .milled-map .maplibregl-ctrl.maplibregl-ctrl-attrib { font-family: var(--font-milled-sans); font-size: 0.6875rem; color: var(--color-milled-muted); background: color-mix(in srgb, var(--color-milled-surface) 88%, transparent); border: 1px solid var(--color-milled-line); border-radius: var(--radius-milled-input); box-shadow: none; }

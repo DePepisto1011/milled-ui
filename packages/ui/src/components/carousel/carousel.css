@@ -94,6 +94,32 @@
 .milled-carousel--arrows-outside .milled-carousel__arrow--prev { left: -3rem; }
 .milled-carousel--arrows-outside .milled-carousel__arrow--next { right: -3rem; }
 
+/* Anhalten/Abspielen beim Autoplay (WCAG 2.2.2): oben rechts in der Spur, quadratisch in der Matrix-Größe sm */
+.milled-carousel__toggle {
+    position: absolute;
+    top: var(--spacing-milled-2);
+    inset-inline-end: var(--spacing-milled-2);
+    z-index: var(--milled-z-raised);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--milled-control-sm);
+    height: var(--milled-control-sm);
+    padding: 0;
+    color: var(--color-milled-ink);
+    cursor: pointer;
+    background: var(--color-milled-surface);
+    border: 1px solid var(--color-milled-line);
+    border-radius: var(--radius-milled-pill);
+    box-shadow: var(--shadow-milled-control);
+}
+
+@media (hover: hover) {
+    .milled-carousel__toggle:hover { background: var(--color-milled-sunken); }
+}
+.milled-carousel__toggle:focus-visible { outline: var(--milled-ring-width) solid var(--color-milled-ring); outline-offset: var(--milled-ring-offset); }
+.milled-carousel__toggle-icon { width: var(--milled-icon-sm); height: var(--milled-icon-sm); }
+
 .milled-carousel__controls { display: inline-flex; gap: 0.5rem; }
 
 .milled-carousel__dots {

@@ -117,8 +117,7 @@ test('theme.css: Rahmen für Bedienelemente erreicht 3 : 1 auf allen Flächen (A
     }
 });
 
-// Bekannter Befund aus UI-UX-AUDIT.md: läuft mit und meldet "todo", bis die Welle ihn behebt.
-test('Komponenten färben Text und Symbole nie mit der Warn-Grundfarbe (A-07, 2,94 : 1 auf surface)', { todo: 'Welle 2: auf --color-milled-warning-text umstellen' }, () => {
+test('Komponenten färben Text und Symbole nie mit der Warn-Grundfarbe (A-07, 2,94 : 1 auf surface)', () => {
     const offenders = cssFiles().filter(({ source }) => /(^|[\s;{])(color|fill|stroke)\s*:\s*var\(--color-milled-warning\)/m.test(source)).map(({ name }) => name);
     assert.deepEqual(offenders, []);
 });

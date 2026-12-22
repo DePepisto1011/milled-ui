@@ -9,8 +9,17 @@
       id  Eindeutige Kennung, wird im Ereignis milled-kanban-move gemeldet
     Slots:
       default  Inhalt der Karte
+
+    Livewire: Die Karte bekommt aus id einen festen wire:key (milled-kanban-card-{id}), außer es ist schon ein eigener gesetzt.
+    So ordnet Livewire die Karten nach einem Neurendern richtig zu (siehe Hinweis im Board).
 --}}
 @props(['id'])
+
+@php
+    if (! $attributes->has('wire:key') && (string) $id !== '') {
+        $attributes = $attributes->merge(['wire:key' => 'milled-kanban-card-'.$id]);
+    }
+@endphp
 
 <li draggable="true" tabindex="0" data-milled-card data-id="{{ $id }}" aria-roledescription="{{ __('milled::milled.common.draggable_card') }}" {{ $attributes->class('milled-card-item') }}>
     <span class="milled-card-item__body">{{ $slot }}</span>

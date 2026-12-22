@@ -20,7 +20,8 @@
 .milled-alert--info { --milled-alert-color: var(--color-milled-info); }
 .milled-alert--accent { --milled-alert-color: var(--color-milled-accent); }
 .milled-alert--success { --milled-alert-color: var(--color-milled-success); }
-.milled-alert--warning { --milled-alert-color: var(--color-milled-warning); }
+/* Warn-Grundfarbe erreicht als Symbol auf hellen Flächen keine 3 : 1 (Befund A-07): das Icon nutzt warning-text */
+.milled-alert--warning { --milled-alert-color: var(--color-milled-warning); --milled-alert-icon: var(--color-milled-warning-text); }
 .milled-alert--danger { --milled-alert-color: var(--color-milled-danger); }
 
 .milled-alert__icon {
@@ -28,7 +29,7 @@
     width: 1.25rem;
     height: 1.25rem;
     margin-top: 0.0625rem;
-    color: var(--milled-alert-color);
+    color: var(--milled-alert-icon, var(--milled-alert-color));
 }
 
 .milled-alert__body {

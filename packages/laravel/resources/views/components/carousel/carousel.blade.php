@@ -9,7 +9,9 @@
       arrows           true = Pfeile anzeigen (Standard: true)
       arrows-position   inside | overlap | outside (Standard: inside)
       disabled-arrows  auto | show | hide: Pfeil am Anfang bzw. Ende der Spur, wo es nicht weitergeht: auto blendet ihn aus, außer bei outside (dort bleibt er gesperrt sichtbar, wie bei externen Pfeilen); show zeigt ihn immer (gesperrt, blasser), hide blendet ihn immer aus (Standard: auto)
-      autoplay         true = Folien wechseln automatisch; pausiert bei Hover, Fokus und Bedienung, aus bei reduzierter Bewegung
+      autoplay         true = Folien wechseln automatisch, mit Knopf Anhalten/Abspielen oben rechts. Hält an, solange Maus oder Fokus
+                       im Carousel liegen, und dauerhaft nach dem Knopf oder eigener Bedienung (Pfeile, Punkte, Tasten, Ziehen).
+                       Aus bei reduzierter Bewegung (dann ohne Knopf)
       autoplay-interval  Millisekunden zwischen den Wechseln (Standard: 5000)
       indicators       true = Punkte unter dem Carousel (Standard: false)
       disabled         true = Steuerung und Indikatoren gesperrt
@@ -36,6 +38,7 @@
     $advance = $advance === 'page' ? 'page' : 'slide';
     $wrap = $wrap === 'rewind' ? 'rewind' : 'none';
     $scroll = $scroll === 'instant' ? 'instant' : 'smooth';
+    $autoplay = filter_var($autoplay, FILTER_VALIDATE_BOOLEAN);
 @endphp
 
 <div
@@ -44,14 +47,31 @@
     aria-roledescription="{{ __('milled::milled.carousel.label') }}"
     aria-label="{{ $label }}"
     x-data="milledCarousel({ name: @js((string) $name), advance: @js($advance), scroll: @js($scroll), wrap: @js($wrap), drag: @js((bool) $drag), autoplay: @js((bool) $autoplay), interval: {{ (int) $autoplayInterval }} })"
-    x-on:mouseenter="paused = true"
-    x-on:mouseleave="paused = false"
-    x-on:focusin="paused = true"
-    x-on:focusout="paused = false"
+    x-on:mouseenter="hovered = true"
+    x-on:mouseleave="hovered = false"
+    x-on:focusin="focused = true"
+    x-on:focusout="focusOut($event)"
     x-on:milled-carousel-do.window="external($event)"
     x-on:milled-carousel-ping.window="name && $event.detail.name === name && update()"
 >
     <div class="milled-carousel__viewport">
+        @if ($autoplay)
+            {{-- Anhalten/Abspielen (WCAG 2.2.2): erstes Bedienelement, erscheint nur, wenn das Autoplay wirklich läuft --}}
+            <button
+                type="button"
+                class="milled-carousel__toggle"
+                aria-label="{{ __('milled::milled.carousel.pause_autoplay') }}"
+                title="{{ __('milled::milled.carousel.pause_autoplay') }}"
+                x-bind:aria-label="userPaused ? @js(__('milled::milled.carousel.start_autoplay')) : @js(__('milled::milled.carousel.pause_autoplay'))"
+                x-bind:title="userPaused ? @js(__('milled::milled.carousel.start_autoplay')) : @js(__('milled::milled.carousel.pause_autoplay'))"
+                x-show="autoplayActive"
+                x-cloak
+                x-on:click="toggleAutoplay()"
+            >
+                <milled:icon name="pause" class="milled-carousel__toggle-icon" x-show="! userPaused" />
+                <milled:icon name="play" class="milled-carousel__toggle-icon" x-show="userPaused" x-cloak />
+            </button>
+        @endif
         <div
             x-ref="track"
             class="milled-carousel__track {{ $trackClass }}"
@@ -76,7 +96,7 @@
     @if ($indicators)
         <div class="milled-carousel__dots" role="group" aria-label="{{ __('milled::milled.carousel.choose') }}">
             <template x-for="(_, i) in Array.from({ length: count })" x-bind:key="i">
-                <button type="button" class="milled-carousel__dot" @disabled($disabled) x-bind:aria-current="i === current ? 'true' : null" x-bind:aria-label="@js(__('milled::milled.carousel.slide_of')).replace(':current', i + 1).replace(':total', count)" x-bind:data-active="i === current" x-on:click="paused = true; goTo(i)"></button>
+                <button type="button" class="milled-carousel__dot" @disabled($disabled) x-bind:aria-current="i === current ? 'true' : null" x-bind:aria-label="@js(__('milled::milled.carousel.slide_of')).replace(':current', i + 1).replace(':total', count)" x-bind:data-active="i === current" x-on:click="pauseByUser(); goTo(i)"></button>
             </template>
         </div>
     @endif

@@ -13,6 +13,8 @@
       label   Beschriftung der Leiste im Anpassen-Modus (Standard: Spalte)
     Slots:
       default  die <milled:widget>-Einträge
+
+    Livewire: Mit name bekommt die Spalte einen festen wire:key (milled-widget-column-{name}), außer es ist schon ein eigener gesetzt.
 --}}
 @props(['name' => null, 'span' => 12, 'spans' => [3, 4, 6, 8, 9, 12], 'label' => null])
 
@@ -20,6 +22,9 @@
     $span = min(12, max(1, (int) $span));
     $spans = collect((array) $spans)->map(fn ($s) => (int) $s)->filter(fn (int $s) => $s >= 1 && $s <= 12)->unique()->sort()->values()->all() ?: [12];
     $id = 'milled-column-'.substr(md5(uniqid('', true)), 0, 8);
+    if (! $attributes->has('wire:key') && (string) $name !== '') {
+        $attributes = $attributes->merge(['wire:key' => 'milled-widget-column-'.$name]);
+    }
 @endphp
 
 <div

@@ -35,6 +35,8 @@
         aria-controls="{{ $itemsId }}"
         aria-expanded="{{ $open ? 'true' : 'false' }}"
         x-bind:aria-expanded="expanded() ? 'true' : 'false'"
+        {{-- Eingeklappt bleibt nur das Symbol: Beschriftung nur für Screenreader (zugänglicher Name), Tooltip für die Maus --}}
+        x-bind:title="typeof collapsed !== 'undefined' && collapsed && $el.closest('.milled-shell__sidebar') ? @js($label) : null"
         x-on:click="toggle()"
     >
         @if ($icon)<milled:icon :name="$icon" class="milled-nav-item__icon" />@endif
@@ -42,8 +44,9 @@
         @if ($badge !== null)<span class="milled-nav-item__badge">{{ $badge }}</span>@endif
         <milled:icon name="chevron-right" class="milled-nav-group__chevron" />
     </button>
-    <div id="{{ $itemsId }}" class="milled-nav-group__items" x-on:click="$event.target.closest('a') && closeFlyout()">
-        <span class="milled-nav-group__title" aria-hidden="true">{{ $label }}</span>
+    {{-- Die Unterpunkte heißen wie die Gruppe (der Titel ist nur in der schwebenden Liste sichtbar, Screenreader lesen ihn über aria-labelledby) --}}
+    <div id="{{ $itemsId }}" class="milled-nav-group__items" role="group" aria-labelledby="{{ $itemsId }}-title" x-on:click="$event.target.closest('a') && closeFlyout()">
+        <span id="{{ $itemsId }}-title" class="milled-nav-group__title" aria-hidden="true">{{ $label }}</span>
         {{ $slot }}
     </div>
 </div>

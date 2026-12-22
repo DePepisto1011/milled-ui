@@ -178,6 +178,8 @@ return [
         'previous' => 'Previous slide',
         'next' => 'Next slide',
         'slide_of' => 'Slide :current of :total',
+        'pause_autoplay' => 'Pause automatic slide show',
+        'start_autoplay' => 'Play automatic slide show',
     ],
     'pagination' => [
         'label' => 'Pagination',
@@ -258,6 +260,10 @@ return [
         'hint_select' => 'to select',
         'hint_navigate' => 'to navigate',
         'hint_close' => 'to close',
+    ],
+    'markdown' => [
+        'image' => 'Image: :alt',
+        'image_untitled' => 'Image',
     ],
     'ai' => [
         'conversation' => 'Conversation',
