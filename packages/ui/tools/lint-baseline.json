@@ -1,0 +1,799 @@
+{
+  "generated": "2026-12-22",
+  "totals": {
+    "offgrid-spacing": 285,
+    "raw-color": 101,
+    "font-size-literal": 268,
+    "z-index-literal": 59,
+    "duration-literal": 106,
+    "outline-none": 22,
+    "color-mix": 101,
+    "no-reduced-motion": 16,
+    "blade-utility": 196,
+    "blade-uniqid": 29,
+    "blade-inline-style": 52,
+    "blade-x-init-aria": 5
+  },
+  "files": {
+    "ui/src/base.css": {
+      "outline-none": 1,
+      "color-mix": 3
+    },
+    "ui/src/components/accordion/accordion.css": {
+      "font-size-literal": 2,
+      "duration-literal": 2
+    },
+    "ui/src/components/action-bar/action-bar.css": {
+      "z-index-literal": 1,
+      "offgrid-spacing": 3,
+      "font-size-literal": 2,
+      "color-mix": 1
+    },
+    "ui/src/components/activity-feed/activity-feed.css": {
+      "offgrid-spacing": 1,
+      "font-size-literal": 2
+    },
+    "ui/src/components/ai/ai.css": {
+      "raw-color": 4,
+      "duration-literal": 35,
+      "font-size-literal": 54,
+      "color-mix": 16,
+      "offgrid-spacing": 81,
+      "z-index-literal": 8,
+      "outline-none": 3
+    },
+    "ui/src/components/autocomplete.css": {
+      "offgrid-spacing": 4,
+      "z-index-literal": 1,
+      "font-size-literal": 3
+    },
+    "ui/src/components/calendar/calendar.css": {
+      "font-size-literal": 3,
+      "offgrid-spacing": 3
+    },
+    "ui/src/components/cards/login-card.css": {
+      "font-size-literal": 3,
+      "offgrid-spacing": 1
+    },
+    "ui/src/components/cards/stat-card.css": {
+      "font-size-literal": 4,
+      "offgrid-spacing": 2,
+      "color-mix": 2
+    },
+    "ui/src/components/cards/team-card.css": {
+      "font-size-literal": 2
+    },
+    "ui/src/components/carousel/carousel.css": {
+      "outline-none": 1,
+      "raw-color": 4,
+      "duration-literal": 3,
+      "z-index-literal": 1,
+      "offgrid-spacing": 3,
+      "no-reduced-motion": 1
+    },
+    "ui/src/components/chart.css": {
+      "raw-color": 4,
+      "font-size-literal": 5,
+      "duration-literal": 11,
+      "z-index-literal": 1,
+      "offgrid-spacing": 4
+    },
+    "ui/src/components/code-block.css": {
+      "color-mix": 5,
+      "offgrid-spacing": 5,
+      "font-size-literal": 2,
+      "z-index-literal": 1,
+      "duration-literal": 2,
+      "raw-color": 18
+    },
+    "ui/src/components/color-picker.css": {
+      "raw-color": 21,
+      "color-mix": 3,
+      "offgrid-spacing": 6,
+      "font-size-literal": 4,
+      "duration-literal": 2,
+      "outline-none": 2,
+      "z-index-literal": 1
+    },
+    "ui/src/components/command/command.css": {
+      "z-index-literal": 1,
+      "raw-color": 2,
+      "font-size-literal": 2,
+      "outline-none": 1
+    },
+    "ui/src/components/datetime/date-picker.css": {
+      "z-index-literal": 1,
+      "offgrid-spacing": 1
+    },
+    "ui/src/components/datetime/time-picker.css": {
+      "offgrid-spacing": 1,
+      "raw-color": 4,
+      "font-size-literal": 1
+    },
+    "ui/src/components/description-list.css": {
+      "offgrid-spacing": 3,
+      "font-size-literal": 5,
+      "color-mix": 1
+    },
+    "ui/src/components/dialog/dialog.css": {
+      "z-index-literal": 1,
+      "raw-color": 2,
+      "outline-none": 1,
+      "font-size-literal": 4,
+      "offgrid-spacing": 2
+    },
+    "ui/src/components/dropdown/dropdown.css": {
+      "z-index-literal": 1,
+      "offgrid-spacing": 12,
+      "font-size-literal": 3,
+      "color-mix": 2,
+      "duration-literal": 1,
+      "no-reduced-motion": 1
+    },
+    "ui/src/components/editor.css": {
+      "color-mix": 2,
+      "offgrid-spacing": 13,
+      "font-size-literal": 7,
+      "outline-none": 2,
+      "raw-color": 1,
+      "no-reduced-motion": 1
+    },
+    "ui/src/components/empty-state.css": {
+      "font-size-literal": 2
+    },
+    "ui/src/components/file-upload.css": {
+      "color-mix": 2,
+      "font-size-literal": 4,
+      "no-reduced-motion": 1
+    },
+    "ui/src/components/forms/newsletter-form.css": {
+      "offgrid-spacing": 2
+    },
+    "ui/src/components/item/item.css": {
+      "offgrid-spacing": 3,
+      "font-size-literal": 3
+    },
+    "ui/src/components/kanban/kanban.css": {
+      "duration-literal": 1,
+      "font-size-literal": 5,
+      "offgrid-spacing": 8,
+      "outline-none": 1,
+      "z-index-literal": 1,
+      "no-reduced-motion": 1
+    },
+    "ui/src/components/map/map.css": {
+      "z-index-literal": 5,
+      "font-size-literal": 6,
+      "duration-literal": 7,
+      "outline-none": 1,
+      "color-mix": 2,
+      "offgrid-spacing": 7,
+      "raw-color": 1
+    },
+    "ui/src/components/otp.css": {
+      "font-size-literal": 1,
+      "outline-none": 1,
+      "color-mix": 1
+    },
+    "ui/src/components/phone.css": {
+      "font-size-literal": 7,
+      "duration-literal": 1,
+      "color-mix": 2,
+      "offgrid-spacing": 4,
+      "outline-none": 1,
+      "z-index-literal": 1,
+      "no-reduced-motion": 1
+    },
+    "ui/src/components/popover.css": {
+      "z-index-literal": 1,
+      "font-size-literal": 1
+    },
+    "ui/src/components/scroll-area/scroll-area.css": {
+      "color-mix": 3,
+      "outline-none": 1,
+      "duration-literal": 3,
+      "raw-color": 16,
+      "z-index-literal": 1
+    },
+    "ui/src/components/search/search.css": {
+      "z-index-literal": 1,
+      "raw-color": 2,
+      "offgrid-spacing": 6,
+      "font-size-literal": 7,
+      "outline-none": 1,
+      "duration-literal": 1,
+      "no-reduced-motion": 1
+    },
+    "ui/src/components/select-menu.css": {
+      "offgrid-spacing": 10,
+      "color-mix": 1,
+      "z-index-literal": 1,
+      "font-size-literal": 5,
+      "outline-none": 2
+    },
+    "ui/src/components/setting-picker/setting-picker.css": {
+      "duration-literal": 1,
+      "font-size-literal": 5,
+      "z-index-literal": 1,
+      "offgrid-spacing": 3,
+      "outline-none": 1,
+      "raw-color": 2,
+      "no-reduced-motion": 1
+    },
+    "ui/src/components/status-list/status-list.css": {
+      "offgrid-spacing": 1,
+      "font-size-literal": 2
+    },
+    "ui/src/components/stepper.css": {
+      "offgrid-spacing": 2,
+      "font-size-literal": 2
+    },
+    "ui/src/components/table/table.css": {
+      "offgrid-spacing": 2,
+      "font-size-literal": 5,
+      "color-mix": 8,
+      "z-index-literal": 4,
+      "raw-color": 2,
+      "duration-literal": 1
+    },
+    "ui/src/components/tabs/tabs.css": {
+      "offgrid-spacing": 1,
+      "font-size-literal": 2
+    },
+    "ui/src/components/timeline/timeline.css": {
+      "offgrid-spacing": 2,
+      "color-mix": 2,
+      "font-size-literal": 3
+    },
+    "ui/src/components/toast.css": {
+      "z-index-literal": 1,
+      "offgrid-spacing": 1
+    },
+    "ui/src/components/toc/toc.css": {
+      "font-size-literal": 2,
+      "offgrid-spacing": 1
+    },
+    "ui/src/components/trace/trace.css": {
+      "offgrid-spacing": 3,
+      "font-size-literal": 2,
+      "duration-literal": 3,
+      "color-mix": 1
+    },
+    "ui/src/components/widget/widget.css": {
+      "offgrid-spacing": 9,
+      "font-size-literal": 7,
+      "duration-literal": 2,
+      "z-index-literal": 1,
+      "no-reduced-motion": 1
+    },
+    "ui/src/elements/alert.css": {
+      "font-size-literal": 3,
+      "color-mix": 4,
+      "offgrid-spacing": 1,
+      "raw-color": 1
+    },
+    "ui/src/elements/avatar/avatar.css": {
+      "offgrid-spacing": 1
+    },
+    "ui/src/elements/badge.css": {
+      "offgrid-spacing": 3,
+      "font-size-literal": 2,
+      "color-mix": 1
+    },
+    "ui/src/elements/button/button.css": {
+      "z-index-literal": 4,
+      "duration-literal": 2,
+      "color-mix": 2
+    },
+    "ui/src/elements/choice/choice.css": {
+      "color-mix": 3,
+      "duration-literal": 1,
+      "offgrid-spacing": 8,
+      "font-size-literal": 4,
+      "z-index-literal": 3
+    },
+    "ui/src/elements/field.css": {
+      "offgrid-spacing": 2,
+      "font-size-literal": 3
+    },
+    "ui/src/elements/flag.css": {
+      "color-mix": 1
+    },
+    "ui/src/elements/image/image.css": {
+      "offgrid-spacing": 1,
+      "font-size-literal": 2
+    },
+    "ui/src/elements/kbd/kbd.css": {
+      "offgrid-spacing": 1,
+      "font-size-literal": 2,
+      "color-mix": 2
+    },
+    "ui/src/elements/link.css": {
+      "duration-literal": 1,
+      "color-mix": 1,
+      "no-reduced-motion": 1
+    },
+    "ui/src/elements/marquee/marquee.css": {
+      "raw-color": 8,
+      "z-index-literal": 1
+    },
+    "ui/src/elements/menu-toggle.css": {
+      "offgrid-spacing": 5
+    },
+    "ui/src/elements/progress.css": {
+      "duration-literal": 2,
+      "font-size-literal": 1
+    },
+    "ui/src/elements/separator.css": {
+      "font-size-literal": 1
+    },
+    "ui/src/elements/skeleton.css": {
+      "color-mix": 1,
+      "duration-literal": 1
+    },
+    "ui/src/elements/slider.css": {
+      "offgrid-spacing": 2,
+      "raw-color": 2,
+      "font-size-literal": 1
+    },
+    "ui/src/elements/switch.css": {
+      "color-mix": 1,
+      "duration-literal": 2,
+      "offgrid-spacing": 2,
+      "raw-color": 1,
+      "no-reduced-motion": 1
+    },
+    "ui/src/elements/text-field/text-field.css": {
+      "offgrid-spacing": 5,
+      "font-size-literal": 4,
+      "outline-none": 1,
+      "color-mix": 2,
+      "no-reduced-motion": 1
+    },
+    "ui/src/elements/toggle/toggle-group.css": {
+      "offgrid-spacing": 1,
+      "z-index-literal": 1
+    },
+    "ui/src/elements/toggle/toggle.css": {
+      "offgrid-spacing": 4,
+      "font-size-literal": 4,
+      "duration-literal": 1,
+      "color-mix": 2,
+      "no-reduced-motion": 1
+    },
+    "ui/src/elements/tooltip.css": {
+      "z-index-literal": 1,
+      "offgrid-spacing": 2,
+      "font-size-literal": 1
+    },
+    "ui/src/layout/announcement-bar.css": {
+      "offgrid-spacing": 3,
+      "font-size-literal": 1,
+      "duration-literal": 2,
+      "color-mix": 1
+    },
+    "ui/src/layout/breadcrumbs.css": {
+      "offgrid-spacing": 2,
+      "font-size-literal": 1
+    },
+    "ui/src/layout/card.css": {
+      "color-mix": 8,
+      "font-size-literal": 9,
+      "offgrid-spacing": 4,
+      "z-index-literal": 4,
+      "duration-literal": 1,
+      "outline-none": 1,
+      "raw-color": 6
+    },
+    "ui/src/layout/footer.css": {
+      "font-size-literal": 4
+    },
+    "ui/src/layout/glow-card.css": {
+      "offgrid-spacing": 1,
+      "color-mix": 1
+    },
+    "ui/src/layout/header-actions.css": {
+      "font-size-literal": 1
+    },
+    "ui/src/layout/navbar.css": {
+      "z-index-literal": 1
+    },
+    "ui/src/layout/navigation/navigation.css": {
+      "duration-literal": 13,
+      "z-index-literal": 1,
+      "offgrid-spacing": 5,
+      "font-size-literal": 12,
+      "color-mix": 5
+    },
+    "ui/src/layout/page-header.css": {
+      "offgrid-spacing": 1,
+      "font-size-literal": 3
+    },
+    "ui/src/layout/pagination.css": {
+      "offgrid-spacing": 1,
+      "font-size-literal": 1
+    },
+    "ui/src/layout/sections/bento-grid.css": {
+      "offgrid-spacing": 1,
+      "color-mix": 2,
+      "font-size-literal": 2,
+      "duration-literal": 1,
+      "no-reduced-motion": 1
+    },
+    "ui/src/layout/sections/comparison-table.css": {
+      "font-size-literal": 1,
+      "offgrid-spacing": 1
+    },
+    "ui/src/layout/sections/cta-banner.css": {
+      "font-size-literal": 1,
+      "offgrid-spacing": 1
+    },
+    "ui/src/layout/sections/feature-grid.css": {
+      "color-mix": 2,
+      "font-size-literal": 2
+    },
+    "ui/src/layout/sections/hero.css": {
+      "font-size-literal": 2
+    },
+    "ui/src/layout/sections/logo-bar.css": {
+      "font-size-literal": 2
+    },
+    "ui/src/layout/sections/pricing.css": {
+      "font-size-literal": 5,
+      "offgrid-spacing": 3
+    },
+    "ui/src/layout/sections/stats-bar.css": {
+      "font-size-literal": 2
+    },
+    "ui/src/layout/sections/testimonial.css": {
+      "font-size-literal": 3
+    },
+    "ui/src/layout/settings-section.css": {
+      "font-size-literal": 2
+    },
+    "ui/src/layout/shell/shell.css": {
+      "z-index-literal": 3,
+      "font-size-literal": 1,
+      "duration-literal": 1,
+      "no-reduced-motion": 1
+    },
+    "ui/src/layout/sidebar/nav-group.css": {
+      "offgrid-spacing": 5,
+      "duration-literal": 1,
+      "z-index-literal": 1,
+      "font-size-literal": 1
+    },
+    "ui/src/layout/sidebar/sidebar.css": {
+      "offgrid-spacing": 7,
+      "font-size-literal": 4,
+      "duration-literal": 1,
+      "color-mix": 2,
+      "no-reduced-motion": 1
+    },
+    "ui/src/layout/site-header.css": {
+      "z-index-literal": 2,
+      "offgrid-spacing": 1,
+      "color-mix": 3
+    },
+    "ui/src/layout/topbar.css": {
+      "font-size-literal": 1,
+      "z-index-literal": 1,
+      "offgrid-spacing": 1
+    },
+    "laravel/resources/pagination/paginator-simple.blade.php": {
+      "blade-utility": 4
+    },
+    "laravel/resources/views/components/action-bar.blade.php": {
+      "blade-inline-style": 1,
+      "blade-utility": 15
+    },
+    "laravel/resources/views/components/activity-feed/activity-item.blade.php": {
+      "blade-utility": 1
+    },
+    "laravel/resources/views/components/ai/agent-progress-task.blade.php": {
+      "blade-utility": 5
+    },
+    "laravel/resources/views/components/ai/agent-progress.blade.php": {
+      "blade-uniqid": 1,
+      "blade-utility": 2,
+      "blade-inline-style": 2
+    },
+    "laravel/resources/views/components/ai/approval-card.blade.php": {
+      "blade-uniqid": 1,
+      "blade-utility": 6,
+      "blade-inline-style": 3
+    },
+    "laravel/resources/views/components/ai/chain-of-thought-step.blade.php": {
+      "blade-utility": 2
+    },
+    "laravel/resources/views/components/ai/chat-attachment-group.blade.php": {
+      "blade-inline-style": 1
+    },
+    "laravel/resources/views/components/ai/chat-attachment.blade.php": {
+      "blade-utility": 4,
+      "blade-inline-style": 1
+    },
+    "laravel/resources/views/components/ai/chat-conversation.blade.php": {
+      "blade-inline-style": 1,
+      "blade-utility": 1
+    },
+    "laravel/resources/views/components/ai/chat-loader.blade.php": {
+      "blade-utility": 1
+    },
+    "laravel/resources/views/components/ai/chat-message-actions.blade.php": {
+      "blade-utility": 4
+    },
+    "laravel/resources/views/components/ai/chat-message.blade.php": {
+      "blade-utility": 1
+    },
+    "laravel/resources/views/components/ai/chat-source.blade.php": {
+      "blade-utility": 1
+    },
+    "laravel/resources/views/components/ai/chat-sources.blade.php": {
+      "blade-inline-style": 1
+    },
+    "laravel/resources/views/components/ai/chat-tool-group.blade.php": {
+      "blade-uniqid": 1,
+      "blade-utility": 2,
+      "blade-inline-style": 1
+    },
+    "laravel/resources/views/components/ai/chat-tool.blade.php": {
+      "blade-uniqid": 1,
+      "blade-utility": 2,
+      "blade-inline-style": 1
+    },
+    "laravel/resources/views/components/ai/model-selector.blade.php": {
+      "blade-uniqid": 1,
+      "blade-utility": 4,
+      "blade-inline-style": 3
+    },
+    "laravel/resources/views/components/ai/prompt-input.blade.php": {
+      "blade-uniqid": 1,
+      "blade-inline-style": 7,
+      "blade-utility": 9
+    },
+    "laravel/resources/views/components/ai/reasoning.blade.php": {
+      "blade-uniqid": 1,
+      "blade-utility": 2,
+      "blade-inline-style": 1
+    },
+    "laravel/resources/views/components/autocomplete.blade.php": {
+      "blade-uniqid": 1
+    },
+    "laravel/resources/views/components/calendar/calendar-body.blade.php": {
+      "blade-utility": 2
+    },
+    "laravel/resources/views/components/cards/login-card.blade.php": {
+      "blade-utility": 1
+    },
+    "laravel/resources/views/components/cards/progress-card.blade.php": {
+      "blade-utility": 7
+    },
+    "laravel/resources/views/components/cards/stat-card.blade.php": {
+      "blade-utility": 1
+    },
+    "laravel/resources/views/components/carousel/carousel-controls.blade.php": {
+      "blade-utility": 2
+    },
+    "laravel/resources/views/components/carousel/carousel.blade.php": {
+      "blade-utility": 2
+    },
+    "laravel/resources/views/components/chart-radar.blade.php": {
+      "blade-inline-style": 3
+    },
+    "laravel/resources/views/components/chart-round.blade.php": {
+      "blade-inline-style": 2
+    },
+    "laravel/resources/views/components/chart.blade.php": {
+      "blade-inline-style": 7
+    },
+    "laravel/resources/views/components/code-block.blade.php": {
+      "blade-utility": 3,
+      "blade-inline-style": 2
+    },
+    "laravel/resources/views/components/color-picker.blade.php": {
+      "blade-uniqid": 1,
+      "blade-utility": 4,
+      "blade-inline-style": 1
+    },
+    "laravel/resources/views/components/command/command-trigger.blade.php": {
+      "blade-x-init-aria": 1
+    },
+    "laravel/resources/views/components/command/command.blade.php": {
+      "blade-uniqid": 1
+    },
+    "laravel/resources/views/components/datetime/date-picker.blade.php": {
+      "blade-uniqid": 1
+    },
+    "laravel/resources/views/components/datetime/time-picker.blade.php": {
+      "blade-uniqid": 1
+    },
+    "laravel/resources/views/components/dialog/drawer-trigger.blade.php": {
+      "blade-x-init-aria": 1
+    },
+    "laravel/resources/views/components/dialog/drawer.blade.php": {
+      "blade-inline-style": 1,
+      "blade-utility": 9
+    },
+    "laravel/resources/views/components/dialog/modal-trigger.blade.php": {
+      "blade-x-init-aria": 1
+    },
+    "laravel/resources/views/components/editor.blade.php": {
+      "blade-utility": 4
+    },
+    "laravel/resources/views/components/empty-state.blade.php": {
+      "blade-utility": 1
+    },
+    "laravel/resources/views/components/file-upload.blade.php": {
+      "blade-utility": 1
+    },
+    "laravel/resources/views/components/flash.blade.php": {
+      "blade-utility": 2
+    },
+    "laravel/resources/views/components/forms/contact-form.blade.php": {
+      "blade-utility": 3
+    },
+    "laravel/resources/views/components/language-switcher.blade.php": {
+      "blade-utility": 5
+    },
+    "laravel/resources/views/components/map/map.blade.php": {
+      "blade-utility": 4,
+      "blade-inline-style": 1
+    },
+    "laravel/resources/views/components/phone.blade.php": {
+      "blade-uniqid": 1
+    },
+    "laravel/resources/views/components/scroll-area/scroll-area.blade.php": {
+      "blade-utility": 4
+    },
+    "laravel/resources/views/components/search/search-trigger.blade.php": {
+      "blade-x-init-aria": 1
+    },
+    "laravel/resources/views/components/search/search.blade.php": {
+      "blade-uniqid": 1,
+      "blade-utility": 3
+    },
+    "laravel/resources/views/components/select-menu.blade.php": {
+      "blade-uniqid": 1,
+      "blade-utility": 1
+    },
+    "laravel/resources/views/components/setting-picker/setting-picker.blade.php": {
+      "blade-uniqid": 1,
+      "blade-inline-style": 2,
+      "blade-utility": 1
+    },
+    "laravel/resources/views/components/setting-picker/setting-swatch.blade.php": {
+      "blade-inline-style": 5
+    },
+    "laravel/resources/views/components/stepper.blade.php": {
+      "blade-utility": 1
+    },
+    "laravel/resources/views/components/table/table-filter.blade.php": {
+      "blade-utility": 6
+    },
+    "laravel/resources/views/components/table/table.blade.php": {
+      "blade-utility": 8,
+      "blade-inline-style": 1
+    },
+    "laravel/resources/views/components/toast-container.blade.php": {
+      "blade-utility": 16
+    },
+    "laravel/resources/views/components/trace/trace-line.blade.php": {
+      "blade-uniqid": 1,
+      "blade-utility": 2
+    },
+    "laravel/resources/views/components/widget/widget-column.blade.php": {
+      "blade-uniqid": 1
+    },
+    "laravel/resources/views/components/widget/widget-legend-item.blade.php": {
+      "blade-inline-style": 1
+    },
+    "laravel/resources/views/components/widget/widget.blade.php": {
+      "blade-uniqid": 1
+    },
+    "laravel/resources/views/elements/alert.blade.php": {
+      "blade-utility": 1
+    },
+    "laravel/resources/views/elements/avatar/avatar-group.blade.php": {
+      "blade-inline-style": 1
+    },
+    "laravel/resources/views/elements/choice/checkbox-group.blade.php": {
+      "blade-uniqid": 1
+    },
+    "laravel/resources/views/elements/choice/checkbox.blade.php": {
+      "blade-utility": 1
+    },
+    "laravel/resources/views/elements/choice/radio-group.blade.php": {
+      "blade-uniqid": 1
+    },
+    "laravel/resources/views/elements/choice/radio.blade.php": {
+      "blade-utility": 1
+    },
+    "laravel/resources/views/elements/close-button.blade.php": {
+      "blade-utility": 1
+    },
+    "laravel/resources/views/elements/image/image.blade.php": {
+      "blade-inline-style": 1,
+      "blade-utility": 1
+    },
+    "laravel/resources/views/elements/marquee/marquee.blade.php": {
+      "blade-utility": 2
+    },
+    "laravel/resources/views/elements/progress.blade.php": {
+      "blade-utility": 1
+    },
+    "laravel/resources/views/elements/skeleton.blade.php": {
+      "blade-utility": 2
+    },
+    "laravel/resources/views/elements/tooltip.blade.php": {
+      "blade-x-init-aria": 1
+    },
+    "laravel/resources/views/layout/announcement-bar.blade.php": {
+      "blade-inline-style": 1
+    },
+    "laravel/resources/views/layout/card.blade.php": {
+      "blade-uniqid": 1
+    },
+    "laravel/resources/views/layout/navbar.blade.php": {
+      "blade-uniqid": 1
+    },
+    "laravel/resources/views/layout/navigation/mobile-nav-group.blade.php": {
+      "blade-uniqid": 1,
+      "blade-utility": 8
+    },
+    "laravel/resources/views/layout/navigation/mobile-nav-item.blade.php": {
+      "blade-utility": 1
+    },
+    "laravel/resources/views/layout/navigation/mobile-nav.blade.php": {
+      "blade-utility": 1
+    },
+    "laravel/resources/views/layout/navigation/nav-feature.blade.php": {
+      "blade-utility": 1
+    },
+    "laravel/resources/views/layout/navigation/nav-link.blade.php": {
+      "blade-utility": 1
+    },
+    "laravel/resources/views/layout/navigation/nav-menu-column.blade.php": {
+      "blade-uniqid": 1
+    },
+    "laravel/resources/views/layout/navigation/nav-menu.blade.php": {
+      "blade-uniqid": 1
+    },
+    "laravel/resources/views/layout/pagination.blade.php": {
+      "blade-utility": 4
+    },
+    "laravel/resources/views/layout/sections/bento-item.blade.php": {
+      "blade-utility": 1
+    },
+    "laravel/resources/views/layout/sections/comparison-table.blade.php": {
+      "blade-utility": 1
+    },
+    "laravel/resources/views/layout/sections/feature.blade.php": {
+      "blade-utility": 1
+    },
+    "laravel/resources/views/layout/sections/pricing.blade.php": {
+      "blade-utility": 3
+    },
+    "laravel/resources/views/layout/shell/layout.blade.php": {
+      "blade-utility": 1
+    },
+    "laravel/resources/views/layout/sidebar/nav-group.blade.php": {
+      "blade-uniqid": 1
+    },
+    "laravel/resources/views/layout/sidebar/sidebar-group.blade.php": {
+      "blade-uniqid": 1
+    },
+    "laravel/resources/views/layout/sidebar/sidebar-search.blade.php": {
+      "blade-utility": 2
+    },
+    "laravel/resources/views/layout/sidebar/sidebar-toggle.blade.php": {
+      "blade-utility": 1
+    },
+    "laravel/resources/views/layout/site-header.blade.php": {
+      "blade-uniqid": 1
+    },
+    "laravel/resources/views/layout/topbar.blade.php": {
+      "blade-utility": 1
+    }
+  }
+}

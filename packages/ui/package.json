@@ -1,7 +1,7 @@
 {
     "name": "@milled/ui",
     "version": "0.4.0",
-    "description": "Milled UI: Kern des UI-Kits für Tailwind CSS v4 und Alpine.js (CSS, Tokens, Presets, Icons, Verhalten). Ohne PHP, ohne Framework-Bindung.",
+    "description": "Milled UI: Kern des UI-Kits fÃ¼r Tailwind CSS v4 und Alpine.js (CSS, Tokens, Presets, Icons, Verhalten). Ohne PHP, ohne Framework-Bindung.",
     "type": "module",
     "license": "UNLICENSED",
     "private": true,
@@ -21,6 +21,8 @@
     "scripts": {
         "build:playground": "tailwindcss -i playground/playground.css -o playground/dist/playground.css",
         "test": "node --test test/",
+        "lint:tokens": "node tools/lint-tokens.mjs --check",
+        "lint:tokens:update": "node tools/lint-tokens.mjs --update",
         "build:icons": "node tools/build-icons.mjs",
         "serve:playground": "node playground/serve.mjs",
         "dev:playground": "tailwindcss -i playground/playground.css -o playground/dist/playground.css --watch"
