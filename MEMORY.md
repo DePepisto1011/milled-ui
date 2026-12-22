@@ -189,6 +189,8 @@ Es soll den kompletten Umfang von **Flux UI (Free) + Flux UI Pro** im Design des
 - Kein Push ohne ausdrückliche Anweisung.
 - Dieses Verzeichnis `milled/` ist ein **eigenes Git-Repo** (`origin` = `https://github.com/DePepisto1011/milled-ui.git`). Das Laravel-Host-Projekt darüber ignoriert `/milled/`.
 
+- **Abstände (Regel, 22.12.):** 4-px-Raster als festes Fundament für alles in Komponenten (Buttons, Karten, Formulare, Innenabstände), Tokens `--milled-space-1` bis `-16` (4, 8, 12, 16, 20, 24, 32, 40, 48, 64 px) in `theme.css`. Zwischen großen Inhaltsblöcken (Abschnitte, Seitenränder) darf nach Augenmaß mit größeren Sprüngen gearbeitet werden: `--milled-space-24` (96) und `-36` (144; liegt auch in der Fibonacci-Reihe). Jeder padding/margin/gap nimmt diese Werte (1 px Linien ausgenommen). Abstand zwischen Gruppen mindestens doppelt so groß wie innerhalb; der seitliche Innenabstand ist nur bei Buttons doppelt so groß wie oben/unten; alles andere (Alert, Karte, Fuß, Kacheln) hat rundum gleichen Innenabstand, Alert 16 px (Button nach Tailwind-Art, Innenabstand legt die Größe fest: xs 4/8, sm 8/16, md 8/16, lg 12/24 bei Höhe 24/32/40/48 und Zeilenhöhe 16/16/24/24; Schrift 12/13/14/16); quadratische Elemente (Icon-Button) rundum gleich. Dichte verschiebt um eine Stufe. Quellen: Owl-Listener spacing-system, jakubkrehel better-layout. Wird je Komponente beim Durchgehen angeglichen (Audit: ca. 155 Stellen außerhalb des Rasters, Stand 22.12.; Skript audit.cjs im Scratchpad).
+
 ## 3. Quellen / Entwürfe (`doc/entwuerfe/`)
 | Datei | Inhalt |
 |---|---|

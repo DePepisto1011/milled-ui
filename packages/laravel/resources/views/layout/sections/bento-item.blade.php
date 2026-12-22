@@ -9,7 +9,8 @@
       icon         Name eines Icons über der Überschrift (optional)
       level        Ebene der Überschrift 2–6 (Standard: 3), passend zur Gliederung der Seite
       href         macht die ganze Kachel zu einem Link
-      tone         default | primary | accent | sunken: Farbe der Fläche (Standard: default)
+      tone         default | primary | accent | sunken | plain: Farbe der Fläche (Standard: default); plain = ohne Fläche, Rand und Innenabstand, damit eine
+                   Komponente mit eigener Fläche (z. B. ein Alert als Karte) im Raster liegt
     Slots:
       default  zusätzlicher Inhalt unter dem Text (z. B. Knöpfe, Zahlen)
       media    Bild, Diagramm oder Illustration; füllt den freien Platz über dem Text
@@ -19,7 +20,7 @@
 @php
     $cols = max(1, min(4, (int) $cols));
     $rows = max(1, min(3, (int) $rows));
-    $tone = in_array($tone, ['default', 'primary', 'accent', 'sunken'], true) ? $tone : 'default';
+    $tone = in_array($tone, ['default', 'primary', 'accent', 'sunken', 'plain'], true) ? $tone : 'default';
     $level = max(2, min(6, (int) $level));
     $tag = $href ? 'a' : 'div';
 @endphp

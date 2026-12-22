@@ -34,6 +34,14 @@
     $urgent = in_array($variant, ['warning', 'danger'], true);
     $dismissible = filter_var($dismissible, FILTER_VALIDATE_BOOLEAN) && $appearance !== 'bar';
     $tag = $appearance === 'bar' ? 'aside' : 'div';
+
+    // Karte: die Aktionen wandern aus dem Text in den Fuß der Karte (volle Breite)
+    $body = (string) $slot;
+    $footer = '';
+    if ($appearance === 'card' && preg_match('/<!--milled-alert-actions-->.*?<!--\/milled-alert-actions-->/s', $body, $found)) {
+        $footer = $found[0];
+        $body = str_replace($found[0], '', $body);
+    }
 @endphp
 
 <{{ $tag }}
@@ -50,9 +58,12 @@
     @endif
     <div class="milled-alert__body">
         @if ($title)<p class="milled-alert__title">{{ $title }}</p>@endif
-        @if ($slot->isNotEmpty())<div class="milled-alert__text">{{ $slot }}</div>@endif
+        @if (trim($body) !== '')<div class="milled-alert__text">{!! $body !!}</div>@endif
     </div>
     @if ($dismissible)
         <milled:close-button label="{{ __('milled::milled.common.dismiss_alert') }}" x-on:click="shown = false" />
+    @endif
+    @if ($footer !== '')
+        {!! $footer !!}
     @endif
 </{{ $tag }}>

@@ -66,6 +66,23 @@
     --radius-milled-small: 8px; /* kleine Elemente: Icon-Knöpfe in Feldern, Farbfelder, Toasts */
     --radius-milled-check: 999px; /* Checkboxen: eckig 0, klein 4, mittel 6 px, rund = Kreis */
 
+    /* ---------- Abstände (4-px-Raster) ----------
+     * Innerhalb von Komponenten (Buttons, Karten, Formulare, Innenabstände) nimmt jeder padding, margin und gap einen dieser Werte bis 64 px (1 px Linien ausgenommen). Gruppen: Abstand zwischen Gruppen mindestens
+     * doppelt so groß wie innerhalb; seitlicher Innenabstand doppelt so groß wie oben/unten; quadratische Elemente rundum gleich. */
+    --milled-space-1: 0.25rem; /* 4px */
+    --milled-space-2: 0.5rem; /* 8px */
+    --milled-space-3: 0.75rem; /* 12px */
+    --milled-space-4: 1rem; /* 16px */
+    --milled-space-5: 1.25rem; /* 20px */
+    --milled-space-6: 1.5rem; /* 24px */
+    --milled-space-8: 2rem; /* 32px */
+    --milled-space-10: 2.5rem; /* 40px */
+    --milled-space-12: 3rem; /* 48px */
+    --milled-space-16: 4rem; /* 64px */
+    /* Große Sprünge zwischen Inhaltsblöcken (Abschnitte, Seitenränder): nach Augenmaß aus dieser Reihe, 144 liegt auch in der Fibonacci-Reihe */
+    --milled-space-24: 6rem; /* 96px */
+    --milled-space-36: 9rem; /* 144px */
+
     /* ---------- Höhen der Bedienelemente ----------
      * Gilt für Buttons, Eingabefelder, Selects, Autocomplete, Picker, Phone, Color Picker und Toggles, damit sie
      * nebeneinander immer gleich hoch sind. Die Dichte des Presets (--milled-density) wird jeweils dazugerechnet. */

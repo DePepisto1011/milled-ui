@@ -110,6 +110,18 @@
 
 .milled-bento__item--sunken { background: var(--color-milled-sunken); box-shadow: none; }
 
+/* Ohne Fläche: die Kachel gibt nur den Platz im Raster, der Inhalt (z. B. ein Alert) bringt seine Fläche selbst mit */
+.milled-bento__item--plain {
+    overflow: visible;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.milled-bento__item--plain .milled-bento__body { flex: none; justify-content: flex-start; padding: 0; }
+.milled-bento__item--plain .milled-bento__extra { margin-top: 0; }
+
 /* Kachel als Link: Hover nur mit Maus, sichtbarer Fokus */
 @media (hover: hover) {
     .milled-bento__item--link:hover { border-color: var(--color-milled-line-strong); box-shadow: var(--shadow-milled-raised); }

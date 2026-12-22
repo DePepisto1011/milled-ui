@@ -19,7 +19,9 @@
     /* Höhe aus der gemeinsamen Skala (--milled-control-*), damit Buttons neben Eingabefeldern gleich hoch sind */
     --milled-btn-height: var(--milled-control-md);
     --milled-btn-font-size: 0.875rem;
-    --milled-btn-pad-x: 1.5rem;
+    --milled-btn-pad-x: 1rem;
+    --milled-btn-pad-y: 0.5rem;
+    --milled-btn-line: 1.5rem;
 
     position: relative;
     display: inline-flex;
@@ -28,11 +30,14 @@
     gap: 0.5rem;
     /* --milled-density (Preset: kompakt/normal/luftig) skaliert die Abstände */
     height: calc(var(--milled-btn-height) * var(--milled-density, 1));
-    padding: 0 calc(var(--milled-btn-pad-x) * var(--milled-density, 1));
+    /* Innenabstand im 4er-Raster, seitlich doppelt so viel wie oben/unten (4/8, 8/16, 12/24, 16/32 px) */
+    padding: calc(var(--milled-btn-pad-y) * var(--milled-density, 1)) calc(var(--milled-btn-pad-x) * var(--milled-density, 1));
     font-family: var(--font-milled-sans);
     font-size: var(--milled-btn-font-size);
     font-weight: 500;
-    line-height: 1;
+    /* Wie in Tailwind: Innenabstand und Zeilenhöhe bestimmen die Größe (md: py-2 px-4, leading-6 = 40 px). Die feste Höhe oben hält alle
+       Bedienelemente gleich hoch; der 1 px Rand zählt dabei mit und der Text bleibt mittig. */
+    line-height: calc(var(--milled-btn-line) * var(--milled-density, 1));
     white-space: nowrap;
     text-decoration: none;
     color: var(--milled-btn-fg);
@@ -165,25 +170,33 @@
 .milled-btn--xs {
     --milled-btn-height: var(--milled-control-xs);
     --milled-btn-font-size: 0.75rem;
-    --milled-btn-pad-x: 0.625rem;
+    --milled-btn-pad-x: 0.5rem;
+    --milled-btn-pad-y: 0.25rem;
+    --milled-btn-line: 1rem;
 }
 
 .milled-btn--sm {
     --milled-btn-height: var(--milled-control-sm);
     --milled-btn-font-size: 0.8125rem;
     --milled-btn-pad-x: 1rem;
+    --milled-btn-pad-y: 0.5rem;
+    --milled-btn-line: 1rem;
 }
 
 .milled-btn--md {
     --milled-btn-height: var(--milled-control-md);
     --milled-btn-font-size: 0.875rem;
-    --milled-btn-pad-x: 1.5rem;
+    --milled-btn-pad-x: 1rem;
+    --milled-btn-pad-y: 0.5rem;
+    --milled-btn-line: 1.5rem;
 }
 
 .milled-btn--lg {
     --milled-btn-height: var(--milled-control-lg);
     --milled-btn-font-size: 1rem;
-    --milled-btn-pad-x: 1.75rem;
+    --milled-btn-pad-x: 1.5rem;
+    --milled-btn-pad-y: 0.75rem;
+    --milled-btn-line: 1.5rem;
 }
 
 /* Icon-Button: quadratisch (Breite = Höhe), ohne seitlichen Innenabstand. */
