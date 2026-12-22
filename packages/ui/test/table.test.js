@@ -142,7 +142,7 @@ test('table: Zebra setzt data-stripe nur ohne ausgeblendete Zeilen mitzuzählen'
 
 test('actionBar: mit forTable folgt sie der Auswahl dieser Tabelle, Aufheben meldet milled-table-clear', () => {
     const events = [];
-    const bar = Object.assign(actionBar({ forTable: 'kunden' }), { $dispatch: (name, detail) => events.push({ name, detail }) });
+    const bar = Object.assign(actionBar({ table: 'kunden' }), { $dispatch: (name, detail) => events.push({ name, detail }) });
     assert.equal(bar.open, false);
     bar.onSelection({ id: 'andere', count: 5 });
     assert.equal(bar.open, false, 'andere Tabelle');
@@ -156,13 +156,13 @@ test('actionBar: mit forTable folgt sie der Auswahl dieser Tabelle, Aufheben mel
 });
 
 test('actionBar: ohne Tabelle bestimmen open und das Ereignis milled-action-bar', () => {
-    const bar = actionBar({ id: 'fotos', open: true });
+    const bar = actionBar({ name: 'fotos', open: true });
     assert.equal(bar.open, true);
-    bar.onToggle({ id: 'andere', open: false });
+    bar.onToggle({ name: 'andere', open: false });
     assert.equal(bar.open, true);
-    bar.onToggle({ id: 'fotos', open: false });
+    bar.onToggle({ name: 'fotos', open: false });
     assert.equal(bar.open, false);
-    bar.onToggle({ id: 'fotos' });
+    bar.onToggle({ name: 'fotos' });
     assert.equal(bar.open, true, 'ohne open wird umgeschaltet');
     bar.clear();
     assert.equal(bar.open, false);

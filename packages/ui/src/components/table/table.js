@@ -10,7 +10,7 @@ import { columnKey, hiddenColumnsCss, rowMatchesFilters, selectionState, stripeP
  *
  * Zeilen auswählen (selectable = "multiple" oder "single"): Der Tabellenkopf bekommt ein Kästchen "Alle sichtbaren auswählen",
  * jede Zeile (<milled:tr key="…">) ein eigenes. Jede Änderung meldet das Ereignis milled-table-selection { id, keys, count } an window,
- * auf das z. B. <milled:action-bar for="…"> hört; milled-table-clear { id } hebt die Auswahl auf.
+ * auf das z. B. <milled:action-bar table="…"> hört; milled-table-clear { id } hebt die Auswahl auf.
  *
  * @param {{remember?: string|null, selectable?: string, id?: string|null, striped?: boolean}} options
  *   remember = Schlüssel, unter dem die Spaltenauswahl im Browser gespeichert wird; selectable = '' | 'single' | 'multiple';

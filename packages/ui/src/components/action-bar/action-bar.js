@@ -5,19 +5,19 @@
 /**
  * Schwebende Leiste für Aktionen, die zu einer Auswahl gehören (z. B. "Exportieren", "Löschen" bei gewählten Tabellenzeilen).
  *
- * Mit forTable hört sie auf milled-table-selection der Tabelle mit dieser id: Sie erscheint, sobald mindestens eine Zeile gewählt ist,
- * und zählt mit. "Auswahl aufheben" (und Esc in der Leiste) sendet milled-table-clear { id } an die Tabelle. Ohne forTable bestimmt
- * open den Zustand; von außen lässt sie sich mit dem Ereignis milled-action-bar { id, open } öffnen und schließen.
+ * Mit table hört sie auf milled-table-selection der Tabelle mit dieser id: Sie erscheint, sobald mindestens eine Zeile gewählt ist,
+ * und zählt mit. "Auswahl aufheben" (und Esc in der Leiste) sendet milled-table-clear { id } an die Tabelle. Ohne table bestimmt
+ * open den Zustand; von außen lässt sie sich mit dem Ereignis milled-action-bar { name, open } öffnen und schließen.
  *
- * @param {{forTable?: string|null, id?: string|null, open?: boolean}} options
+ * @param {{table?: string|null, name?: string|null, open?: boolean}} options
  */
-export function actionBar({ forTable = null, id = null, open = false } = {}) {
+export function actionBar({ table = null, name = null, open = false } = {}) {
     return {
         open,
         count: 0,
 
         onSelection(detail) {
-            if (!forTable || detail?.id !== forTable) {
+            if (!table || detail?.id !== table) {
                 return;
             }
             this.count = detail.count ?? 0;
@@ -25,14 +25,14 @@ export function actionBar({ forTable = null, id = null, open = false } = {}) {
         },
 
         onToggle(detail) {
-            if (id && detail?.id === id) {
+            if (name && detail?.name === name) {
                 this.open = detail.open ?? !this.open;
             }
         },
 
         clear() {
-            if (forTable) {
-                this.$dispatch('milled-table-clear', { id: forTable });
+            if (table) {
+                this.$dispatch('milled-table-clear', { id: table });
             } else {
                 this.open = false;
             }

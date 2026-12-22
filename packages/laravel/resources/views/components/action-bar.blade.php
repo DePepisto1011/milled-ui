@@ -3,36 +3,36 @@
 
     Was: Eine kleine Leiste am unteren Rand mit Zähler ("3 ausgewählt"), Aktionen und einem Knopf "Auswahl aufheben". Sie blendet ein,
          sobald etwas gewählt ist, und aus, wenn nichts mehr gewählt ist.
-    Warum: Sammelaktionen gehören zur Auswahl, nicht in die Kopfzeile. Mit for hört die Leiste auf die Auswahl einer
-           <milled:table selectable id="…"> (Ereignis milled-table-selection); Esc in der Leiste hebt die Auswahl auf. Ohne for steuerst
-           du sie mit open oder dem Ereignis milled-action-bar { id, open }. Unter 640 px werden Beschriftungen (Klasse milled-action-bar__label)
+    Warum: Sammelaktionen gehören zur Auswahl, nicht in die Kopfzeile. Mit table hört die Leiste auf die Auswahl einer
+           <milled:table selectable id="…"> (Ereignis milled-table-selection); Esc in der Leiste hebt die Auswahl auf. Ohne table steuerst
+           du sie mit open oder dem Ereignis milled-action-bar { name, open }. Unter 640 px werden Beschriftungen (Klasse milled-action-bar__label)
            nur noch für Screenreader gezeigt: Knöpfe schrumpfen zu Icons.
 
     Props:
-      for        id der Tabelle, auf deren Auswahl die Leiste hört
-      id         eigener Name für das Ereignis milled-action-bar { id, open } (ohne for)
-      open       true = anfangs sichtbar (Standard: false; mit for entscheidet die Auswahl)
+      table      id der Tabelle, auf deren Auswahl die Leiste hört
+      name       Name der Leiste: Auslöser (<milled:action-bar-trigger name="…">) und das Ereignis milled-action-bar { name, open } finden sie damit (ohne table)
+      open       true = anfangs sichtbar (Standard: false; mit table entscheidet die Auswahl)
       label      Zugänglicher Name der Leiste (Standard: "Aktionen")
       placement  fixed | inline: fixed hängt am unteren Fensterrand, inline steht im Fluss der Seite (Standard: fixed)
-      clearable  false = ohne Knopf "Auswahl aufheben" (Standard: true, nur mit for)
+      clearable  false = ohne Knopf "Auswahl aufheben" (Standard: true, nur mit table)
     Slots:
       prefix   vorderer Teil statt "3 ausgewählt", z. B. ein Zähler
       default  die Aktionen (Knöpfe); Text in <span class="milled-action-bar__label"> wird auf kleinen Bildschirmen ausgeblendet
       suffix   hinterer Teil statt "Auswahl aufheben"
 --}}
-@props(['for' => null, 'id' => null, 'open' => false, 'label' => null, 'placement' => 'fixed', 'clearable' => true])
+@props(['table' => null, 'name' => null, 'open' => false, 'label' => null, 'placement' => 'fixed', 'clearable' => true])
 
 @php
     $placement = $placement === 'inline' ? 'inline' : 'fixed';
     $open = filter_var($open, FILTER_VALIDATE_BOOLEAN);
     $clearable = filter_var($clearable, FILTER_VALIDATE_BOOLEAN);
-    $showCount = ! isset($prefix) && $for;
-    $showClear = ! isset($suffix) && $for && $clearable;
+    $showCount = ! isset($prefix) && $table;
+    $showClear = ! isset($suffix) && $table && $clearable;
 @endphp
 
 <div
     {{ $attributes->class(['milled-action-bar', "milled-action-bar--{$placement}"]) }}
-    x-data="milledActionBar(@js(['forTable' => $for, 'id' => $id, 'open' => $open]))"
+    x-data="milledActionBar(@js(['table' => $table, 'name' => $name, 'open' => $open]))"
     x-show="open"
     x-cloak
     @unless ($open) style="display: none" @endunless
