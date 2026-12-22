@@ -1,0 +1,590 @@
+/*
+ * Milled UI – Referenz-Tokens für Tailwind CSS v4 (Entwurf, Stand 22.12.2026)
+ * ===========================================================================
+ *
+ * ZWECK
+ *   Blaupause für das Update von milled/packages/ui/src/theme.css (Welle 1 im Refactoring-Plan).
+ *   Diese Datei wird NICHT ausgeliefert und nicht importiert. Sie ist der verbindliche Zielzustand, gegen den
+ *   theme.css, base.css und alle Komponenten-CSS-Dateien angeglichen werden. Regeln: DESIGN-GUIDELINES.md,
+ *   technischer Vertrag: ARCHITECTURE-CONTRACT.md.
+ *
+ * BEGRIFFE
+ *   Frost    = helles Theme (heute: @theme-Standard und .milled-light / [data-milled-theme="light"])
+ *   Graphite = dunkles Theme (heute: .dark / .milled-dark / [data-milled-theme="dark"], Basis "Graphit (Milled)")
+ *   Die Namen Frost und Graphite stehen bisher nicht im Code. Neu: [data-theme="frost"] und [data-theme="graphite"]
+ *   als kanonische Schalter; die alten Schalter bleiben als Aliasse gültig (kein Bruch für bestehende Projekte).
+ *
+ * AUFBAU (drei Ebenen, eine Quelle der Wahrheit)
+ *   1. Primitive  (--milled-frost-*, --milled-graphite-*)   rohe Werte, nur hier definiert, nie in Komponenten benutzen
+ *   2. Semantik   (--color-milled-*, --shadow-milled-* …)   in @theme, erzeugen Tailwind-Utilities, Komponenten lesen NUR diese
+ *   3. Komponente (--milled-btn-*, --milled-field-* …)      lokale Variablen in der Komponenten-Datei, gespeist aus Ebene 2
+ *
+ *   Heute stehen die Frost-Werte doppelt in theme.css (@theme und .milled-light, Kommentar "hier ändern, dort ändern").
+ *   Mit den Primitiven verweisen beide Stellen auf dieselbe Variable; ein Wert wird genau einmal gepflegt.
+ *
+ * ÄNDERUNGEN GEGENÜBER DEM IST-STAND (theme.css)
+ *   + Höhe xl (56 px), Dichte als Pixelschritt (--milled-density-step) statt Faktor: alle Höhen bleiben im 4-px-Raster
+ *   + Typo-Skala (--text-milled-*), Zeilenhöhen, Laufweiten, Gewichte als Tokens
+ *   + Interaktions-Flächen (hover, active, selected), Scrim, Feld-Fläche, Rahmen für Bedienelemente mit ≥ 3 : 1
+ *   + Status-Flächen und -Linien (subtle, line) für info, success, warning, danger, primary
+ *   + Elevation 0–4, z-index-Skala, Motion-Tokens (Dauer, Easing) mit zentraler Abschaltung bei reduzierter Bewegung
+ *   + Fokus-Ring als Token
+ *   ~ Graphite: --color-milled-sunken wird dunkler als surface (heute heller: #202025 > #19191d, liest sich als erhaben);
+ *     die bisherige helle Feld-Fläche heißt künftig --color-milled-field
+ *
+ * KONTRASTE (rechnerisch nach WCAG 2.2, relative Luminanz; Werte siehe UI-UX-AUDIT.md, Teil A.3)
+ *   Alle *-text-Tokens ≥ 4,5 : 1 auf bg, surface, sunken und auf ihrer eigenen subtle-Fläche (12 %).
+ *   --color-milled-line-control ≥ 3 : 1 auf bg, surface und sunken (WCAG 1.4.11).
+ */
+
+/* ============================================================================================================
+ * 0. Dark-Variante für Tailwind-Utilities (dark:…)
+ *    Greift bei allen Dunkel-Schaltern; ein heller Bereich (Frost) innerhalb eines dunklen Bereichs schaltet zurück.
+ *    Grenze: ein dunkler Bereich in einem hellen Bereich in einem dunklen Bereich wird hell behandelt (dreifache
+ *    Verschachtelung, in der Praxis nicht genutzt).
+ * ============================================================================================================ */
+@custom-variant dark (&:where(
+    [data-theme='graphite'], [data-theme='graphite'] *,
+    [data-milled-theme='dark'], [data-milled-theme='dark'] *,
+    .milled-dark, .milled-dark *,
+    .dark, .dark *
+):not(:where(
+    [data-theme='frost'], [data-theme='frost'] *,
+    [data-milled-theme='light'], [data-milled-theme='light'] *,
+    .milled-light, .milled-light *
+)));
+
+/* ============================================================================================================
+ * 1. Primitive (rohe Werte). Nur diese Stelle enthält Hex-Werte der beiden Themes.
+ *    Presets (lib/preset.js, components/preset.blade.php) überschreiben weiterhin direkt Ebene 2.
+ * ============================================================================================================ */
+:root {
+    /* ---------- Frost (hell) ---------- */
+    --milled-frost-bg: #f4f3ef;
+    --milled-frost-surface: #ffffff;
+    --milled-frost-raised: #ffffff;            /* schwebende Flächen (Menü, Popover, Dialog); im Hellen trägt der Schatten die Höhe */
+    --milled-frost-sunken: #ebe9e3;            /* eingelassene Bereiche (Segmented Control, Tabellenkopf, Code-Leisten) */
+    --milled-frost-field: #ebe9e3;             /* Fläche gefüllter Eingabefelder (variant="filled") */
+    --milled-frost-line: #e0ddd5;              /* Trennlinien, Kartenrahmen (dekorativ, 1,36 : 1 auf surface) */
+    --milled-frost-line-strong: #bcb8ad;       /* betonte Linien, Dropzone (1,98 : 1 auf surface, dekorativ) */
+    --milled-frost-line-control: #878683;      /* Rahmen von Bedienelementen: 3,5 : 1 surface / 3,2 : 1 bg / 3,0 : 1 sunken */
+    --milled-frost-ink: #111114;               /* 18,85 : 1 auf surface */
+    --milled-frost-muted: #65645d;             /* 5,94 surface / 5,35 bg / 4,89 sunken */
+    --milled-frost-code-bg: #faf9f6;
+    --milled-frost-code-text: #276b61;         /* 5,93 : 1 auf code-bg */
+    --milled-frost-code-string: #0f766e;       /* 5,20 : 1 */
+    --milled-frost-code-comment: #65645d;      /* 5,64 : 1 */
+
+    --milled-frost-primary: #2f7f73;           /* Fläche; 4,77 : 1 mit Weiß */
+    --milled-frost-primary-hover: #276b61;
+    --milled-frost-primary-contrast: #ffffff;
+    --milled-frost-primary-text: #297166;      /* 5,76 surface / 5,18 bg / 4,74 sunken / 4,95 auf primary-subtle 12 % */
+
+    --milled-frost-danger: #dc2626;            /* 4,83 : 1 mit Weiß */
+    --milled-frost-danger-hover: #b91c1c;
+    --milled-frost-danger-contrast: #ffffff;
+    --milled-frost-danger-text: #b91c1c;       /* 6,47 surface / 5,33 sunken / 5,37 auf subtle */
+    --milled-frost-success: #15803d;           /* 5,02 : 1 mit Weiß */
+    --milled-frost-success-hover: #166534;
+    --milled-frost-success-contrast: #ffffff;
+    --milled-frost-success-text: #166534;      /* 7,13 surface / 6,08 auf subtle */
+    --milled-frost-info: #2563eb;              /* 5,17 : 1 mit Weiß */
+    --milled-frost-info-hover: #1d4ed8;
+    --milled-frost-info-contrast: #ffffff;
+    --milled-frost-info-text: #1d4ed8;         /* 6,70 surface / 5,66 auf subtle */
+    --milled-frost-warning: #ca8a04;           /* nur als Fläche mit warning-contrast (6,31 : 1). Als Symbol auf surface 2,94 : 1 → Symbole nutzen warning-text */
+    --milled-frost-warning-hover: #a16207;
+    --milled-frost-warning-contrast: #1a1204;
+    --milled-frost-warning-text: #854d0e;      /* 6,85 surface / 6,10 auf subtle */
+
+    --milled-frost-scrim: rgb(17 17 20 / 0.48);
+    --milled-frost-shadow-color: 16 24 39;     /* RGB-Tripel für Schatten */
+    --milled-frost-shadow-tint: 59 130 246;    /* bläulicher Weichzeichner der Soft-Schatten (Ist-Stand) */
+
+    /* ---------- Graphite (dunkel) ---------- */
+    --milled-graphite-bg: #111114;
+    --milled-graphite-surface: #19191d;
+    --milled-graphite-raised: #222227;         /* im Dunkeln trägt die hellere Fläche die Höhe, nicht der Schatten */
+    --milled-graphite-sunken: #141417;         /* NEU dunkler als surface (Ist: #202025 heller als surface) */
+    --milled-graphite-field: #202025;          /* = bisheriges sunken: gefüllte Felder heben sich auf surface ab */
+    --milled-graphite-line: #2c2c32;
+    --milled-graphite-line-strong: #3d3d44;
+    --milled-graphite-line-control: #6b6a67;   /* 3,4 surface / 3,7 bg / 3,1 field */
+    --milled-graphite-ink: #f4f3ef;            /* 15,79 : 1 auf surface */
+    --milled-graphite-muted: #a3a199;          /* 6,77 surface / 6,27 field */
+    --milled-graphite-code-bg: #151518;
+    --milled-graphite-code-text: #7cc4b8;
+    --milled-graphite-code-string: #2dd4bf;
+    --milled-graphite-code-comment: #9a988f;
+
+    --milled-graphite-primary: #5fb3a5;
+    --milled-graphite-primary-hover: #7cc4b8;
+    --milled-graphite-primary-contrast: #0b1513;  /* 7,50 : 1 */
+    --milled-graphite-primary-text: #5fb3a5;      /* 7,08 surface / 5,85 auf subtle */
+
+    --milled-graphite-danger: #f0625f;
+    --milled-graphite-danger-hover: #f48280;
+    --milled-graphite-danger-contrast: #1a0b0b;
+    --milled-graphite-danger-text: #f48280;
+    --milled-graphite-success: #3dbe6b;
+    --milled-graphite-success-hover: #5fd68a;
+    --milled-graphite-success-contrast: #08140c;
+    --milled-graphite-success-text: #5fd68a;
+    --milled-graphite-info: #60a5fa;
+    --milled-graphite-info-hover: #93c5fd;
+    --milled-graphite-info-contrast: #08101f;
+    --milled-graphite-info-text: #93c5fd;
+    --milled-graphite-warning: #eab308;
+    --milled-graphite-warning-hover: #facc15;
+    --milled-graphite-warning-contrast: #1a1204;
+    --milled-graphite-warning-text: #facc15;
+
+    --milled-graphite-scrim: rgb(0 0 0 / 0.64);
+    --milled-graphite-shadow-color: 0 0 0;
+    --milled-graphite-shadow-tint: 0 0 0;
+}
+
+/* ============================================================================================================
+ * 2. Semantische Tokens (Ebene 2). "static": alle Variablen landen im CSS, auch ohne genutzte Utility.
+ *    Namespaces nach Tailwind v4: --color-*, --radius-*, --shadow-*, --text-*, --font-*, --font-weight-*,
+ *    --leading-*, --tracking-*, --ease-*, --spacing-* erzeugen Utilities (bg-milled-surface, text-milled-sm …).
+ *    Abstände, Höhen, Dauer und Ebenen ohne Tailwind-Namespace stehen als --milled-* daneben.
+ * ============================================================================================================ */
+@theme static {
+    /* ---------- Flächen ---------- */
+    --color-milled-bg: var(--milled-frost-bg);
+    --color-milled-surface: var(--milled-frost-surface);
+    --color-milled-raised: var(--milled-frost-raised);
+    --color-milled-sunken: var(--milled-frost-sunken);
+    --color-milled-field: var(--milled-frost-field);
+    --color-milled-scrim: var(--milled-frost-scrim);
+
+    /* Interaktions-Flächen: über jede Fläche legbar (transparent gemischt), deshalb in Frost und Graphite gleich definiert */
+    --color-milled-hover: color-mix(in oklab, var(--color-milled-ink) 6%, transparent);
+    --color-milled-active: color-mix(in oklab, var(--color-milled-ink) 10%, transparent);
+    --color-milled-selected: color-mix(in oklab, var(--color-milled-primary) 12%, transparent);
+    --color-milled-selected-text: var(--color-milled-primary-text);   /* 4,95 : 1 (Frost) auf selected über surface */
+
+    /* ---------- Linien ---------- */
+    --color-milled-line: var(--milled-frost-line);
+    --color-milled-line-strong: var(--milled-frost-line-strong);
+    --color-milled-line-control: var(--milled-frost-line-control);
+    --color-milled-ring: var(--color-milled-primary);                 /* Fokus-Ring; ≥ 3 : 1 auf allen Flächen in allen Presets (min. 3,87 : 1, Rose auf sunken) */
+
+    /* ---------- Text ---------- */
+    --color-milled-ink: var(--milled-frost-ink);
+    --color-milled-muted: var(--milled-frost-muted);
+    --color-milled-code-bg: var(--milled-frost-code-bg);
+    --color-milled-code-text: var(--milled-frost-code-text);
+    --color-milled-code-string: var(--milled-frost-code-string);
+    --color-milled-code-comment: var(--milled-frost-code-comment);
+
+    /* ---------- Marke ---------- */
+    --color-milled-primary: var(--milled-frost-primary);
+    --color-milled-primary-hover: var(--milled-frost-primary-hover);
+    --color-milled-primary-contrast: var(--milled-frost-primary-contrast);
+    --color-milled-primary-text: var(--milled-frost-primary-text);
+    --color-milled-primary-subtle: color-mix(in srgb, var(--color-milled-primary) 12%, var(--color-milled-surface));
+    --color-milled-primary-line: color-mix(in srgb, var(--color-milled-primary) 32%, var(--color-milled-surface));
+
+    --color-milled-accent: var(--color-milled-primary);
+    --color-milled-accent-hover: var(--color-milled-primary-hover);
+    --color-milled-accent-contrast: var(--color-milled-primary-contrast);
+    --color-milled-accent-text: var(--color-milled-primary-text);
+    --color-milled-accent-subtle: color-mix(in srgb, var(--color-milled-accent) 12%, var(--color-milled-surface));
+    --color-milled-accent-line: color-mix(in srgb, var(--color-milled-accent) 32%, var(--color-milled-surface));
+
+    /* ---------- Status: je sechs Rollen (Fläche, Hover, Text auf Fläche, Text auf neutral, getönte Fläche, getönte Linie) ---------- */
+    --color-milled-info: var(--milled-frost-info);
+    --color-milled-info-hover: var(--milled-frost-info-hover);
+    --color-milled-info-contrast: var(--milled-frost-info-contrast);
+    --color-milled-info-text: var(--milled-frost-info-text);
+    --color-milled-info-subtle: color-mix(in srgb, var(--color-milled-info) 12%, var(--color-milled-surface));
+    --color-milled-info-line: color-mix(in srgb, var(--color-milled-info) 32%, var(--color-milled-surface));
+
+    --color-milled-success: var(--milled-frost-success);
+    --color-milled-success-hover: var(--milled-frost-success-hover);
+    --color-milled-success-contrast: var(--milled-frost-success-contrast);
+    --color-milled-success-text: var(--milled-frost-success-text);
+    --color-milled-success-subtle: color-mix(in srgb, var(--color-milled-success) 12%, var(--color-milled-surface));
+    --color-milled-success-line: color-mix(in srgb, var(--color-milled-success) 32%, var(--color-milled-surface));
+
+    --color-milled-warning: var(--milled-frost-warning);
+    --color-milled-warning-hover: var(--milled-frost-warning-hover);
+    --color-milled-warning-contrast: var(--milled-frost-warning-contrast);
+    --color-milled-warning-text: var(--milled-frost-warning-text);
+    --color-milled-warning-subtle: color-mix(in srgb, var(--color-milled-warning) 12%, var(--color-milled-surface));
+    --color-milled-warning-line: color-mix(in srgb, var(--color-milled-warning) 32%, var(--color-milled-surface));
+
+    --color-milled-danger: var(--milled-frost-danger);
+    --color-milled-danger-hover: var(--milled-frost-danger-hover);
+    --color-milled-danger-contrast: var(--milled-frost-danger-contrast);
+    --color-milled-danger-text: var(--milled-frost-danger-text);
+    --color-milled-danger-subtle: color-mix(in srgb, var(--color-milled-danger) 12%, var(--color-milled-surface));
+    --color-milled-danger-line: color-mix(in srgb, var(--color-milled-danger) 32%, var(--color-milled-surface));
+
+    /* ---------- Abstände: 4-px-Raster (Tailwind-Namespace, erzeugt p-milled-4, gap-milled-2 …) ----------
+     * Erlaubt sind ausschließlich diese Stufen. 2 px (0-5) nur für optischen Ausgleich in xs-Elementen
+     * (Badge, Kbd) und für Abstände zwischen Linie und Inhalt; 6/10/14 px sind verboten. */
+    --spacing-milled-0: 0px;
+    --spacing-milled-0-5: 0.125rem;  /* 2px  Ausnahme, siehe oben */
+    --spacing-milled-1: 0.25rem;     /* 4px  */
+    --spacing-milled-2: 0.5rem;      /* 8px  */
+    --spacing-milled-3: 0.75rem;     /* 12px */
+    --spacing-milled-4: 1rem;        /* 16px */
+    --spacing-milled-5: 1.25rem;     /* 20px */
+    --spacing-milled-6: 1.5rem;      /* 24px */
+    --spacing-milled-8: 2rem;        /* 32px */
+    --spacing-milled-10: 2.5rem;     /* 40px */
+    --spacing-milled-12: 3rem;       /* 48px */
+    --spacing-milled-16: 4rem;       /* 64px */
+    --spacing-milled-24: 6rem;       /* 96px  Sektionsabstand mobil */
+    --spacing-milled-36: 9rem;       /* 144px Sektionsabstand groß */
+
+    /* ---------- Radien (Werte Preset "rund"; Presets eckig/klein/mittel überschreiben) ---------- */
+    --radius-milled-none: 0px;
+    --radius-milled-check: 999px;    /* Checkbox; eckig 0, klein 4, mittel 6 */
+    --radius-milled-small: 8px;      /* Icon-Knöpfe in Feldern, Farbfelder, Einträge in Menüs (= panel − 4 px Panel-Innenabstand) */
+    --radius-milled-input: 12px;     /* mehrzeilige Felder, Hinweise, Code, schwebende Panels */
+    --radius-milled-panel: 12px;     /* NEU: Menüs, Popover, Listbox, Command; Einträge darin: small */
+    --radius-milled-card: 20px;      /* Karten, Dialoge */
+    --radius-milled-control: 999px;  /* einzeilige Bedienelemente (Input, Select, Picker) */
+    --radius-milled-pill: 999px;     /* Buttons, Badges, Tabs-Pillen */
+
+    /* ---------- Schatten / Elevation (Frost). Graphite setzt eigene Werte unten. ---------- */
+    --shadow-milled-0: none;
+    --shadow-milled-1: 0 1px 2px rgb(var(--milled-frost-shadow-color) / 0.05), 0 4px 14px rgb(var(--milled-frost-shadow-tint) / 0.08); /* Karten (= Ist soft/surface) */
+    --shadow-milled-2: 0 1px 2px rgb(var(--milled-frost-shadow-color) / 0.06), 0 10px 28px rgb(var(--milled-frost-shadow-color) / 0.14); /* angehobene Karte, Sticky-Leiste (= Ist raised) */
+    --shadow-milled-3: 0 2px 4px rgb(var(--milled-frost-shadow-color) / 0.06), 0 12px 32px rgb(var(--milled-frost-shadow-color) / 0.16); /* Menü, Popover, Tooltip, Toast */
+    --shadow-milled-4: 0 4px 8px rgb(var(--milled-frost-shadow-color) / 0.08), 0 24px 64px rgb(var(--milled-frost-shadow-color) / 0.22); /* Dialog, Drawer */
+    /* Aliasse für bestehende Komponenten (bleiben bis Welle 6 erhalten) */
+    --shadow-milled-soft: var(--shadow-milled-1);
+    --shadow-milled-surface: var(--shadow-milled-1);   /* Preset "shadow" (aus/soft/raised) setzt diesen Wert */
+    --shadow-milled-control: var(--shadow-milled-1);   /* aktive Nav-Punkte, Tabs-Pille */
+    --shadow-milled-raised: var(--shadow-milled-2);
+
+    /* ---------- Schriften ---------- */
+    --font-milled-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-milled-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    --font-milled-heading: 'Inter Tight', var(--font-milled-sans);
+
+    --font-weight-milled-regular: 400;
+    --font-weight-milled-medium: 500;    /* Bedienelemente, Labels */
+    --font-weight-milled-semibold: 600;  /* Überschriften, Werte, aktive Zustände */
+
+    /* ---------- Typo-Skala: Größe / Zeilenhöhe (Zeilenhöhe immer im 4-px-Raster) ----------
+     * Tailwind v4: --text-NAME plus --text-NAME--line-height erzeugt text-milled-sm mit passender Zeilenhöhe. */
+    --text-milled-2xs: 0.6875rem;        /* 11px  nur Großbuchstaben-Labels (Overline), Badge xs, Zähler */
+    --text-milled-2xs--line-height: 1rem;
+    --text-milled-xs: 0.75rem;           /* 12px  Hinweise, Metadaten, Control xs */
+    --text-milled-xs--line-height: 1rem;
+    --text-milled-sm: 0.8125rem;         /* 13px  dichte UI: Menüs, Tabellen, Control sm, Sidebar */
+    --text-milled-sm--line-height: 1.25rem;
+    --text-milled-base: 0.875rem;        /* 14px  UI-Standard: Buttons md, Felder, Labels, Karten-Text */
+    --text-milled-base--line-height: 1.25rem;
+    --text-milled-md: 1rem;              /* 16px  Fließtext, Control lg/xl, Eingaben auf Touch-Geräten */
+    --text-milled-md--line-height: 1.5rem;
+    --text-milled-lg: 1.125rem;          /* 18px  Karten-/Dialog-Titel */
+    --text-milled-lg--line-height: 1.75rem;
+    --text-milled-xl: 1.25rem;           /* 20px  Abschnittstitel */
+    --text-milled-xl--line-height: 1.75rem;
+    --text-milled-2xl: 1.5rem;           /* 24px  Seitentitel (page-header), Kennzahlen */
+    --text-milled-2xl--line-height: 2rem;
+    --text-milled-3xl: 1.875rem;         /* 30px  Sektionstitel */
+    --text-milled-3xl--line-height: 2.25rem;
+    --text-milled-4xl: 2.25rem;          /* 36px  Sektionstitel groß, Preise */
+    --text-milled-4xl--line-height: 2.5rem;
+    --text-milled-display: clamp(2.25rem, 1.75rem + 2.5vw, 3.75rem); /* 36–60px Hero; rem-Anteil hält 200 % Zoom (WCAG 1.4.4) */
+    --text-milled-display--line-height: 1.05;
+
+    --leading-milled-none: 1;
+    --leading-milled-tight: 1.25;
+    --leading-milled-snug: 1.4;
+    --leading-milled-normal: 1.5;
+    --leading-milled-relaxed: 1.6;       /* lange Fließtexte (Markdown, Rich-Text, FAQ) */
+
+    --tracking-milled-display: -0.03em;  /* ab 36px */
+    --tracking-milled-heading: -0.02em;  /* 20–30px */
+    --tracking-milled-tight: -0.01em;    /* 16–18px Titel */
+    --tracking-milled-normal: 0em;
+    --tracking-milled-caps: 0.05em;      /* Großbuchstaben-Labels */
+
+    /* ---------- Motion: Easing (Tailwind-Namespace, erzeugt ease-milled-standard …) ---------- */
+    --ease-milled-standard: cubic-bezier(0.2, 0, 0, 1);       /* Zustandswechsel (Farbe, Größe) */
+    --ease-milled-enter: cubic-bezier(0.22, 1, 0.36, 1);      /* Hereinkommen, Aufklappen (bremst aus) */
+    --ease-milled-exit: cubic-bezier(0.4, 0, 1, 1);           /* Verlassen (beschleunigt) */
+    --ease-milled-spring: cubic-bezier(0.34, 1.56, 0.64, 1);  /* nur Mikro-Feedback ≤ 200 ms (Switch-Knopf, Häkchen) */
+}
+
+/* ---------- Nicht-Tailwind-Tokens: Höhen, Icons, Dauer, Ebenen ----------
+ * Auch an [data-milled-density] deklariert: die Höhen hängen von --milled-density-step ab und müssen dort neu
+ * berechnet werden, wo ein Bereich eine eigene Dichte setzt (gleiche Vererbungsregel wie in Abschnitt 3b). */
+:root,
+[data-milled-density] {
+    /* Dichte als Pixelschritt: kompakt -4px, normal 0, luftig +4px. Höhen bleiben dadurch im 4-px-Raster
+       (kompakt 20/28/36/44/52, normal 24/32/40/48/56, luftig 28/36/44/52/60). Ersetzt die Multiplikation mit
+       --milled-density (0,85 / 1,15 ergab 34 / 46 px). --milled-density bleibt für Abstände in Komponenten erhalten. */
+    --milled-density: 1;
+    --milled-density-step: 0px;
+
+    /* Höhen-Matrix der Bedienelemente (Button, Input, Select, Autocomplete, Phone, Color-, Date-, Time-Picker, Toggle, OTP-Zelle) */
+    --milled-control-xs: max(1.5rem, calc(1.5rem + var(--milled-density-step)));   /* 24px, nie kleiner (WCAG 2.5.8) */
+    --milled-control-sm: calc(2rem + var(--milled-density-step));                   /* 32px */
+    --milled-control-md: calc(2.5rem + var(--milled-density-step));                 /* 40px Standard */
+    --milled-control-lg: calc(3rem + var(--milled-density-step));                   /* 48px */
+    --milled-control-xl: calc(3.5rem + var(--milled-density-step));                 /* 56px NEU */
+
+    /* Seitlicher Innenabstand je Größe (Text-Bedienelemente; Icon-Only = quadratisch, padding 0) */
+    --milled-control-pad-xs: 0.5rem;   /* 8  */
+    --milled-control-pad-sm: 0.75rem;  /* 12 */
+    --milled-control-pad-md: 1rem;     /* 16 */
+    --milled-control-pad-lg: 1.25rem;  /* 20 */
+    --milled-control-pad-xl: 1.5rem;   /* 24 */
+
+    /* Icon-Größe je Control-Größe (ersetzt Tailwind size-4/size-5 in den Blade-Dateien) */
+    --milled-icon-xs: 0.75rem;   /* 12 */
+    --milled-icon-sm: 1rem;      /* 16 */
+    --milled-icon-md: 1rem;      /* 16 */
+    --milled-icon-lg: 1.25rem;   /* 20 */
+    --milled-icon-xl: 1.5rem;    /* 24 */
+
+    /* Zeilen in Listen, Menüs, Tabellen, Sidebar: Höhe vor Padding (min-height, Text mittig, padding-block 0) */
+    --milled-row-sm: calc(2rem + var(--milled-density-step));    /* 32: Menü-Eintrag, Sidebar-Eintrag, Tabelle kompakt */
+    --milled-row-md: calc(2.5rem + var(--milled-density-step));  /* 40: Tabelle Standard, Listbox-Option auf Touch */
+    --milled-row-lg: calc(3rem + var(--milled-density-step));    /* 48: Tabelle luftig, Mobile-Nav */
+
+    /* Innenabstände der Flächen (Karten, Dialoge, Panels) */
+    --milled-inset-panel: 0.25rem;   /* 4: Menü/Listbox-Rand um Einträge */
+    --milled-inset-sm: 0.75rem;      /* 12: Toast, Tooltip groß, kleine Karte */
+    --milled-inset-md: 1rem;         /* 16: Karte kompakt, Popover */
+    --milled-inset-lg: 1.5rem;       /* 24: Karte Standard, Dialog */
+    --milled-inset-xl: 2rem;         /* 32: Hero-Karte, Pricing */
+
+    /* Bestehende Abstands-Tokens bleiben als Aliasse (theme.css, 16 Aufrufe) */
+    --milled-space-1: var(--spacing-milled-1);
+    --milled-space-2: var(--spacing-milled-2);
+    --milled-space-3: var(--spacing-milled-3);
+    --milled-space-4: var(--spacing-milled-4);
+    --milled-space-5: var(--spacing-milled-5);
+    --milled-space-6: var(--spacing-milled-6);
+    --milled-space-8: var(--spacing-milled-8);
+    --milled-space-10: var(--spacing-milled-10);
+    --milled-space-12: var(--spacing-milled-12);
+    --milled-space-16: var(--spacing-milled-16);
+    --milled-space-24: var(--spacing-milled-24);
+    --milled-space-36: var(--spacing-milled-36);
+
+    /* Fokus */
+    --milled-ring-width: 2px;
+    --milled-ring-offset: 2px;
+
+    /* Motion: Dauer. Ausgang = kürzer als Eingang. */
+    --milled-duration-fast: 120ms;    /* Hover, Farbe, Druck */
+    --milled-duration-base: 150ms;    /* Standard-Zustandswechsel (Ist: 0.15s, 42 Stellen) */
+    --milled-duration-medium: 200ms;  /* Menü/Popover/Tooltip ein */
+    --milled-duration-slow: 300ms;    /* Dialog, Drawer, Akkordeon, Layout */
+    --milled-duration-exit: 120ms;    /* Schließen aller schwebenden Flächen */
+    --milled-duration-loop: 700ms;    /* Spinner (bleibt bei reduzierter Bewegung, da Statusanzeige) */
+
+    /* Ebenen (ersetzt 18 verschiedene z-index-Literale) */
+    --milled-z-base: 0;
+    --milled-z-raised: 1;      /* fokussierter Button in Gruppe, Hover-Karte */
+    --milled-z-sticky: 20;     /* Sticky-Tabellenkopf, Sticky-Spalten */
+    --milled-z-header: 30;     /* Site-Header, Topbar, Action-Bar */
+    --milled-z-dropdown: 40;   /* Menü, Popover, Listbox, Mega-Menü */
+    --milled-z-overlay: 50;    /* Scrim */
+    --milled-z-modal: 60;      /* Dialog, Drawer, Command, Search */
+    --milled-z-toast: 70;
+    --milled-z-tooltip: 80;
+}
+
+/* Reduzierte Bewegung: alle Komponenten lesen die Dauer-Tokens, deshalb reicht diese eine Regel */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --milled-duration-fast: 0ms;
+        --milled-duration-base: 0ms;
+        --milled-duration-medium: 0ms;
+        --milled-duration-slow: 0ms;
+        --milled-duration-exit: 0ms;
+    }
+}
+
+/* ============================================================================================================
+ * 3. Theme-Umschaltung
+ *    Reihenfolge der Regeln = Vorrang: Graphite-Block, danach Frost-Block (Frost gewinnt auf demselben Element,
+ *    wie heute: <html data-milled-theme="light" class="dark"> bleibt hell).
+ * ============================================================================================================ */
+[data-theme='graphite'],
+[data-milled-theme='dark'],
+.milled-dark,
+.dark {
+    color-scheme: dark;
+    --color-milled-bg: var(--milled-graphite-bg);
+    --color-milled-surface: var(--milled-graphite-surface);
+    --color-milled-raised: var(--milled-graphite-raised);
+    --color-milled-sunken: var(--milled-graphite-sunken);
+    --color-milled-field: var(--milled-graphite-field);
+    --color-milled-scrim: var(--milled-graphite-scrim);
+    --color-milled-line: var(--milled-graphite-line);
+    --color-milled-line-strong: var(--milled-graphite-line-strong);
+    --color-milled-line-control: var(--milled-graphite-line-control);
+    --color-milled-ink: var(--milled-graphite-ink);
+    --color-milled-muted: var(--milled-graphite-muted);
+    --color-milled-code-bg: var(--milled-graphite-code-bg);
+    --color-milled-code-text: var(--milled-graphite-code-text);
+    --color-milled-code-string: var(--milled-graphite-code-string);
+    --color-milled-code-comment: var(--milled-graphite-code-comment);
+    --color-milled-primary: var(--milled-graphite-primary);
+    --color-milled-primary-hover: var(--milled-graphite-primary-hover);
+    --color-milled-primary-contrast: var(--milled-graphite-primary-contrast);
+    --color-milled-primary-text: var(--milled-graphite-primary-text);
+    --color-milled-danger: var(--milled-graphite-danger);
+    --color-milled-danger-hover: var(--milled-graphite-danger-hover);
+    --color-milled-danger-contrast: var(--milled-graphite-danger-contrast);
+    --color-milled-danger-text: var(--milled-graphite-danger-text);
+    --color-milled-success: var(--milled-graphite-success);
+    --color-milled-success-hover: var(--milled-graphite-success-hover);
+    --color-milled-success-contrast: var(--milled-graphite-success-contrast);
+    --color-milled-success-text: var(--milled-graphite-success-text);
+    --color-milled-info: var(--milled-graphite-info);
+    --color-milled-info-hover: var(--milled-graphite-info-hover);
+    --color-milled-info-contrast: var(--milled-graphite-info-contrast);
+    --color-milled-info-text: var(--milled-graphite-info-text);
+    --color-milled-warning: var(--milled-graphite-warning);
+    --color-milled-warning-hover: var(--milled-graphite-warning-hover);
+    --color-milled-warning-contrast: var(--milled-graphite-warning-contrast);
+    --color-milled-warning-text: var(--milled-graphite-warning-text);
+    /* Interaktion im Dunkeln etwas kräftiger, sonst auf #19191d kaum sichtbar */
+    --color-milled-hover: color-mix(in oklab, var(--color-milled-ink) 8%, transparent);
+    --color-milled-active: color-mix(in oklab, var(--color-milled-ink) 12%, transparent);
+    --color-milled-selected: color-mix(in oklab, var(--color-milled-primary) 16%, transparent);
+    /* Elevation im Dunkeln: Fläche (raised) + 1px Linie trägt die Höhe, Schatten nur zur Trennung vom Grund */
+    --shadow-milled-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.25);
+    --shadow-milled-2: 0 1px 2px rgb(0 0 0 / 0.5), 0 10px 28px rgb(0 0 0 / 0.5);
+    --shadow-milled-3: 0 0 0 1px var(--color-milled-line), 0 12px 32px rgb(0 0 0 / 0.55);
+    --shadow-milled-4: 0 0 0 1px var(--color-milled-line), 0 24px 64px rgb(0 0 0 / 0.65);
+}
+
+:root,
+[data-theme='frost'],
+[data-milled-theme='light'],
+.milled-light {
+    color-scheme: light;
+}
+
+[data-theme='frost'],
+[data-milled-theme='light'],
+.milled-light {
+    --color-milled-bg: var(--milled-frost-bg);
+    --color-milled-surface: var(--milled-frost-surface);
+    --color-milled-raised: var(--milled-frost-raised);
+    --color-milled-sunken: var(--milled-frost-sunken);
+    --color-milled-field: var(--milled-frost-field);
+    --color-milled-scrim: var(--milled-frost-scrim);
+    --color-milled-line: var(--milled-frost-line);
+    --color-milled-line-strong: var(--milled-frost-line-strong);
+    --color-milled-line-control: var(--milled-frost-line-control);
+    --color-milled-ink: var(--milled-frost-ink);
+    --color-milled-muted: var(--milled-frost-muted);
+    --color-milled-code-bg: var(--milled-frost-code-bg);
+    --color-milled-code-text: var(--milled-frost-code-text);
+    --color-milled-code-string: var(--milled-frost-code-string);
+    --color-milled-code-comment: var(--milled-frost-code-comment);
+    --color-milled-primary: var(--milled-frost-primary);
+    --color-milled-primary-hover: var(--milled-frost-primary-hover);
+    --color-milled-primary-contrast: var(--milled-frost-primary-contrast);
+    --color-milled-primary-text: var(--milled-frost-primary-text);
+    --color-milled-danger: var(--milled-frost-danger);
+    --color-milled-danger-hover: var(--milled-frost-danger-hover);
+    --color-milled-danger-contrast: var(--milled-frost-danger-contrast);
+    --color-milled-danger-text: var(--milled-frost-danger-text);
+    --color-milled-success: var(--milled-frost-success);
+    --color-milled-success-hover: var(--milled-frost-success-hover);
+    --color-milled-success-contrast: var(--milled-frost-success-contrast);
+    --color-milled-success-text: var(--milled-frost-success-text);
+    --color-milled-info: var(--milled-frost-info);
+    --color-milled-info-hover: var(--milled-frost-info-hover);
+    --color-milled-info-contrast: var(--milled-frost-info-contrast);
+    --color-milled-info-text: var(--milled-frost-info-text);
+    --color-milled-warning: var(--milled-frost-warning);
+    --color-milled-warning-hover: var(--milled-frost-warning-hover);
+    --color-milled-warning-contrast: var(--milled-frost-warning-contrast);
+    --color-milled-warning-text: var(--milled-frost-warning-text);
+    --color-milled-hover: color-mix(in oklab, var(--color-milled-ink) 6%, transparent);
+    --color-milled-active: color-mix(in oklab, var(--color-milled-ink) 10%, transparent);
+    --color-milled-selected: color-mix(in oklab, var(--color-milled-primary) 12%, transparent);
+    --shadow-milled-1: 0 1px 2px rgb(var(--milled-frost-shadow-color) / 0.05), 0 4px 14px rgb(var(--milled-frost-shadow-tint) / 0.08);
+    --shadow-milled-2: 0 1px 2px rgb(var(--milled-frost-shadow-color) / 0.06), 0 10px 28px rgb(var(--milled-frost-shadow-color) / 0.14);
+    --shadow-milled-3: 0 2px 4px rgb(var(--milled-frost-shadow-color) / 0.06), 0 12px 32px rgb(var(--milled-frost-shadow-color) / 0.16);
+    --shadow-milled-4: 0 4px 8px rgb(var(--milled-frost-shadow-color) / 0.08), 0 24px 64px rgb(var(--milled-frost-shadow-color) / 0.22);
+}
+
+/* ============================================================================================================
+ * 3b. Abgeleitete Tokens – an JEDER Theme-Wurzel neu deklariert
+ *
+ *     Warum: Eine Custom Property mit var() wird dort aufgelöst, wo sie deklariert ist, und als fertiger Wert vererbt.
+ *     Steht --color-milled-accent: var(--color-milled-primary) nur in @theme (:root), erbt ein .dark-Bereich den
+ *     HELLEN Primärwert. Ist-Stand theme.css Zeile 36–39: ohne Preset-CSS hat accent-text in Graphite #297166 auf
+ *     #19191d = 3,04 : 1 (Kritisch, UI-UX-AUDIT A-04). Deshalb stehen alle abgeleiteten Tokens hier und werden an
+ *     jeder Theme-Wurzel neu berechnet. Presets setzen die rohen Overrides --milled-accent* (nicht --color-milled-accent*).
+ * ============================================================================================================ */
+:root,
+[data-theme],
+[data-milled-theme],
+.milled-light,
+.milled-dark,
+.dark {
+    --color-milled-accent: var(--milled-accent, var(--color-milled-primary));
+    --color-milled-accent-hover: var(--milled-accent-hover, var(--color-milled-primary-hover));
+    --color-milled-accent-contrast: var(--milled-accent-contrast, var(--color-milled-primary-contrast));
+    --color-milled-accent-text: var(--milled-accent-text, var(--color-milled-primary-text));
+    --color-milled-ring: var(--color-milled-primary);
+    --color-milled-selected-text: var(--color-milled-primary-text);
+
+    --color-milled-primary-subtle: color-mix(in srgb, var(--color-milled-primary) 12%, var(--color-milled-surface));
+    --color-milled-primary-line: color-mix(in srgb, var(--color-milled-primary) 32%, var(--color-milled-surface));
+    --color-milled-accent-subtle: color-mix(in srgb, var(--color-milled-accent) 12%, var(--color-milled-surface));
+    --color-milled-accent-line: color-mix(in srgb, var(--color-milled-accent) 32%, var(--color-milled-surface));
+    --color-milled-info-subtle: color-mix(in srgb, var(--color-milled-info) 12%, var(--color-milled-surface));
+    --color-milled-info-line: color-mix(in srgb, var(--color-milled-info) 32%, var(--color-milled-surface));
+    --color-milled-success-subtle: color-mix(in srgb, var(--color-milled-success) 12%, var(--color-milled-surface));
+    --color-milled-success-line: color-mix(in srgb, var(--color-milled-success) 32%, var(--color-milled-surface));
+    --color-milled-warning-subtle: color-mix(in srgb, var(--color-milled-warning) 12%, var(--color-milled-surface));
+    --color-milled-warning-line: color-mix(in srgb, var(--color-milled-warning) 32%, var(--color-milled-surface));
+    --color-milled-danger-subtle: color-mix(in srgb, var(--color-milled-danger) 12%, var(--color-milled-surface));
+    --color-milled-danger-line: color-mix(in srgb, var(--color-milled-danger) 32%, var(--color-milled-surface));
+}
+
+/* ============================================================================================================
+ * 4. Dichte-Presets (ersetzen die Multiplikation in den Komponenten)
+ * ============================================================================================================ */
+[data-milled-density='kompakt'] { --milled-density: 0.85; --milled-density-step: -0.25rem; }
+[data-milled-density='normal']  { --milled-density: 1;    --milled-density-step: 0px; }
+[data-milled-density='luftig']  { --milled-density: 1.15; --milled-density-step: 0.25rem; }
+
+/* ============================================================================================================
+ * 5. Basisregeln, die jede Komponente erbt (Ziel für base.css)
+ * ============================================================================================================ */
+
+/* Fokus: ein Ring für alles. Komponenten ändern nur Farbe (danger) oder Offset (Elemente in Feldern: -2px innen). */
+:where([class^='milled-'], [class*=' milled-']):focus-visible {
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: var(--milled-ring-offset);
+}
+
+/* Verschachtelte Radien: Eltern setzen --milled-radius-outer und --milled-inset, Kinder nutzen .milled-nested-radius
+   oder lesen --milled-radius-inner. max() hält 0 als Untergrenze; Pillen (999px) bleiben Pillen. */
+:where(.milled-card, .milled-panel, .milled-dialog, .milled-alert) {
+    --milled-radius-inner: max(0px, calc(var(--milled-radius-outer, var(--radius-milled-card)) - var(--milled-inset, 0px)));
+}
+
+.milled-nested-radius {
+    border-radius: var(--milled-radius-inner, var(--radius-milled-small));
+}
+
+/* Icon-Größe folgt dem Bedienelement (ersetzt size-4 / size-5 in Blade) */
+:where(.milled-icon) {
+    width: var(--milled-icon-size, var(--milled-icon-md));
+    height: var(--milled-icon-size, var(--milled-icon-md));
+    flex-shrink: 0;
+}
