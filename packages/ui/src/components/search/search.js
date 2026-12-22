@@ -175,6 +175,16 @@ export function search({ items = [], source = null, min = 1, limit = 8, name = n
             this.active = moveIndex(this.active, delta, this.results.length);
             this.$nextTick(() => this.$refs.list?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' }));
         },
+        /** Pos1/Ende: erster bzw. letzter Treffer (nur wenn Treffer da sind, sonst bleiben die Tasten beim Feld, C3-45). */
+        edge(event, toEnd) {
+            const count = this.results.length;
+            if (count === 0) {
+                return;
+            }
+            event?.preventDefault?.();
+            this.active = toEnd ? count - 1 : 0;
+            this.$nextTick(() => this.$refs.list?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' }));
+        },
         /** Enter: gewählten Treffer öffnen; sonst läuft das Formular ganz normal ab. */
         submit(event) {
             const current = this.results[this.active];

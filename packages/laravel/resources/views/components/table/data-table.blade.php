@@ -28,6 +28,7 @@
       header       default | gray: grau getönter Kopf
       sticky-header  true = Kopfzeile bleibt beim Scrollen oben stehen
       max-height   höchste Höhe des Tabellenbereichs als CSS-Wert, z. B. 24rem
+      size         sm | md | lg: Zeilenhöhe 32 | 40 | 48 (siehe <milled:table>)
     Slots:
       filters  weitere Filter neben den automatischen der Spalten mit filterable()
       actions  Eigene Knöpfe rechts in der Leiste
@@ -50,11 +51,13 @@
     'header' => 'default',
     'stickyHeader' => false,
     'maxHeight' => null,
+    'size' => 'md',
 ])
 
 @php
     $columns = collect($columns)->map(fn ($column) => \Milled\Table\Column::from($column))->filter(fn ($column) => $column->key !== '')->values();
     $filterable = $columns->filter(fn ($column) => $column->filterable);
+    $rowHeader = $columns->first(fn ($column) => $column->rowHeader);
 @endphp
 
 <milled:table
@@ -71,6 +74,7 @@
     :header="$header"
     :sticky-header="$stickyHeader"
     :max-height="$maxHeight"
+    :size="$size"
     {{ $attributes }}
 >
     @if ($filterable->isNotEmpty() || isset($filters))
@@ -94,9 +98,10 @@
     </milled:table-columns>
     <milled:table-rows>
         @foreach ($rows as $row)
-            <milled:table-row :key="$rowKey ? data_get($row, $rowKey) : null">
+            {{-- Der Zeilenname (rowHeader) benennt auch das Auswahl-Kästchen: „Anna auswählen“ --}}
+            <milled:table-row :key="$rowKey ? data_get($row, $rowKey) : null" :label="$rowHeader ? $rowHeader->text($row) : null">
                 @foreach ($columns as $column)
-                    <milled:table-cell :sort="$column->sortValue($row)" :filter="$column->filterValue($row)" :class="$column->cellClass()">
+                    <milled:table-cell :header="$column->rowHeader" :sort="$column->sortValue($row)" :filter="$column->filterValue($row)" :class="$column->cellClass()">
                         @if ($column->hasCell())
                             {{ $column->cellHtml($row) }}
                         @elseif ($column->hasBadge())

@@ -1,0 +1,14 @@
+/* Milled - flash (Hinweise aus PHP an fester Stelle, <milled:flash>) */
+
+/* Mehrere Hinweise (Fehler und Milled::alert) stehen mit Abstand untereinander (C3-52) */
+.milled-flash {
+    display: grid;
+    gap: var(--spacing-milled-3);
+}
+
+/* Liste der Validierungsfehler im Hinweis: Aufzählungszeichen und Einzug ohne Tailwind */
+.milled-alert__list {
+    margin: 0;
+    padding-left: var(--spacing-milled-5);
+    list-style: disc;
+}

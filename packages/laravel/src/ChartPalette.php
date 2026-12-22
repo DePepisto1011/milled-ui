@@ -12,10 +12,18 @@ namespace Milled;
  */
 class ChartPalette
 {
-    /** Kurzformen für die Theme-Farben. */
+    /**
+     * Kurzformen für die Theme-Farben (folgen Preset, Frost und Graphite). Statusfarben nutzen die Töne, die als Grafik
+     * mindestens 3 : 1 zur Fläche haben: Warnung deshalb warning-text (warning selbst hat auf Weiß nur 2,94 : 1).
+     */
     protected const TOKENS = [
         'primary' => 'var(--color-milled-primary)',
         'accent' => 'var(--color-milled-accent)',
+        'info' => 'var(--color-milled-info)',
+        'success' => 'var(--color-milled-success)',
+        'warning' => 'var(--color-milled-warning-text)',
+        'danger' => 'var(--color-milled-danger)',
+        'neutral' => 'var(--color-milled-muted)',
     ];
 
     /**

@@ -19,7 +19,7 @@
 
 @php
     $alerts = \Milled\Milled::pullAlerts();
-    $showErrors = filter_var($errors, FILTER_VALIDATE_BOOLEAN);
+    $showErrors = \Milled\Props::bool($errors);
     // Der Fehlerbehälter der Seite steckt in $errors; in diesem Bauteil heißt die Prop gleich, deshalb über die Sitzung lesen
     $errorBag = $showErrors ? (session('errors') ?? view()->shared('errors')) : null;
     $messages = is_array($messages) ? array_values($messages) : ($errorBag && method_exists($errorBag, 'getBag') ? $errorBag->getBag($bag)->all() : []);
@@ -29,7 +29,7 @@
     <div {{ $attributes->class('milled-flash') }}>
         @if ($messages !== [])
             <milled:alert variant="danger" live="auto" :title="$errorsTitle ?? __('milled::milled.flash.errors')">
-                <ul class="list-disc pl-5">
+                <ul class="milled-alert__list">
                     @foreach ($messages as $message)
                         <li>{{ $message }}</li>
                     @endforeach

@@ -1,5 +1,10 @@
 /* Milled – Navigationen: Nav-Menü (Dropdown und Mega-Menü), Nav-Link und Handy-Menü */
 
+/*
+ * Ein Maß für alle Symbol-Kästchen der Navigation (Befund C4-35): Nav-Link, Nav-Feature und Handy-Menü nutzen
+ * var(--milled-nav-icon-box, var(--milled-control-md)) = 40 px mit Symbol 20 px (DESIGN-GUIDELINES 3.3, Icon in Fläche md).
+ */
+
 /* ===== Nav-Menü ===== */
 
 /* Dropdown: Panel hängt am Menüpunkt; Mega-Menü: Panel hängt an der Kopfzeile (nächster positionierter Vorfahr) */
@@ -23,35 +28,36 @@
 
 .milled-nav-menu__trigger[aria-expanded='true'],
 .milled-nav-menu__trigger[data-current] {
-    background: var(--color-milled-sunken);
+    background: var(--color-milled-active);
 }
 
 .milled-nav-menu__chevron {
-    width: 1rem;
-    height: 1rem;
+    --milled-icon-size: var(--milled-icon-sm);
     color: var(--color-milled-muted);
-    transition: transform 0.2s ease;
+    transition: transform var(--milled-duration-medium) var(--ease-milled-standard);
 }
 
 .milled-nav-menu__trigger[aria-expanded='true'] .milled-nav-menu__chevron {
     transform: rotate(180deg);
 }
 
+/* Schwebendes Panel: Fläche raised, Elevation 3, Ebene dropdown (DESIGN-GUIDELINES 5.2); Radius card, weil das Panel
+   große Inhalte (Links mit Beschreibung, Spalten, Karte) trägt */
 .milled-nav-menu__panel {
     position: absolute;
-    top: calc(100% + 0.5rem);
+    top: calc(100% + var(--spacing-milled-2));
     left: 0;
-    z-index: 50;
+    z-index: var(--milled-z-dropdown);
     width: max-content;
     min-width: 18rem;
     max-width: min(24rem, calc(100vw - 2rem));
     overflow: hidden;
     font-family: var(--font-milled-sans);
-    text-align: left;
-    background: var(--color-milled-surface);
+    text-align: start;
+    background: var(--color-milled-raised);
     border: 1px solid var(--color-milled-line);
     border-radius: var(--radius-milled-card);
-    box-shadow: var(--shadow-milled-raised);
+    box-shadow: var(--shadow-milled-3);
 }
 
 .milled-nav-menu--end .milled-nav-menu__panel {
@@ -61,8 +67,8 @@
 
 .milled-nav-menu__content {
     display: grid;
-    gap: 0.125rem;
-    padding: 0.5rem;
+    gap: var(--spacing-milled-1);
+    padding: var(--spacing-milled-2);
 }
 
 /* Mega-Menü: über die ganze Breite der Kopfzeile, Inhalt so breit wie die Seite */
@@ -78,20 +84,18 @@
 
 .milled-nav-menu--mega .milled-nav-menu__inner {
     display: grid;
-    gap: 1.5rem;
+    gap: var(--spacing-milled-6);
     max-width: var(--milled-site-max, 72rem);
     margin: 0 auto;
-    padding: 1.5rem;
+    padding: var(--spacing-milled-6);
 }
 
-@media (min-width: 1024px) {
+@media (width >= 64rem) {
     .milled-nav-menu--mega .milled-nav-menu__inner:has(> .milled-nav-menu__featured) {
         grid-template-columns: 1fr 20rem;
     }
-}
 
-/* Ab vier Spalten steht die hervorgehobene Karte unter den Spalten (volle Breite), damit alle vier nebeneinander Platz haben */
-@media (min-width: 1024px) {
+    /* Ab vier Spalten steht die hervorgehobene Karte unter den Spalten (volle Breite), damit alle vier nebeneinander Platz haben */
     .milled-nav-menu--mega .milled-nav-menu__inner:has(.milled-nav-menu__column:nth-child(4)) {
         grid-template-columns: 1fr;
     }
@@ -99,22 +103,23 @@
 
 .milled-nav-menu--mega .milled-nav-menu__content {
     grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    gap: 1.5rem;
+    gap: var(--spacing-milled-6);
     padding: 0;
 }
 
 .milled-nav-menu__column {
     display: grid;
     align-content: start;
-    gap: 0.125rem;
+    gap: var(--spacing-milled-1);
 }
 
 .milled-nav-menu__title {
-    margin: 0 0 0.25rem;
-    padding: 0 0.75rem;
+    margin: 0 0 var(--spacing-milled-1);
+    padding: 0 var(--spacing-milled-3);
     font-family: var(--font-milled-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.05em;
+    font-size: var(--text-milled-2xs);
+    line-height: var(--text-milled-2xs--line-height);
+    letter-spacing: var(--tracking-milled-caps);
     text-transform: uppercase;
     color: var(--color-milled-muted);
 }
@@ -134,7 +139,7 @@
     display: block;
     color: var(--color-milled-ink);
     text-decoration: none;
-    transition: border-color 0.15s ease;
+    transition: border-color var(--milled-duration-fast) var(--ease-milled-standard);
 }
 
 @media (hover: hover) {
@@ -143,53 +148,56 @@
     }
 }
 
-.milled-nav-feature__item:focus-visible {
-    outline: 2px solid var(--color-milled-primary);
-    outline-offset: 2px;
-}
-
 .milled-nav-feature__inner {
     display: grid;
     min-height: 9rem;
     align-content: end;
-    gap: 0.5rem;
+    gap: var(--spacing-milled-2);
 }
 
 .milled-nav-feature__icon {
+    --milled-icon-size: var(--milled-icon-lg);
     display: grid;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: var(--milled-nav-icon-box, var(--milled-control-md));
+    height: var(--milled-nav-icon-box, var(--milled-control-md));
     margin-bottom: auto;
     color: var(--milled-glow-text);
+    /* Ausnahme: Tönung aus der frei wählbaren Schimmerfarbe der Karte (--milled-glow-tone), dafür gibt es kein festes Token */
     background: color-mix(in srgb, var(--milled-glow-tone) 10%, transparent);
     border-radius: var(--radius-milled-input);
+    /* Ausnahme: Rand aus derselben frei wählbaren Schimmerfarbe */
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--milled-glow-tone) 20%, transparent);
     place-items: center;
 }
 
 .milled-nav-feature__kicker {
     font-family: var(--font-milled-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.05em;
+    font-size: var(--text-milled-2xs);
+    line-height: var(--text-milled-2xs--line-height);
+    letter-spacing: var(--tracking-milled-caps);
     text-transform: uppercase;
     color: var(--color-milled-muted);
 }
 
 .milled-nav-feature__title {
     font-family: var(--font-milled-heading);
-    font-size: 1.125rem;
-    font-weight: 600;
+    font-size: var(--text-milled-lg);
+    line-height: var(--text-milled-lg--line-height);
+    font-weight: var(--font-weight-milled-semibold);
+    letter-spacing: var(--tracking-milled-tight);
 }
 
 .milled-nav-feature__text {
-    font-size: 0.875rem;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-muted);
 }
 
 /* Link immer in Textfarbe: bleibt auch bei einer hellen Akzentfarbe (z. B. Gelb) gut lesbar */
 .milled-nav-feature__link {
-    font-size: 0.875rem;
-    font-weight: 500;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
+    font-weight: var(--font-weight-milled-medium);
     color: var(--color-milled-ink);
 }
 
@@ -202,87 +210,87 @@
 .milled-nav-menu__footer {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
+    gap: var(--spacing-milled-2) var(--spacing-milled-6);
     align-items: center;
     justify-content: space-between;
-    padding: 0.75rem 1.25rem;
-    font-size: 0.875rem;
-    background: color-mix(in srgb, var(--color-milled-sunken) 60%, var(--color-milled-surface));
+    padding: var(--spacing-milled-3) var(--spacing-milled-5);
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
+    background: var(--color-milled-sunken);
     border-top: 1px solid var(--color-milled-line);
 }
 
 /* Fußleiste im Mega-Menü: so breit wie der Inhalt darüber */
 .milled-nav-menu--mega .milled-nav-menu__footer {
-    padding-inline: max(1.5rem, calc((100% - var(--milled-site-max, 72rem)) / 2 + 1.5rem));
+    padding-inline: max(var(--spacing-milled-6), calc((100% - var(--milled-site-max, 72rem)) / 2 + var(--spacing-milled-6)));
 }
 
-/* Ein- und Ausblenden: kurz und weich, ohne Bewegung bei reduzierter Bewegung */
-.milled-nav-menu__enter,
+/* Ein- und Ausblenden: kurz und weich; bei reduzierter Bewegung sind die Dauer-Tokens 0 */
+.milled-nav-menu__enter {
+    transition:
+        opacity var(--milled-duration-medium) var(--ease-milled-enter),
+        transform var(--milled-duration-medium) var(--ease-milled-enter);
+}
+
 .milled-nav-menu__leave {
     transition:
-        opacity 0.16s ease,
-        transform 0.16s ease;
+        opacity var(--milled-duration-exit) var(--ease-milled-exit),
+        transform var(--milled-duration-exit) var(--ease-milled-exit);
 }
 
 .milled-nav-menu__enter-start {
     opacity: 0;
-    transform: translateY(-0.25rem);
+    transform: translateY(calc(-1 * var(--spacing-milled-1)));
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .milled-nav-menu__enter,
-    .milled-nav-menu__leave,
-    .milled-nav-menu__chevron {
-        transition: none;
-    }
-}
-
-/* ===== Nav-Link (in Dropdown und Mega-Menü) ===== */
+/* ===== Nav-Link (in Dropdown und Mega-Menü) =====
+   Mit Symbol-Kästchen (40) plus 8 oben und unten: 56 px; ohne Symbol mindestens eine Zeile row-md (40) */
 .milled-nav-link {
     display: flex;
-    gap: 0.75rem;
+    gap: var(--spacing-milled-3);
     align-items: center;
-    padding: 0.625rem 0.75rem;
+    padding: var(--spacing-milled-2) var(--spacing-milled-3);
     color: var(--color-milled-ink);
     text-decoration: none;
-    border-radius: var(--radius-milled-input);
-    transition: background-color 0.15s ease;
+    /* Verschachtelt im Panel (Radius card, Innenabstand 8) */
+    border-radius: max(var(--radius-milled-small), calc(var(--radius-milled-card) - var(--spacing-milled-2)));
+    transition: background-color var(--milled-duration-fast) var(--ease-milled-standard);
 }
 
-/* Alle Zeilen gleich hoch: mit Icon 2,5 rem Inhalt (auch ohne Zusatzzeile mittig), ohne Icon mindestens ebenso hoch */
 .milled-nav-link--plain {
-    min-height: 2.5rem;
-    padding-block: 0.5rem;
+    min-height: var(--milled-row-md);
 }
 
 .milled-nav-link[aria-current='page'] {
-    background: var(--color-milled-sunken);
+    background: var(--color-milled-active);
 }
 
 @media (hover: hover) {
     .milled-nav-link:hover {
-        background: var(--color-milled-sunken);
+        background: var(--color-milled-hover);
     }
 }
 
+/* Fokus innen (die Zeile liegt am Rand des Panels mit overflow: hidden) */
 .milled-nav-link:focus-visible {
-    outline: 2px solid var(--color-milled-primary);
-    outline-offset: -2px;
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: calc(-1 * var(--milled-ring-width));
 }
 
 .milled-nav-link__icon {
+    --milled-icon-size: var(--milled-icon-lg);
     display: grid;
     flex: none;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: var(--milled-nav-icon-box, var(--milled-control-md));
+    height: var(--milled-nav-icon-box, var(--milled-control-md));
     color: var(--color-milled-muted);
     background: var(--color-milled-sunken);
     border: 1px solid var(--color-milled-line);
     border-radius: var(--radius-milled-small);
     transition:
-        color 0.15s ease,
-        background-color 0.15s ease;
+        color var(--milled-duration-fast) var(--ease-milled-standard),
+        background-color var(--milled-duration-fast) var(--ease-milled-standard);
 }
 
 @media (hover: hover) {
@@ -294,23 +302,23 @@
 
 .milled-nav-link__text {
     display: grid;
-    gap: 0.125rem;
     min-width: 0;
 }
 
 .milled-nav-link__title {
     display: inline-flex;
-    gap: 0.5rem;
+    gap: var(--spacing-milled-2);
     align-items: center;
-    font-size: 0.875rem;
-    font-weight: 500;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
+    font-weight: var(--font-weight-milled-medium);
 }
 
 .milled-nav-link__description {
     max-width: 100%;
     overflow: hidden;
-    font-size: 0.8125rem;
-    line-height: 1.4;
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
     text-overflow: ellipsis;
     white-space: nowrap;
     color: var(--color-milled-muted);
@@ -319,6 +327,8 @@
 /* ===== Handy-Menü mit Unterebenen ===== */
 .milled-mobile-nav {
     --milled-mobile-nav-bg: var(--milled-mobile-nav-surface, var(--color-milled-bg));
+    /* Zeile im Handy-Menü: row-lg (48 px) = Symbol-Kästchen 40 plus 4 oben und unten */
+    --milled-mobile-nav-row: var(--milled-row-lg);
     display: flex;
     flex-direction: column;
     /* Feste Höhe, weil die Ebenen übereinander liegen; per style="--milled-mobile-nav-height: …" änderbar */
@@ -355,7 +365,7 @@
 /* Verdeckte Ebenen: erst nach dem Hereingleiten der neuen ausblenden, dann sind sie für Tastatur und Screenreader weg */
 .milled-mobile-nav__level.is-covered {
     visibility: hidden;
-    transition-delay: 0.25s;
+    transition-delay: var(--milled-duration-slow);
 }
 
 .milled-mobile-nav__level:not(.is-covered) {
@@ -364,37 +374,38 @@
 
 .milled-mobile-nav__list {
     display: grid;
-    gap: 0.125rem;
-    padding: 0.25rem 0;
+    gap: var(--spacing-milled-1);
+    padding: var(--spacing-milled-1) 0;
 }
 
 .milled-mobile-nav__row {
     display: flex;
-    gap: 0.75rem;
+    gap: var(--spacing-milled-3);
     align-items: center;
     width: 100%;
-    min-height: 3rem;
-    padding: 0.5rem 0.75rem;
+    min-height: var(--milled-mobile-nav-row);
+    padding: var(--spacing-milled-1) var(--spacing-milled-3);
     font: inherit;
-    font-size: 1rem;
-    font-weight: 500;
+    font-size: var(--text-milled-md);
+    line-height: var(--text-milled-md--line-height);
+    font-weight: var(--font-weight-milled-medium);
     color: var(--color-milled-ink);
-    text-align: left;
+    text-align: start;
     text-decoration: none;
     cursor: pointer;
     background: none;
     border: 0;
     border-radius: var(--radius-milled-input);
-    transition: background-color 0.15s ease;
+    transition: background-color var(--milled-duration-fast) var(--ease-milled-standard);
 }
 
 .milled-mobile-nav__row:active {
-    background: var(--color-milled-sunken);
+    background: var(--color-milled-active);
 }
 
 @media (hover: hover) {
     .milled-mobile-nav__row:hover {
-        background: var(--color-milled-sunken);
+        background: var(--color-milled-hover);
     }
 }
 
@@ -405,16 +416,17 @@
 
 .milled-mobile-nav__row:focus-visible,
 .milled-mobile-nav__back:focus-visible {
-    outline: 2px solid var(--color-milled-primary);
-    outline-offset: -2px;
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: calc(-1 * var(--milled-ring-width));
 }
 
 .milled-mobile-nav__icon {
+    --milled-icon-size: var(--milled-icon-lg);
     display: grid;
     flex: none;
     place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: var(--milled-nav-icon-box, var(--milled-control-md));
+    height: var(--milled-nav-icon-box, var(--milled-control-md));
     color: var(--color-milled-muted);
     background: var(--color-milled-sunken);
     border-radius: var(--radius-milled-small);
@@ -424,7 +436,6 @@
     display: grid;
     flex: 1;
     min-width: 0;
-    gap: 0.0625rem;
 }
 
 /* Lange Namen im Drilldown: höchstens zwei Zeilen, der Rest wird abgeschnitten (der volle Name steht als Tooltip am Eintrag, siehe mobileNav) */
@@ -438,15 +449,15 @@
 }
 
 .milled-mobile-nav__description {
-    font-size: 0.8125rem;
-    font-weight: 400;
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
+    font-weight: var(--font-weight-milled-regular);
     color: var(--color-milled-muted);
 }
 
 .milled-mobile-nav__chevron {
+    --milled-icon-size: var(--milled-icon-lg);
     flex: none;
-    width: 1.25rem;
-    height: 1.25rem;
     color: var(--color-milled-muted);
 }
 
@@ -465,22 +476,22 @@
 }
 
 @keyframes milled-mobile-nav-item {
-    from { opacity: 0; transform: translateY(-0.5rem); }
+    from { opacity: 0; transform: translateY(calc(-1 * var(--spacing-milled-2))); }
     to { opacity: 1; transform: none; }
 }
 
 .milled-mobile-nav:not(.milled-mobile-nav--accordion) {
-    animation: milled-mobile-nav-slide 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation: milled-mobile-nav-slide var(--milled-duration-slow) var(--ease-milled-enter) both;
 }
 
 .milled-mobile-nav--accordion {
-    animation: milled-mobile-nav-drop 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation: milled-mobile-nav-drop var(--milled-duration-slow) var(--ease-milled-enter) both;
 }
 
-/* Einträge: erst nach dem Hintergrund (0,28 s), dann je 45 ms später als der vorige */
+/* Einträge: erst nach dem Hintergrund, dann je 45 ms später als der vorige */
 .milled-mobile-nav--accordion .milled-mobile-nav__list > *,
 .milled-mobile-nav--accordion .milled-mobile-nav__footer {
-    animation: milled-mobile-nav-item 0.25s ease-out both;
+    animation: milled-mobile-nav-item var(--milled-duration-slow) var(--ease-milled-enter) both;
     animation-delay: calc(0.28s + var(--milled-item-index, 0) * 45ms);
 }
 
@@ -499,9 +510,9 @@
    Drilldown: gleitet nach rechts hinaus. Akkordeon: erst blenden die Einträge aus, dann fährt der Hintergrund nach oben ein. */
 .milled-mobile-nav-leave {
     transition:
-        clip-path 0.4s cubic-bezier(0.5, 0, 0.9, 0.5),
-        transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-        opacity 0.25s ease;
+        clip-path var(--milled-duration-slow) var(--ease-milled-exit),
+        transform var(--milled-duration-slow) var(--ease-milled-exit),
+        opacity var(--milled-duration-slow) var(--ease-milled-exit);
 }
 
 .milled-mobile-nav-leave .milled-mobile-nav--accordion { animation: none; }
@@ -509,7 +520,9 @@
 .milled-mobile-nav-leave .milled-mobile-nav--accordion .milled-mobile-nav__list > *,
 .milled-mobile-nav-leave .milled-mobile-nav--accordion .milled-mobile-nav__footer {
     animation: none;
-    transition: opacity 0.12s ease-in, transform 0.12s ease-in;
+    transition:
+        opacity var(--milled-duration-exit) var(--ease-milled-exit),
+        transform var(--milled-duration-exit) var(--ease-milled-exit);
 }
 
 .milled-mobile-nav-leave-end:has(.milled-mobile-nav--accordion) { clip-path: inset(0 0 100% 0); }
@@ -521,16 +534,14 @@
 .milled-mobile-nav-leave-end .milled-mobile-nav--accordion .milled-mobile-nav__list > *,
 .milled-mobile-nav-leave-end .milled-mobile-nav--accordion .milled-mobile-nav__footer {
     opacity: 0;
-    transform: translateY(-0.5rem);
+    transform: translateY(calc(-1 * var(--spacing-milled-2)));
 }
 
+/* Die Verzögerung der Einträge ist fest: bei reduzierter Bewegung entfallen die Animationen ganz */
 @media (prefers-reduced-motion: reduce) {
     .milled-mobile-nav,
     .milled-mobile-nav--accordion .milled-mobile-nav__list > *,
     .milled-mobile-nav--accordion .milled-mobile-nav__footer { animation: none; }
-    .milled-mobile-nav-leave,
-    .milled-mobile-nav-leave .milled-mobile-nav__list > *,
-    .milled-mobile-nav-leave .milled-mobile-nav__footer { transition: none; }
 }
 
 /* ===== Handy-Menü als Akkordeon (variant="accordion") ===== */
@@ -546,54 +557,51 @@
 .milled-mobile-nav--accordion .milled-mobile-nav__list { gap: 0; padding: 0; }
 
 .milled-mobile-nav--accordion .milled-mobile-nav__row {
-    min-height: 3.25rem;
-    padding: 0.5rem 1rem;
-    font-weight: 600;
+    padding-inline: var(--spacing-milled-4);
+    font-weight: var(--font-weight-milled-semibold);
     border-radius: 0;
-    transition: background-color 0.12s ease, color 0.12s ease;
+    transition:
+        background-color var(--milled-duration-fast) var(--ease-milled-standard),
+        color var(--milled-duration-fast) var(--ease-milled-standard);
 }
 
 /* Ruhiger Hover: Zeile, Titel, Beschreibung, Icon und Plus/Minus wechseln gleichzeitig und gleich schnell */
 .milled-mobile-nav--accordion :is(.milled-mobile-nav__description, .milled-mobile-nav__icon, .milled-mobile-nav__toggle) {
-    transition: color 0.12s ease;
+    transition: color var(--milled-duration-fast) var(--ease-milled-standard);
 }
 
-/* Zeile: Hover farbig (Primärfarbe mit passender Schrift), die geöffnete Gruppe liegt auf einer eingelassenen Fläche */
+/* Zeile: Hover farbig (Primärfarbe mit passender Schrift in voller Deckkraft), die geöffnete Gruppe liegt auf einer
+   eingelassenen Fläche */
 .milled-mobile-nav--accordion .milled-mobile-nav__row:active {
     color: var(--color-milled-primary-contrast);
     background: var(--color-milled-primary);
 }
+
 @media (hover: hover) {
     .milled-mobile-nav--accordion .milled-mobile-nav__row:hover {
         color: var(--color-milled-primary-contrast);
         background: var(--color-milled-primary);
     }
-}
 
-@media (hover: hover) {
     .milled-mobile-nav--accordion .milled-mobile-nav__row:hover .milled-mobile-nav__description,
-.milled-mobile-nav--accordion .milled-mobile-nav__row:hover .milled-mobile-nav__icon,
-.milled-mobile-nav--accordion .milled-mobile-nav__row:hover .milled-mobile-nav__toggle {
+    .milled-mobile-nav--accordion .milled-mobile-nav__row:hover .milled-mobile-nav__icon,
+    .milled-mobile-nav--accordion .milled-mobile-nav__row:hover .milled-mobile-nav__toggle {
         color: inherit;
     }
 }
 
-@media (hover: hover) {
-    .milled-mobile-nav--accordion .milled-mobile-nav__row:hover .milled-mobile-nav__description {
-        opacity: 0.85;
-    }
-}
-
 /* Aktive Seite (aria-current): gut sichtbar, aber einheitlich auf jeder Ebene: gleiche Schrift wie alle Zeilen, dazu ein
-   kräftiger Balken am linken Rand und eine zarte Tönung in der Primärfarbe. Beim Überfahren gilt der normale Hover. */
+   kräftiger Balken am linken Rand und die Auswahl-Tönung. Beim Überfahren gilt der normale Hover. */
 .milled-mobile-nav--accordion .milled-mobile-nav__row[aria-current='page'] {
     color: var(--color-milled-ink);
-    background: color-mix(in srgb, var(--color-milled-primary) 14%, transparent);
-    box-shadow: inset 4px 0 0 var(--color-milled-primary);
+    background: var(--color-milled-selected);
+    box-shadow: inset var(--spacing-milled-1) 0 0 var(--color-milled-primary);
 }
 
+/* Unterpunkt: Auswahl-Tönung über der eingelassenen Fläche */
 .milled-mobile-nav--accordion .milled-mobile-nav__sub .milled-mobile-nav__row[aria-current='page'] {
-    background: color-mix(in srgb, var(--color-milled-primary) 18%, var(--color-milled-sunken));
+    background-color: var(--color-milled-sunken);
+    background-image: linear-gradient(var(--color-milled-selected), var(--color-milled-selected));
 }
 
 @media (hover: hover) {
@@ -607,17 +615,13 @@
 .milled-mobile-nav__split {
     display: flex;
     align-items: stretch;
-    transition: background-color 0.12s ease, color 0.12s ease;
+    transition:
+        background-color var(--milled-duration-fast) var(--ease-milled-standard),
+        color var(--milled-duration-fast) var(--ease-milled-standard);
 }
 
 .milled-mobile-nav__split .milled-mobile-nav__row,
 .milled-mobile-nav__split .milled-mobile-nav__row:active { background: transparent; }
-
-@media (hover: hover) {
-    .milled-mobile-nav__split .milled-mobile-nav__row:hover {
-        background: transparent;
-    }
-}
 
 .milled-mobile-nav__split[data-open='true'] { color: var(--color-milled-primary-contrast); background: var(--color-milled-primary); }
 
@@ -625,39 +629,39 @@
 .milled-mobile-nav__split[data-open='true'] .milled-mobile-nav__toggle,
 .milled-mobile-nav__split[data-open='true'] .milled-mobile-nav__description { color: inherit; }
 
+.milled-mobile-nav__split .milled-mobile-nav__row { flex: 1; width: auto; }
+
 @media (hover: hover) {
+    .milled-mobile-nav__split .milled-mobile-nav__row:hover,
     .milled-mobile-nav__split[data-open='true'] .milled-mobile-nav__row:hover {
         background: transparent;
     }
-}
-.milled-mobile-nav__split .milled-mobile-nav__row { flex: 1; width: auto; }
-@media (hover: hover) {
+
     .milled-mobile-nav__split:hover {
         color: var(--color-milled-primary-contrast);
         background: var(--color-milled-primary);
     }
-}
 
-/* Über dem Plus/Minus färbt sich die ganze Zeile: auch der Titel (Link) übernimmt die Schriftfarbe */
-@media (hover: hover) {
+    /* Über dem Plus/Minus färbt sich die ganze Zeile: auch der Titel (Link) übernimmt die Schriftfarbe */
     .milled-mobile-nav__split:hover .milled-mobile-nav__row,
-.milled-mobile-nav__split:hover .milled-mobile-nav__description,
-.milled-mobile-nav__split:hover .milled-mobile-nav__icon {
+    .milled-mobile-nav__split:hover .milled-mobile-nav__description,
+    .milled-mobile-nav__split:hover .milled-mobile-nav__icon,
+    .milled-mobile-nav__split:hover .milled-mobile-nav__toggle {
         color: inherit;
     }
-}
 
-@media (hover: hover) {
     .milled-mobile-nav__split:hover .milled-mobile-nav__row {
         background: transparent;
     }
 }
 
+/* Plus/Minus: als Knopf quadratisch in Zeilenhöhe, als Symbol in der Zeile 24 px breit */
 .milled-mobile-nav__toggle {
+    --milled-icon-size: var(--milled-icon-lg);
     display: grid;
     flex: none;
     place-items: center;
-    width: 3.25rem;
+    width: var(--milled-mobile-nav-row);
     padding: 0;
     color: var(--color-milled-muted);
     cursor: pointer;
@@ -665,29 +669,27 @@
     border: 0;
 }
 
-span.milled-mobile-nav__toggle { width: 1.5rem; }
-button.milled-mobile-nav__toggle:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: -2px; }
-@media (hover: hover) {
-    .milled-mobile-nav__split:hover .milled-mobile-nav__toggle {
-        color: inherit;
-    }
+span.milled-mobile-nav__toggle { width: var(--milled-control-xs); }
+
+button.milled-mobile-nav__toggle:focus-visible {
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: calc(-1 * var(--milled-ring-width));
 }
 
 /* Unterpunkte: klappen weich auf (Höhe 0 bis Inhalt), zu sind sie für Tastatur und Screenreader weg (inert) */
 .milled-mobile-nav__sub {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows 0.25s ease;
+    transition: grid-template-rows var(--milled-duration-slow) var(--ease-milled-standard);
 }
 
 .milled-mobile-nav__sub[data-open='true'] { grid-template-rows: 1fr; }
 .milled-mobile-nav__sub-inner { display: grid; min-height: 0; overflow: hidden; }
-.milled-mobile-nav__sub[data-open='false'] .milled-mobile-nav__sub-inner { visibility: hidden; transition: visibility 0s 0.25s; }
+.milled-mobile-nav__sub[data-open='false'] .milled-mobile-nav__sub-inner { visibility: hidden; transition: visibility 0s var(--milled-duration-slow); }
+
 .milled-mobile-nav__sub .milled-mobile-nav__row {
-    min-height: 3rem;
-    padding-left: 1.5rem;
-    font-size: 1rem;
-    font-weight: 400;
+    padding-left: var(--spacing-milled-6);
+    font-weight: var(--font-weight-milled-regular);
     background: var(--color-milled-sunken);
     /* 2 px Abstand als Rand in der Hintergrundfarbe: bleibt Teil der Zeile, der Hover reißt beim Darüberfahren nicht ab */
     border-top: 2px solid var(--milled-mobile-nav-bg);
@@ -700,23 +702,17 @@ button.milled-mobile-nav__toggle:focus-visible { outline: 2px solid var(--color-
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .milled-mobile-nav__sub,
-    .milled-mobile-nav--accordion .milled-mobile-nav__row,
-    .milled-mobile-nav__split { transition: none; }
-}
-
 /* Leiste mit "Zurück" und dem Namen der Ebene (Standard: oben, back="bottom": unten). Sie ist fest, nur die Liste darunter scrollt.
    Die oberste Ebene hat in derselben Höhe ihre eigene Leiste (Start-Link oder Titel): So beginnen die Einträge auf allen Ebenen auf
    gleicher Höhe und springen beim Öffnen einer Unterebene nicht. Im Quelltext steht die Leiste zuerst (Tab-Reihenfolge, Screenreader). */
 .milled-mobile-nav__head {
     flex: none;
     display: flex;
-    gap: 0.5rem;
+    gap: var(--spacing-milled-2);
     align-items: center;
-    /* feste Höhe (Zeile 52 px + Innenabstand + Rand), damit alle Ebenen gleich hoch beginnen */
-    min-height: calc(3.25rem + 1rem + 1px);
-    padding: 0.5rem 0;
+    /* feste Höhe (eine Zeile 48 px + 8 oben und unten + Rand), damit alle Ebenen gleich hoch beginnen */
+    min-height: calc(var(--milled-mobile-nav-row) + 2 * var(--spacing-milled-2) + 1px);
+    padding: var(--spacing-milled-2) 0;
     background: var(--milled-mobile-nav-bg);
     border-bottom: 1px solid var(--color-milled-line);
 }
@@ -732,7 +728,7 @@ button.milled-mobile-nav__toggle:focus-visible { outline: 2px solid var(--color-
 .milled-mobile-nav__back {
     flex: none;
     width: auto;
-    padding-right: 0.5rem;
+    padding-right: var(--spacing-milled-2);
 }
 
 .milled-mobile-nav__head--root .milled-mobile-nav__home {
@@ -741,49 +737,40 @@ button.milled-mobile-nav__toggle:focus-visible { outline: 2px solid var(--color-
 
 /* Oberste Ebene mit title="…": nur der Titel, linksbündig wie die Einträge */
 .milled-mobile-nav__head--root .milled-mobile-nav__heading {
-    padding: 0 0.75rem;
-    text-align: left;
+    padding: 0 var(--spacing-milled-3);
 }
 
 .milled-mobile-nav__heading {
+    flex: 1;
     min-width: 0;
     margin: 0;
-    padding: 0 0.75rem 0 0;
+    padding: 0 var(--spacing-milled-3) 0 0;
     overflow: hidden;
     font-family: var(--font-milled-heading, inherit);
-    font-size: 1.0625rem;
-    font-weight: 600;
-    text-align: left;
+    font-size: var(--text-milled-md);
+    line-height: var(--text-milled-md--line-height);
+    font-weight: var(--font-weight-milled-semibold);
+    letter-spacing: var(--tracking-milled-tight);
+    text-align: start;
     text-overflow: ellipsis;
     white-space: nowrap;
-    letter-spacing: -0.01em;
-    flex: 1;
 }
 
 .milled-mobile-nav__footer {
     display: grid;
-    gap: 0.5rem;
-    padding-top: 0.75rem;
+    gap: var(--spacing-milled-2);
+    padding-top: var(--spacing-milled-3);
     border-top: 1px solid var(--color-milled-line);
 }
 
 /* Hereingleiten von rechts */
 .milled-mobile-nav__slide {
     transition:
-        transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-        opacity 0.25s ease;
+        transform var(--milled-duration-slow) var(--ease-milled-enter),
+        opacity var(--milled-duration-slow) var(--ease-milled-enter);
 }
 
 .milled-mobile-nav__slide-out {
     opacity: 0.6;
     transform: translateX(100%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .milled-mobile-nav__slide {
-        transition: none;
-    }
-    .milled-mobile-nav__level.is-covered {
-        transition-delay: 0s;
-    }
 }

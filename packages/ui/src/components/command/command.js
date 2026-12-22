@@ -18,6 +18,7 @@ export function command({ name = 'command' } = {}) {
         open: false,
         query: '',
         active: 0,
+        activeId: '',
         empty: false,
         init() {
             layer = createOverlay({
@@ -95,19 +96,45 @@ export function command({ name = 'command' } = {}) {
         },
         mark() {
             const visible = this.visibleItems();
-            // Jeder Eintrag braucht eine ID, damit das Suchfeld per aria-activedescendant auf ihn zeigen kann.
+            // Jeder Eintrag braucht eine ID, damit das Suchfeld per aria-activedescendant auf ihn zeigen kann. Die Liste
+            // gibt das Präfix vor, damit zwei Paletten auf einer Seite keine doppelten IDs haben (C3-39).
+            const prefix = this.$refs.list?.id || 'milled-command';
             this.items().forEach((el, i) => {
-                el.id ||= `milled-command-item-${i}`;
-                el.removeAttribute('aria-selected');
+                el.id ||= `${prefix}-item-${i}`;
+                el.setAttribute('aria-selected', 'false');
+                el.removeAttribute('data-active');
             });
             const current = visible[this.active];
             if (current) {
                 current.setAttribute('aria-selected', 'true');
-                current.scrollIntoView({ block: 'nearest' });
-                this.$refs.input?.setAttribute('aria-activedescendant', current.id);
+                current.setAttribute('data-active', 'true');
+                current.scrollIntoView?.({ block: 'nearest' });
+                this.activeId = current.id;
             } else {
-                this.$refs.input?.removeAttribute('aria-activedescendant');
+                this.activeId = '';
             }
+        },
+        /** Maus über einem Eintrag: er wird der aktive (Hover und aria-selected laufen nicht auseinander, C3-40). */
+        hover(event) {
+            const item = event?.target?.closest?.('[data-milled-command-item]');
+            const index = item ? this.visibleItems().indexOf(item) : -1;
+            if (index >= 0 && index !== this.active) {
+                this.active = index;
+                this.mark();
+            }
+        },
+        /**
+         * Pos1/Ende: an den Anfang bzw. das Ende der Liste. Steht schon Text im Suchfeld, bleiben die Tasten beim Feld
+         * (Schreibmarke an den Anfang oder das Ende).
+         */
+        edge(event, toEnd) {
+            const count = this.visibleItems().length;
+            if (count === 0 || this.query !== '') {
+                return;
+            }
+            event?.preventDefault?.();
+            this.active = toEnd ? count - 1 : 0;
+            this.mark();
         },
         move(delta) {
             const count = this.visibleItems().length;

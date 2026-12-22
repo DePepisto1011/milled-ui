@@ -1,4 +1,4 @@
-/* Milled – timeline */
+/* Milled - timeline */
 
 /* ===== Timeline ===== */
 .milled-timeline {
@@ -12,16 +12,17 @@
 .milled-timeline__item {
     position: relative;
     display: flex;
-    gap: 1rem;
-    padding-bottom: 1.5rem;
+    gap: var(--spacing-milled-4);
+    padding-bottom: var(--spacing-milled-6);
 }
 
+/* Linie genau mittig unter dem Punkt: Punkt 24 (Mitte 12), Linie 2 breit ab 11 (Befund C5-55) */
 .milled-timeline__item:not(:last-child)::before {
     content: '';
     position: absolute;
-    top: 1.5rem;
+    top: var(--spacing-milled-6);
     bottom: 0;
-    left: 0.6875rem;
+    left: calc(var(--spacing-milled-3) - 1px);
     width: 2px;
     background: var(--color-milled-line);
 }
@@ -31,10 +32,11 @@
 }
 
 .milled-timeline__dot {
+    display: grid;
     flex: none;
-    width: 1.375rem;
-    height: 1.375rem;
-    margin-top: 0.0625rem;
+    place-content: center;
+    width: var(--milled-control-xs);
+    height: var(--milled-control-xs);
     background: var(--color-milled-surface);
     border: 2px solid var(--color-milled-line);
     border-radius: 50%;
@@ -43,27 +45,38 @@
 .milled-timeline__item--done .milled-timeline__dot {
     background: var(--color-milled-primary);
     border-color: var(--color-milled-primary);
-    /* Häkchen in der Kontrastfarbe der Primärfarbe (Maske statt fest weißem Bild) */
-    display: grid;
-    place-content: center;
+}
+
+/* Erledigt: Häkchen in der Kontrastfarbe (Maske), damit der Zustand nicht nur an der Farbe hängt (WCAG 1.4.1, Befund C5-54).
+   Stand früher in layout/page-header.css (Befund C4-61). */
+.milled-timeline__item--done .milled-timeline__dot::after {
+    width: var(--milled-icon-xs);
+    height: var(--milled-icon-xs);
+    content: '';
+    background: var(--color-milled-primary-contrast);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l2.5 2.5 5-5.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l2.5 2.5 5-5.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .milled-timeline__item--active .milled-timeline__dot {
     border-color: var(--color-milled-primary);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-milled-primary) 18%, transparent);
+    box-shadow: 0 0 0 var(--spacing-milled-1) var(--color-milled-primary-subtle);
 }
 
 /* Akzent: Linie, Punkt und Ring in der Akzentfarbe */
 .milled-timeline__item--accent.milled-timeline__item--done:not(:last-child)::before { background: var(--color-milled-accent); }
 .milled-timeline__item--accent.milled-timeline__item--done .milled-timeline__dot { background: var(--color-milled-accent); border-color: var(--color-milled-accent); }
+.milled-timeline__item--accent.milled-timeline__item--done .milled-timeline__dot::after { background: var(--color-milled-accent-contrast); }
 .milled-timeline__item--accent.milled-timeline__item--active .milled-timeline__dot {
     border-color: var(--color-milled-accent);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-milled-accent) 18%, transparent);
+    box-shadow: 0 0 0 var(--spacing-milled-1) var(--color-milled-accent-subtle);
 }
 
+/* Titel: Zeilenhöhe 24 = Höhe des Punkts, damit beide auf einer Linie liegen */
 .milled-timeline__title {
-    font-size: 0.9375rem;
-    font-weight: 500;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-md--line-height);
+    font-weight: var(--font-weight-milled-medium);
 }
 
 .milled-timeline__item--pending .milled-timeline__title {
@@ -71,13 +84,15 @@
 }
 
 .milled-timeline__text {
-    margin-top: 0.125rem;
-    font-size: 0.875rem;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-muted);
 }
 
 .milled-timeline__time {
     font-family: var(--font-milled-mono);
-    font-size: 0.75rem;
+    font-size: var(--text-milled-xs);
+    line-height: var(--text-milled-xs--line-height);
+    font-variant-numeric: tabular-nums;
     color: var(--color-milled-muted);
 }

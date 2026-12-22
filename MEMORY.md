@@ -96,6 +96,43 @@
     - **Hinweise für Welle 5:** panel.css noch surface/input/raised (Ziel: raised, Schatten 3, Radius panel); color-picker.css enthält eine Carousel-Regel; Marquee und Widget-Grid sind Inline-Alpine (später als Alpine.data registrieren).
     - **Tests:** JS 301 bestanden, 1 todo (A-18). Pest 704 bestanden, 2 übersprungen.
     - **Lint:** offgrid 198 (vorher 285), font-size 198 (268), raw-color 59 (99), z-index 38, duration 92, outline-none 9, color-mix 77, no-reduced-motion 8, blade-utility 164 (196), inline-style 42.
+  - **Welle 5 (Overlays, Navigation, Daten: Cluster 3–5) erledigt:**
+    - **Zentral (Haupt-Agent):**
+      - `components/panel.css`: `.milled-panel` (raised, Rahmen line, Radius panel, Schatten 3) und neue Zeilenklasse `.milled-row` (32px, Radius panel−4, Hover/Auswahl/aktiv/Fokus/Sperre).
+      - Graphite-Schatten 3/4 ohne Ring (der Rahmen kommt von der Komponente).
+      - Tokens `--color-milled-scrim-strong` (reduzierte Transparenz) und `--color-milled-on-scrim` (Text über Fotos); eingesetzt in dialog, command, search, shell und card.
+      - Lint `no-reduced-motion` greift nur noch bei festen Dauern oder `infinite`.
+      - Vertrag 6.5 ergänzt: milled-overlay-close, milled-action-bar-state, milled-tabs-change.
+    - **Overlays (Agent):** alle C3-Befunde.
+      - Teilweise: C3-18/21 (aria-controls nur über den Prop `controls`) und C3-53 (Action-Bar als group mit Pfeiltasten, ohne Roving).
+      - Toast mit Pause und danger ohne Timeout.
+      - Menü mit Typeahead und Home/End.
+      - Modal-Breiten 400/560/720/960, Drawer 320/400/560.
+      - Neu: `<milled:menu-group>`, `.milled-trigger`, `milled-float--{placement}`, `components/flash.css`.
+      - Alle x-transition-Utilities ersetzt.
+    - **Navigation (Agent):** alle C4-Befunde außer C4-33 (Prop-Umbenennung, Welle 6).
+      - Tabs und Akkordeon mit Zustand im Server-HTML, Skip-Link.
+      - Sidebar-Einträge 32, Knöpfe 32, Pagination 40 (Prop `livewire`), Site-Header 56.
+      - Breakpoints 40/48/64/80rem, Karte mit Insets.
+      - Die abgeschnittenen Karten bei 430px waren ein Headless-Artefakt (Windows erzwingt 504px Fensterbreite); echte Emulation ohne Überlauf. Für Mobil-Screenshots CDP-Emulation nutzen, nicht --window-size.
+      - Vorschlag: `Milled::isCurrentUrl()` statt dreifacher Logik (nav-link, mobile-nav-item, nav-menu).
+    - **Daten (Agent):** alle C5-Befunde außer C5-33 (Rückgängig beim Löschen braucht ein Vertragsereignis).
+      - Teilweise: C5-17 (oklch-Palette im Browser prüfen) und C5-70 (code-block mit light-dark(), 12 Hex).
+      - Widget-Grid als `milledWidgetGrid` und `milledWidget`, Marquee als `milledMarquee` registriert.
+      - Tabelle mit Zeilen 40, Kopf 32 und size sm/lg; Kanban-Spalte 288; Item-Zeilen 56.
+      - Timeline-Regel aus page-header.css umgezogen (C4-61).
+    - **Breaking:**
+      - `Column::cellClass()` liefert `milled-table__cell--end/--center`.
+      - Login-Card-Feld-IDs pro Formular.
+      - map-popup mit Schließen-Knopf.
+      - Kontaktformular-IDs (Welle 4).
+    - **Bekannte Blade-Eigenheit (kein Regress):** Text direkt nach `</x-slot:…>` in derselben Zeile wird zu `@endslotText`. Mit Zeilenumbruch kein Problem.
+    - **Offen für spätere Wellen:**
+      - Tokens `--color-milled-code-*` und `--shadow-milled-edge` (fixierte Tabellenspalten).
+      - Docs-Previews nutzen noch `size-4`/`style` (Welle 7).
+      - Neue Props dokumentieren (Welle 7).
+    - **Pixelvergleich:** Header 56px verschiebt alle Seiten. Geprüft: Docs Table, Analytics, Shop-Navigation, Modal, Dropdown, Card, Tabs; keine Fehler gefunden.
+    - **Tests:** JS 330 bestanden, 1 todo. Pest 747 bestanden, 2 übersprungen.
 
 - **Stand 16.12. abends (Aufräumlauf, Map, Card, Hinweise):** Erledigt und committet: Anpassen-Schalter = <milled:switch>; x-milled-dismiss (Esc/Klick aussen) in 10 Komponenten; .milled-panel (Optik schwebender Flaechen); close-button; lib/storage.js; menu-item/command-item ein Element; setting-picker ueberspringt gesperrte Optionen, Modell-Auswahl nutzt lib/select-menu.js (Pille statt Haken); Prompt-Input voice (halten zum Sprechen, Wellenanzeige mit Mikrofonpegel in der Werkzeugzeile); Docs-Gruppe Navigation, Seite heisst Mega-Menü; Map = MapLibre GL + OpenFreeMap (lazy, Hell/Dunkel, Marker/Popup/Route/Arc/Cluster, Handy geprueft); Card zusammengelegt (image, href, inset, container queries; article-card/media-card entfernt; Widget = Huelle um card inset); Badges auf getoenten Karten lesbar; Alert = box/bar/card (callout, alert-card entfernt), Toast = schwebendes Alert; Statusfarben als feste Tokens (info blau, success gruen, warning gelb, danger rot) mit info-Variante bei Badge/Progress/Loader/Sidebar-Badge, Abschnitt auf der Theme-Seite. Installationsanleitung fuer eine andere Herd-Instanz: INSTALLATION.md im Projektstamm.
 - **Noch offen (aus dem Audit):** Icon-Kaestchen in >=10 Varianten vereinheitlichen; Overlay-Basis (Fokusfalle in dialog.js/search.js/command, modal/drawer nahezu gleich); Esc/Klick-aussen in Modal, Drawer, Search, Command, Autocomplete, Sidebar-Flyout, Widget, Navbar, Menu-Toggle, Action-Bar, Map noch mit eigener Logik; Hover-/Aktiv-Toene uneinheitlich; Auswahl-Komponenten abgrenzen (Entscheidungsblock in den Docs); Markierung gewaehlter Eintrag bei Select-Menue/Setting-Picker wie bei der Modell-Auswahl.

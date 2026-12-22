@@ -48,11 +48,11 @@
                     <div class="milled-mobile-nav__head milled-mobile-nav__head--root">
                         @if ($rootTitle === null)
                             <a href="{{ $homeHref }}" class="milled-mobile-nav__row milled-mobile-nav__home">
-                                <span class="milled-mobile-nav__icon" aria-hidden="true"><milled:icon name="home" class="size-5" /></span>
+                                <span class="milled-mobile-nav__icon" aria-hidden="true"><milled:icon name="home" /></span>
                                 <span class="milled-mobile-nav__text"><span>{{ __('milled::milled.common.home') }}</span></span>
                             </a>
                         @else
-                            <p class="milled-mobile-nav__heading">{{ $rootTitle }}</p>
+                            <h2 class="milled-mobile-nav__heading">{{ $rootTitle }}</h2>
                         @endif
                     </div>
                 @endif

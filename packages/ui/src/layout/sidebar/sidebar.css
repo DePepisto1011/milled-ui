@@ -4,9 +4,9 @@
 .milled-sidebar {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    width: 16rem;
-    padding: 1rem;
+    gap: var(--spacing-milled-4);
+    width: var(--milled-sidebar-width, 16rem);
+    padding: var(--spacing-milled-4);
     font-family: var(--font-milled-sans);
     color: var(--color-milled-ink);
     background: var(--color-milled-bg);
@@ -16,15 +16,15 @@
 .milled-sidebar__brand {
     display: flex;
     align-items: center;
-    gap: 0.625rem;
-    padding: 0.25rem 0.5rem;
-    font-weight: 600;
+    gap: var(--spacing-milled-3);
+    padding: var(--spacing-milled-1) var(--spacing-milled-2);
+    font-weight: var(--font-weight-milled-semibold);
 }
 
 .milled-sidebar__nav {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--spacing-milled-4);
 }
 
 /* Scroll-Area um die Navigation: füllt den Platz zwischen Marke und Fußbereich, nur sie scrollt */
@@ -34,35 +34,42 @@
     min-height: 0;
 }
 
+/* Kleine Überschrift einer Gruppe: Großbuchstaben 2xs, seitlich bündig mit dem Text der Einträge */
 .milled-sidebar__group-label {
-    padding: 0 0.75rem 0.375rem;
+    padding: 0 var(--milled-nav-pad, var(--spacing-milled-3)) var(--spacing-milled-1);
     font-family: var(--font-milled-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.05em;
+    font-size: var(--text-milled-2xs);
+    line-height: var(--text-milled-2xs--line-height);
+    letter-spacing: var(--tracking-milled-caps);
     text-transform: uppercase;
     color: var(--color-milled-muted);
 }
 
+/* Einträge stehen mit 4 px Abstand untereinander (wie in Menüs) */
 .milled-sidebar__group {
     display: flex;
     flex-direction: column;
-    gap: 0.125rem;
+    gap: var(--spacing-milled-1);
 }
 
-/* Ausklappbare Gruppe: Überschrift ist ein Knopf mit Pfeil */
+/* Ausklappbare Gruppe: Überschrift ist ein Knopf mit Pfeil; Trefferfläche mindestens 24 px hoch (Befund C4-22) */
 .milled-sidebar__group-toggle {
+    --milled-icon-size: var(--milled-icon-sm);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 0.75rem 0.375rem;
+    min-height: var(--milled-control-xs);
+    padding: 0 var(--milled-nav-pad, var(--spacing-milled-3));
     font-family: var(--font-milled-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.05em;
+    font-size: var(--text-milled-2xs);
+    line-height: var(--text-milled-2xs--line-height);
+    letter-spacing: var(--tracking-milled-caps);
     text-transform: uppercase;
     color: var(--color-milled-muted);
     cursor: pointer;
     background: transparent;
     border: 0;
+    border-radius: var(--radius-milled-small);
 }
 
 @media (hover: hover) {
@@ -70,12 +77,9 @@
         color: var(--color-milled-ink);
     }
 }
-.milled-sidebar__group-toggle:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; border-radius: var(--radius-milled-input); }
 
 .milled-sidebar__group-caret {
-    width: 0.875rem;
-    height: 0.875rem;
-    transition: transform 0.15s ease;
+    transition: transform var(--milled-duration-base) var(--ease-milled-standard);
 }
 
 .milled-sidebar__group-caret[data-open='false'] { transform: rotate(-90deg); }
@@ -83,53 +87,57 @@
 .milled-sidebar__group-body {
     display: flex;
     flex-direction: column;
-    gap: 0.125rem;
+    gap: var(--spacing-milled-1);
 }
 
-/* Gemeinsamer Stil für Einträge in Sidebar und Navbar */
+/*
+ * Gemeinsamer Stil für Einträge in Sidebar und Navbar. Zeile row-sm (32, DESIGN-GUIDELINES 3.2), Höhe vor Padding.
+ * Bewusst nicht .milled-row (panel.css): Sidebar-Einträge sind Pillen auf der Seitenfläche mit gedämpftem Text, und der
+ * aktuelle Eintrag ist eine gehobene Pille (surface + Schatten) statt der getönten Auswahlfläche in Menüs.
+ * --milled-nav-pad und --milled-nav-icon bestimmen auch die Linie der Unterpunkte (nav-group.css).
+ */
+:where(.milled-sidebar, .milled-navbar, .milled-nav-group) {
+    --milled-nav-pad: var(--spacing-milled-3);
+    --milled-nav-icon: var(--milled-icon-sm);
+}
+
 .milled-nav-item {
+    --milled-icon-size: var(--milled-nav-icon, var(--milled-icon-sm));
     display: flex;
     align-items: center;
-    gap: 0.625rem;
-    padding: calc(0.5rem * var(--milled-density, 1)) 0.75rem;
-    font-size: 0.875rem;
-    font-weight: 500;
+    gap: var(--spacing-milled-2);
+    min-height: var(--milled-row-sm);
+    padding: 0 var(--milled-nav-pad, var(--spacing-milled-3));
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
+    font-weight: var(--font-weight-milled-medium);
     color: var(--color-milled-muted);
     text-decoration: none;
     border-radius: var(--radius-milled-pill);
     transition:
-        background-color 0.15s ease,
-        color 0.15s ease;
+        background-color var(--milled-duration-fast) var(--ease-milled-standard),
+        color var(--milled-duration-fast) var(--ease-milled-standard);
 }
 
 @media (hover: hover) {
     .milled-nav-item:hover {
         color: var(--color-milled-ink);
-        background: var(--color-milled-sunken);
+        background: var(--color-milled-hover);
     }
 }
 
-.milled-nav-item:focus-visible {
-    outline: 2px solid var(--color-milled-primary);
-    outline-offset: 2px;
-}
-
-/* Aktiver Eintrag: weiße Pille mit leichtem Schatten */
+/* Aktiver Eintrag: gehobene Pille (Fläche surface, Elevation 1) */
 .milled-nav-item[aria-current='page'] {
     color: var(--color-milled-ink);
     background: var(--color-milled-surface);
-    box-shadow: var(--shadow-milled-control);
+    box-shadow: var(--shadow-milled-1);
 }
 
 .milled-nav-item__icon {
-    width: 1.125rem;
-    height: 1.125rem;
     flex: none;
 }
 
 .milled-nav-item__icon--trailing {
-    width: 1rem;
-    height: 1rem;
     margin-left: auto;
 }
 
@@ -140,8 +148,7 @@
 /* Ohne href ein Button: Browser-Voreinstellungen zurücksetzen, damit er wie ein Link aussieht */
 button.milled-nav-item {
     font-family: inherit;
-    line-height: inherit;
-    text-align: left;
+    text-align: start;
     cursor: pointer;
     background: transparent;
     border: 0;
@@ -149,7 +156,7 @@ button.milled-nav-item {
 
 @media (hover: hover) {
     button.milled-nav-item:hover {
-        background: var(--color-milled-sunken);
+        background: var(--color-milled-hover);
     }
 }
 
@@ -164,42 +171,49 @@ button.milled-nav-item {
     margin-left: 0;
 }
 
+/* Zähler: Höhe wie Badge sm (20), Text 2xs; Fläche und Text aus den Status-Tokens */
 .milled-nav-item__badge {
+    --milled-nav-badge-bg: var(--color-milled-primary-subtle);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--spacing-milled-5);
+    height: var(--spacing-milled-5);
     margin-left: auto;
-    min-width: 1.375rem;
-    padding: 0.0625rem 0.4375rem;
+    padding: 0 var(--spacing-milled-2);
     font-family: var(--font-milled-mono);
-    font-size: 0.6875rem;
-    text-align: center;
-    color: var(--color-milled-primary-hover);
-    background: color-mix(in srgb, var(--color-milled-primary) 14%, transparent);
+    font-size: var(--text-milled-2xs);
+    line-height: var(--text-milled-2xs--line-height);
+    color: var(--color-milled-primary-text);
+    background: var(--milled-nav-badge-bg);
     border-radius: var(--radius-milled-pill);
 }
 
-/* Badge-Farben: tint = getönte Fläche (solid), outline = nur Rahmen */
-.milled-nav-item__badge--neutral { --milled-nav-badge: var(--color-milled-muted); }
-.milled-nav-item__badge--accent { --milled-nav-badge: var(--color-milled-accent-text); }
-.milled-nav-item__badge--info { --milled-nav-badge: var(--color-milled-info-text); }
-.milled-nav-item__badge--success { --milled-nav-badge: var(--color-milled-success-text); }
-.milled-nav-item__badge--warning { --milled-nav-badge: var(--color-milled-warning-text); }
-.milled-nav-item__badge--danger { --milled-nav-badge: var(--color-milled-danger-text); }
-
-.milled-nav-item__badge--neutral,
-.milled-nav-item__badge--accent,
-.milled-nav-item__badge--info,
-.milled-nav-item__badge--success,
-.milled-nav-item__badge--warning,
-.milled-nav-item__badge--danger {
-    color: var(--milled-nav-badge);
-    background: color-mix(in srgb, var(--milled-nav-badge) 14%, transparent);
+/* Punkt ohne Text (badge=true): kleiner Kreis */
+.milled-nav-item__badge--dot {
+    min-width: var(--spacing-milled-2);
+    height: var(--spacing-milled-2);
+    padding: 0;
+    background: currentColor;
 }
 
+/* Badge-Farben: solid = getönte Fläche, outline = nur Rahmen */
+.milled-nav-item__badge--primary { color: var(--color-milled-primary-text); --milled-nav-badge-bg: var(--color-milled-primary-subtle); }
+.milled-nav-item__badge--neutral { color: var(--color-milled-muted); --milled-nav-badge-bg: var(--color-milled-active); }
+.milled-nav-item__badge--accent { color: var(--color-milled-accent-text); --milled-nav-badge-bg: var(--color-milled-accent-subtle); }
+.milled-nav-item__badge--info { color: var(--color-milled-info-text); --milled-nav-badge-bg: var(--color-milled-info-subtle); }
+.milled-nav-item__badge--success { color: var(--color-milled-success-text); --milled-nav-badge-bg: var(--color-milled-success-subtle); }
+.milled-nav-item__badge--warning { color: var(--color-milled-warning-text); --milled-nav-badge-bg: var(--color-milled-warning-subtle); }
+.milled-nav-item__badge--danger { color: var(--color-milled-danger-text); --milled-nav-badge-bg: var(--color-milled-danger-subtle); }
+
 .milled-nav-item__badge--outline {
-    background: transparent;
+    --milled-nav-badge-bg: transparent;
     border: 1px solid currentColor;
 }
 
+.milled-nav-item__badge--dot.milled-nav-item__badge--outline { background: transparent; }
+
 .milled-sidebar__footer {
-    padding-top: 0.75rem;
+    padding-top: var(--spacing-milled-3);
     border-top: 1px solid var(--color-milled-line);
 }

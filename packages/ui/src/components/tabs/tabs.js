@@ -1,31 +1,43 @@
 /**
- * Milled – tabs (Alpine-Komponente)
+ * Milled - tabs (Alpine-Komponente)
  */
-/** Tabs: ein aktiver Reiter, Pfeiltasten wechseln zwischen den Reitern. */
-export function tabs({ active = '' } = {}) {
+import { nextRovingIndex } from '../../lib/nav.js';
+
+/**
+ * Tabs: ein aktiver Reiter. Pfeiltasten wechseln zwischen den Reitern (waagerecht ←/→, senkrecht ↑/↓), Home/End springen
+ * an den Anfang bzw. das Ende. activation "auto" wählt beim Fokussieren aus, "manual" nur per Enter/Leertaste (Klick).
+ * Den Startzustand (aria-selected, tabindex, sichtbares Panel) liefert schon das Server-HTML; Alpine übernimmt ihn per x-bind.
+ * Ereignis milled-tabs-change { name } bei jedem Wechsel; x-modelable="active" erlaubt wire:model / x-model am Wurzelelement.
+ *
+ * @param {{active?: string, orientation?: 'horizontal'|'vertical', activation?: 'auto'|'manual'}} options
+ */
+export function tabs({ active = '', orientation = 'horizontal', activation = 'auto' } = {}) {
     return {
         active,
-        select(name) {
-            this.active = name;
+        init() {
+            // Ohne Startwert: der erste bedienbare Reiter (Befund C4-07)
+            if (!this.active) {
+                this.active = this.$refs.list?.querySelector('[role="tab"]:not([disabled])')?.dataset.milledTab ?? '';
+            }
         },
-        onKey(event) {
-            const keys = { ArrowRight: 1, ArrowLeft: -1, Home: 'first', End: 'last' };
-            if (!(event.key in keys)) {
+        select(name) {
+            if (this.active === name) {
                 return;
             }
+            this.active = name;
+            this.$root.dispatchEvent(new CustomEvent('milled-tabs-change', { bubbles: true, detail: { name } }));
+        },
+        onKey(event) {
             const buttons = Array.from(this.$refs.list.querySelectorAll('[role="tab"]:not([disabled])'));
-            const index = buttons.indexOf(document.activeElement);
-            let next;
-            if (keys[event.key] === 'first') {
-                next = 0;
-            } else if (keys[event.key] === 'last') {
-                next = buttons.length - 1;
-            } else {
-                next = (index + keys[event.key] + buttons.length) % buttons.length;
+            const next = nextRovingIndex(event.key, buttons.indexOf(document.activeElement), buttons.length, orientation);
+            if (next === null) {
+                return;
             }
             event.preventDefault();
             buttons[next]?.focus();
-            buttons[next]?.click();
+            if (activation !== 'manual') {
+                buttons[next]?.click();
+            }
         },
     };
 }

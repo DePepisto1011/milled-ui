@@ -81,6 +81,8 @@
     $hasHeader = $title !== null || isset($actions) || $wrapToggle;
     $startLine = max(1, (int) $startLine);
     $gutter = strlen((string) ($startLine + count($lines) - 1));
+    // Nur einfache CSS-Längen als Variable (keine weiteren Eigenschaften über ; oder :)
+    $maxHeight = is_string($maxHeight) && preg_match('/^[\w.%() +\-*\/]+$/', trim($maxHeight)) ? trim($maxHeight) : null;
 @endphp
 
 <div
@@ -93,8 +95,8 @@
         <div @class(['milled-code__header' => $hasHeader, 'milled-code__floating' => ! $hasHeader])>
             @if ($hasHeader)
                 <div class="milled-code__title">
-                    @if ($icon)<milled:icon :name="$icon" class="size-4 shrink-0" />@endif
-                    @if ($title)<span class="truncate">{{ $title }}</span>@endif
+                    @if ($icon)<milled:icon :name="$icon" class="milled-code__icon" />@endif
+                    @if ($title)<span class="milled-code__title-text">{{ $title }}</span>@endif
                 </div>
             @endif
             <div class="milled-code__actions">
@@ -116,7 +118,7 @@
                         <svg x-show="!copied" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" /><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" /></svg>
                         <svg x-show="copied" x-cloak width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
                     </button>
-                    <span class="milled-sr-only" role="status" x-text="copied ? @js(__('milled::milled.code.copied')) : ''"></span>
+                    <span class="milled-sr-only" role="status" x-text="copied ? @js(__('milled::milled.code.copied')) : message"></span>
                 @endif
             </div>
         </div>
@@ -126,10 +128,10 @@
         class="milled-code__pre"
         tabindex="0"
         data-language="{{ $language }}"
-        @if ($maxHeight) style="max-height: {{ $maxHeight }}" @endif
+        @if ($maxHeight) data-max-height style="--milled-code-max-height: {{ $maxHeight }}; --milled-code-gutter: {{ $gutter }}ch" @else style="--milled-code-gutter: {{ $gutter }}ch" @endif
         x-bind:data-wrap="wrapped ? 'true' : 'false'"
         data-wrap="{{ $wrap ? 'true' : 'false' }}"
-    ><code x-ref="code">@if ($perLine)@foreach ($lines as $i => $html)<span @class(['milled-code__line', 'milled-code__line--added' => ($markers[$i] ?? '') === '+', 'milled-code__line--removed' => ($markers[$i] ?? '') === '-', 'milled-code__line--highlighted' => isset($highlighted[$startLine + $i])])>@if ($lineNumbers)<span class="milled-code__num" aria-hidden="true" style="min-width: {{ $gutter }}ch">{{ $startLine + $i }}</span>@endif{{-- --}}@if ($diff)<span class="milled-code__marker" aria-hidden="true">{{ ($markers[$i] ?? '') === '+' ? '+' : (($markers[$i] ?? '') === '-' ? '−' : ' ') }}</span>@endif<span class="milled-code__text">{!! $html !!}</span></span>@endforeach{{-- --}}@else{!! implode("\n", $lines) !!}@endif</code></pre>
+    ><code x-ref="code">@if ($perLine)@foreach ($lines as $i => $html)<span @class(['milled-code__line', 'milled-code__line--added' => ($markers[$i] ?? '') === '+', 'milled-code__line--removed' => ($markers[$i] ?? '') === '-', 'milled-code__line--highlighted' => isset($highlighted[$startLine + $i])])>@if ($lineNumbers)<span class="milled-code__num" aria-hidden="true">{{ $startLine + $i }}</span>@endif{{-- --}}@if ($diff)<span class="milled-code__marker" aria-hidden="true">{{ ($markers[$i] ?? '') === '+' ? '+' : (($markers[$i] ?? '') === '-' ? '-' : ' ') }}</span>@if (($markers[$i] ?? '') !== '')<span class="milled-sr-only">{{ __('milled::milled.code.'.(($markers[$i] ?? '') === '+' ? 'added' : 'removed')) }} </span>@endif{{-- --}}@endif<span class="milled-code__text">{!! $html !!}</span></span>@endforeach{{-- --}}@else{!! implode("\n", $lines) !!}@endif</code></pre>
 
     @isset($footer)
         <div class="milled-code__footer">{{ $footer }}</div>

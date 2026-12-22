@@ -39,6 +39,9 @@ const TEXTE = {
         'kanban.card_renamed': 'Karte umbenannt in :title',
         'kanban.card_added': ':title zu :column hinzugefügt',
         'kanban.card_deleted': ':title gelöscht',
+        'kanban.card_moved': ':title verschoben nach :column, Position :position von :total',
+        'kanban.column_moved': ':title an Position :position von :total',
+        'code.copy_failed': 'Kopieren nicht möglich',
         'editor.link_prompt': 'Link-Adresse (https://…)',
     },
     en: {
@@ -74,6 +77,9 @@ const TEXTE = {
         'kanban.card_renamed': 'Card renamed to :title',
         'kanban.card_added': ':title added to :column',
         'kanban.card_deleted': ':title deleted',
+        'kanban.card_moved': ':title moved to :column, position :position of :total',
+        'kanban.column_moved': ':title at position :position of :total',
+        'code.copy_failed': 'Copying is not possible',
         'editor.link_prompt': 'Link address (https://…)',
     },
 };

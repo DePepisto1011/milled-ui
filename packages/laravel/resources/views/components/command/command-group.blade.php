@@ -1,5 +1,7 @@
 {{--
-    Milled – Gruppe in der Command-Palette
+    Milled - Gruppe in der Command-Palette
+
+    Die sichtbare Überschrift benennt die Gruppe (aria-labelledby), damit sichtbarer und zugänglicher Name nie auseinanderlaufen.
 
     Props:
       label  Überschrift der Gruppe
@@ -8,9 +10,13 @@
 --}}
 @props(['label' => null])
 
-<div data-milled-command-group role="group" @if ($label) aria-label="{{ $label }}" @endif {{ $attributes }}>
-    @if ($label)
-        <div class="milled-menu-label" aria-hidden="true">{{ $label }}</div>
+@php
+    $labelId = filled($label) ? ($attributes->get('id') ?: \Milled\Milled::id('command-group', $attributes)).'-label' : null;
+@endphp
+
+<div data-milled-command-group role="group" @if ($labelId) aria-labelledby="{{ $labelId }}" @endif {{ $attributes }}>
+    @if ($labelId)
+        <div id="{{ $labelId }}" class="milled-menu-label" role="presentation">{{ $label }}</div>
     @endif
     {{ $slot }}
 </div>

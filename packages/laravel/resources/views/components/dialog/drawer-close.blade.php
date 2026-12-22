@@ -20,6 +20,6 @@
 
 <span
     x-data
-    x-on:click="$event.target.closest('a[href]') && $event.preventDefault(); @if ($name) $dispatch('milled-close', { name: @js($name), type: 'drawer' }) @else typeof hide === 'function' && hide() @endif"
-    {{ $attributes->class('contents') }}
+    x-on:click="$event.target.closest('a[href]') && $event.preventDefault(); @if ($name) $dispatch('milled-close', { name: @js($name), type: 'drawer' }) @else $dispatch('milled-overlay-close') @endif"
+    {{ $attributes->class('milled-trigger') }}
 >{{ $slot }}</span>

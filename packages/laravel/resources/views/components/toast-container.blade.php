@@ -1,9 +1,11 @@
 {{--
-    Milled – Toast-Container (einmal im Layout einbauen, z. B. vor </body>)
+    Milled - Toast-Container (einmal im Layout einbauen, z. B. vor </body>)
 
     Meldung auslösen (JavaScript):  window.milledToast({ title: 'Gespeichert', message: '…', variant: 'success' })
     oder in Alpine:                 $dispatch('milled-toast', { title: 'Hallo' })
-    Varianten: info | success | warning | danger. Mit timeout: 0 bleibt die Meldung stehen.
+    Varianten: info | success | warning | danger. Standard: 5 s sichtbar, danger bleibt stehen; mit timeout: 0 bleibt jede Meldung stehen.
+    Maus darüber oder Fokus darin hält die Zeit an (WCAG 2.2.1). Angesagt wird jede Meldung genau einmal über zwei feste
+    Live-Regionen des Containers (danger und warning sofort, alle anderen höflich).
     Aus Livewire:                   $this->dispatch('milled-toast', title: 'Gespeichert', variant: 'success');
     Aus PHP (Livewire-Aktion, Controller, vor einer Weiterleitung):
                                     \Milled\Milled::toast('Deine Änderungen wurden übernommen.', title: 'Gespeichert', variant: 'success');
@@ -20,32 +22,37 @@
     $queued = \Milled\Milled::pullToasts();
 @endphp
 
+{{-- data-milled-keep-active: ein offenes Modal setzt die Seite inert, die Meldungen und ihre Ansagen bleiben trotzdem erreichbar --}}
 <div
     x-data
     @if ($queued !== []) x-init="@js($queued).forEach((toast) => $store.milledToast.push(toast))" @endif
     x-on:milled-toast.window="$store.milledToast.push($event.detail ?? {})"
     class="milled-toasts milled-toasts--{{ $position }}"
-    aria-live="polite"
-    aria-atomic="false"
+    data-milled-keep-active
     {{ $attributes }}
 >
+    <p class="milled-sr-only" role="status" aria-live="polite" aria-atomic="true" x-text="$store.milledToast.announcement.polite"></p>
+    <p class="milled-sr-only" role="alert" aria-live="assertive" aria-atomic="true" x-text="$store.milledToast.announcement.assertive"></p>
     <template x-for="toast in $store.milledToast.items" x-bind:key="toast.id">
         <div
             class="milled-alert milled-alert--floating milled-toast"
             x-bind:class="'milled-alert--' + (toast.variant === 'info' || ! toast.variant ? 'info' : toast.variant)"
-            role="status"
-            x-transition:enter="transition ease-out duration-200"
-            x-transition:enter-start="opacity-0 translate-y-2"
-            x-transition:enter-end="opacity-100 translate-y-0"
-            x-transition:leave="transition ease-in duration-150"
-            x-transition:leave-start="opacity-100"
-            x-transition:leave-end="opacity-0"
+            x-on:mouseenter="$store.milledToast.pause(toast.id, 'hover')"
+            x-on:mouseleave="$store.milledToast.resume(toast.id, 'hover')"
+            x-on:focusin="$store.milledToast.pause(toast.id, 'focus')"
+            x-on:focusout="$el.contains($event.relatedTarget) || $store.milledToast.resume(toast.id, 'focus')"
+            x-transition:enter="milled-toast--enter"
+            x-transition:enter-start="milled-toast--out"
+            x-transition:enter-end="milled-toast--in"
+            x-transition:leave="milled-toast--leave"
+            x-transition:leave-start="milled-toast--in"
+            x-transition:leave-end="milled-toast--gone"
         >
             <span class="milled-alert__icon" aria-hidden="true">
-                <milled:icon name="information-circle" class="size-5" x-show="! ['success', 'warning', 'danger'].includes(toast.variant)" />
-                <milled:icon name="check-circle" class="size-5" x-show="toast.variant === 'success'" x-cloak />
-                <milled:icon name="exclamation-triangle" class="size-5" x-show="toast.variant === 'warning'" x-cloak />
-                <milled:icon name="x-circle" class="size-5" x-show="toast.variant === 'danger'" x-cloak />
+                <milled:icon name="information-circle" x-show="! ['success', 'warning', 'danger'].includes(toast.variant)" />
+                <milled:icon name="check-circle" x-show="toast.variant === 'success'" x-cloak />
+                <milled:icon name="exclamation-triangle" x-show="toast.variant === 'warning'" x-cloak />
+                <milled:icon name="x-circle" x-show="toast.variant === 'danger'" x-cloak />
             </span>
             <div class="milled-alert__body">
                 <p class="milled-alert__title" x-show="toast.title" x-text="toast.title"></p>

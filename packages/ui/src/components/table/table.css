@@ -14,13 +14,20 @@
     overflow-x: auto;
 }
 
+/* Höchste Höhe (Prop max-height): darüber scrollt der Bereich senkrecht, der Wert kommt als Variable aus dem Blade */
+.milled-table-scroll[data-max-height] {
+    max-height: var(--milled-table-max-height);
+    overflow-y: auto;
+}
+
+/* Leiste über der Tabelle (Guidelines 8.3): Bedienelemente sm, Gap 8 */
 .milled-table-toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.75rem 1rem;
+    gap: var(--spacing-milled-3);
+    padding: var(--spacing-milled-3) var(--spacing-milled-4);
 }
 
 .milled-table-toolbar__start,
@@ -28,99 +35,197 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--spacing-milled-2);
 }
 
 .milled-table-toolbar__start { flex: 1; min-width: 0; }
 
+/* Suchfeld: auf dem Handy volle Breite, ab 640 px 15rem */
+.milled-table-toolbar__search {
+    width: 100%;
+}
+
+@media (min-width: 40rem) {
+    .milled-table-toolbar__search {
+        width: 15rem;
+    }
+}
+
+/* Anzahl der sichtbaren Einträge */
+.milled-table__entries {
+    font-family: var(--font-milled-mono);
+    font-size: var(--text-milled-xs);
+    line-height: var(--text-milled-xs--line-height);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-milled-muted);
+}
+
 /* Kleine Zahl im Knopf (aktive Filter, sichtbare Spalten) */
 .milled-table__count {
-    padding: 0 0.375rem;
+    padding: 0 var(--spacing-milled-1);
     font-family: var(--font-milled-mono);
-    font-size: 0.6875rem;
-    line-height: 1.25rem;
+    font-size: var(--text-milled-2xs);
+    line-height: var(--text-milled-2xs--line-height);
+    font-variant-numeric: tabular-nums;
     color: var(--color-milled-primary-text);
-    background: color-mix(in srgb, var(--color-milled-primary) 12%, transparent);
-    border-radius: 999px;
+    background: var(--color-milled-primary-subtle);
+    border-radius: var(--radius-milled-pill);
+}
+
+/* Filter-Knopf: gestrichelt, solange kein Wert gewählt ist */
+.milled-btn.milled-table-filter__trigger {
+    border-style: dashed;
+}
+
+.milled-btn.milled-table-filter__trigger[data-active='true'] {
+    border-style: solid;
+}
+
+/* Liste der Filterwerte: scrollt ab 18rem */
+.milled-table-filter__list {
+    max-height: 18rem;
+    overflow-y: auto;
+}
+
+.milled-table-filter__label {
+    flex: 1;
+    min-width: 0;
 }
 
 /* Fixierte erste/letzte Spalte: bleibt beim seitlichen Scrollen stehen */
 .milled-table--sticky-first tr > :first-child,
 .milled-table--sticky-last tr > :last-child {
     position: sticky;
-    z-index: 1;
+    z-index: var(--milled-z-raised);
     background: var(--milled-table-bg);
 }
 
 .milled-table--sticky-first tr > :first-child { left: 0; }
 .milled-table--sticky-last tr > :last-child { right: 0; }
 
+/* Fixierte Zellen brauchen eine deckende Fläche: Hover-Ton über dem Tabellengrund */
 @media (hover: hover) {
     .milled-table--sticky-first tbody tr:hover > :first-child,
-.milled-table--sticky-last tbody tr:hover > :last-child {
-        background: color-mix(in srgb, var(--color-milled-sunken) 60%, var(--milled-table-bg));
+    .milled-table--sticky-last tbody tr:hover > :last-child {
+        background: linear-gradient(var(--color-milled-hover), var(--color-milled-hover)), var(--milled-table-bg);
     }
 }
 
-/* Zelle mit geöffnetem Menü nach vorne, sonst überdecken die fixierten Zellen darunter das Menü */
-.milled-table tr > :has([aria-expanded='true']) { z-index: 3; }
+/* Zelle mit geöffnetem Menü nach vorne, sonst überdecken die fixierten Zellen und der feste Kopf das Menü */
+.milled-table tr > :has([aria-expanded='true']) { z-index: calc(var(--milled-z-sticky) + var(--milled-z-raised)); }
 
-/* Schatten nur, wenn dahinter noch Inhalt liegt */
+/* Schatten nur, wenn dahinter noch Inhalt liegt. Farbe aus dem Scrim-Token: folgt Frost und Graphite (Befund C5-13) */
 [data-scroll-start='true'] .milled-table--sticky-first tr > :first-child {
-    box-shadow: inset -1px 0 0 var(--color-milled-line), 8px 0 8px -8px rgb(0 0 0 / 0.18);
+    box-shadow: inset -1px 0 0 var(--color-milled-line), var(--spacing-milled-2) 0 var(--spacing-milled-2) calc(var(--spacing-milled-2) * -1) var(--color-milled-scrim);
 }
 
 [data-scroll-end='true'] .milled-table--sticky-last tr > :last-child {
-    box-shadow: inset 1px 0 0 var(--color-milled-line), -8px 0 8px -8px rgb(0 0 0 / 0.18);
+    box-shadow: inset 1px 0 0 var(--color-milled-line), calc(var(--spacing-milled-2) * -1) 0 var(--spacing-milled-2) calc(var(--spacing-milled-2) * -1) var(--color-milled-scrim);
 }
 
+/*
+ * Zeilenhöhen (Guidelines 3.2 / 8.3): Prop size sm (dense, 32) | md (Standard, 40) | lg (relaxed, 48).
+ * Die Höhe steht an der Zeile (min-height einer Tabellenzeile), die Zellen haben nur einen kleinen Rand für mehrzeiligen Inhalt.
+ */
 .milled-table {
+    --milled-table-row: var(--milled-row-md);
+    --milled-table-head: var(--milled-row-sm);
+    --milled-table-cell-y: var(--spacing-milled-2);
+    --milled-table-cell-x: var(--spacing-milled-3);
+    --milled-table-edge-x: var(--spacing-milled-4);
     width: 100%;
-    font-size: 0.875rem;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-ink);
     border-collapse: collapse;
 }
 
-.milled-table th {
-    padding: 0.625rem 1rem;
+.milled-table--sm {
+    --milled-table-row: var(--milled-row-sm);
+    --milled-table-cell-y: var(--spacing-milled-1);
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
+}
+
+.milled-table--lg {
+    --milled-table-row: var(--milled-row-lg);
+}
+
+.milled-table thead tr {
+    height: var(--milled-table-head);
+}
+
+.milled-table tbody tr {
+    height: var(--milled-table-row);
+}
+
+/* Zellen: seitlich 12, erste/letzte Zelle 16 */
+.milled-table :is(th, td) {
+    padding: var(--milled-table-cell-y) var(--milled-table-cell-x);
+}
+
+.milled-table tr > :is(th, td):first-child {
+    padding-inline-start: var(--milled-table-edge-x);
+}
+
+.milled-table tr > :is(th, td):last-child {
+    padding-inline-end: var(--milled-table-edge-x);
+}
+
+/* Kopf: Großbuchstaben 2xs, muted */
+.milled-table thead th {
+    padding-block: var(--spacing-milled-1);
     font-family: var(--font-milled-mono);
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.05em;
+    font-size: var(--text-milled-2xs);
+    line-height: var(--text-milled-2xs--line-height);
+    font-weight: var(--font-weight-milled-medium);
+    letter-spacing: var(--tracking-milled-caps);
     text-align: left;
     text-transform: uppercase;
     color: var(--color-milled-muted);
     border-bottom: 1px solid var(--color-milled-line);
 }
 
-/* Zahlenspalten: Kopfzellen folgen den Tailwind-Klassen text-right/text-center (sonst gewinnt text-align: left oben) */
-.milled-table th.text-right {
-    text-align: right;
+/* Zeilenkopf (<milled:table-cell header> = <th scope="row">): wie eine Zelle, nur kräftiger (Befund C5-04) */
+.milled-table tbody th {
+    font-weight: var(--font-weight-milled-medium);
+    text-align: left;
 }
 
-.milled-table th.text-center {
-    text-align: center;
-}
-
-.milled-table td {
-    padding: 0.75rem 1rem;
+.milled-table td,
+.milled-table tbody th {
     border-bottom: 1px solid var(--color-milled-line);
 }
 
-.milled-table tbody tr:last-child td {
+.milled-table tbody tr:last-child > :is(td, th) {
     border-bottom: 0;
+}
+
+/*
+ * Ausrichtung und Zahlen: Column::align() setzt milled-table__cell--end / --center. Zahlenspalten (rechtsbündig) und
+ * milled-table__num fluchten mit gleich breiten Ziffern (Befund C5-07). text-right/text-center (alte Klassen) gelten weiter.
+ */
+.milled-table :is(th, td):is(.milled-table__cell--end, .milled-table__num, .text-right) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.milled-table :is(th, td):is(.milled-table__cell--center, .text-center) {
+    text-align: center;
 }
 
 @media (hover: hover) {
     .milled-table tbody tr:hover {
-        background: color-mix(in srgb, var(--color-milled-sunken) 60%, transparent);
+        background: var(--color-milled-hover);
     }
 }
 
+/* Sortier-Knopf füllt die Kopfzelle; Trefferfläche mindestens 24 px (Befund C5-05) */
 .milled-table__sort {
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: var(--spacing-milled-1);
+    min-height: var(--milled-control-xs);
     padding: 0;
     font: inherit;
     letter-spacing: inherit;
@@ -129,6 +234,10 @@
     background: transparent;
     border: 0;
     cursor: pointer;
+}
+
+.milled-table th:is(.milled-table__cell--end, .text-right) .milled-table__sort {
+    flex-direction: row-reverse;
 }
 
 .milled-table th[aria-sort='ascending'] .milled-table__sort,
@@ -145,8 +254,8 @@
 .milled-table__sort-icon {
     position: relative;
     flex: none;
-    width: 0.875rem;
-    height: 0.875rem;
+    width: var(--milled-icon-xs);
+    height: var(--milled-icon-xs);
 }
 
 /* Alle drei Pfeile liegen im selben Kästchen übereinander: je nach Sortierung ist einer sichtbar, die Spalte wird nie breiter */
@@ -156,7 +265,7 @@
     width: 100%;
     height: 100%;
     opacity: 0;
-    transition: opacity 120ms ease;
+    transition: opacity var(--milled-duration-fast) var(--ease-milled-standard);
 }
 
 /* Ein einzelner Pfeil ist breiter gezeichnet als der schmale Doppelpfeil: etwas kleiner, damit beide gleich groß wirken */
@@ -181,51 +290,51 @@
     opacity: 1;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .milled-table__sort-icon > svg {
-        transition: none;
-    }
-}
-
 .milled-table__empty {
-    padding: 2rem 1rem;
+    padding: var(--spacing-milled-8) var(--spacing-milled-4);
     text-align: center;
-    font-size: 0.875rem;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-muted);
 }
 
 /* ---------- Auswahl, Zebra, grauer Kopf, fester Kopf, Fußzeile ---------- */
-.milled-table .milled-table__select {
-    width: 2.75rem;
-    padding-right: 0;
+/* Auswahl-Spalte 40 breit, Kästchen mittig (Guidelines 8.3) */
+.milled-table tr > :is(th, td).milled-table__select {
+    width: var(--spacing-milled-10);
+    padding-inline: var(--spacing-milled-3);
+    text-align: center;
 }
 
 .milled-table tbody tr[data-selected='true'] {
-    background: color-mix(in srgb, var(--color-milled-primary) 9%, transparent);
+    background: var(--color-milled-selected);
 }
 
 .milled-table--striped tbody tr[data-stripe='odd'] {
+    /* Ausnahme: kein Token für eine Zebra-Tönung; schwächer als hover, damit Hover sichtbar bleibt */
     background: color-mix(in srgb, var(--color-milled-ink) 4%, transparent);
 }
 
 /* Ausgewählt gewinnt gegen Zebra und Hover */
 .milled-table--striped tbody tr[data-selected='true'] {
-    background: color-mix(in srgb, var(--color-milled-primary) 12%, transparent);
+    background: var(--color-milled-selected);
 }
 @media (hover: hover) {
     .milled-table tbody tr[data-selected='true']:hover {
-        background: color-mix(in srgb, var(--color-milled-primary) 12%, transparent);
+        background: var(--color-milled-selected);
     }
 }
 
+/* Grauer Kopf: eingelassene Fläche */
 .milled-table--header-gray thead th {
     background: var(--color-milled-sunken);
 }
 
+/* Fester Kopf: bleibt oben, deckend, über den fixierten Spalten */
 .milled-table--sticky-header thead th {
     position: sticky;
     top: 0;
-    z-index: 2;
+    z-index: var(--milled-z-sticky);
     background: var(--milled-table-bg);
 }
 
@@ -236,18 +345,19 @@
 /* Fixierte Spalten mit Auswahl: das Kästchen und die erste Datenspalte bleiben stehen */
 .milled-table--selectable.milled-table--sticky-first tr > :nth-child(2) {
     position: sticky;
-    left: 2.75rem;
-    z-index: 1;
+    left: var(--spacing-milled-10);
+    z-index: var(--milled-z-raised);
     background: var(--milled-table-bg);
 }
 
 .milled-table--sticky-first tbody tr[data-selected='true'] > :is(:first-child, :nth-child(2)) {
-    background: color-mix(in srgb, var(--color-milled-primary) 12%, var(--milled-table-bg));
+    background: linear-gradient(var(--color-milled-selected), var(--color-milled-selected)), var(--milled-table-bg);
 }
 
 .milled-table__footer {
-    padding: 0.75rem 1rem;
-    font-size: 0.875rem;
+    padding: var(--spacing-milled-3) var(--spacing-milled-4);
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-muted);
     border-top: 1px solid var(--color-milled-line);
 }

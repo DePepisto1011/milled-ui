@@ -1,6 +1,7 @@
-/* Milled – command */
+/* Milled - command */
 
 /* ---------- Command-Palette ---------- */
+/* Ein- und Ausblenden über milled-overlay--enter/leave/out (dialog.css), Abdunklung aus dem Theme (C3-12) */
 .milled-command-backdrop {
     position: fixed;
     inset: 0;
@@ -9,56 +10,76 @@
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    padding: 12vh 1rem 1rem;
-    background: rgb(16 24 39 / 0.4);
+    padding: 12vh var(--spacing-milled-4) var(--spacing-milled-4);
+    background: var(--color-milled-scrim);
     -webkit-backdrop-filter: blur(var(--milled-overlay-blur, 6px));
     backdrop-filter: blur(var(--milled-overlay-blur, 6px));
 }
 
+/* Ohne Unschärfe deckt der Hintergrund stärker ab: dieselbe Scrim-Farbe zweimal übereinander (wie beim Modal) */
 @media (prefers-reduced-transparency: reduce) {
-    .milled-command-backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(16 24 39 / 0.6); }
+    .milled-command-backdrop {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: var(--color-milled-scrim-strong);
+    }
 }
 
+/* Schwebendes Panel (Radius panel, DESIGN-GUIDELINES 4.1) auf Elevation 4 wie Dialog und Suche (5.2) */
 .milled-command {
     width: 100%;
     max-width: 36rem;
     overflow: hidden;
     font-family: var(--font-milled-sans);
     color: var(--color-milled-ink);
-    background: var(--color-milled-surface);
+    background: var(--color-milled-raised);
     border: 1px solid var(--color-milled-line);
-    border-radius: var(--radius-milled-card);
-    box-shadow: var(--shadow-milled-raised);
+    border-radius: var(--radius-milled-panel);
+    box-shadow: var(--shadow-milled-4);
 }
 
+/* Suchfeld: Einzeiler in der Höhe xl (56), Schrift md; seitlich 20 wie bisher (bündig mit der Lupe der Suche) */
 .milled-command__input {
+    display: block;
     width: 100%;
-    padding: 1rem 1.25rem;
+    height: var(--milled-control-xl);
+    padding: 0 var(--milled-control-pad-lg);
     font: inherit;
-    font-size: 1rem;
+    font-size: var(--text-milled-md);
+    line-height: var(--text-milled-md--line-height);
     color: inherit;
     background: transparent;
     border: 0;
     border-bottom: 1px solid var(--color-milled-line);
-    outline: none;
+    border-radius: 0;
+    outline: none; /* Ersatz: Linie in Ring-Farbe unten, solange die Palette den Fokus hat (siehe unten) */
 }
 
+/* Sichtbarer Fokus des Suchfelds: die Trennlinie wird zur 2-px-Linie in Ring-Farbe (≥ 3 : 1, C3-38) */
+.milled-command:focus-within .milled-command__input {
+    box-shadow: inset 0 calc(var(--milled-ring-width) * -1) 0 var(--color-milled-ring);
+}
+
+/* Liste: Innenrand des Panels (4), Einträge sind milled-row mit Radius panel − 4 (C3-23); Trennlinien laufen bis zum Rand */
 .milled-command__list {
+    --milled-menu-inset: var(--milled-inset-panel);
     max-height: 20rem;
-    padding: 0.5rem;
+    padding: var(--milled-inset-panel);
     overflow-y: auto;
 }
 
 .milled-command__empty {
-    padding: 1.5rem;
+    margin: 0;
+    padding: var(--spacing-milled-6);
     text-align: center;
-    font-size: 0.875rem;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-muted);
 }
 
-/* Der aktuell per Pfeiltasten gewählte Eintrag */
-.milled-command [aria-selected='true'] {
-    background: var(--color-milled-sunken);
-    outline: 2px solid var(--color-milled-primary);
-    outline-offset: -2px;
+/* Der aktuell per Pfeiltasten oder Maus gewählte Eintrag (aria-activedescendant): Hover-Fläche und Ring innen aus
+   .milled-row[data-active]; aria-selected heißt hier "aktiv", nicht "ausgewählt", deshalb keine Auswahlfarbe */
+.milled-command .milled-row[aria-selected='true'] {
+    background-color: var(--color-milled-hover);
+    color: var(--color-milled-ink);
 }

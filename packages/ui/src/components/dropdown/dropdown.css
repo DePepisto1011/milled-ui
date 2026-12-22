@@ -6,25 +6,53 @@
 }
 
 /* ---------- Menüfläche ---------- */
+/* Optik aus .milled-panel (raised, line, Radius panel, Elevation 3); hier nur Ebene, Breite und Innenrand.
+   Der Innenrand ist --milled-inset-panel (4): Einträge haben dadurch den Radius panel − 4 (= small im Preset rund, C3-23). */
 .milled-menu {
     position: absolute;
-    z-index: 50;
+    z-index: var(--milled-z-dropdown);
     min-width: 12rem;
-    padding: 0.375rem;
+    padding: var(--milled-inset-panel);
     font-family: var(--font-milled-sans);
-    font-size: 0.875rem;
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
     color: var(--color-milled-ink);
 }
 
-/* Platzierung relativ zum Auslöser */
-.milled-menu--bottom-start { top: calc(100% + 0.375rem); left: 0; }
-.milled-menu--bottom-end { top: calc(100% + 0.375rem); right: 0; }
-.milled-menu--top-start { bottom: calc(100% + 0.375rem); left: 0; }
-.milled-menu--top-end { bottom: calc(100% + 0.375rem); right: 0; }
+/*
+ * Schwebende Fenster am Auslöser (Dropdown-Menü und Popover teilen sich diese Klassen, C3-34): Platzierung und Ein-/Ausblenden.
+ * Abstand zum Auslöser 4 (bzw. 8 seitlich), Bewegung 4 px vom Auslöser weg (DESIGN-GUIDELINES 6).
+ */
+.milled-float--bottom-start { top: calc(100% + var(--spacing-milled-1)); left: 0; }
+.milled-float--bottom-end { top: calc(100% + var(--spacing-milled-1)); right: 0; }
+.milled-float--top-start { bottom: calc(100% + var(--spacing-milled-1)); left: 0; }
+.milled-float--top-end { bottom: calc(100% + var(--spacing-milled-1)); right: 0; }
 /* Rechts neben dem Auslöser (z. B. aus einer Seitenleiste heraus); auf schmalen Bildschirmen darunter */
-.milled-menu--right-start { top: calc(100% + 0.375rem); left: 0; }
+.milled-float--right-start { top: calc(100% + var(--spacing-milled-1)); left: 0; }
 @media (min-width: 64rem) {
-    .milled-menu--right-start { top: 0; left: calc(100% + 0.5rem); }
+    .milled-float--right-start { top: 0; left: calc(100% + var(--spacing-milled-2)); }
+}
+
+.milled-float--enter {
+    transition:
+        opacity var(--milled-duration-medium) var(--ease-milled-enter),
+        transform var(--milled-duration-medium) var(--ease-milled-enter);
+}
+
+.milled-float--leave {
+    transition:
+        opacity var(--milled-duration-exit) var(--ease-milled-exit),
+        transform var(--milled-duration-exit) var(--ease-milled-exit);
+}
+
+.milled-float--out {
+    opacity: 0;
+    transform: translateY(calc(var(--spacing-milled-1) * -1));
+}
+
+.milled-float--top-start.milled-float--out,
+.milled-float--top-end.milled-float--out {
+    transform: translateY(var(--spacing-milled-1));
 }
 
 /* Context-Menu wird an der Mausposition frei platziert (x/y kommen per Inline-Style). */
@@ -33,81 +61,90 @@
 }
 
 /* ---------- Einträge ---------- */
+/* Höhe, Innenabstand, Radius, Hover, Fokus-Ring und Sperre kommen aus .milled-row (panel.css); hier nur, was ein Menüeintrag
+   als Button oder Link zusätzlich braucht. */
 .milled-menu-item {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
+    --milled-icon-size: var(--milled-icon-sm);
     width: 100%;
-    padding: 0.5rem 0.625rem;
-    font: inherit;
-    color: inherit;
-    text-align: left;
-    text-decoration: none;
+    font-family: inherit;
     white-space: nowrap;
     background: transparent;
     border: 0;
-    border-radius: max(0px, calc(var(--radius-milled-input) - 4px));
-    cursor: pointer;
 }
 
-.milled-menu-item:focus-visible {
-    background: var(--color-milled-sunken);
+/* Übergang: Einträge ohne milled-row (Spaltenauswahl und Filter der Tabelle) bekommen dieselbe Zeile, bis sie die Klasse tragen */
+.milled-menu-item:not(.milled-row) {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-milled-2);
+    min-height: var(--milled-row-sm);
+    padding: 0 var(--spacing-milled-2);
+    border-radius: max(0px, calc(var(--radius-milled-panel) - var(--milled-inset-panel)));
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
+    color: var(--color-milled-ink);
+    text-align: start;
+    cursor: pointer;
+    transition: background-color var(--milled-duration-fast) var(--ease-milled-standard);
 }
 
 @media (hover: hover) {
-    .milled-menu-item:hover {
-        background: var(--color-milled-sunken);
+    .milled-menu-item:not(.milled-row):hover:not(:disabled, [aria-disabled='true']) {
+        background-color: var(--color-milled-hover);
     }
 }
 
-.milled-menu-item:focus-visible {
-    outline: 2px solid var(--color-milled-primary);
-    outline-offset: -2px;
+.milled-menu-item:not(.milled-row):focus-visible {
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: calc(var(--milled-ring-width) * -1);
 }
 
-/* Eintrag mit Häkchen (role="menuitemcheckbox"), z. B. Filter oder Spaltenauswahl */
+.milled-menu-item:not(.milled-row):disabled,
+.milled-menu-item:not(.milled-row)[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.milled-menu-item__label {
+    min-width: 0;
+}
+
+/* Eintrag mit Häkchen (role="menuitemcheckbox"), z. B. Filter oder Spaltenauswahl: Kästchen 16 wie die Checkbox */
 .milled-menu-check {
     display: inline-flex;
     flex: none;
     align-items: center;
     justify-content: center;
-    width: 1.125rem;
-    height: 1.125rem;
+    width: var(--milled-icon-sm);
+    height: var(--milled-icon-sm);
     color: var(--color-milled-primary-contrast);
-    border: 1px solid var(--color-milled-line-strong);
+    border: 1px solid var(--color-milled-line-control);
     border-radius: var(--radius-milled-small);
 }
 
-.milled-menu-check > * { visibility: hidden; width: 0.875rem; height: 0.875rem; }
+.milled-menu-check > * { visibility: hidden; --milled-icon-size: var(--milled-icon-xs); }
 [aria-checked='true'] > .milled-menu-check { background: var(--color-milled-primary); border-color: var(--color-milled-primary); }
 [aria-checked='true'] > .milled-menu-check > * { visibility: visible; }
 
-.milled-menu-item[disabled],
-.milled-menu-item[aria-disabled='true'] {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
+/* Gefährlicher Eintrag: Text danger-text, Fläche danger-subtle, Fokus-Ring in danger (ein Ring, nicht Fläche plus blauer Ring, C3-25) */
 .milled-menu-item--danger {
     color: var(--color-milled-danger-text);
 }
 
 .milled-menu-item--danger:focus-visible {
-    background: color-mix(in srgb, var(--color-milled-danger) 10%, transparent);
+    outline-color: var(--color-milled-danger);
 }
 
 @media (hover: hover) {
-    .milled-menu-item--danger:hover {
-        background: color-mix(in srgb, var(--color-milled-danger) 10%, transparent);
+    .milled-menu-item--danger:hover:not(:disabled, [aria-disabled='true']) {
+        background-color: var(--color-milled-danger-subtle);
     }
 }
 
-/* Icon vor dem Text eines Eintrags: gedämpft, wird beim Hover kräftiger (Grundgröße aller Icons steht in base.css) */
+/* Icon vor dem Text eines Eintrags (16 wie in der Zeile sm): gedämpft, wird beim Hover und Fokus kräftiger */
 .milled-menu-item__icon {
-    width: 1.125rem;
-    height: 1.125rem;
     color: var(--color-milled-muted);
-    transition: color 0.15s ease;
+    transition: color var(--milled-duration-fast) var(--ease-milled-standard);
 }
 
 .milled-menu-item:focus-visible .milled-menu-item__icon {
@@ -121,7 +158,8 @@
 }
 
 /* Beim gefährlichen Eintrag erbt das Icon die rote Farbe */
-.milled-menu-item--danger .milled-menu-item__icon {
+.milled-menu-item--danger .milled-menu-item__icon,
+.milled-menu-item--danger:focus-visible .milled-menu-item__icon {
     color: inherit;
 }
 @media (hover: hover) {
@@ -130,32 +168,38 @@
     }
 }
 
-/* Kurzbefehl rechts im Eintrag (z. B. ⌘K) */
+/* Kleiner Hinweis rechts im Eintrag (z. B. eine Anzahl) */
 .milled-menu-item__hint {
     margin-left: auto;
     font-family: var(--font-milled-mono);
-    font-size: 0.6875rem;
+    font-size: var(--text-milled-xs);
+    line-height: var(--text-milled-xs--line-height);
     color: var(--color-milled-muted);
+    font-variant-numeric: tabular-nums;
 }
 
 /* Tastenkürzel als Tasten (Prop shortcut) */
 .milled-menu-item__shortcut {
     margin-left: auto;
-    padding-left: 1rem;
+    padding-left: var(--spacing-milled-4);
 }
 
+/* Gruppen-Überschrift: 2xs in Großbuchstaben, bündig mit dem Text der Einträge (8 wie deren Innenabstand) */
 .milled-menu-label {
-    padding: 0.375rem 0.625rem;
+    padding: var(--spacing-milled-2) var(--spacing-milled-2) var(--spacing-milled-1);
     font-family: var(--font-milled-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.05em;
+    font-size: var(--text-milled-2xs);
+    line-height: var(--text-milled-2xs--line-height);
+    font-weight: var(--font-weight-milled-medium);
+    letter-spacing: var(--tracking-milled-caps);
     text-transform: uppercase;
     color: var(--color-milled-muted);
 }
 
+/* Trennlinie bis an den Rand: um den Innenrand der Fläche nach außen (Palette setzt ihren eigenen Innenrand, C3-33) */
 .milled-menu-separator {
     height: 1px;
-    margin: 0.375rem -0.375rem;
+    margin: var(--milled-inset-panel) calc(var(--milled-menu-inset, var(--milled-inset-panel)) * -1);
     background: var(--color-milled-line);
     border: 0;
 }

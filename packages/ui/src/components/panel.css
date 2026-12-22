@@ -1,11 +1,59 @@
 /*
- * Milled – Panel: gemeinsame Optik aller schwebenden Flächen (Dropdown, Select-Menü, Popover, Auswahllisten, Picker).
- * Vorbild ist das Select-Menü: Fläche, Rahmen, Feld-Radius, angehobener Schatten. Position, Breite, Innenabstand und
- * Ebene bleiben bei der jeweiligen Komponente.
+ * Milled – Panel und Zeile: gemeinsame Optik aller schwebenden Flächen und ihrer Einträge
+ *
+ * .milled-panel: Dropdown, Kontextmenü, Select-Menü, Popover, Auswahllisten, Picker, Command, Suche.
+ *   Fläche raised (im Dunkeln heller als surface: so trägt die Fläche die Höhe), Rahmen line, Radius panel,
+ *   Elevation 3 (DESIGN-GUIDELINES 5.2). Position, Breite, Innenabstand und Ebene bleiben bei der Komponente.
+ *
+ * .milled-row: ein Eintrag in Menü, Liste, Command, Sidebar (DESIGN-GUIDELINES 3.2). Höhe vor Padding: min-height aus
+ *   --milled-row-sm, Text mittig, kein padding-block. Radius verschachtelt: Panel-Radius minus Panel-Innenrand
+ *   (Preset rund: 12 − 4 = 8 = small). Hover, Auswahl, aktiver Eintrag (Tastatur) und Sperre einheitlich.
  */
 .milled-panel {
-    background: var(--color-milled-surface);
+    background: var(--color-milled-raised);
     border: 1px solid var(--color-milled-line);
-    border-radius: var(--radius-milled-input);
-    box-shadow: var(--shadow-milled-raised);
+    border-radius: var(--radius-milled-panel);
+    box-shadow: var(--shadow-milled-3);
+}
+
+.milled-row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-milled-2);
+    min-height: var(--milled-row-sm);
+    padding: 0 var(--spacing-milled-2);
+    border-radius: max(0px, calc(var(--radius-milled-panel) - var(--milled-inset-panel)));
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
+    color: var(--color-milled-ink);
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--milled-duration-fast) var(--ease-milled-standard);
+}
+
+@media (hover: hover) {
+    .milled-row:hover:not(:disabled, [aria-disabled='true']) {
+        background-color: var(--color-milled-hover);
+    }
+}
+
+/* Gewählt (Listbox) oder aktuelle Seite (Navigation) */
+.milled-row[aria-selected='true'],
+.milled-row[aria-current]:not([aria-current='false']) {
+    background-color: var(--color-milled-selected);
+    color: var(--color-milled-selected-text);
+}
+
+/* Aktiver Eintrag bei Tastaturbedienung (aria-activedescendant setzt data-active) und Fokus: Ring innen, ≥ 3 : 1 */
+.milled-row[data-active='true'],
+.milled-row:focus-visible {
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: calc(var(--milled-ring-width) * -1);
+}
+
+.milled-row:disabled,
+.milled-row[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
 }

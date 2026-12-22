@@ -19,7 +19,7 @@
       unit    Einheit, die an Werte im Tooltip gehängt wird (z. B. "€")
       tooltip  true = beim Darüberfahren/Berühren erscheint eine Karte mit Titel und den Werten aller Reihen samt Hilfslinie (Linie, Fläche, Balken; Standard: true)
       dots     true = Punkte an allen Werten zeigen, sonst nur am Wert unter dem Zeiger (nur Linie und Fläche; Standard: false)
-      colors   Farben der Reihen 1 bis 5 in dieser Reihenfolge: "primary", "accent" oder ein CSS-Farbwert, z. B. ['primary', 'accent'] oder
+      colors   Farben der Reihen 1 bis 5 in dieser Reihenfolge: "primary", "accent", "info", "success", "warning", "danger", "neutral" oder ein CSS-Farbwert, z. B. ['primary', 'accent'] oder
                ['#2563eb', '#f5c400']; Lücken (null oder leer) behalten die Farbe der Palette. Ohne Angabe folgt die Palette der Primärfarbe
       stroke   Linienstärke in Pixeln (Standard: 2)
       stacked  true = Reihen übereinander stapeln statt nebeneinander (Balken) bzw. aufeinander (Fläche); Tooltip zeigt zusätzlich die Summe
@@ -46,9 +46,9 @@
     $stacked = $stacked && in_array($type, ['bar', 'area'], true);
     $horizontal = $horizontal && $type === 'bar';
 
-    // Eine einfache Liste wird zu einer Reihe namens "Werte".
+    // Eine einfache Liste wird zu einer Reihe namens "Werte" (übersetzt; Spaltenkopf der Datentabelle).
     $isFlat = is_array($data) && count($data) > 0 && ! is_array(reset($data));
-    $series = $isFlat ? ['Werte' => array_values($data)] : collect($data)->map(fn ($values) => array_values((array) $values))->all();
+    $series = $isFlat ? [__('milled::milled.chart.values') => array_values($data)] : collect($data)->map(fn ($values) => array_values((array) $values))->all();
     $count = collect($series)->map(fn ($values) => count($values))->max() ?? 0;
 
     $format = fn ($number) => number_format((float) $number, floor((float) $number) == (float) $number ? 0 : 1, ',', '.');
@@ -135,14 +135,23 @@
         ] : null;
     @endphp
 
-    <figure @if ($animate || $tipOn) x-data="milledChart(@js(['animate' => (bool) $animate]))" @endif @if ($tipOn) data-milled-chart-tip="{{ json_encode($tip) }}" x-bind:data-hover="active !== null" @endif style="--milled-chart-stroke: {{ (float) $stroke }}; {{ $palette }}" {{ $attributes->class(['milled-chart', "milled-chart--{$type}", 'milled-chart--dots' => $dots, 'milled-chart--horizontal' => $horizontal, 'milled-chart--stacked' => $stacked]) }}>
-        <svg @if ($tipOn) x-ref="svg" x-on:pointermove="move($event)" x-on:pointerdown="move($event)" x-on:pointerleave="leave()" @endif viewBox="0 0 {{ $width }} {{ $height }}" role="img" aria-label="{{ $label }}" preserveAspectRatio="{{ $compact ? 'none' : 'xMidYMid meet' }}" @if ($compact) style="height: {{ $height }}px" @endif>
+    @php
+        // Sparkline: statt einer ganzen Datentabelle eine Kurzbeschreibung (erster und letzter Wert) am SVG (Befund C5-19)
+        $firstValues = reset($series);
+        $sparkSummary = $compact && count($firstValues) > 0
+            ? $label.': '.$format(reset($firstValues)).$unit.' → '.$format(end($firstValues)).$unit
+            : $label;
+    @endphp
+    {{-- Mit Tooltip ist das Diagramm fokussierbar: Pfeile, Home und End wählen den Wert, Esc schließt die Karte. Den Namen liefert die
+         Beschriftung der Datentabelle; das SVG selbst ist dann für Screenreader ausgeblendet (sonst doppelt gelesen). --}}
+    <figure @if ($animate || $tipOn) x-data="milledChart(@js(['animate' => (bool) $animate]))" @endif @if ($tipOn) data-milled-chart-tip="{{ json_encode($tip) }}" x-bind:data-hover="active !== null" tabindex="0" x-on:keydown="key($event)" x-on:blur="leave()" @endif @unless ($compact) aria-labelledby="{{ $uid }}-caption" @endunless style="--milled-chart-stroke: {{ (float) $stroke }}; @if ($compact) --milled-chart-height: {{ $height }}px; @endif {{ $palette }}" {{ $attributes->class(['milled-chart', "milled-chart--{$type}", 'milled-chart--dots' => $dots, 'milled-chart--horizontal' => $horizontal, 'milled-chart--stacked' => $stacked]) }}>
+        <svg @if ($tipOn) x-ref="svg" x-on:pointermove="move($event)" x-on:pointerdown="move($event)" x-on:pointerleave="leave()" @endif viewBox="0 0 {{ $width }} {{ $height }}" @if ($compact) role="img" aria-label="{{ $sparkSummary }}" @else aria-hidden="true" @endif preserveAspectRatio="{{ $compact ? 'none' : 'xMidYMid meet' }}">
             @if ($type === 'area' || $type === 'composed')
                 <defs>
                     @foreach ($names as $s => $name)
                         <linearGradient id="{{ $uid }}-g{{ $s }}" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" style="stop-color: var(--milled-chart-{{ ($s % 5) + 1 }}); stop-opacity: 0.28" />
-                            <stop offset="100%" style="stop-color: var(--milled-chart-{{ ($s % 5) + 1 }}); stop-opacity: 0" />
+                            <stop offset="0%" class="milled-chart__stop milled-chart__stop--{{ ($s % 5) + 1 }}" />
+                            <stop offset="100%" class="milled-chart__stop milled-chart__stop--end milled-chart__stop--{{ ($s % 5) + 1 }}" />
                         </linearGradient>
                     @endforeach
                 </defs>
@@ -183,11 +192,11 @@
             @if ($tipOn)
                 {{-- Hilfslinie (Linie/Fläche) bzw. Hintergrundbalken (Balken) am Wert unter dem Zeiger --}}
                 @if ($horizontal)
-                    <rect class="milled-chart__cursor" style="display: none" x-show="active !== null" x="{{ $left }}" x-bind:y="cursorX - {{ round($band, 2) }} / 2" width="{{ round($plotWidth, 2) }}" height="{{ round($band, 2) }}" rx="6" />
+                    <rect class="milled-chart__cursor" x-cloak x-show="active !== null" x="{{ $left }}" x-bind:y="cursorX - {{ round($band, 2) }} / 2" width="{{ round($plotWidth, 2) }}" height="{{ round($band, 2) }}" rx="6" />
                 @elseif ($type === 'bar' || $type === 'composed')
-                    <rect class="milled-chart__cursor" style="display: none" x-show="active !== null" x-bind:x="cursorX - {{ round($band, 2) }} / 2" y="{{ $top }}" width="{{ round($band, 2) }}" height="{{ round($plotHeight, 2) }}" rx="6" />
+                    <rect class="milled-chart__cursor" x-cloak x-show="active !== null" x-bind:x="cursorX - {{ round($band, 2) }} / 2" y="{{ $top }}" width="{{ round($band, 2) }}" height="{{ round($plotHeight, 2) }}" rx="6" />
                 @else
-                    <line class="milled-chart__cursor" style="display: none" x-show="active !== null" x-bind:x1="cursorX" x-bind:x2="cursorX" y1="{{ $top }}" y2="{{ $top + $plotHeight }}" />
+                    <line class="milled-chart__cursor" x-cloak x-show="active !== null" x-bind:x1="cursorX" x-bind:x2="cursorX" y1="{{ $top }}" y2="{{ $top + $plotHeight }}" />
                 @endif
             @endif
 
@@ -330,7 +339,7 @@
 
         @if ($tipOn)
             {{-- Tooltip-Karte: nur für Mauszeiger/Touch, Screenreader nutzen die Datentabelle unten --}}
-            <div class="milled-chart__tooltip" style="display: none" x-show="active !== null" x-bind:style="tipStyle" aria-hidden="true">
+            <div class="milled-chart__tooltip" x-cloak x-show="active !== null" x-bind:style="tipStyle" aria-hidden="true">
                 <div class="milled-chart__tooltip-title" x-show="title" x-text="title"></div>
                 <template x-for="row in rows" x-bind:key="row.name">
                     <div class="milled-chart__tooltip-row">
@@ -351,10 +360,12 @@
         @endif
 
         {{-- Daten als Tabelle für Screenreader. In einem versteckten div: Tabellen ignorieren eine Breite von 1 px
-             und würden sonst unsichtbar über den Rand ragen (waagerechter Scrollbalken auf der Seite). --}}
+             und würden sonst unsichtbar über den Rand ragen (waagerechter Scrollbalken auf der Seite).
+             Sparklines (oft in Tabellenzellen) bekommen keine verschachtelte Tabelle, sondern die Kurzbeschreibung am SVG. --}}
+        @unless ($compact)
         <div class="milled-sr-only">
             <table>
-                <caption>{{ $label }}</caption>
+                <caption id="{{ $uid }}-caption">{{ $label }}</caption>
                 <thead><tr><th>{{ __('milled::milled.chart.position') }}</th>@foreach ($names as $name)<th>{{ $name }}</th>@endforeach</tr></thead>
                 <tbody>
                     @for ($i = 0; $i < $count; $i++)
@@ -363,6 +374,7 @@
                 </tbody>
             </table>
         </div>
+        @endunless
     </figure>
 @endif
 @endif

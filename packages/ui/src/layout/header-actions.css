@@ -1,8 +1,8 @@
-/* Milled – header actions (kleine Aktionen rechts in der Kopfzeile) */
+/* Milled - header actions (kleine Aktionen rechts in der Kopfzeile) */
 
 .milled-header-actions {
     display: flex;
-    gap: 0.25rem;
+    gap: var(--spacing-milled-1);
     align-items: center;
 }
 
@@ -12,34 +12,40 @@
 }
 
 .milled-header-action__icon {
-    width: 1.25rem;
-    height: 1.25rem;
+    --milled-icon-size: var(--milled-icon-lg);
     flex: none;
 }
 
-/* Zähler (z. B. Anzahl im Warenkorb) am Symbol */
+/* Zähler (z. B. Anzahl im Warenkorb) am Symbol: Höhe wie Badge sm (20), Text 2xs; über 99 steht "99+" */
 .milled-header-action__count {
     position: absolute;
-    top: -0.25rem;
-    right: -0.25rem;
+    top: calc(-1 * var(--spacing-milled-1));
+    right: calc(-1 * var(--spacing-milled-1));
     display: grid;
-    min-width: 1.25rem;
-    height: 1.25rem;
-    padding: 0 0.25rem;
+    min-width: var(--spacing-milled-5);
+    height: var(--spacing-milled-5);
+    padding: 0 var(--spacing-milled-1);
     font-family: var(--font-milled-sans);
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: var(--text-milled-2xs);
     line-height: 1;
+    font-weight: var(--font-weight-milled-semibold);
+    font-variant-numeric: tabular-nums;
     color: var(--color-milled-primary-contrast);
     pointer-events: none;
     background: var(--color-milled-primary);
-    border-radius: 999px;
+    border-radius: var(--radius-milled-pill);
     place-items: center;
 }
 
-/* Beschriftung nur, wenn Platz ist; sonst bleibt das Symbol (der Name steht im aria-label) */
-@media (max-width: 48rem) {
+/* Beschriftung nur, wenn Platz ist; sonst bleibt das Symbol (der Name steht im aria-label) und der Knopf wird
+   quadratisch wie seine Nachbarn (Befund C4-44) */
+@media (width < 48rem) {
     .milled-header-action__text {
         display: none;
+    }
+
+    .milled-header-action--text .milled-btn {
+        width: var(--milled-control-sm);
+        padding-inline: 0;
     }
 }

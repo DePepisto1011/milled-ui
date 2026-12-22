@@ -1,15 +1,46 @@
 /* Milled – shell */
 
-/* ---------- Layout (Seitenger�st), Main, Sidebar einklappen ---------- */
+/* ---------- Layout (Seitengerüst), Main, Sidebar einklappen ---------- */
 .milled-shell {
-    /* Fensterh�he; in Vorschauen mit --milled-shell-height �berschreibbar */
+    /* Fensterhöhe; in Vorschauen mit --milled-shell-height überschreibbar */
     --milled-shell-height: 100dvh;
+    /* Breiten der Sidebar: ausgeklappt, eingeklappt (Symbolleiste) und als Off-Canvas (Befund C4-26) */
+    --milled-sidebar-width: 16rem;
+    --milled-sidebar-width-collapsed: 4.5rem;
+    --milled-shell-drawer-width: 18rem;
     display: flex;
     min-height: var(--milled-shell-height);
     font-family: var(--font-milled-sans);
     color: var(--color-milled-ink);
     background: var(--color-milled-bg);
 }
+
+/* Link „Zum Inhalt springen“: erstes Element der Seite, nur bei Tastaturfokus sichtbar (Befund C4-19) */
+.milled-skip-link {
+    position: fixed;
+    top: var(--spacing-milled-2);
+    left: var(--spacing-milled-2);
+    z-index: var(--milled-z-tooltip);
+    display: inline-flex;
+    align-items: center;
+    height: var(--milled-control-md);
+    padding: 0 var(--milled-control-pad-md);
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
+    font-weight: var(--font-weight-milled-medium);
+    color: var(--color-milled-primary-contrast);
+    text-decoration: none;
+    background: var(--color-milled-primary);
+    border-radius: var(--radius-milled-control);
+    transform: translateY(calc(-100% - var(--spacing-milled-4)));
+}
+
+.milled-skip-link:focus,
+.milled-skip-link:focus-visible { transform: none; }
+
+/* Sprungziel: Fokus per Skript (tabindex -1) ohne Rahmen um den ganzen Inhalt.
+   Ersatz: bei Tastaturfokus (:focus-visible) bleibt der Ring aus base.css */
+.milled-main:focus:not(:focus-visible) { outline: 0; }
 
 .milled-shell__sidebar {
     position: sticky;
@@ -27,8 +58,6 @@
  * links mit Abstand zum Rand, Hintergrund (Scrim) und Schließen-Knopf oben rechts, wie früher der Drawer des Mobil-Menüs.
  * Zustand data-open setzt shell.js; Ebene, Fokusfalle, Esc und Scroll-Sperre kommen aus dem Overlay-Kern.
  */
-.milled-shell { --milled-shell-drawer-width: 18rem; }
-
 @media (width < 64rem) {
     .milled-shell__sidebar {
         position: fixed;
@@ -83,7 +112,7 @@
         background: var(--color-milled-bg);
         border: 1px solid var(--color-milled-line);
         border-radius: var(--radius-milled-card);
-        box-shadow: var(--shadow-milled-raised);
+        box-shadow: var(--shadow-milled-4);
     }
 
     .milled-shell__close {
@@ -102,7 +131,7 @@
 }
 
 @media (prefers-reduced-transparency: reduce) {
-    .milled-shell__scrim { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .milled-shell__scrim { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--color-milled-scrim-strong); }
 }
 
 .milled-shell__body {
@@ -112,36 +141,39 @@
     min-width: 0;
 }
 
+/* Leiste auf kleinen Bildschirmen: Menü-Knopf (md, 40) plus 8 oben und unten */
 .milled-shell__mobilebar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.5rem 1rem;
+    padding: var(--spacing-milled-2) var(--spacing-milled-4);
     border-bottom: 1px solid var(--color-milled-line);
 }
 
-@media (min-width: 64rem) {
+.milled-shell__mobilebar .milled-icon { --milled-icon-size: var(--milled-icon-lg); }
+
+@media (width >= 64rem) {
     .milled-shell__scrim,
     .milled-shell__close,
     .milled-shell__mobilebar { display: none; }
 }
 
-/* Main: auf dem Handy schmaler Rand (mehr Platz für den Inhalt), ab sm (Tablet) 1.5rem, erst ab xl 2rem */
+/* Main: auf dem Handy schmaler Rand (mehr Platz für den Inhalt), ab sm (Tablet) 24, erst ab xl 32 */
 .milled-main {
     flex: 1;
     min-width: 0;
-    padding: 1rem;
+    padding: var(--spacing-milled-4);
 }
 
 /* Als Fläche (inset) liegt der Innenabstand im Inhalt der Scroll-Area, damit deren Leiste am Rand der Fläche sitzt */
 .milled-main--inset { display: flex; flex-direction: column; min-height: 0; padding: 0; }
 .milled-main__scroll { flex: 1 1 auto; min-height: 0; }
-.milled-main__body { padding: 1rem; }
+.milled-main__body { padding: var(--spacing-milled-4); }
 
-@media (min-width: 40rem) {
-    .milled-main { padding: 1.5rem; }
+@media (width >= 40rem) {
+    .milled-main { padding: var(--spacing-milled-6); }
     .milled-main--inset { padding: 0; }
-    .milled-main__body { padding: 1.5rem; }
+    .milled-main__body { padding: var(--spacing-milled-6); }
 }
 
 .milled-main__container {
@@ -150,32 +182,35 @@
     margin-inline: auto;
 }
 
-@media (min-width: 80rem) {
-    .milled-main { padding: 2rem; }
+@media (width >= 80rem) {
+    .milled-main { padding: var(--spacing-milled-8); }
     .milled-main--inset { padding: 0; }
-    .milled-main__body { padding: 2rem; }
+    .milled-main__body { padding: var(--spacing-milled-8); }
 }
 
-@media (min-width: 64rem) {
+@media (width >= 64rem) {
 
-    /* Inset: Fl�che mit Rand und Abstand; der Inhalt scrollt in der Fl�che, die Navigation bleibt stehen */
-    .milled-shell--inset .milled-shell__body { height: var(--milled-shell-height); padding: 0.5rem 0.5rem 0.5rem 0; }
-    .milled-shell--inset:not(.milled-shell--has-sidebar) .milled-shell__body { padding-left: 0.5rem; }
+    /* Inset: Fläche mit Rand und Abstand; der Inhalt scrollt in der Fläche, die Navigation bleibt stehen */
+    .milled-shell--inset .milled-shell__body { height: var(--milled-shell-height); padding: var(--spacing-milled-2) var(--spacing-milled-2) var(--spacing-milled-2) 0; }
+    .milled-shell--inset:not(.milled-shell--has-sidebar) .milled-shell__body { padding-left: var(--spacing-milled-2); }
     .milled-shell--inset .milled-main--inset {
         overflow: hidden;
         background: var(--color-milled-surface);
         border: 1px solid var(--color-milled-line);
         border-radius: var(--radius-milled-card);
-        box-shadow: var(--shadow-milled-surface);
+        box-shadow: var(--shadow-milled-1);
     }
 }
 
 /* Eingeklappte Sidebar: schmale Leiste, nur Symbole. Nur ab 64rem: darunter ist die Sidebar das Off-Canvas und zeigt
    immer alle Beschriftungen, auch wenn der Zustand "eingeklappt" gespeichert ist. */
-.milled-shell { --milled-sidebar-width: 16rem; }
+@media (width >= 64rem) {
+    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar > .milled-sidebar {
+        width: var(--milled-sidebar-width-collapsed);
+        padding-inline: var(--spacing-milled-3);
+        align-items: center;
+    }
 
-@media (min-width: 64rem) {
-    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar > .milled-sidebar { width: 4.5rem; padding-inline: 0.75rem; align-items: center; }
     /* Beschriftungen nur visuell verstecken (Regeln von .milled-sr-only), nie mit display: none: sie bleiben der zugängliche
        Name der Symbol-Knöpfe (nav-item, nav-group, sidebar-search). Die Liste einer Nav-Group (Flyout) zeigt ihre Beschriftungen. */
     .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-collapse-hide,
@@ -194,52 +229,79 @@
         border: 0;
     }
 
-    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-nav-item { justify-content: center; padding-inline: 0.5rem; }
+    /* Eingeklappt sind die Einträge quadratische Symbol-Knöpfe in Zeilenhöhe */
+    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-nav-item:not(.milled-nav-group__items .milled-nav-item) {
+        justify-content: center;
+        width: var(--milled-row-sm);
+        padding-inline: 0;
+    }
+
     .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__nav,
     .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__group,
     .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__footer { align-items: center; }
+
+    /* Auslöser einer ausklappbaren Gruppe: Text nur für Screenreader, sichtbar bleibt der Pfeil (Befund C4-23) */
+    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__group-toggle {
+        justify-content: center;
+        width: var(--milled-row-sm);
+        padding-inline: 0;
+    }
 }
 
+/* Einklapp-Knopf: Icon-Only sm (32), wie der Knopf der Topbar (Befund C4-25) */
 .milled-sidebar-toggle {
+    --milled-icon-size: var(--milled-icon-lg);
     display: none;
     align-items: center;
     justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: var(--milled-control-sm);
+    height: var(--milled-control-sm);
     padding: 0;
     color: var(--color-milled-muted);
     cursor: pointer;
     background: transparent;
     border: 0;
-    border-radius: var(--radius-milled-pill);
+    border-radius: var(--radius-milled-control);
+    transition:
+        background-color var(--milled-duration-fast) var(--ease-milled-standard),
+        color var(--milled-duration-fast) var(--ease-milled-standard);
 }
+
+.milled-sidebar-toggle svg { width: var(--milled-icon-size); height: var(--milled-icon-size); flex: none; }
 
 @media (hover: hover) {
     .milled-sidebar-toggle:hover {
         color: var(--color-milled-ink);
-        background: var(--color-milled-sunken);
+        background: var(--color-milled-hover);
     }
 }
-.milled-sidebar-toggle:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; }
+
 /* Nur am Desktop: im Off-Canvas gibt es nichts einzuklappen */
-@media (min-width: 64rem) {
+@media (width >= 64rem) {
     .milled-shell[data-collapsible='true'] .milled-shell__sidebar .milled-sidebar-toggle { display: inline-flex; }
 }
 
+/* Suchfeld-Auslöser: einzeilig in Control-Höhe md (40), Text base, seitlich wie ein sm-Feld (Befund C4-24) */
 .milled-sidebar-search {
+    --milled-icon-size: var(--milled-icon-sm);
     display: flex;
-    gap: 0.5rem;
+    gap: var(--spacing-milled-2);
     align-items: center;
     width: 100%;
-    padding: 0.5rem 0.75rem;
+    height: var(--milled-control-md);
+    padding: 0 var(--milled-control-pad-sm);
     font: inherit;
-    font-size: 0.875rem;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-muted);
-    text-align: left;
+    text-align: start;
     cursor: pointer;
     background: var(--color-milled-surface);
     border: 1px solid var(--color-milled-line);
-    border-radius: var(--radius-milled-pill);
+    border-radius: var(--radius-milled-control);
+    transition:
+        border-color var(--milled-duration-fast) var(--ease-milled-standard),
+        color var(--milled-duration-fast) var(--ease-milled-standard);
 }
 
 @media (hover: hover) {
@@ -248,17 +310,23 @@
         border-color: var(--color-milled-line-strong);
     }
 }
-.milled-sidebar-search:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; }
+
 .milled-sidebar-search__key { margin-left: auto; }
-@media (min-width: 64rem) {
-    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar-search { justify-content: center; padding-inline: 0.5rem; }
+
+@media (width >= 64rem) {
+    /* Eingeklappt: quadratischer Symbol-Knopf */
+    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar-search {
+        justify-content: center;
+        width: var(--milled-control-md);
+        padding-inline: 0;
+    }
 
     /* Eingeklappt: Marke und Knopf stehen untereinander, nichts wird abgeschnitten */
     .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__brand { padding-inline: 0; }
     .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__brand > * { flex-direction: column; align-items: center; justify-content: center; }
 }
 
-/* Sidebar im Mobil-Men� (Drawer): der Drawer liefert Fl�che, Titel und Rahmen selbst, daher die Sidebar dort ohne Rahmen,
+/* Sidebar in einem Drawer: der Drawer liefert Fläche, Titel und Rahmen selbst, daher die Sidebar dort ohne Rahmen,
    eigene Breite und Marke zeigen (sonst entsteht ein senkrechter Strich und die Marke doppelt) */
 .milled-dialog--drawer .milled-sidebar {
     width: auto;
@@ -267,12 +335,16 @@
     border: 0;
 }
 
-/* Pfeil im Einklapp-Knopf: eingeklappt zeigt er nach rechts (ausklappen) */
-.milled-sidebar-toggle__arrow { transform-origin: 14.5px 12px; transition: transform 0.15s ease; }
+/* Pfeil im Einklapp-Knopf: eingeklappt zeigt er nach rechts (ausklappen); Drehpunkt = Mitte des Pfeils im 24er-Raster */
+.milled-sidebar-toggle__arrow {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform var(--milled-duration-base) var(--ease-milled-standard);
+}
 
 /* Eingeklappt: kein waagerechter Scrollbalken. Die schmale Leiste schneidet nichts ab (overflow sichtbar),
-   damit aufklappende Men�s (z. B. Benutzermen�) neben die Leiste ragen d�rfen statt einen Scrollbalken zu erzeugen. */
-@media (min-width: 64rem) {
+   damit aufklappende Menüs (z. B. Benutzermenü) neben die Leiste ragen dürfen statt einen Scrollbalken zu erzeugen. */
+@media (width >= 64rem) {
     .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar-toggle__arrow { transform: scaleX(-1); }
     .milled-shell[data-collapsed='true'] > .milled-shell__sidebar > .milled-sidebar { overflow: visible; }
     .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-sidebar__scroll .milled-scroll-area__viewport {
@@ -280,5 +352,5 @@
         -webkit-mask-image: none;
         mask-image: none;
     }
-    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-menu { z-index: 60; }
+    .milled-shell[data-collapsed='true'] > .milled-shell__sidebar .milled-menu { z-index: var(--milled-z-dropdown); }
 }

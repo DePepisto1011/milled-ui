@@ -16,8 +16,14 @@
  *       xs sind bei waagerechten Balken die y-Positionen der Bänder
  *   tip (Radar): { radar: {cx, cy, n, width}, titles: string[] (je Achse), series }
  *   tip (rund): { slices: {name, color, value: string}[] }
+ *
+ *      (3) Maßstab: setzt --milled-chart-scale (gezeichnete Breite / viewBox-Breite), damit die Achsenschrift im SVG
+ *          ungefähr 11 px groß bleibt (chart.css teilt die Schriftgröße dadurch; Befund C5-15).
+ *      (4) Tastatur: Das <figure> ist fokussierbar; Pfeile, Home und End wählen den Wert, Esc schließt die Karte
+ *          (Befunde C5-16, C5-20, C5-22).
  */
 import { onMorphed } from '../lib/livewire.js';
+import { chartScale, stepIndex } from '../lib/chart.js';
 
 export function chart({ animate = true, tip: fallbackTip = null } = {}) {
     // Zuletzt gelesener Text aus data-milled-chart-tip und das Ergebnis (nur neu parsen, wenn sich der Text ändert)
@@ -26,6 +32,7 @@ export function chart({ animate = true, tip: fallbackTip = null } = {}) {
     return {
         observer: null,
         stopMorph: null,
+        resizer: null,
 
         /** Tooltip-Daten: aus data-milled-chart-tip am <figure>, sonst der Wert aus den Optionen (oder null). */
         tipData() {
@@ -48,11 +55,21 @@ export function chart({ animate = true, tip: fallbackTip = null } = {}) {
         tipStyle: '',
 
         init() {
-            // Nach einem Livewire-Update können Werte und Positionen andere sein: Karte schließen, tip neu lesen
+            // Nach einem Livewire-Update können Werte und Positionen andere sein: Karte schließen, tip neu lesen.
+            // Der Morph setzt auch das style-Attribut zurück: den Maßstab neu schreiben.
             this.stopMorph = onMorphed(this.$el, () => {
                 this.active = null;
                 this.tipData();
+                this.rescale();
             });
+            this.rescale();
+            if (typeof ResizeObserver !== 'undefined') {
+                this.resizer = new ResizeObserver(() => this.rescale());
+                const svg = this.$el.querySelector('svg');
+                if (svg) {
+                    this.resizer.observe(svg);
+                }
+            }
             const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
             if (!animate || reduced || typeof IntersectionObserver === 'undefined') {
                 return;
@@ -141,6 +158,59 @@ export function chart({ animate = true, tip: fallbackTip = null } = {}) {
             this.active = null;
         },
 
+        /** Maßstab gezeichnete Breite / viewBox-Breite als --milled-chart-scale an das <figure>. */
+        rescale() {
+            const svg = this.$el?.querySelector?.('svg');
+            const viewBox = svg?.viewBox?.baseVal;
+            if (!svg || !viewBox?.width) {
+                return;
+            }
+            this.$el.style.setProperty('--milled-chart-scale', String(chartScale(svg.getBoundingClientRect().width, viewBox.width)));
+        },
+
+        /** Anzahl der Werte, die per Tastatur gewählt werden können (Positionen, Achsen oder Segmente). */
+        keyCount(tip) {
+            return tip?.xs?.length ?? tip?.radar?.n ?? tip?.slices?.length ?? 0;
+        },
+
+        /** Tastatur am <figure>: Pfeile, Home, End wählen den Wert, Esc schließt die Karte. */
+        key(event) {
+            const tip = this.tipData();
+            const next = stepIndex(this.active, event.key, this.keyCount(tip), !tip?.xs);
+            if (next === undefined) {
+                return;
+            }
+            event.preventDefault();
+            if (next === null) {
+                this.leave();
+                return;
+            }
+            this.active = next;
+            this.placeAt(next, tip);
+        },
+
+        /** Karte für den Wert i ohne Zeiger platzieren (Tastatur). */
+        placeAt(index, tip) {
+            if (tip?.xs && this.$refs.svg) {
+                const svg = this.$refs.svg.getBoundingClientRect();
+                const figure = this.$el.getBoundingClientRect();
+                const scale = svg.width / tip.width || 1;
+                this.cursorX = tip.xs[index];
+                if (tip.horizontal) {
+                    const py = svg.top - figure.top + tip.xs[index] * scale;
+                    this.tipStyle = `left: ${svg.left - figure.left + svg.width / 2}px; top: ${py}px; transform: translate(-50%, -50%)`;
+                    return;
+                }
+                const px = svg.left - figure.left + tip.xs[index] * scale;
+                const flip = px > figure.width * 0.55;
+                const y = svg.top - figure.top + tip.top * scale;
+                this.tipStyle = `left: ${px}px; top: ${y}px; transform: translateX(${flip ? 'calc(-100% - 14px)' : '14px'})`;
+                return;
+            }
+            // Radar und runde Diagramme: Karte oben mittig über dem Diagramm
+            this.tipStyle = 'left: 50%; top: 0; transform: translate(-50%, 0)';
+        },
+
         get title() {
             const tip = this.tipData();
             return this.active === null || !tip?.titles ? '' : (tip.titles[this.active] ?? '');
@@ -160,6 +230,7 @@ export function chart({ animate = true, tip: fallbackTip = null } = {}) {
 
         destroy() {
             this.observer?.disconnect();
+            this.resizer?.disconnect();
             this.stopMorph?.();
         },
     };

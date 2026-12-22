@@ -2,6 +2,8 @@
 
 /* ===== Site-Header (Navbar der Seite, mit Mobil-Menü) ===== */
 .milled-site-header {
+    /* Höhe der Leiste: gleich der Topbar (Befund C4-43); Einträge und Knöpfe sm (32) plus 12 oben und unten */
+    --milled-header-height: 3.5rem;
     position: relative;
     /* Seitenhintergrund wie die Topbar im Backend: die Kopfzeile hebt sich nur durch die Linie ab */
     background: var(--color-milled-bg);
@@ -11,38 +13,40 @@
 .milled-site-header--sticky {
     position: sticky;
     top: 0;
-    z-index: 40;
+    z-index: var(--milled-z-header);
 }
 
 .milled-site-header__bar {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: var(--spacing-milled-6);
     /* Breite des Inhalts; in der App über --milled-site-max änderbar (gleicher Wert für Kopf, Inhalt und Fuß) */
     max-width: var(--milled-site-max, 72rem);
+    min-height: var(--milled-header-height);
     margin: 0 auto;
-    padding: 0.875rem 1.5rem;
+    padding: var(--spacing-milled-3) var(--spacing-milled-6);
 }
 
 .milled-site-header__brand {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    font-weight: 600;
+    gap: var(--spacing-milled-2);
+    font-weight: var(--font-weight-milled-semibold);
 }
 
 .milled-site-header__nav {
     display: none;
     flex: 1;
-    gap: 0.25rem;
+    gap: var(--spacing-milled-1);
 }
 
-/* Beschriftungen brechen nie um; Navigationspunkte sind 32 px hoch wie die kleinen Knöpfe in den Aktionen daneben */
+/* Beschriftungen brechen nie um; Navigationspunkte sind sm (32 px) hoch wie die kleinen Knöpfe in den Aktionen daneben */
 .milled-site-header__nav .milled-nav-item,
 .milled-site-header__actions .milled-nav-item,
 .milled-navbar__nav .milled-nav-item {
     box-sizing: border-box;
-    height: 2rem;
+    height: var(--milled-control-sm);
+    min-height: 0;
     padding-block: 0;
     white-space: nowrap;
 }
@@ -50,7 +54,7 @@
 .milled-site-header__actions {
     display: none;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--spacing-milled-2);
     margin-left: auto;
 }
 
@@ -61,24 +65,24 @@
 /* Eigenes Handy-Menü (Slot "mobile", z. B. <milled:mobile-nav>); füllt den Bildschirm unter der Leiste */
 .milled-site-header__mobile {
     --milled-mobile-nav-height: var(--milled-site-header-mobile-height, calc(100dvh - 6rem));
-    padding: 0.5rem 0.75rem 0.75rem;
+    padding: var(--spacing-milled-2) var(--spacing-milled-3) var(--spacing-milled-3);
     border-top: 1px solid var(--color-milled-line);
 }
 
 /* Handy-Menü als Overlay am Ende des body (teleport, Standard): liegt unter der Leiste und schiebt die Seite nicht nach unten.
-   --milled-site-header-bottom (Unterkante der Leiste) setzt die Kopfzeile beim Öffnen. */
+   --milled-site-header-bottom (Unterkante der Leiste) setzt die Kopfzeile beim Öffnen. Ebene: knapp unter der Kopfzeile. */
 .milled-site-header__mobile--overlay {
     --milled-mobile-nav-height: calc(100dvh - var(--milled-site-header-bottom, 4.5rem) - 1.25rem);
     position: fixed;
     inset: var(--milled-site-header-bottom, 4.5rem) 0 0;
-    z-index: 39;
+    z-index: calc(var(--milled-z-header) - 1);
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--color-milled-bg);
 }
 
 /* Ohne eigenes Handy-Menü: dieselbe Navigation klappt unter der Leiste auf, Nav-Menüs öffnen sich wie ein Akkordeon */
-@media (max-width: 767px) {
+@media (width < 48rem) {
     .milled-site-header__bar {
         flex-wrap: wrap;
     }
@@ -89,7 +93,7 @@
         flex-direction: column;
         align-items: stretch;
         order: 10;
-        padding-top: 0.5rem;
+        padding-top: var(--spacing-milled-2);
         border-top: 1px solid var(--color-milled-line);
     }
 
@@ -118,7 +122,7 @@
         width: auto;
         min-width: 0;
         max-width: none;
-        margin: 0.25rem 0 0.5rem 0.75rem;
+        margin: var(--spacing-milled-1) 0 var(--spacing-milled-2) var(--spacing-milled-3);
         background: transparent;
         border: 0;
         border-left: 2px solid var(--color-milled-line);
@@ -127,7 +131,7 @@
     }
 
     .milled-site-header__nav .milled-nav-menu__inner {
-        padding: 0 0 0 0.25rem;
+        padding: 0 0 0 var(--spacing-milled-1);
     }
 
     .milled-site-header__nav .milled-nav-menu__content {
@@ -136,13 +140,13 @@
     }
 
     .milled-site-header__nav .milled-nav-menu__footer {
-        padding: 0.5rem 0.75rem;
+        padding: var(--spacing-milled-2) var(--spacing-milled-3);
         background: transparent;
         border-top: 0;
     }
 }
 
-@media (min-width: 768px) {
+@media (width >= 48rem) {
     .milled-site-header__nav { display: flex; }
     .milled-site-header__actions { display: flex; }
     .milled-site-header__toggle { display: none; }
@@ -151,36 +155,39 @@
 
 /* ===== Schwebende Kopfzeile (floating): halbtransparent mit Weichzeichner, beim Scrollen kompakter ===== */
 .milled-site-header--floating {
-    padding: 0.75rem 0.75rem 0;
+    padding: var(--spacing-milled-3) var(--spacing-milled-3) 0;
     background: transparent;
     border-bottom: 0;
 }
 
 .milled-site-header--floating .milled-site-header__bar {
+    /* Ausnahme: Glas-Effekt, die Fläche bleibt teilweise durchsichtig (kein Token für halbtransparente Flächen) */
     background: color-mix(in srgb, var(--color-milled-surface) 80%, transparent);
-    border: 1px solid color-mix(in srgb, var(--color-milled-line) 80%, transparent);
+    border: 1px solid var(--color-milled-line);
     border-radius: var(--radius-milled-card);
     -webkit-backdrop-filter: blur(14px) saturate(1.4);
     backdrop-filter: blur(14px) saturate(1.4);
     transition:
-        padding 0.2s ease,
-        box-shadow 0.2s ease,
-        background-color 0.2s ease;
+        padding var(--milled-duration-medium) var(--ease-milled-standard),
+        box-shadow var(--milled-duration-medium) var(--ease-milled-standard),
+        background-color var(--milled-duration-medium) var(--ease-milled-standard);
 }
 
 .milled-site-header--floating[data-scrolled='true'] .milled-site-header__bar {
-    padding-block: 0.5rem;
+    min-height: 0;
+    padding-block: var(--spacing-milled-2);
+    /* Ausnahme: Glas-Effekt wie oben, beim Scrollen etwas deckender */
     background: color-mix(in srgb, var(--color-milled-surface) 92%, transparent);
-    box-shadow: var(--shadow-milled-raised);
+    box-shadow: var(--shadow-milled-2);
 }
 
 .milled-site-header--floating .milled-site-header__mobile {
     max-width: var(--milled-site-max, 72rem);
-    margin: 0.5rem auto 0;
+    margin: var(--spacing-milled-2) auto 0;
     background: var(--color-milled-surface);
     border: 1px solid var(--color-milled-line);
     border-radius: var(--radius-milled-card);
-    box-shadow: var(--shadow-milled-raised);
+    box-shadow: var(--shadow-milled-2);
 }
 
 .milled-site-header--floating .milled-mobile-nav {
@@ -190,14 +197,14 @@
 /* Schwebende Kopfzeile mit Overlay am Ende des body: das Menü ist keine Kindelement der Kopfzeile mehr, also eigene Regeln */
 .milled-site-header__mobile--floating {
     --milled-mobile-nav-height: calc(100dvh - var(--milled-site-header-bottom, 4.5rem) - 2.5rem);
-    inset: calc(var(--milled-site-header-bottom, 4.5rem) + 0.5rem) 0.75rem auto;
+    inset: calc(var(--milled-site-header-bottom, 4.5rem) + var(--spacing-milled-2)) var(--spacing-milled-3) auto;
     max-width: var(--milled-site-max, 72rem);
     max-height: calc(100dvh - var(--milled-site-header-bottom, 4.5rem) - 1.25rem);
     margin: 0 auto;
     background: var(--color-milled-surface);
     border: 1px solid var(--color-milled-line);
     border-radius: var(--radius-milled-card);
-    box-shadow: var(--shadow-milled-raised);
+    box-shadow: var(--shadow-milled-2);
 }
 
 .milled-site-header__mobile--floating .milled-mobile-nav {
@@ -206,9 +213,9 @@
 
 /* Mega-Menü unter der schwebenden Leiste: ebenfalls schwebend und so breit wie die Leiste */
 .milled-site-header--floating .milled-nav-menu--mega .milled-nav-menu__panel {
-    top: calc(100% + 0.5rem);
-    right: 0.75rem;
-    left: 0.75rem;
+    top: calc(100% + var(--spacing-milled-2));
+    right: var(--spacing-milled-3);
+    left: var(--spacing-milled-3);
     max-width: var(--milled-site-max, 72rem);
     margin: 0 auto;
     border-width: 1px;
@@ -216,9 +223,5 @@
 }
 
 .milled-site-header--floating .milled-nav-menu--mega .milled-nav-menu__footer {
-    padding-inline: 1.5rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .milled-site-header--floating .milled-site-header__bar { transition: none; }
+    padding-inline: var(--spacing-milled-6);
 }

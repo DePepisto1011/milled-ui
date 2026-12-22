@@ -1,44 +1,54 @@
-/* Milled – empty state */
+/* Milled - empty state */
 
 /* ===== Empty State ===== */
 .milled-empty {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.5rem;
-    padding: 3rem 1.5rem;
+    gap: var(--spacing-milled-2);
+    padding: var(--spacing-milled-12) var(--spacing-milled-6);
     text-align: center;
     background: var(--color-milled-surface);
-    border: 1.5px dashed var(--color-milled-line);
+    border: 1px dashed var(--color-milled-line-strong);
     border-radius: var(--radius-milled-card);
 }
 
+/* Icon in Fläche, Größe lg der Matrix: Kasten 48, Icon 24 (DESIGN-GUIDELINES 3.3); rund, folgt dem Radius-Preset */
 .milled-empty__icon {
+    --milled-icon-size: var(--milled-icon-xl);
     display: grid;
+    flex: none;
     place-items: center;
-    width: 3.25rem;
-    height: 3.25rem;
-    margin-bottom: 0.5rem;
+    width: var(--milled-control-lg);
+    height: var(--milled-control-lg);
+    margin-bottom: var(--spacing-milled-2);
     color: var(--color-milled-muted);
     background: var(--color-milled-sunken);
-    border-radius: 50%;
+    border-radius: var(--radius-milled-pill);
 }
 
 .milled-empty__title {
     margin: 0;
-    font-size: 1.0625rem;
-    font-weight: 600;
+    font-size: var(--text-milled-md);
+    line-height: var(--text-milled-md--line-height);
+    font-weight: var(--font-weight-milled-semibold);
+    text-wrap: balance;
 }
 
 .milled-empty__description {
     max-width: 24rem;
     margin: 0;
-    font-size: 0.875rem;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-muted);
+    text-wrap: pretty;
 }
 
+/* Mehrere Knöpfe brechen auf schmalen Karten um, statt über den Rand zu laufen (C3-61) */
 .milled-empty__actions {
     display: flex;
-    gap: 0.5rem;
-    margin-top: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-milled-2);
+    margin-top: var(--spacing-milled-3);
 }

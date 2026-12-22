@@ -39,6 +39,17 @@
     $wrap = $wrap === 'rewind' ? 'rewind' : 'none';
     $scroll = $scroll === 'instant' ? 'instant' : 'smooth';
     $autoplay = filter_var($autoplay, FILTER_VALIDATE_BOOLEAN);
+
+    // Folien benennen: „Folie 3 von 8“ (APG-Muster; Befund C5-64). Die Folien kennen ihre Position nicht, deshalb setzt das
+    // Carousel die Zahlen für den Platzhalter ein (Server-HTML, übersteht jeden Livewire-Morph).
+    $slides = (string) $slot;
+    $slideTotal = substr_count($slides, 'aria-label="__milled-carousel-slide__"');
+    $slideIndex = 0;
+    $slides = preg_replace_callback('/aria-label="__milled-carousel-slide__"/', function () use (&$slideIndex, $slideTotal) {
+        $slideIndex++;
+
+        return 'aria-label="'.e(__('milled::milled.carousel.slide_of', ['current' => $slideIndex, 'total' => $slideTotal])).'"';
+    }, $slides) ?? $slides;
 @endphp
 
 <div
@@ -46,7 +57,7 @@
     role="region"
     aria-roledescription="{{ __('milled::milled.carousel.label') }}"
     aria-label="{{ $label }}"
-    x-data="milledCarousel({ name: @js((string) $name), advance: @js($advance), scroll: @js($scroll), wrap: @js($wrap), drag: @js((bool) $drag), autoplay: @js((bool) $autoplay), interval: {{ (int) $autoplayInterval }} })"
+    x-data="milledCarousel({ name: @js((string) $name), advance: @js($advance), scroll: @js($scroll), wrap: @js($wrap), drag: @js((bool) $drag), autoplay: @js((bool) $autoplay), interval: {{ (int) $autoplayInterval }}, slideOf: @js(__('milled::milled.carousel.slide_of')) })"
     x-on:mouseenter="hovered = true"
     x-on:mouseleave="hovered = false"
     x-on:focusin="focused = true"
@@ -78,17 +89,18 @@
             data-snap="{{ $snap }}"
             @if ($drag) data-drag="true" @endif
             tabindex="0"
-            aria-live="{{ $autoplay ? 'off' : 'polite' }}"
             x-on:scroll.passive="update()"
             x-on:keydown="onKey($event)"
-        >{{ $slot }}</div>
+        >{!! $slides !!}</div>
+        {{-- Ansage der Position statt des ganzen Folieninhalts (Befund C5-68); nur nach eigener Bedienung, beim Autoplay stumm --}}
+        <p class="milled-sr-only" aria-live="polite" x-text="announcement"></p>
 
         @if ($arrows)
             <button type="button" class="milled-carousel__arrow milled-carousel__arrow--prev" aria-label="{{ __('milled::milled.carousel.previous') }}" @disabled($disabled) x-bind:disabled="{{ $disabled ? 'true' : '!(canPrev || ' . ($wrap === 'rewind' ? 'true' : 'false') . ')' }}" x-on:click="prev()">
-                <milled:icon name="chevron-left" class="size-4" />
+                <milled:icon name="chevron-left" />
             </button>
             <button type="button" class="milled-carousel__arrow milled-carousel__arrow--next" aria-label="{{ __('milled::milled.carousel.next') }}" @disabled($disabled) x-bind:disabled="{{ $disabled ? 'true' : '!(canNext || ' . ($wrap === 'rewind' ? 'true' : 'false') . ')' }}" x-on:click="next()">
-                <milled:icon name="chevron-right" class="size-4" />
+                <milled:icon name="chevron-right" />
             </button>
         @endif
     </div>

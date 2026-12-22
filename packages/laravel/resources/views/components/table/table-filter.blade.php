@@ -20,17 +20,17 @@
 
 <milled:dropdown {{ $attributes }}>
     <x-slot:trigger>
-        <milled:button variant="secondary" size="sm" class="border-dashed" x-bind:class="filterCount('{{ $column }}') > 0 && '!border-solid'">
-            <milled:icon :name="$icon" class="size-4" /> {{ $label }}
+        <milled:button variant="secondary" size="sm" class="milled-table-filter__trigger" x-bind:data-active="filterCount('{{ $column }}') > 0 ? 'true' : 'false'">
+            <milled:icon :name="$icon" /> {{ $label }}
             <span class="milled-table__count" x-show="filterCount('{{ $column }}') > 0" x-cloak x-text="filterCount('{{ $column }}')"></span>
         </milled:button>
     </x-slot:trigger>
     <milled:menu-label>{{ $label }}</milled:menu-label>
-    <div class="milled-scrollbar max-h-72 overflow-y-auto">
+    <div class="milled-scrollbar milled-table-filter__list">
         <template x-for="option in filterOptions('{{ $column }}', @js($given))" x-bind:key="option.value">
             <button type="button" role="menuitemcheckbox" tabindex="-1" class="milled-menu-item" x-bind:aria-checked="isFiltered('{{ $column }}', option.value) ? 'true' : 'false'" x-on:click="toggleFilter('{{ $column }}', option.value)">
-                <span class="milled-menu-check" aria-hidden="true"><milled:icon name="check" class="size-4" /></span>
-                <span class="flex-1" x-text="option.label"></span>
+                <span class="milled-menu-check" aria-hidden="true"><milled:icon name="check" /></span>
+                <span class="milled-table-filter__label" x-text="option.label"></span>
                 <span class="milled-menu-item__hint" x-text="option.count"></span>
             </button>
         </template>

@@ -16,14 +16,18 @@
       label     Titel und zugänglicher Name der Navigation (Standard: Auf dieser Seite)
       offset    Abstand vom oberen Rand in Pixeln, ab dem ein Abschnitt als erreicht gilt und bis zu dem ein Sprung
                 die Überschrift stehen lässt, z. B. für eine feste Kopfzeile (Standard: 96)
+      scroller  CSS-Selektor des scrollenden Elements (Standard: die Scroll-Area um den Bereich, z. B. in
+                <milled:layout inset>, sonst das Fenster)
+    Die Liste baut sich neu auf, wenn sich die Überschriften ändern (Livewire-Update, wire:navigate). ids am besten
+    serverseitig setzen, dann bleiben Anker auch nach einem Update gleich.
 --}}
-@props(['target' => 'main', 'selector' => 'h2[id], h3[id]', 'label' => null, 'offset' => 96])
+@props(['target' => 'main', 'selector' => 'h2[id], h3[id]', 'label' => null, 'offset' => 96, 'scroller' => null])
 
 @php
     $label = $label ?? __('milled::milled.common.on_this_page');
 @endphp
 
-<nav x-data="milledToc({ target: @js($target), selector: @js($selector), offset: @js((int) $offset) })" hidden x-bind:hidden="items.length < 2" aria-label="{{ $label }}" {{ $attributes->class('milled-toc') }}>
+<nav x-data="milledToc({ target: @js($target), selector: @js($selector), offset: @js((int) $offset), scroller: @js($scroller) })" hidden x-bind:hidden="items.length < 2" aria-label="{{ $label }}" {{ $attributes->class('milled-toc') }}>
     <p class="milled-toc__title" aria-hidden="true">{{ $label }}</p>
     <ol class="milled-toc__list">
         <template x-for="item in items" :key="item.id">

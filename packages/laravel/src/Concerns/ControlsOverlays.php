@@ -6,7 +6,8 @@ namespace Milled\Concerns;
  * Milled - Overlays aus PHP öffnen und schließen (für Livewire-Komponenten)
  *
  * Was: Sendet an den Browser die Ereignisse milled-open und milled-close mit dem Namen des Overlays. Modal, Drawer, Suche und
- *      Befehlspalette hören darauf, dieselben Ereignisse löst <milled:trigger> aus.
+ *      Befehlspalette hören darauf, dieselben Ereignisse lösen <milled:modal-trigger>, <milled:drawer-trigger>,
+ *      <milled:search-trigger> und <milled:command-trigger> aus (Schließen: <milled:modal-close>, <milled:drawer-close>).
  * Wofür: Nach dem Speichern ein Modal schließen, nach einer Aktion einen Drawer öffnen, ohne eigenes JavaScript.
  *
  * Nutzung in einer Livewire-Komponente:

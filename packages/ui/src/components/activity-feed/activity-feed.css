@@ -1,4 +1,4 @@
-/* Milled – activity feed */
+/* Milled - activity feed */
 
 /* ===== Aktivitäts-Feed ===== */
 .milled-feed {
@@ -12,39 +12,44 @@
 .milled-feed__item {
     position: relative;
     display: flex;
-    gap: 0.875rem;
-    padding-bottom: 1.25rem;
+    gap: var(--spacing-milled-3);
+    padding-bottom: var(--spacing-milled-5);
 }
 
-/* Verbindungslinie zwischen den Einträgen */
+/* Verbindungslinie zwischen den Einträgen: mittig unter dem Icon (32 / 2 = 16) */
 .milled-feed__item:not(:last-child)::before {
     content: '';
     position: absolute;
-    top: 2.25rem;
-    bottom: 0.25rem;
-    left: 1rem;
+    top: calc(var(--spacing-milled-8) + var(--spacing-milled-1));
+    bottom: var(--spacing-milled-1);
+    left: var(--spacing-milled-4);
     width: 1px;
     background: var(--color-milled-line);
 }
 
+/* Icon in Fläche sm (Guidelines 3.3): Kasten 32, Icon 16 */
 .milled-feed__icon {
+    --milled-icon-size: var(--milled-icon-sm);
     display: grid;
     flex: none;
     place-items: center;
-    width: 2rem;
-    height: 2rem;
+    width: var(--spacing-milled-8);
+    height: var(--spacing-milled-8);
     color: var(--color-milled-muted);
     background: var(--color-milled-sunken);
     border-radius: 50%;
 }
 
 .milled-feed__title {
-    font-size: 0.875rem;
-    line-height: 1.5;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
 }
 
 .milled-feed__time {
+    display: block;
     font-family: var(--font-milled-mono);
-    font-size: 0.75rem;
+    font-size: var(--text-milled-xs);
+    line-height: var(--text-milled-xs--line-height);
+    font-variant-numeric: tabular-nums;
     color: var(--color-milled-muted);
 }

@@ -1,22 +1,24 @@
 /* Milled – kanban */
 
-/* ---------- Kanban ---------- */
+/* ---------- Kanban (Guidelines 8.5) ----------
+   Spalte: Breite 288, Gap 16, Innenabstand 8, Radius card, Fläche sunken.
+   Karte: Radius card − 8 (verschachtelt), Innenabstand 16, Gap 8. Griff und Werkzeuge: Icon-Knopf xs (24) mit 32er Trefferfläche. */
 .milled-kanban {
     display: flex;
-    gap: 1rem;
+    gap: var(--spacing-milled-4);
     align-items: flex-start;
     overflow-x: auto;
-    padding-bottom: 0.5rem;
+    padding-bottom: var(--spacing-milled-2);
     font-family: var(--font-milled-sans);
 }
 
 .milled-column {
-    flex: 0 0 17rem;
-    padding: 0.75rem;
+    flex: 0 0 18rem;
+    padding: var(--spacing-milled-2);
     background: var(--color-milled-sunken);
     border: 1px solid transparent;
     border-radius: var(--radius-milled-card);
-    transition: border-color 0.15s ease;
+    transition: border-color var(--milled-duration-base) var(--ease-milled-standard);
 }
 
 .milled-column--over {
@@ -25,40 +27,47 @@
 
 .milled-column__header {
     display: flex;
+    gap: var(--spacing-milled-1);
     align-items: center;
     justify-content: space-between;
-    padding: 0.25rem 0.5rem 0.75rem;
-    font-size: 0.875rem;
-    font-weight: 600;
+    min-height: var(--milled-control-sm);
+    padding: 0 var(--spacing-milled-2) var(--spacing-milled-2);
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
+    font-weight: var(--font-weight-milled-semibold);
     color: var(--color-milled-ink);
 }
 
 .milled-column__count {
     font-family: var(--font-milled-mono);
-    font-size: 0.75rem;
-    font-weight: 400;
+    font-size: var(--text-milled-xs);
+    line-height: var(--text-milled-xs--line-height);
+    font-weight: var(--font-weight-milled-regular);
+    font-variant-numeric: tabular-nums;
     color: var(--color-milled-muted);
 }
 
 .milled-column__list {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    min-height: 3rem;
+    gap: var(--spacing-milled-2);
+    min-height: var(--spacing-milled-12);
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-/* Karte (auch Eintrag der Sortierliste) */
+/* Karte (auch Eintrag der Sortierliste): Radius verschachtelt in der Spalte (card − Innenabstand der Spalte; Befund C5-30) */
 .milled-card-item {
-    padding: 0.75rem 0.875rem;
-    font-size: 0.875rem;
+    position: relative;
+    padding: var(--milled-inset-md);
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-ink);
     background: var(--color-milled-surface);
     border: 1px solid var(--color-milled-line);
-    border-radius: var(--radius-milled-input);
-    box-shadow: var(--shadow-milled-surface);
+    border-radius: max(0px, calc(var(--radius-milled-card) - var(--spacing-milled-2)));
+    box-shadow: var(--shadow-milled-1);
     cursor: grab;
     user-select: none;
 }
@@ -68,18 +77,19 @@
 }
 
 .milled-card-item:focus-visible {
-    outline: 2px solid var(--color-milled-primary);
-    outline-offset: 2px;
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: var(--milled-ring-offset);
 }
 
 .milled-card-item--dragging {
     opacity: 0.45;
 }
 
+/* Sortierliste: Einträge stehen frei (ohne Spalte), Radius input */
 .milled-sortable {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: var(--spacing-milled-2);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -89,20 +99,23 @@
 .milled-sortable .milled-card-item {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: var(--spacing-milled-3);
+    padding: var(--milled-inset-sm) var(--milled-inset-md);
+    border-radius: var(--radius-milled-input);
 }
 
+/* Griff: einziger sichtbarer Hinweis auf "ziehbar", deshalb muted (≥ 4,5 : 1) statt line-strong (Befund C5-34) */
 .milled-card-item__grip {
-    width: 1.125rem;
-    height: 1.125rem;
+    width: var(--milled-icon-sm);
+    height: var(--milled-icon-sm);
     flex: none;
-    color: var(--color-milled-line-strong);
+    color: var(--color-milled-muted);
 }
 
 /* ---------- Kanban bearbeiten (editable) ---------- */
 .milled-kanban__icon {
-    width: 1rem;
-    height: 1rem;
+    width: var(--milled-icon-sm);
+    height: var(--milled-icon-sm);
     flex: none;
 }
 
@@ -114,10 +127,6 @@
     white-space: nowrap;
 }
 
-.milled-column__header {
-    gap: 0.25rem;
-}
-
 /* Griff, Stift, Löschen und "Karte hinzufügen" gibt es nur im bearbeitbaren Board */
 .milled-column__grip,
 .milled-column__tools,
@@ -127,34 +136,40 @@
     display: none;
 }
 
-.milled-kanban--editable .milled-column__grip {
-    display: inline-grid;
-}
-
 .milled-kanban--editable .milled-column__tools {
     display: inline-flex;
 }
 
 .milled-kanban--editable .milled-column__footer {
     display: block;
-    padding-top: 0.5rem;
+    padding-top: var(--spacing-milled-2);
 }
 
 .milled-kanban--editable .milled-column__confirm:not([hidden]) {
     display: grid;
 }
 
+/* Icon-Knopf xs (24), Trefferfläche 32 über ::before (WCAG 2.5.8 mit Reserve) */
 .milled-column__grip,
 .milled-column__tool {
+    position: relative;
     display: inline-grid;
-    width: 1.5rem;
-    height: 1.5rem;
+    width: var(--milled-control-xs);
+    height: var(--milled-control-xs);
+    padding: 0;
     color: var(--color-milled-muted);
     cursor: pointer;
     background: transparent;
     border: 0;
     border-radius: var(--radius-milled-small);
     place-items: center;
+}
+
+.milled-column__grip::before,
+.milled-column__tool::before {
+    position: absolute;
+    inset: calc(var(--spacing-milled-1) * -1);
+    content: '';
 }
 
 .milled-column__grip {
@@ -168,9 +183,9 @@
 
 @media (hover: hover) {
     .milled-column__tool:hover,
-.milled-column__grip:hover {
+    .milled-column__grip:hover {
         color: var(--color-milled-ink);
-        background: var(--color-milled-surface);
+        background: var(--color-milled-hover);
     }
 }
 
@@ -184,7 +199,7 @@
 .milled-column__tool:focus-visible,
 .milled-column__add:focus-visible,
 .milled-kanban__add-column:focus-visible {
-    outline: 2px solid var(--color-milled-primary);
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
     outline-offset: 1px;
 }
 
@@ -192,34 +207,37 @@
     opacity: 0.5;
 }
 
+/* "Karte hinzufügen" und "Spalte hinzufügen": Zeile sm (32) mit Control-Padding */
 .milled-column__add,
 .milled-kanban__add-column {
     display: flex;
-    gap: 0.375rem;
+    gap: var(--spacing-milled-2);
     align-items: center;
     width: 100%;
-    padding: 0.5rem 0.625rem;
+    min-height: var(--milled-control-sm);
+    padding: 0 var(--milled-control-pad-sm);
     font-family: var(--font-milled-sans);
-    font-size: 0.8125rem;
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
     color: var(--color-milled-muted);
     cursor: pointer;
     background: transparent;
     border: 0;
-    border-radius: var(--radius-milled-input);
+    border-radius: max(0px, calc(var(--radius-milled-card) - var(--spacing-milled-2)));
 }
 
 @media (hover: hover) {
     .milled-column__add:hover,
-.milled-kanban__add-column:hover {
+    .milled-kanban__add-column:hover {
         color: var(--color-milled-ink);
         background: var(--color-milled-surface);
     }
 }
 
 .milled-kanban__add-column {
-    flex: 0 0 17rem;
-    width: 17rem;
-    padding: 0.75rem;
+    flex: 0 0 18rem;
+    width: 18rem;
+    padding: var(--spacing-milled-3);
     border: 1px dashed var(--color-milled-line-strong);
     border-radius: var(--radius-milled-card);
 }
@@ -230,7 +248,7 @@
 
 .milled-column__form {
     display: grid;
-    gap: 0.5rem;
+    gap: var(--spacing-milled-2);
 }
 
 .milled-column__form[hidden],
@@ -241,54 +259,54 @@
 .milled-column__form-actions,
 .milled-column__confirm-actions {
     display: flex;
-    gap: 0.5rem;
+    gap: var(--spacing-milled-2);
 }
 
+/* Rückfrage "Spalte löschen" */
 .milled-column__confirm {
-    gap: 0.5rem;
-    margin: 0 0 0.5rem;
-    padding: 0.625rem;
-    font-size: 0.8125rem;
+    gap: var(--spacing-milled-2);
+    margin: 0 0 var(--spacing-milled-2);
+    padding: var(--milled-inset-sm);
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
     background: var(--color-milled-surface);
-    border: 1px solid var(--color-milled-danger);
-    border-radius: var(--radius-milled-input);
+    border: 1px solid var(--color-milled-danger-line);
+    border-radius: max(0px, calc(var(--radius-milled-card) - var(--spacing-milled-2)));
 }
 
 .milled-column__confirm p {
     margin: 0;
 }
 
-/* Eingabefeld beim Umbenennen */
+/* Eingabefeld beim Umbenennen: xs (24), ersetzt den Titel in der Zeile */
 .milled-kanban__input {
     flex: 1;
     min-width: 0;
-    height: 1.75rem;
-    padding: 0 0.5rem;
+    height: var(--milled-control-xs);
+    padding: 0 var(--milled-control-pad-xs);
     font: inherit;
     color: var(--color-milled-ink);
     background: var(--color-milled-surface);
-    border: 1px solid var(--color-milled-primary);
+    border: 1px solid var(--color-milled-ring);
     border-radius: var(--radius-milled-small);
+    /* Ersatz: Rand in Ringfarbe plus 1px-Ring = 2 px Fokusanzeige (≥ 3 : 1) */
     outline: none;
+    box-shadow: 0 0 0 1px var(--color-milled-ring);
 }
 
 .milled-card-item__title {
-    font-weight: 500;
+    font-weight: var(--font-weight-milled-medium);
 }
 
 /* Karten: Stift und Löschen oben rechts beim Überfahren und bei Fokus */
-.milled-card-item {
-    position: relative;
-}
-
 .milled-kanban--editable .milled-card-item__actions {
     position: absolute;
-    top: 0.375rem;
-    right: 0.375rem;
-    z-index: 1;
+    top: var(--spacing-milled-2);
+    right: var(--spacing-milled-2);
+    z-index: var(--milled-z-raised);
     display: none;
-    gap: 0.125rem;
-    padding: 0.125rem;
+    gap: var(--spacing-milled-0-5); /* optisch: Knöpfe dicht beieinander, Trefferflächen überlappen sich nicht im Sichtbaren */
+    padding: var(--spacing-milled-0-5); /* optisch */
     background: var(--color-milled-surface);
     border: 1px solid var(--color-milled-line);
     border-radius: var(--radius-milled-small);
@@ -312,7 +330,19 @@
    und Karten immer an derselben Stelle (Kopf rechts, Karte oben rechts) und lassen dafür Platz */
 .milled-kanban-board {
     display: grid;
-    gap: 0.75rem;
+    gap: var(--spacing-milled-3);
+}
+
+/* Leiste über dem Board mit dem Schalter "Anpassen" (eigene Klasse, damit kanban.css ohne widget.css auskommt; Befund C5-32) */
+.milled-kanban-board__bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-milled-2) var(--spacing-milled-4);
+    align-items: center;
+    justify-content: flex-end;
+    font-family: var(--font-milled-sans);
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
 }
 
 .milled-kanban--editable .milled-column {
@@ -320,8 +350,9 @@
     outline-offset: 2px;
 }
 
+/* Platz rechts für die Werkzeuge: 2 Knöpfe (2 × 24) + Rahmen und Abstände + Abstand zur Kante = 64 */
 .milled-kanban--editable .milled-card-item {
-    padding-right: 4rem;
+    padding-right: var(--spacing-milled-16);
     outline: 1px dashed var(--color-milled-line-strong);
     outline-offset: 2px;
 }

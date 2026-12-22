@@ -69,3 +69,14 @@ export function activeIndex(tops, offset, atEnd = false) {
 
     return index;
 }
+
+/**
+ * Ist ein Scroll-Bereich (Fenster oder Scroll-Container) bis zum Ende gescrollt? Erst nach dem ersten Scrollen (scrollTop > 0),
+ * sonst gälte eine kurze Seite sofort als "am Ende". Toleranz 2 px für gerundete Werte.
+ *
+ * @param {{scrollTop: number, clientHeight: number, scrollHeight: number}} metrics
+ * @returns {boolean}
+ */
+export function isScrolledToEnd({ scrollTop, clientHeight, scrollHeight }) {
+    return scrollTop > 0 && clientHeight + scrollTop >= scrollHeight - 2;
+}

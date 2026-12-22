@@ -34,6 +34,7 @@ return [
         'select_all' => 'Alle auswählen',
         'dismiss_alert' => 'Hinweis schließen',
         'dismiss_toast' => 'Meldung schließen',
+        'context_menu' => 'Kontextmenü',
         'toggle_sidebar' => 'Sidebar ein-/ausklappen',
         'draggable_card' => 'verschiebbare Karte',
         'draggable_item' => 'verschiebbarer Eintrag',
@@ -41,6 +42,10 @@ return [
         'copy' => 'Kopieren',
         'copied' => 'Kopiert',
         'new_tab' => '(öffnet in neuem Tab)',
+        'skip_to_content' => 'Zum Inhalt springen',
+        'new' => 'Neu',
+        'view' => 'Ansehen',
+        'footer_navigation' => 'Fußnavigation',
     ],
     'kbd' => [
         'ctrl' => 'Strg',
@@ -51,12 +56,15 @@ return [
         'copy' => 'Code kopieren',
         'copied' => 'Code kopiert',
         'wrap' => 'Zeilen umbrechen',
+        'added' => 'hinzugefügt:',
+        'removed' => 'entfernt:',
     ],
     'chart' => [
         'label' => 'Diagramm',
         'empty' => 'Keine Daten vorhanden.',
         'position' => 'Position',
         'value' => 'Wert',
+        'values' => 'Werte',
         'total' => 'Gesamt',
     ],
     'comparison' => [
@@ -119,6 +127,8 @@ return [
         'clear' => 'Auswahl aufheben',
         'select_all' => 'Alle sichtbaren Zeilen auswählen',
         'select_row' => 'Zeile auswählen',
+        'select_row_named' => ':name auswählen',
+        'columns_button' => 'Spalten',
         'selection' => 'Auswahl',
     ],
     'map' => [
@@ -137,6 +147,8 @@ return [
         'gesture_mobile' => 'Mit zwei Fingern die Karte verschieben',
         'fullscreen' => 'Vollbild',
         'close' => 'Fenster schließen',
+        'layers' => 'Routen und Verbindungen',
+        'places' => ':count Ort|:count Orte',
     ],
     'flash' => [
         'errors' => 'Bitte prüfe deine Eingaben',
@@ -144,6 +156,7 @@ return [
     'action_bar' => [
         'label' => 'Aktionen',
         'selected' => ':count ausgewählt',
+        'selected_label' => 'ausgewählt',
         'clear' => 'Auswahl aufheben',
     ],
     'date' => [
@@ -174,6 +187,7 @@ return [
         'down' => 'Nach unten scrollen',
         'left' => 'Nach links scrollen',
         'right' => 'Nach rechts scrollen',
+        'label' => 'Scrollbereich',
     ],
 
     'carousel' => [
@@ -211,6 +225,18 @@ return [
         'empty' => 'Keine Vorschläge, deine Eingabe wird übernommen.',
         'one' => ':count Vorschlag',
         'many' => ':count Vorschläge',
+    ],
+    'status' => [
+        'success' => 'OK',
+        'warning' => 'Warnung',
+        'danger' => 'Störung',
+        'info' => 'Hinweis',
+        'neutral' => 'Unbekannt',
+    ],
+    'timeline' => [
+        'done' => 'erledigt',
+        'active' => 'aktuell',
+        'pending' => 'offen',
     ],
     'trace' => [
         'running' => 'läuft',
@@ -266,6 +292,7 @@ return [
         'close' => 'Suche schließen',
         'open' => 'Suche öffnen',
         'loading' => 'Suche läuft',
+        'results' => 'Suchergebnisse',
         'none' => 'Keine Ergebnisse gefunden',
         'error' => 'Die Suche ist gerade nicht erreichbar',
         'one' => ':count Ergebnis',
@@ -396,6 +423,8 @@ return [
         'done' => 'Fertig',
         'rename_card' => 'Karte umbenennen',
         'delete_card' => 'Karte löschen',
+        'keyboard_hint' => 'Verschieben: ziehen oder Alt plus Pfeiltasten',
+        'sortable_hint' => 'Verschieben: ziehen oder Alt plus Pfeil hoch oder runter',
     ],
     'widget' => [
         'widget' => 'Widget',
@@ -416,6 +445,7 @@ return [
         'add' => 'Widget hinzufügen',
         'available' => 'Verfügbare Widgets',
         'reset' => 'Zurücksetzen',
+        'drop_here' => 'Widget hierher ziehen',
     ],
     'widget_grid' => [
         'widget' => 'Widget',
@@ -425,11 +455,13 @@ return [
         'widget_added' => ':title hinzugefügt',
         'widget_removed' => ':title entfernt, im Katalog zu finden',
         'widget_position' => ':title: Spalte :column, Position :position',
+        'saved' => 'Anordnung gespeichert',
     ],
     'announcement' => [
         'previous' => 'Vorheriger Hinweis',
         'next' => 'Nächster Hinweis',
         'pause' => 'Wechseln anhalten',
         'resume' => 'Wechseln fortsetzen',
+        'label' => 'Hinweise',
     ],
 ];

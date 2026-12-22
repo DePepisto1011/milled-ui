@@ -33,3 +33,18 @@ export function toggleAutoplay(state) {
     }
     return { ...state, userPaused: true };
 }
+
+/**
+ * Ansage der Position, z. B. „Folie 3 von 8“ (Vorlage aus milled::milled.carousel.slide_of mit :current und :total).
+ *
+ * @param {string} template
+ * @param {number} index Index der aktuellen Folie ab 0
+ * @param {number} total Anzahl der Folien
+ * @returns {string} leer ohne Folien
+ */
+export function slideAnnouncement(template, index, total) {
+    if (!(total > 0)) {
+        return '';
+    }
+    return String(template).replaceAll(':current', String(index + 1)).replaceAll(':total', String(total));
+}

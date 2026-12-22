@@ -1,12 +1,16 @@
-/* Milled – glow card: Kachel mit getöntem Rahmen, heller Fläche und zartem Farbschimmer oben rechts.
+/* Milled - glow card: Kachel mit getöntem Rahmen, heller Fläche und zartem Farbschimmer oben rechts.
    Gemeinsame Optik der Kennzahlen-Kacheln der Startseite und der Karten im Mega-Menü (nav-feature).
    Aufbau: .milled-glow-card (Rahmen) > .milled-glow-card__inner (Fläche mit Schimmer).
-   Farbe: --milled-glow-tone (Standard: Hauptfarbe), mit data-tone="accent" die Akzentfarbe. */
+   Farbe: --milled-glow-tone (Standard: Hauptfarbe), mit data-tone="accent" die Akzentfarbe.
+   Radius innen verschachtelt (DESIGN-GUIDELINES 4.2): außen card, Abstand = Innenabstand 8 + Rand 1 (Befund C4-45).
+   --milled-glow-inner-radius nutzt auch card.css (Fußzeile der Karte mit Rahmen). */
 
 .milled-glow-card {
     --milled-glow-tone: var(--color-milled-primary);
     --milled-glow-text: var(--color-milled-primary-text);
-    padding: 0.375rem;
+    --milled-glow-inset: var(--spacing-milled-2);
+    --milled-glow-inner-radius: max(0px, calc(var(--radius-milled-card) - var(--milled-glow-inset) - 1px));
+    padding: var(--milled-glow-inset);
     background: var(--color-milled-bg);
     border: 1px solid var(--color-milled-line);
     border-radius: var(--radius-milled-card);
@@ -20,10 +24,10 @@
 .milled-glow-card__inner {
     position: relative;
     height: 100%;
-    padding: 1.25rem;
+    padding: var(--spacing-milled-5);
     overflow: hidden;
     background: var(--color-milled-surface);
-    border-radius: calc(var(--radius-milled-card) - 6px);
+    border-radius: var(--milled-glow-inner-radius);
 }
 
 .milled-glow-card__inner::before {
@@ -34,8 +38,9 @@
     height: 12rem;
     pointer-events: none;
     content: '';
+    /* Ausnahme: Schimmer aus der frei wählbaren Farbe --milled-glow-tone (auch eigene Hex-Werte aus nav-feature) */
     background: color-mix(in srgb, var(--milled-glow-tone) 15%, transparent);
-    border-radius: 999px;
+    border-radius: var(--radius-milled-pill);
     filter: blur(64px);
 }
 

@@ -18,6 +18,12 @@ html.milled-scroll-lock--gutter {
     }
 }
 
+/* Auslöser-Umschlag (modal-, drawer-, command-, search-, action-bar-trigger und die Close-Umschläge): erzeugt keine
+   eigene Box, der umschlossene Knopf bleibt das Bedienelement */
+.milled-trigger {
+    display: contents;
+}
+
 /* ---------- Modal & Drawer ---------- */
 .milled-overlay {
     position: fixed;
@@ -28,130 +34,214 @@ html.milled-scroll-lock--gutter {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 1rem;
-    background: rgb(16 24 39 / 0.45);
+    padding: var(--spacing-milled-4);
+    /* Abdunklung aus dem Theme (Frost: ink 48 %, Graphite: schwarz 64 %), C3-12 */
+    background: var(--color-milled-scrim);
     -webkit-backdrop-filter: blur(var(--milled-overlay-blur, 6px));
     backdrop-filter: blur(var(--milled-overlay-blur, 6px));
 }
 
+/* Ohne Unschärfe deckt der Hintergrund stärker ab: dieselbe Scrim-Farbe zweimal übereinander (48 % → 73 %, 64 % → 87 %) */
 @media (prefers-reduced-transparency: reduce) {
-    .milled-overlay { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(16 24 39 / 0.6); }
+    .milled-overlay {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: var(--color-milled-scrim-strong);
+    }
 }
 
+/* Ein- und Ausblenden (x-transition-Klassen, DESIGN-GUIDELINES 6): der Hintergrund blendet, das Fenster wächst leicht
+   vom Mittelpunkt her. Bei reduzierter Bewegung sind die Dauer-Tokens 0 ms, es springt dann ohne Übergang. */
+.milled-overlay--enter {
+    transition: opacity var(--milled-duration-base) var(--ease-milled-enter);
+}
+
+.milled-overlay--leave {
+    transition: opacity var(--milled-duration-exit) var(--ease-milled-exit);
+}
+
+.milled-overlay--out {
+    opacity: 0;
+}
+
+.milled-overlay--enter > .milled-dialog:not(.milled-dialog--drawer) {
+    transition: transform var(--milled-duration-slow) var(--ease-milled-enter);
+}
+
+.milled-overlay--leave > .milled-dialog:not(.milled-dialog--drawer) {
+    transition: transform var(--milled-duration-exit) var(--ease-milled-exit);
+}
+
+.milled-overlay--out > .milled-dialog:not(.milled-dialog--drawer) {
+    transform: translateY(var(--spacing-milled-1)) scale(0.98);
+}
+
+/*
+ * Dialog nach DESIGN-GUIDELINES 8.2: Fläche raised mit Elevation 4 und Rahmen line (im Dunkeln trägt der Rahmen die Höhe).
+ * Kopf: 24 oben und seitlich, Schließen-Knopf sm (32) mit 16 Abstand zur Kante. Körper: 24 seitlich, scrollt allein
+ * (Scroll-Schatten aus milled-scroll-fade statt Linien). Fuß: 16 oben, 24 seitlich und unten, primäre Aktion rechts, Gap 8.
+ * Kopf ↔ Inhalt 16, Inhalt ↔ Fuß 24 (wie bei der Karte, 8.1).
+ */
 .milled-dialog {
+    --milled-dialog-pad: var(--milled-inset-lg);
     display: flex;
     flex-direction: column;
     width: 100%;
-    max-height: calc(100dvh - 2rem);
+    max-width: var(--milled-dialog-width, 35rem);
+    max-height: calc(100dvh - 2 * var(--spacing-milled-4));
     font-family: var(--font-milled-sans);
     color: var(--color-milled-ink);
-    background: var(--color-milled-surface);
+    background: var(--color-milled-raised);
+    border: 1px solid var(--color-milled-line);
     border-radius: var(--radius-milled-card);
-    box-shadow: var(--shadow-milled-raised);
-    outline: none;
+    box-shadow: var(--shadow-milled-4);
 }
 
-.milled-dialog--sm { max-width: 24rem; }
-.milled-dialog--md { max-width: 32rem; }
-.milled-dialog--lg { max-width: 44rem; }
+/* Breiten 400 / 560 / 720 / 960 px, full = Fenster minus 2 × 16 (DESIGN-GUIDELINES 8.2) */
+.milled-dialog--sm { --milled-dialog-width: 25rem; }
+.milled-dialog--md { --milled-dialog-width: 35rem; }
+.milled-dialog--lg { --milled-dialog-width: 45rem; }
+.milled-dialog--xl { --milled-dialog-width: 60rem; }
+.milled-dialog--full { --milled-dialog-width: none; }
 
 .milled-dialog__header {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 1rem;
-    padding: 1.25rem 1.5rem 0;
+    gap: var(--spacing-milled-4);
+    padding: var(--spacing-milled-4) var(--spacing-milled-4) 0 var(--milled-dialog-pad);
+}
+
+/* Titel steht 24 unter der Kante: 16 Kopf-Abstand + 8 */
+.milled-dialog__heading {
+    min-width: 0;
+    padding-top: calc(var(--milled-dialog-pad) - var(--spacing-milled-4));
+}
+
+.milled-dialog__close {
+    flex: none;
 }
 
 .milled-dialog__title {
     margin: 0;
-    font-size: 1.125rem;
-    font-weight: 600;
+    font-size: var(--text-milled-lg);
+    line-height: var(--text-milled-lg--line-height);
+    font-weight: var(--font-weight-milled-semibold);
+    letter-spacing: var(--tracking-milled-tight);
 }
 
 .milled-dialog__description {
-    margin: 0.25rem 0 0;
-    font-size: 0.875rem;
+    margin: var(--spacing-milled-1) 0 0;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-muted);
 }
 
 .milled-dialog__body {
     flex: 1;
-    padding: 1.25rem 1.5rem;
+    padding: var(--spacing-milled-4) var(--milled-dialog-pad) var(--milled-dialog-pad);
     overflow-y: auto;
+}
+
+/* Ohne Kopf beginnt der Inhalt mit dem vollen Innenabstand; mit Fuß darunter teilen sich Körper und Fuß die 24 */
+.milled-dialog__body:first-child {
+    padding-top: var(--milled-dialog-pad);
+}
+
+.milled-dialog__body:not(:last-child) {
+    padding-bottom: var(--spacing-milled-2);
 }
 
 .milled-dialog__footer {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
-    gap: 0.5rem;
-    padding: 1rem 1.5rem;
-    border-top: 1px solid var(--color-milled-line);
+    gap: var(--spacing-milled-2);
+    padding: var(--spacing-milled-4) var(--milled-dialog-pad) var(--milled-dialog-pad);
 }
 
 /* Drawer: Dialog, der am Rand klebt und die volle Höhe nutzt */
 .milled-overlay--drawer-right { justify-content: flex-end; padding: 0; }
 .milled-overlay--drawer-left { justify-content: flex-start; padding: 0; }
 
+/*
+ * Drawer im Stil der Sidebar: getönter Hintergrund, kompakte Abstände (16 statt 24, bewusst wie die Sidebar), Einträge als
+ * Pillen, kleine Gruppen-Überschriften und ein abgesetzter Fußbereich. Titel und Inhalt stehen bündig auf 16 (C3-14).
+ * Breiten 320 / 400 / 560 px (DESIGN-GUIDELINES 8.2); eine eigene Breite kommt über --milled-drawer-width (Prop width).
+ */
 .milled-dialog--drawer {
+    --milled-dialog-pad: var(--milled-inset-md);
     height: 100dvh;
+    max-width: var(--milled-drawer-width, 25rem);
     max-height: none;
+    background: var(--color-milled-bg);
+    border-width: 0;
     border-radius: 0;
 }
 
-.milled-overlay--drawer-right .milled-dialog--drawer { border-radius: var(--radius-milled-card) 0 0 var(--radius-milled-card); }
-.milled-overlay--drawer-left .milled-dialog--drawer { border-radius: 0 var(--radius-milled-card) var(--radius-milled-card) 0; }
+.milled-dialog--drawer-sm { --milled-drawer-width: 20rem; }
+.milled-dialog--drawer-lg { --milled-drawer-width: 35rem; }
 
-/*
- * Drawer im Stil der Sidebar: getönter Hintergrund, kompakte Abstände, Einträge als Pillen,
- * kleine Gruppen-Überschriften und ein abgesetzter Fußbereich. So wirkt ein Drawer wie ein eingeschobenes Menü.
- */
-.milled-dialog--drawer {
-    background: var(--color-milled-bg);
-    box-shadow: var(--shadow-milled-raised);
+.milled-overlay--drawer-right .milled-dialog--drawer {
+    border-inline-start-width: 1px;
+    border-radius: var(--radius-milled-card) 0 0 var(--radius-milled-card);
+}
+
+.milled-overlay--drawer-left .milled-dialog--drawer {
+    border-inline-end-width: 1px;
+    border-radius: 0 var(--radius-milled-card) var(--radius-milled-card) 0;
 }
 
 .milled-dialog--drawer .milled-dialog__header {
     align-items: center;
-    padding: 1rem 1rem 0.5rem 1.25rem;
+    padding: var(--spacing-milled-4) var(--spacing-milled-4) var(--spacing-milled-2) var(--milled-dialog-pad);
 }
 
 .milled-dialog--drawer .milled-dialog__heading {
     display: flex;
     align-items: center;
-    gap: 0.625rem;
+    gap: var(--spacing-milled-3);
+    padding-top: 0;
 }
 
-/* Kleines Symbol vor dem Titel (wie die Marke in der Sidebar) */
+/* Kleines Symbol vor dem Titel (wie die Marke in der Sidebar): Icon-Kasten sm, 32 mit Icon 16 (DESIGN-GUIDELINES 3.3) */
 .milled-dialog__mark {
+    --milled-icon-size: var(--milled-icon-sm);
     display: grid;
     flex: none;
     place-items: center;
-    width: 2rem;
-    height: 2rem;
+    width: var(--milled-control-sm);
+    height: var(--milled-control-sm);
     color: var(--color-milled-primary-contrast);
     background: var(--color-milled-primary);
     border-radius: var(--radius-milled-input);
 }
 
 .milled-dialog--drawer .milled-dialog__title {
-    font-size: 1rem;
+    font-size: var(--text-milled-md);
+    line-height: var(--text-milled-md--line-height);
 }
 
 .milled-dialog--drawer .milled-dialog__description {
-    margin-top: 0.125rem;
-    font-size: 0.8125rem;
+    margin-top: 0;
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
 }
 
 .milled-dialog--drawer .milled-dialog__body {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    padding: 0.5rem 1rem 1rem;
+    gap: var(--spacing-milled-4);
+    padding: var(--spacing-milled-2) var(--milled-dialog-pad) var(--milled-dialog-pad);
+}
+
+.milled-dialog--drawer .milled-dialog__body:first-child {
+    padding-top: var(--milled-dialog-pad);
 }
 
 .milled-dialog--drawer .milled-dialog__footer {
-    padding: 0.75rem 1rem;
+    flex-wrap: nowrap;
+    padding: var(--spacing-milled-3) var(--milled-dialog-pad);
     border-top: 1px solid var(--color-milled-line);
 }
 
@@ -162,22 +252,41 @@ html.milled-scroll-lock--gutter {
     min-width: 0;
 }
 
+/* Hereingleiten vom Rand (x-transition-Klassen am Drawer, C3-13): Eingang langsam, Ausgang kurz; bei reduzierter Bewegung 0 ms.
+   Schwebend schiebt er sich zusätzlich um den Randabstand aus dem Bild. */
+.milled-drawer--enter {
+    transition: transform var(--milled-duration-slow) var(--ease-milled-enter);
+}
+
+.milled-drawer--leave {
+    transition: transform var(--milled-duration-exit) var(--ease-milled-exit);
+}
+
+.milled-overlay--drawer-right .milled-drawer--out {
+    transform: translateX(calc(100% + var(--milled-drawer-edge, 0px)));
+}
+
+.milled-overlay--drawer-left .milled-drawer--out {
+    transform: translateX(calc(-100% - var(--milled-drawer-edge, 0px)));
+}
+
 /*
  * Schwebender Drawer (Standard, floating): eine eigenständige Karte mit Abstand zum Rand des Fensters, allseits runden Ecken und
  * feinem Rand. Das passt zu den Karten der Seite; mit floating="false" klebt er bündig am Rand über die volle Höhe.
  */
 .milled-overlay--floating {
+    --milled-drawer-edge: var(--spacing-milled-3);
     align-items: stretch;
-    padding: 0.75rem;
+    padding: var(--milled-drawer-edge);
 }
 
 .milled-overlay--floating .milled-dialog--drawer {
     height: auto;
     max-height: none;
-    border: 1px solid var(--color-milled-line);
+    border-width: 1px;
     border-radius: var(--radius-milled-card);
 }
 
 @media (max-width: 40rem) {
-    .milled-overlay--floating { padding: 0.5rem; }
+    .milled-overlay--floating { --milled-drawer-edge: var(--spacing-milled-2); }
 }

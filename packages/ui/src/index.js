@@ -12,6 +12,7 @@
 import { slider } from './elements/slider.js';
 import { toggle, toggleGroup } from './elements/toggle/toggle.js';
 import { checkAll } from './elements/choice/check-all.js';
+import { marquee } from './elements/marquee/marquee.js';
 // components/ – zusammengesetzte Teile
 import { onDismiss } from './lib/dismiss.js';
 import { dropdown, contextMenu } from './components/dropdown/dropdown.js';
@@ -30,6 +31,7 @@ import { map } from './components/map/map.js';
 import { table } from './components/table/table.js';
 import { toastStore } from './components/toast.js';
 import { kanban } from './components/kanban/kanban.js';
+import { widgetGrid, widget } from './components/widget/widget-grid.js';
 import { copy } from './components/code-block.js';
 import { chart } from './components/chart.js';
 import { agentProgress, approval, autoCollapse, conversation, modelSelector, promptInput } from './components/ai/ai.js';
@@ -83,6 +85,7 @@ export default function milled(Alpine) {
 
     // M3: Formulare
     Alpine.data('milledSlider', slider);
+    Alpine.data('milledMarquee', marquee);
     Alpine.data('milledOtp', otp);
     Alpine.data('milledAutocomplete', autocomplete);
     Alpine.data('milledSelectMenu', selectMenu);
@@ -97,6 +100,9 @@ export default function milled(Alpine) {
 
     // M7: Kanban und Sortierliste
     Alpine.data('milledKanban', kanban);
+    // Widget-Raster zum Anpassen und Breitenauswahl eines Widgets
+    Alpine.data('milledWidgetGrid', widgetGrid);
+    Alpine.data('milledWidget', widget);
 
     // M6: Feedback & Daten
     Alpine.store('milledToast', toastStore());

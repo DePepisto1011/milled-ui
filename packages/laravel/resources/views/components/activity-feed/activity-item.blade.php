@@ -1,18 +1,19 @@
 {{--
-    Milled – Eintrag im Aktivitäts-Feed
+    Milled - Eintrag im Aktivitäts-Feed
 
     Props:
-      icon  Name eines Icons (Standard: bell)
-      time  Zeitangabe, z. B. "vor 5 Min."
+      icon      Name eines Icons (Standard: bell)
+      time      Zeitangabe, z. B. "vor 5 Min."
+      datetime  maschinenlesbarer Zeitpunkt zur Zeitangabe, z. B. "2026-12-22T09:30" (macht die Zeit zu einem <time>)
     Slots:
       default  Der Text des Ereignisses
 --}}
-@props(['icon' => 'bell', 'time' => null])
+@props(['icon' => 'bell', 'time' => null, 'datetime' => null])
 
 <li {{ $attributes->class('milled-feed__item') }}>
-    <span class="milled-feed__icon"><milled:icon :name="$icon" class="size-4" /></span>
+    <span class="milled-feed__icon"><milled:icon :name="$icon" /></span>
     <div>
         <div class="milled-feed__title">{{ $slot }}</div>
-        @if ($time)<div class="milled-feed__time">{{ $time }}</div>@endif
+        @if ($time)<time class="milled-feed__time" @if ($datetime) datetime="{{ $datetime }}" @endif>{{ $time }}</time>@endif
     </div>
 </li>

@@ -265,19 +265,31 @@ class Column
         return $result instanceof Htmlable ? new HtmlString($result->toHtml()) : new HtmlString(e((string) $result));
     }
 
-    /** CSS-Klassen der Zellen: Ausrichtung, fetter Zeilenname, eigene Klassen. */
+    /**
+     * CSS-Klassen der Zellen: Ausrichtung und eigene Klassen. Der Zeilenname (rowHeader) wird kein Klassen-Zusatz mehr,
+     * sondern ein <th scope="row"> (siehe data-table), den table.css hervorhebt.
+     */
     public function cellClass(): string
     {
         return collect([
-            $this->align === 'end' ? 'text-right' : ($this->align === 'center' ? 'text-center' : null),
-            $this->rowHeader ? 'font-medium' : null,
+            $this->alignClass(),
             $this->class,
         ])->filter()->implode(' ');
     }
 
-    /** CSS-Klassen der Kopfzelle (folgen den Tailwind-Klassen text-right und text-center). */
+    /** CSS-Klassen der Kopfzelle: dieselbe Ausrichtung wie die Zellen. */
     public function headerClass(): string
     {
-        return $this->align === 'end' ? 'text-right' : ($this->align === 'center' ? 'text-center' : '');
+        return $this->alignClass() ?? '';
+    }
+
+    /** Klasse für die Ausrichtung: end = rechtsbündig mit gleich breiten Ziffern (table.css), center = mittig. */
+    private function alignClass(): ?string
+    {
+        return match ($this->align) {
+            'end' => 'milled-table__cell--end',
+            'center' => 'milled-table__cell--center',
+            default => null,
+        };
     }
 }

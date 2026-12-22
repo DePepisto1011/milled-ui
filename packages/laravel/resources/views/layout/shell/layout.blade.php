@@ -36,6 +36,8 @@
     $hasTopbar = isset($topbar) && trim((string) $topbar) !== '';
     // Stabile ID der Sidebar (aria-controls der Menü-Knöpfe); ein id-Attribut gehört dem Wurzelelement
     $sidebarId = $attributes->get('id') ? $attributes->get('id').'-sidebar' : \Milled\Milled::id('shell-sidebar', $attributes);
+    // Sprungziel des Links "Zum Inhalt springen" (Befund C4-19)
+    $mainId = $attributes->get('id') ? $attributes->get('id').'-main' : \Milled\Milled::id('main', $attributes);
 @endphp
 
 <div
@@ -51,6 +53,9 @@
         x-on:milled-modal-close.window="onClose($event)"
     @endif
 >
+    {{-- Erstes Element: Tastatur springt an Sidebar und Kopfzeile vorbei zum Inhalt (nur bei Fokus sichtbar) --}}
+    <a href="#{{ $mainId }}" class="milled-skip-link">{{ __('milled::milled.common.skip_to_content') }}</a>
+
     @if ($hasSidebar)
         {{-- Die Sidebar steht nur einmal im Dokument (C4-04): ab 64rem fest neben dem Inhalt, darunter wird sie selbst zum
              Off-Canvas-Dialog mit Hintergrund und Schließen-Knopf (Overlay-Kern: Fokusfalle, Esc, Scroll-Sperre, inert) --}}
@@ -80,7 +85,7 @@
         @elseif ($hasSidebar)
             <div class="milled-shell__mobilebar">
                 <milled:button :icon="true" variant="ghost" :label="__('milled::milled.common.open_menu')" aria-haspopup="dialog" aria-controls="{{ $sidebarId }}" aria-expanded="false" x-bind:aria-expanded="menuOpen ? 'true' : 'false'" x-on:click="openMenu()">
-                    <milled:icon name="bars-3" class="size-5" />
+                    <milled:icon name="bars-3" />
                 </milled:button>
                 @isset($mobile){{ $mobile }}@endisset
             </div>
@@ -88,6 +93,6 @@
 
         @isset($header){{ $header }}@endisset
 
-        <milled:main :inset="$inset" :container="$container">{{ $slot }}</milled:main>
+        <milled:main :inset="$inset" :container="$container" id="{{ $mainId }}" tabindex="-1">{{ $slot }}</milled:main>
     </div>
 </div>

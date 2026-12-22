@@ -7,6 +7,11 @@
 @property --milled-fade-right { syntax: '<length>'; inherits: false; initial-value: 0px; }
 
 .milled-scroll-area {
+    /* Deckkraft-Stufen der weichen Ränder. Ausnahme Rohfarbe: Masken werten nur den Alphakanal aus, das sind keine Farben */
+    --milled-mask-10: var(--milled-mask-10);
+    --milled-mask-40: var(--milled-mask-40);
+    --milled-mask-80: var(--milled-mask-80);
+    --milled-mask-full: rgb(0 0 0 / 1);
     --milled-scroll-size: 8px;
     --milled-scroll-thumb: transparent;
     --milled-scroll-fade: 2rem;
@@ -26,7 +31,7 @@
 .milled-scroll-area--hover:hover,
 .milled-scroll-area--hover:focus-within,
 .milled-scroll-area--hover[data-scrolling] {
-    --milled-scroll-thumb: color-mix(in srgb, var(--color-milled-muted) 45%, transparent);
+    --milled-scroll-thumb: var(--color-milled-line-strong);
 }
 
 .milled-scroll-area__viewport {
@@ -34,6 +39,7 @@
     border-radius: inherit; /* Inhalt bleibt in den runden Ecken des Bereichs (z. B. rounded am Aufrufer) */
     min-width: 0;
     min-height: 0;
+    /* Ersatz: Ring per :focus-visible (Regel unten), nur ohne Tastatur kein Rahmen */
     outline: none;
 }
 
@@ -45,8 +51,8 @@
 .milled-scroll-area--horizontal .milled-scroll-area__content { width: max-content; min-width: 100%; }
 
 .milled-scroll-area__viewport:focus-visible {
-    outline: 2px solid var(--color-milled-primary);
-    outline-offset: -2px;
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: calc(-1 * var(--milled-ring-width));
     border-radius: var(--radius-milled-input);
 }
 
@@ -59,12 +65,12 @@
     background-color: var(--milled-scroll-thumb);
     background-clip: padding-box;
     border: calc(var(--milled-scroll-size) * 0.25) solid transparent;
-    border-radius: 999px;
-    transition: background-color 0.2s ease;
+    border-radius: var(--radius-milled-pill);
+    transition: background-color var(--milled-duration-medium) var(--ease-milled-standard);
 }
 
 @media (hover: hover) {
-    .milled-scroll-area__viewport::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--color-milled-muted) 70%, transparent); }
+    .milled-scroll-area__viewport::-webkit-scrollbar-thumb:hover { background-color: var(--color-milled-muted); }
 }
 
 /* Firefox kennt keine Pseudo-Elemente: dünn oder normal und die Farbe des Daumens */
@@ -87,34 +93,38 @@
     --milled-scroll-mask-y: linear-gradient(
         to bottom,
         transparent 0,
-        rgb(0 0 0 / 0.1) calc(var(--milled-fade-top) * 0.25),
-        rgb(0 0 0 / 0.4) calc(var(--milled-fade-top) * 0.5),
-        rgb(0 0 0 / 0.8) calc(var(--milled-fade-top) * 0.75),
-        #000 var(--milled-fade-top),
-        #000 calc(100% - var(--milled-fade-bottom)),
-        rgb(0 0 0 / 0.8) calc(100% - var(--milled-fade-bottom) * 0.75),
-        rgb(0 0 0 / 0.4) calc(100% - var(--milled-fade-bottom) * 0.5),
-        rgb(0 0 0 / 0.1) calc(100% - var(--milled-fade-bottom) * 0.25),
+        var(--milled-mask-10) calc(var(--milled-fade-top) * 0.25),
+        var(--milled-mask-40) calc(var(--milled-fade-top) * 0.5),
+        var(--milled-mask-80) calc(var(--milled-fade-top) * 0.75),
+        var(--milled-mask-full) var(--milled-fade-top),
+        var(--milled-mask-full) calc(100% - var(--milled-fade-bottom)),
+        var(--milled-mask-80) calc(100% - var(--milled-fade-bottom) * 0.75),
+        var(--milled-mask-40) calc(100% - var(--milled-fade-bottom) * 0.5),
+        var(--milled-mask-10) calc(100% - var(--milled-fade-bottom) * 0.25),
         transparent 100%
     );
     --milled-scroll-mask-x: linear-gradient(
         to right,
         transparent 0,
-        rgb(0 0 0 / 0.1) calc(var(--milled-fade-left) * 0.25),
-        rgb(0 0 0 / 0.4) calc(var(--milled-fade-left) * 0.5),
-        rgb(0 0 0 / 0.8) calc(var(--milled-fade-left) * 0.75),
-        #000 var(--milled-fade-left),
-        #000 calc(100% - var(--milled-fade-right)),
-        rgb(0 0 0 / 0.8) calc(100% - var(--milled-fade-right) * 0.75),
-        rgb(0 0 0 / 0.4) calc(100% - var(--milled-fade-right) * 0.5),
-        rgb(0 0 0 / 0.1) calc(100% - var(--milled-fade-right) * 0.25),
+        var(--milled-mask-10) calc(var(--milled-fade-left) * 0.25),
+        var(--milled-mask-40) calc(var(--milled-fade-left) * 0.5),
+        var(--milled-mask-80) calc(var(--milled-fade-left) * 0.75),
+        var(--milled-mask-full) var(--milled-fade-left),
+        var(--milled-mask-full) calc(100% - var(--milled-fade-right)),
+        var(--milled-mask-80) calc(100% - var(--milled-fade-right) * 0.75),
+        var(--milled-mask-40) calc(100% - var(--milled-fade-right) * 0.5),
+        var(--milled-mask-10) calc(100% - var(--milled-fade-right) * 0.25),
         transparent 100%
     );
 }
 /* Schatten: weiche Ränder (Maske), nur dort, wo noch Inhalt wartet */
 .milled-scroll-area--shadow .milled-scroll-area__viewport,
 .milled-scroll-fade {
-    transition: --milled-fade-top 0.2s ease, --milled-fade-bottom 0.2s ease, --milled-fade-left 0.2s ease, --milled-fade-right 0.2s ease;
+    transition:
+        --milled-fade-top var(--milled-duration-medium) var(--ease-milled-standard),
+        --milled-fade-bottom var(--milled-duration-medium) var(--ease-milled-standard),
+        --milled-fade-left var(--milled-duration-medium) var(--ease-milled-standard),
+        --milled-fade-right var(--milled-duration-medium) var(--ease-milled-standard);
     -webkit-mask-image: var(--milled-scroll-mask-y), var(--milled-scroll-mask-x);
     mask-image: var(--milled-scroll-mask-y), var(--milled-scroll-mask-x);
     -webkit-mask-composite: source-in;
@@ -131,7 +141,8 @@
 .milled-scroll-area--buttons {
     --milled-scroll-bg: var(--color-milled-bg);
     --milled-scroll-bar: 2rem;
-    --milled-scroll-button: 1.25rem;
+    /* Pfeil-Knopf xs (24, Befund C4-55), auf Touch md (siehe unten) */
+    --milled-scroll-button: var(--milled-control-xs);
 }
 
 /* Platz für die Flächen: der Inhalt bekommt in Scrollrichtung einen Innenabstand in Höhe (bzw. Breite) der Fläche und der Bereich einen Scroll-Abstand,
@@ -146,7 +157,7 @@
 .milled-scroll-area--buttons.milled-scroll-area--both .milled-scroll-area__viewport { scroll-padding-inline: var(--milled-scroll-bar); }
 .milled-scroll-area__bar {
     position: absolute;
-    z-index: 2;
+    z-index: calc(var(--milled-z-raised) + 1);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -177,6 +188,7 @@
 
 /* Knopf in der Mitte: nur ein feiner Pfeil, ruhig im Hintergrund, bei Hover und Fokus deutlicher */
 .milled-scroll-area__button {
+    --milled-icon-size: var(--milled-icon-sm);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -190,22 +202,27 @@
     border: 0;
     border-radius: var(--radius-milled-pill);
     opacity: 0.6;
-    transition: opacity 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    transition:
+        opacity var(--milled-duration-medium) var(--ease-milled-standard),
+        color var(--milled-duration-medium) var(--ease-milled-standard),
+        background-color var(--milled-duration-medium) var(--ease-milled-standard);
 }
 
 .milled-scroll-area__button .milled-icon { stroke-width: 1.25; }
 
 @media (hover: hover) {
     .milled-scroll-area--buttons:hover .milled-scroll-area__button { opacity: 0.85; }
-    .milled-scroll-area__button:hover { color: var(--color-milled-ink); opacity: 1; background: color-mix(in srgb, var(--color-milled-ink) 6%, transparent); }
+    .milled-scroll-area__button:hover { color: var(--color-milled-ink); opacity: 1; background: var(--color-milled-hover); }
 }
-.milled-scroll-area__button:focus-visible { color: var(--color-milled-ink); opacity: 1; outline: 1.5px solid var(--color-milled-primary); outline-offset: 1px; }
+
+/* Fokus-Ring aus base.css; der Pfeil wird dabei voll sichtbar */
+.milled-scroll-area__button:focus-visible { color: var(--color-milled-ink); opacity: 1; }
 
 .milled-scroll-area__bar[x-cloak] { display: none; }
 
-/* Touch: die Trefferfläche bleibt 44 px groß, sichtbar bleibt der feine Pfeil */
+/* Touch: die Trefferfläche wächst auf md (40 px), sichtbar bleibt der feine Pfeil */
 @media (pointer: coarse) {
-    .milled-scroll-area--buttons { --milled-scroll-button: 2.75rem; }
+    .milled-scroll-area--buttons { --milled-scroll-button: var(--milled-control-md); }
 }
 @media (prefers-reduced-motion: reduce) {
     .milled-scroll-area__viewport,

@@ -69,6 +69,8 @@
     --color-milled-raised: #ffffff; /* schwebende Flächen: Menü, Popover, Dialog, Toast (im Dunkeln heller als surface) */
     --color-milled-field: #ebe9e3; /* Fläche gefüllter Eingabefelder (heute gleich sunken; im Dunkeln getrennt, sobald sunken dunkler wird) */
     --color-milled-scrim: rgb(17 17 20 / 0.48); /* Abdunklung hinter Dialog, Drawer, Command, Suche, Handy-Menü */
+    --color-milled-scrim-strong: rgb(17 17 20 / 0.72); /* bei prefers-reduced-transparency: deckender statt unscharf */
+    --color-milled-on-scrim: #ffffff; /* Text und Symbole über Fotos mit Abdunklung (Karte mit Bild, Hero) */
     --color-milled-line-control: #878683; /* Rahmen von Bedienelementen: ≥ 3 : 1 auf bg, surface, sunken (WCAG 1.4.11) */
     --color-milled-hover: color-mix(in oklab, var(--color-milled-ink) 6%, transparent);
     --color-milled-active: color-mix(in oklab, var(--color-milled-ink) 10%, transparent);
@@ -320,6 +322,8 @@
     --color-milled-raised: #ffffff;
     --color-milled-field: #ebe9e3;
     --color-milled-scrim: rgb(17 17 20 / 0.48);
+    --color-milled-scrim-strong: rgb(17 17 20 / 0.72); /* bei prefers-reduced-transparency: deckender statt unscharf */
+    --color-milled-on-scrim: #ffffff; /* Text und Symbole über Fotos mit Abdunklung (Karte mit Bild, Hero) */
     --color-milled-line-control: #878683;
     --color-milled-hover: color-mix(in oklab, var(--color-milled-ink) 6%, transparent);
     --color-milled-active: color-mix(in oklab, var(--color-milled-ink) 10%, transparent);
@@ -397,6 +401,8 @@
     --color-milled-raised: #222227; /* im Dunkeln trägt die hellere Fläche die Höhe */
     --color-milled-field: #202025;
     --color-milled-scrim: rgb(0 0 0 / 0.64);
+    --color-milled-scrim-strong: rgb(0 0 0 / 0.8);
+    --color-milled-on-scrim: #ffffff;
     --color-milled-line-control: #6b6a67; /* 3,4 surface / 3,7 bg / 3,1 sunken */
     --color-milled-hover: color-mix(in oklab, var(--color-milled-ink) 8%, transparent);
     --color-milled-active: color-mix(in oklab, var(--color-milled-ink) 12%, transparent);
@@ -428,8 +434,9 @@
     --shadow-milled-0: none;
     --shadow-milled-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.25);
     --shadow-milled-2: 0 1px 2px rgb(0 0 0 / 0.5), 0 10px 28px rgb(0 0 0 / 0.5);
-    --shadow-milled-3: 0 0 0 1px var(--color-milled-line), 0 12px 32px rgb(0 0 0 / 0.55);
-    --shadow-milled-4: 0 0 0 1px var(--color-milled-line), 0 24px 64px rgb(0 0 0 / 0.65);
+    /* Im Dunkeln trägt die Fläche raised + der Rahmen der Komponente die Höhe; der Schatten trennt nur vom Grund */
+    --shadow-milled-3: 0 12px 32px rgb(0 0 0 / 0.55);
+    --shadow-milled-4: 0 24px 64px rgb(0 0 0 / 0.65);
     --shadow-milled-thumb: 0 1px 3px rgb(0 0 0 / 0.5);
 }
 

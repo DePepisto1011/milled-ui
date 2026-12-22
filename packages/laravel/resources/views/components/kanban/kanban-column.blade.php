@@ -19,6 +19,8 @@
     } elseif (! $attributes->has('wire:key') && (string) $id !== '') {
         $attributes = $attributes->merge(['wire:key' => 'milled-kanban-column-'.$id]);
     }
+    // Anzahl der Karten schon im Server-HTML (nach einem Livewire-Morph sonst leer, Befund C5-25); kanban.js zählt nach Aktionen neu
+    $count = substr_count((string) $slot, 'data-milled-card ');
 @endphp
 
 <section class="milled-column" data-milled-column data-id="{{ $id }}" aria-label="{{ $title }}" {{ $attributes }}>
@@ -27,7 +29,7 @@
             <milled:icon name="arrows-right-left" class="milled-kanban__icon" />
         </button>
         <span class="milled-column__title" data-milled-column-title>{{ $title }}</span>
-        <span class="milled-column__count" data-milled-count></span>
+        <span class="milled-column__count" data-milled-count>{{ $count }}</span>
         <span class="milled-column__tools">
             <button type="button" class="milled-column__tool" data-action="rename-column" aria-label="{{ __('milled::milled.kanban.rename_column') }}" title="{{ __('milled::milled.kanban.rename') }}">
                 <milled:icon name="pencil-square" class="milled-kanban__icon" />

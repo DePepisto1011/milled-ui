@@ -276,9 +276,7 @@
 
 @media (prefers-reduced-motion: reduce) {
     .milled-color__field,
-    .milled-color__swatchbtn,
-    /* Altlast: der Carousel-Punkt hat seine Regel noch hier (gehört nach carousel.css) */
-    .milled-carousel__dot {
+    .milled-color__swatchbtn {
         transition: none;
     }
 }

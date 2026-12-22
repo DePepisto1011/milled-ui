@@ -10,13 +10,16 @@
       label   Zugänglicher Name des Sidebar-Knopfs (Standard: Sidebar ein-/ausklappen)
       toggle  false = ohne Sidebar-Knopf (z. B. Layout ohne Sidebar)
       sticky  false = scrollt mit (Standard: bleibt oben stehen)
+      tag     header | div: Element der Leiste (Standard: header); div, wenn darüber schon eine Kopfzeile (banner) steht
     Slots:
       default  Links neben dem Knopf, z. B. <milled:breadcrumbs>
       actions  Rechts, z. B. Status, Suche oder Benutzermenü
 --}}
-@props(['label' => __('milled::milled.common.toggle_sidebar'), 'toggle' => true, 'sticky' => true])
+@props(['label' => __('milled::milled.common.toggle_sidebar'), 'toggle' => true, 'sticky' => true, 'tag' => 'header'])
 
-<header {{ $attributes->class(['milled-topbar', 'milled-topbar--sticky' => $sticky]) }}>
+@php $tag = $tag === 'div' ? 'div' : 'header'; @endphp
+
+<{{ $tag }} {{ $attributes->class(['milled-topbar', 'milled-topbar--sticky' => $sticky]) }}>
     @if ($toggle)
         <button
             type="button"
@@ -28,7 +31,7 @@
             x-bind:aria-controls="typeof sidebarId === 'undefined' ? null : sidebarId"
             x-on:click="typeof toggleSidebar === 'function' ? toggleSidebar() : $dispatch('milled-sidebar-collapse')"
         >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="4" width="18" height="16" rx="2.5" />
                 <path d="M9 4v16" />
             </svg>
@@ -37,4 +40,4 @@
     @endif
     <div class="milled-topbar__start">{{ $slot }}</div>
     @isset($actions)<div class="milled-topbar__end">{{ $actions }}</div>@endisset
-</header>
+</{{ $tag }}>

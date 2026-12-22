@@ -1,7 +1,8 @@
 {{--
-    Milled – Link in Nav-Menü und Mega-Menü
+    Milled - Link in Nav-Menü und Mega-Menü
 
     Ein Link mit optionalem Icon und einer Zeile Beschreibung darunter.
+    Der aktuelle Eintrag wird wie bei <milled:nav-item> automatisch erkannt, wenn href zur aufgerufenen Adresse passt.
 
     Props:
       href         Ziel
@@ -9,15 +10,23 @@
       description  Beschreibung unter dem Titel (optional)
       badge        kleiner Hinweis neben dem Titel, z. B. "Neu" (optional)
       badge-variant  Farbe des Badges: neutral | primary | accent | success | warning | danger (Standard: primary)
-      current      true = aktuelle Seite (aria-current)
+      current      true = aktuelle Seite (aria-current); weglassen = automatisch erkennen
     Slots:
       default  Titel des Links
 --}}
-@props(['href', 'icon' => null, 'description' => null, 'badge' => null, 'badgeVariant' => 'primary', 'current' => false])
+@props(['href', 'icon' => null, 'description' => null, 'badge' => null, 'badgeVariant' => 'primary', 'current' => null])
 
-<a href="{{ $href }}" {{ $attributes->class(['milled-nav-link', 'milled-nav-link--plain' => ! $icon])->merge(['aria-current' => $current ? 'page' : null]) }}>
+@php
+    // Aktuell: ausdrücklich gesetzt oder die Adresse entspricht der aufgerufenen Seite (wie nav-item, Befund C4-32)
+    $isCurrent = $current;
+    if ($isCurrent === null && $href && ! str_starts_with($href, '#') && ! str_starts_with($href, 'javascript:')) {
+        $isCurrent = rtrim(request()->url(), '/') === rtrim(url($href), '/');
+    }
+@endphp
+
+<a href="{{ $href }}" {{ $attributes->class(['milled-nav-link', 'milled-nav-link--plain' => ! $icon])->merge(['aria-current' => $isCurrent ? 'page' : null]) }}>
     @if ($icon)
-        <span class="milled-nav-link__icon" aria-hidden="true"><milled:icon :name="$icon" class="size-5" /></span>
+        <span class="milled-nav-link__icon" aria-hidden="true"><milled:icon :name="$icon" /></span>
     @endif
     <span class="milled-nav-link__text">
         <span class="milled-nav-link__title">{{ $slot }}@if ($badge)<milled:badge :variant="$badgeVariant" size="sm">{{ $badge }}</milled:badge>@endif</span>

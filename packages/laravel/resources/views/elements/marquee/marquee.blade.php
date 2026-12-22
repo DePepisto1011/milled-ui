@@ -40,29 +40,8 @@
     {{ $attributes->class(['milled-marquee', 'milled-marquee--vertical' => $vertical, 'milled-marquee--reverse' => $reverse, 'milled-marquee--fade' => $fade, 'milled-marquee--pause-on-hover' => $pauseOnHover]) }}
     style="--milled-marquee-duration: {{ $duration }}s; --milled-marquee-gap: {{ $gap }}@if ($offset !== null); --milled-marquee-offset: {{ $offset }}@endif"
     @if ($label) role="group" aria-label="{{ $label }}" @endif
-    x-data="{
-        paused: false,
-        observer: null,
-        init() {
-            this.fill();
-            this.observer = new MutationObserver(() => this.fill());
-            this.observer.observe(this.$refs.source, { childList: true, subtree: true, characterData: true });
-        },
-        destroy() {
-            this.observer?.disconnect();
-        },
-        fill() {
-            const copy = this.$refs.source.cloneNode(true);
-            for (const element of [copy, ...copy.querySelectorAll('*')]) {
-                for (const { name } of [...element.attributes]) {
-                    if (['id', 'name', 'for', 'form'].includes(name) || /^(wire:|x-|x:|:)/.test(name) || name.startsWith('@')) {
-                        element.removeAttribute(name);
-                    }
-                }
-            }
-            this.$refs.copy.replaceChildren(...copy.childNodes);
-        },
-    }"
+    {{-- Verhalten: Alpine-Komponente milledMarquee (ui/src/elements/marquee/marquee.js, Bereinigung der Kopie in lib/marquee.js) --}}
+    x-data="milledMarquee"
     x-bind:data-paused="paused ? 'true' : null"
 >
     <div class="milled-marquee__track">
@@ -71,7 +50,7 @@
     </div>
 
     @if ($control)
-        <button type="button" class="milled-btn milled-btn--secondary milled-btn--sm milled-btn--icon milled-marquee__control" x-on:click="paused = ! paused" aria-pressed="false" aria-label="{{ __('milled::milled.marquee.pause') }}" x-bind:aria-pressed="paused ? 'true' : 'false'" x-bind:aria-label="paused ? @js(__('milled::milled.marquee.play')) : @js(__('milled::milled.marquee.pause'))">
+        <button type="button" class="milled-btn milled-btn--secondary milled-btn--sm milled-btn--icon milled-marquee__control" x-on:click="toggle()" aria-pressed="false" aria-label="{{ __('milled::milled.marquee.pause') }}" x-bind:aria-pressed="paused ? 'true' : 'false'" x-bind:aria-label="paused ? @js(__('milled::milled.marquee.play')) : @js(__('milled::milled.marquee.pause'))">
             <span class="milled-marquee__control-icon" x-show="! paused"><milled:icon name="pause" /></span>
             <span class="milled-marquee__control-icon" x-show="paused" x-cloak><milled:icon name="play" /></span>
         </button>

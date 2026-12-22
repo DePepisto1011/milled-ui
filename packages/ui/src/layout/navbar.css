@@ -1,11 +1,11 @@
-/* Milled – navbar */
+/* Milled - navbar */
 
 /* ---------- Navbar ---------- */
 .milled-navbar {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
-    padding: 0.75rem 1.25rem;
+    gap: var(--spacing-milled-6);
+    padding: var(--spacing-milled-3) var(--spacing-milled-5);
     font-family: var(--font-milled-sans);
     color: var(--color-milled-ink);
     background: var(--color-milled-surface);
@@ -23,20 +23,21 @@
 /* Senkrecht: Marke oben, Einträge untereinander, Aktionen unten */
 .milled-navbar--vertical {
     flex-direction: column;
-    gap: 0.75rem;
+    gap: var(--spacing-milled-3);
     align-items: stretch;
-    padding: 0.75rem;
+    padding: var(--spacing-milled-3);
     border-radius: var(--radius-milled-card);
 }
 
-.milled-navbar--vertical .milled-navbar__brand { padding: 0.25rem 0.75rem; }
+.milled-navbar--vertical .milled-navbar__brand { padding: var(--spacing-milled-1) var(--spacing-milled-3); }
 .milled-navbar--vertical .milled-navbar__nav { flex: 1 1 auto; flex-direction: column; align-items: stretch; }
 .milled-navbar--vertical .milled-navbar__actions { flex-direction: column; align-items: stretch; }
 
+/* Sticky-Kopfzeile: dieselbe Ebene wie der Site-Header (Befund C4-41) */
 .milled-navbar--sticky {
     position: sticky;
     top: 0;
-    z-index: 30;
+    z-index: var(--milled-z-header);
 }
 
 .milled-navbar--align-center .milled-navbar__nav { justify-content: center; }
@@ -44,11 +45,11 @@
 
 .milled-navbar .milled-navbar__toggle { display: none; }
 
-/* Schmale Bildschirme: Navigation hinter dem Menü-Knopf; Marke und Aktionen bleiben sichtbar */
-@media (max-width: 47.9375rem) {
+/* Schmale Bildschirme (unter 48rem, Befund C4-42): Navigation hinter dem Menü-Knopf; Marke und Aktionen bleiben sichtbar */
+@media (width < 48rem) {
     .milled-navbar--collapsible {
         flex-wrap: wrap;
-        gap: 0.5rem 1rem;
+        gap: var(--spacing-milled-2) var(--spacing-milled-4);
         border-radius: var(--radius-milled-input);
     }
 
@@ -64,30 +65,28 @@
     }
 
     .milled-navbar--collapsible .milled-navbar__nav[data-open='false'] { display: none; }
+
+    /* Ohne collapsible: in mehrere Zeilen umbrechen */
+    .milled-navbar:not(.milled-navbar--collapsible):not(.milled-navbar--vertical) { flex-wrap: wrap; row-gap: var(--spacing-milled-2); }
+    .milled-navbar:not(.milled-navbar--collapsible):not(.milled-navbar--vertical) .milled-navbar__nav { flex-wrap: wrap; }
 }
 
 .milled-navbar__brand {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    font-weight: 600;
+    gap: var(--spacing-milled-2);
+    font-weight: var(--font-weight-milled-semibold);
 }
 
 .milled-navbar__nav {
     display: flex;
     flex: 1;
     align-items: center;
-    gap: 0.25rem;
+    gap: var(--spacing-milled-1);
 }
 
 .milled-navbar__actions {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-}
-
-/* Ohne collapsible: auf schmalen Bildschirmen in mehrere Zeilen umbrechen */
-@media (max-width: 47.99rem) {
-    .milled-navbar:not(.milled-navbar--collapsible):not(.milled-navbar--vertical) { flex-wrap: wrap; row-gap: 0.5rem; }
-    .milled-navbar:not(.milled-navbar--collapsible):not(.milled-navbar--vertical) .milled-navbar__nav { flex-wrap: wrap; }
+    gap: var(--spacing-milled-2);
 }

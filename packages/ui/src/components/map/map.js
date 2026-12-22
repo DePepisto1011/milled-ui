@@ -313,6 +313,12 @@ export function map({ center = [0, 20], zoom = 1, minZoom = 0, maxZoom = 18, pit
                 text.className = 'milled-map__tooltip';
                 text.setAttribute('role', 'tooltip');
                 text.removeAttribute('data-part');
+                // Der Tooltip beschreibt den Punkt (Befund C5-47); ist er zugleich der Name, wäre er doppelt
+                if (text.textContent.trim() !== (item.dataset.name ?? '').trim()) {
+                    this.tipCount = (this.tipCount ?? 0) + 1;
+                    text.id = `${this.root.id || 'milled-map'}-tip-${this.tipCount}`;
+                    pin.setAttribute('aria-describedby', text.id);
+                }
                 element.appendChild(text);
             }
 
@@ -357,8 +363,10 @@ export function map({ center = [0, 20], zoom = 1, minZoom = 0, maxZoom = 18, pit
             this.popups.push(popup);
         },
 
+        /** Esc: Fenster der Markierungen und freie Fenster schließen (freie schließen sonst nur über ihren Knopf; Befund C5-48). */
         closePopups() {
             this.markers.forEach((marker) => marker.getPopup()?.isOpen() && marker.togglePopup());
+            this.popups.forEach((popup) => popup.isOpen?.() && popup.remove());
         },
 
         // ----- Bedienung -----

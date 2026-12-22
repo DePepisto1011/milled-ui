@@ -1,12 +1,12 @@
-/* Milled – team card */
+/* Milled - team card */
 
-/* ===== Team-Karte ===== */
+/* ===== Team-Karte (Innenabstand lg wie Stat-Card; Befund C5-78) ===== */
 .milled-team {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.25rem;
-    padding: 1.75rem 1.5rem;
+    gap: var(--spacing-milled-1);
+    padding: var(--milled-inset-lg);
     text-align: center;
     background: var(--color-milled-surface);
     border: 1px solid var(--color-milled-line);
@@ -14,19 +14,21 @@
 }
 
 .milled-team__name {
-    margin: 0.75rem 0 0;
-    font-size: 1rem;
-    font-weight: 600;
+    margin: var(--spacing-milled-3) 0 0;
+    font-size: var(--text-milled-md);
+    line-height: var(--text-milled-md--line-height);
+    font-weight: var(--font-weight-milled-semibold);
 }
 
 .milled-team__role {
     margin: 0;
-    font-size: 0.875rem;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-muted);
 }
 
 .milled-team__links {
     display: flex;
-    gap: 0.25rem;
-    margin-top: 0.75rem;
+    gap: var(--spacing-milled-1);
+    margin-top: var(--spacing-milled-3);
 }

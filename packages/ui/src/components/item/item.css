@@ -1,16 +1,26 @@
-/* Milled – item */
+/* Milled - item */
 
-/* ---------- Item ---------- */
+/* ---------- Item ----------
+   Zeile in einer Fläche (Karte), keine Zeile in einem Panel: deshalb nicht .milled-row (32, Panel-Radius), aber dieselben
+   Interaktions-Tokens (hover, Ring). Höhe aus der Matrix: control-xl (56) passt genau für Überschrift + Unterzeile
+   (20 + 20 + 2 × 8); die Dichte des Presets ist darin enthalten (Befund C5-59). */
 .milled-item-group,
 .milled-item:not(.milled-item-group .milled-item) {
     background: var(--color-milled-surface);
     border: 1px solid var(--color-milled-line);
     border-radius: var(--radius-milled-card);
-    box-shadow: var(--shadow-milled-surface);
+    box-shadow: var(--shadow-milled-1);
 }
 
-.milled-item-group {
-    overflow: hidden;
+/* Kein overflow: hidden mehr (schnitt Fokusringe der Aktionen ab, Befund C5-61): die Ecken bekommen die Items selbst */
+.milled-item-group > .milled-item:first-child {
+    border-start-start-radius: calc(var(--radius-milled-card) - 1px);
+    border-start-end-radius: calc(var(--radius-milled-card) - 1px);
+}
+
+.milled-item-group > .milled-item:last-child {
+    border-end-start-radius: calc(var(--radius-milled-card) - 1px);
+    border-end-end-radius: calc(var(--radius-milled-card) - 1px);
 }
 
 /* Die Breite des Items entscheidet über den Umbruch (auch in Modal oder Sidebar), nicht die des Bildschirms */
@@ -27,19 +37,51 @@
 
 .milled-item__inner {
     display: flex;
-    gap: 0.875rem;
+    gap: var(--spacing-milled-3);
     align-items: center;
-    min-height: 3.5rem;
-    padding: 0.625rem 1rem;
+    min-height: var(--milled-control-xl);
+    padding: var(--spacing-milled-2) var(--spacing-milled-4);
     font-family: var(--font-milled-sans);
 }
 
 @media (hover: hover) {
     .milled-item--link:hover {
-        background: var(--color-milled-sunken);
+        background: var(--color-milled-hover);
     }
 }
-.milled-item--link:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: -2px; }
+.milled-item--link:focus-visible { outline: var(--milled-ring-width) solid var(--color-milled-ring); outline-offset: calc(var(--milled-ring-width) * -1); }
+
+/* Stretched Link (Befund C5-60): der Link auf der Überschrift deckt die Zeile ab, die Aktionen liegen darüber */
+.milled-item--stretched {
+    position: relative;
+}
+
+.milled-item__link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.milled-item__link::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    content: '';
+}
+
+.milled-item__link:focus-visible {
+    /* Ersatz: der Ring sitzt an der ganzen Zeile (unten, :has), wie beim Link um die Zeile */
+    outline: none;
+}
+
+.milled-item--stretched:has(.milled-item__link:focus-visible) {
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: calc(var(--milled-ring-width) * -1);
+}
+
+.milled-item--stretched .milled-item__actions {
+    position: relative;
+    z-index: var(--milled-z-raised);
+}
 
 .milled-item__media {
     display: flex;
@@ -54,13 +96,15 @@
 }
 
 .milled-item__heading {
-    font-size: 0.875rem;
-    font-weight: 600;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
+    font-weight: var(--font-weight-milled-semibold);
     color: var(--color-milled-ink);
 }
 
 .milled-item__subheading {
-    font-size: 0.8125rem;
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
     color: var(--color-milled-muted);
 }
 
@@ -69,7 +113,7 @@
 .milled-item__inner:has(> .milled-item__subheading) {
     display: grid;
     grid-template-columns: auto 1fr auto;
-    column-gap: 0.875rem;
+    column-gap: var(--spacing-milled-3);
     row-gap: 0;
 }
 .milled-item__inner:has(> .milled-item__subheading) > .milled-item__media { grid-column: 1; grid-row: 1 / span 2; }
@@ -83,10 +127,12 @@
 .milled-item__actions {
     display: flex;
     flex: none;
-    gap: 0.5rem;
+    gap: var(--spacing-milled-2);
     align-items: center;
     margin-left: auto;
-    font-size: 0.875rem;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
+    font-variant-numeric: tabular-nums;
     color: var(--color-milled-muted);
 }
 

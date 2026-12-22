@@ -6,19 +6,15 @@
     display: inline-block;
 }
 
+/* Optik aus .milled-panel, Platzierung und Ein-/Ausblenden aus .milled-float--* (dropdown.css, wie beim Menü).
+   Innenabstand --milled-inset-md (16, Popover laut Token-Tabelle); Abstand zum Auslöser wie beim Menü. */
 .milled-popover__panel {
     position: absolute;
-    z-index: 50;
-    top: calc(100% + 0.5rem);
-    left: 0;
+    z-index: var(--milled-z-dropdown);
     min-width: 16rem;
-    padding: 1rem;
+    padding: var(--milled-inset-md);
     font-family: var(--font-milled-sans);
-    font-size: 0.875rem;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-ink);
-}
-
-.milled-popover__panel--end {
-    left: auto;
-    right: 0;
 }

@@ -6,7 +6,8 @@
     Warum: Das Scrollen bleibt ganz nativ (Mausrad, Touch mit Schwung, Tastatur, Suche im Browser, Sprünge zu Ankern, Screenreader). Die Komponente
            ändert nur das Aussehen und liest mit, wo noch Inhalt wartet. Ohne Angaben ist sie schlicht: Leiste sichtbar, kein Schatten, keine Knöpfe.
            Eine ausgeblendete Leiste (variant="hidden") sieht man mit der Maus nicht mehr; darum mit shadow oder buttons zusammen verwenden.
-           Sobald der Bereich scrollt, ist er per Tastatur fokussierbar (Pfeiltasten, Bild auf/ab).
+           Sobald der Bereich scrollt, ist er per Tastatur fokussierbar (Pfeiltasten, Bild auf/ab) und heißt dann wie label (ohne label
+           "Scrollbereich"). Stehen darin ohnehin fokussierbare Links (z. B. die Navigation der Sidebar), mit :focusable="false" abschalten.
 
     Knöpfe: Mit buttons erscheint am Rand, wo noch Inhalt wartet, eine Fläche in der Farbe der Umgebung (wird beim Laden aus dem ersten Elternelement mit
             Hintergrund gelesen, oder mit --milled-scroll-bg gesetzt); der Inhalt scrollt darunter weg. Der Pfeil steht mittig und ist fein, ohne eigene Fläche.
@@ -23,10 +24,11 @@
       scroll       smooth | instant: Verhalten der Knöpfe und Befehle (Standard: smooth, bei "Bewegung reduzieren" immer sofort)
       name         Name, damit sich der Bereich von außen steuern lässt: $dispatch('milled-scroll-area-do', { name: 'chat', action: 'bottom' }); Aktionen top, bottom, left, right, up, down
       label        Zugänglicher Name des Bereichs (macht ihn zur Region; empfohlen)
+      focusable    false = der Bereich wird nie selbst ein Tab-Stopp (Standard: true, sobald er scrollt)
     Slots:
       default  Der scrollende Inhalt
 --}}
-@props(['orientation' => 'vertical', 'variant' => 'always', 'size' => 'md', 'shadow' => false, 'buttons' => false, 'stick' => false, 'scroll' => 'smooth', 'name' => '', 'label' => null])
+@props(['orientation' => 'vertical', 'variant' => 'always', 'size' => 'md', 'shadow' => false, 'buttons' => false, 'stick' => false, 'scroll' => 'smooth', 'name' => '', 'label' => null, 'focusable' => true])
 
 @php
     $orientation = in_array($orientation, ['vertical', 'horizontal', 'both'], true) ? $orientation : 'vertical';
@@ -35,6 +37,8 @@
     $scroll = $scroll === 'instant' ? 'instant' : 'smooth';
     $vertical = $orientation !== 'horizontal';
     $horizontal = $orientation !== 'vertical';
+    $focusable = \Milled\Props::bool($focusable);
+    $fallbackLabel = __('milled::milled.scroll_area.label');
 @endphp
 
 <div
@@ -53,9 +57,16 @@
     <div
         x-ref="viewport"
         class="milled-scroll-area__viewport"
-        tabindex="0"
-        x-bind:tabindex="(overflowX || overflowY) ? 0 : null"
-        @if ($label) role="region" aria-label="{{ $label }}" @endif
+        {{-- Kein Tab-Stopp im Server-HTML: erst wenn wirklich etwas scrollt (Befund C4-54); dann mit Namen --}}
+        @if ($focusable)
+            x-bind:tabindex="(overflowX || overflowY) ? 0 : null"
+        @endif
+        @if ($label)
+            role="region" aria-label="{{ $label }}"
+        @elseif ($focusable)
+            x-bind:role="(overflowX || overflowY) ? 'group' : null"
+            x-bind:aria-label="(overflowX || overflowY) ? @js($fallbackLabel) : null"
+        @endif
         x-on:scroll.passive="onScroll()"
     >
         <div x-ref="content" class="milled-scroll-area__content">{{ $slot }}</div>
@@ -64,18 +75,18 @@
     @if ($buttons)
         @if ($vertical)
             <div class="milled-scroll-area__bar milled-scroll-area__bar--up" x-show="up" x-cloak x-transition.opacity.duration.200ms>
-                <button type="button" class="milled-scroll-area__button" aria-label="{{ __('milled::milled.scroll_area.up') }}" x-on:click="page('y', -1)"><milled:icon name="chevron-up" class="size-3.5" /></button>
+                <button type="button" class="milled-scroll-area__button" aria-label="{{ __('milled::milled.scroll_area.up') }}" x-on:click="page('y', -1)"><milled:icon name="chevron-up" /></button>
             </div>
             <div class="milled-scroll-area__bar milled-scroll-area__bar--down" x-show="down" x-cloak x-transition.opacity.duration.200ms>
-                <button type="button" class="milled-scroll-area__button" aria-label="{{ __('milled::milled.scroll_area.down') }}" x-on:click="page('y', 1)"><milled:icon name="chevron-down" class="size-3.5" /></button>
+                <button type="button" class="milled-scroll-area__button" aria-label="{{ __('milled::milled.scroll_area.down') }}" x-on:click="page('y', 1)"><milled:icon name="chevron-down" /></button>
             </div>
         @endif
         @if ($horizontal)
             <div class="milled-scroll-area__bar milled-scroll-area__bar--left" x-show="left" x-cloak x-transition.opacity.duration.200ms>
-                <button type="button" class="milled-scroll-area__button" aria-label="{{ __('milled::milled.scroll_area.left') }}" x-on:click="page('x', -1)"><milled:icon name="chevron-left" class="size-3.5" /></button>
+                <button type="button" class="milled-scroll-area__button" aria-label="{{ __('milled::milled.scroll_area.left') }}" x-on:click="page('x', -1)"><milled:icon name="chevron-left" /></button>
             </div>
             <div class="milled-scroll-area__bar milled-scroll-area__bar--right" x-show="right" x-cloak x-transition.opacity.duration.200ms>
-                <button type="button" class="milled-scroll-area__button" aria-label="{{ __('milled::milled.scroll_area.right') }}" x-on:click="page('x', 1)"><milled:icon name="chevron-right" class="size-3.5" /></button>
+                <button type="button" class="milled-scroll-area__button" aria-label="{{ __('milled::milled.scroll_area.right') }}" x-on:click="page('x', 1)"><milled:icon name="chevron-right" /></button>
             </div>
         @endif
     @endif

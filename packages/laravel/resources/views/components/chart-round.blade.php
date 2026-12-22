@@ -97,10 +97,12 @@
 
         $tipOn = $tooltip;
         $tip = $tipOn ? ['slices' => array_map(fn ($s) => ['name' => $s['name'], 'color' => $s['color'], 'value' => $s['text']], $slices)] : null;
+        $uid = \Milled\Milled::id('chart', $attributes);
     @endphp
 
-    <figure @if ($animate || $tipOn) x-data="milledChart(@js(['animate' => (bool) $animate]))" @endif @if ($tipOn) data-milled-chart-tip="{{ json_encode($tip) }}" x-bind:data-hover="active !== null" @endif @if ($palette !== '') style="{{ $palette }}" @endif {{ $attributes->class(['milled-chart', 'milled-chart--round', "milled-chart--{$type}"]) }}>
-        <svg @if ($tipOn) x-ref="svg" @endif viewBox="0 0 {{ $size }} {{ round($viewHeight, 2) }}" role="img" aria-label="{{ $label }}" style="max-width: {{ $size }}px; margin-inline: auto">
+    {{-- Mit Tooltip fokussierbar: Pfeile wählen das Segment (Befund C5-20); den Namen liefert die Beschriftung der Datentabelle --}}
+    <figure @if ($animate || $tipOn) x-data="milledChart(@js(['animate' => (bool) $animate]))" @endif @if ($tipOn) data-milled-chart-tip="{{ json_encode($tip) }}" x-bind:data-hover="active !== null" tabindex="0" x-on:keydown="key($event)" x-on:blur="leave()" @endif aria-labelledby="{{ $uid }}-caption" @if ($palette !== '') style="{{ $palette }}" @endif {{ $attributes->class(['milled-chart', 'milled-chart--round', "milled-chart--{$type}"]) }}>
+        <svg @if ($tipOn) x-ref="svg" @endif viewBox="0 0 {{ $size }} {{ round($viewHeight, 2) }}" aria-hidden="true" class="milled-chart__svg--fixed" style="--milled-chart-max: {{ $size }}px">
             <g class="milled-chart__plot">
                 @foreach ($slices as $i => $slice)
                     @if ($ring)
@@ -129,7 +131,7 @@
         </svg>
 
         @if ($tipOn)
-            <div class="milled-chart__tooltip" style="display: none" x-show="active !== null" x-bind:style="tipStyle" aria-hidden="true">
+            <div class="milled-chart__tooltip" x-cloak x-show="active !== null" x-bind:style="tipStyle" aria-hidden="true">
                 <template x-for="row in rows" x-bind:key="row.name">
                     <div class="milled-chart__tooltip-row">
                         <i class="milled-chart__tooltip-dot" x-bind:style="'background:' + row.color"></i>
@@ -143,7 +145,8 @@
         @if ($legend && ($count > 1 || ! $ring))
             <figcaption class="milled-chart__legend milled-chart__legend--values">
                 @foreach ($slices as $i => $slice)
-                    <span><i class="milled-chart__swatch milled-chart__s{{ ($i % 5) + 1 }}"></i>{{ $slice['name'] }} <b>{{ $ring ? $percent($slice['fraction']) : $percent($slice['fraction']) }}</b></span>
+                    {{-- Ringe (radial, gauge) zeigen ihren Wert samt Einheit wie Tooltip und Tabelle; Anteile (donut, pie) den Prozentwert --}}
+                    <span><i class="milled-chart__swatch milled-chart__s{{ ($i % 5) + 1 }}"></i>{{ $slice['name'] }} <b>{{ $ring ? $slice['text'] : $percent($slice['fraction']) }}</b></span>
                 @endforeach
             </figcaption>
         @endif
@@ -151,7 +154,7 @@
         {{-- Daten als Tabelle für Screenreader --}}
         <div class="milled-sr-only">
             <table>
-                <caption>{{ $label }}</caption>
+                <caption id="{{ $uid }}-caption">{{ $label }}</caption>
                 <thead><tr><th>{{ __('milled::milled.chart.position') }}</th><th>{{ __('milled::milled.chart.value') }}</th></tr></thead>
                 <tbody>
                     @foreach ($slices as $slice)

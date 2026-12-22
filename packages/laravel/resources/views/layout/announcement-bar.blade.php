@@ -13,7 +13,7 @@
       variant   ink | primary | subtle (Standard: ink = Textfarbe als Fläche)
       label     Zugänglicher Name der Leiste (Standard: Hinweise)
 --}}
-@props(['items' => [], 'rotate' => true, 'interval' => 5000, 'variant' => 'ink', 'label' => 'Hinweise'])
+@props(['items' => [], 'rotate' => true, 'interval' => 5000, 'variant' => 'ink', 'label' => null])
 
 @php
     $items = array_values((array) $items);
@@ -21,6 +21,7 @@
     $variant = in_array($variant, ['ink', 'primary', 'subtle'], true) ? $variant : 'ink';
     $rotating = $rotate && $count > 1;
     $interval = max(1500, (int) $interval);
+    $label ??= __('milled::milled.announcement.label');
 @endphp
 
 @if ($count > 0)
@@ -54,7 +55,7 @@
                 @foreach ($items as $nummer => $item)
                     <div
                         class="milled-announcement__item"
-                        @if ($nummer > 0) style="display: none" @endif
+                        @if ($nummer > 0) x-cloak @endif
                         x-show="i === {{ $nummer }}"
                         x-transition:enter="milled-announcement__enter"
                         x-transition:enter-start="milled-announcement__enter-start"

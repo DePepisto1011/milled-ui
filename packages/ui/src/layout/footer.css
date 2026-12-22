@@ -1,33 +1,46 @@
-/* Milled – footer */
+/* Milled - footer */
 
 /* ===== Footer ===== */
 .milled-footer {
-    padding: 3rem 1.5rem 2rem;
+    padding: var(--spacing-milled-12) var(--spacing-milled-6) var(--spacing-milled-8);
     background: var(--color-milled-bg);
     border-top: 1px solid var(--color-milled-line);
 }
 
+/* Die Navigation um die Link-Spalten (footer.blade.php) teilt das Raster mit der Marke */
+.milled-footer__nav {
+    display: contents;
+}
+
 .milled-footer__grid {
     display: grid;
-    gap: 2rem;
+    gap: var(--spacing-milled-8);
     /* Breite des Inhalts; in der App über --milled-site-max änderbar (gleicher Wert für Kopf, Inhalt und Fuß) */
     max-width: var(--milled-site-max, 72rem);
     margin: 0 auto;
     grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
 }
 
+/* Marke: auf schmalen Bildschirmen eine volle Zeile (sonst erzwingt span 2 eine zweite Spalte, Befund C4-59) */
 .milled-footer__brand {
-    grid-column: span 2;
+    grid-column: 1 / -1;
     max-width: 22rem;
-    font-size: 0.875rem;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-muted);
 }
 
+@media (width >= 40rem) {
+    .milled-footer__brand { grid-column: span 2; }
+}
+
 .milled-footer__title {
-    margin: 0 0 0.75rem;
+    margin: 0 0 var(--spacing-milled-3);
     font-family: var(--font-milled-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.05em;
+    font-size: var(--text-milled-2xs);
+    line-height: var(--text-milled-2xs--line-height);
+    font-weight: var(--font-weight-milled-medium);
+    letter-spacing: var(--tracking-milled-caps);
     text-transform: uppercase;
     color: var(--color-milled-muted);
 }
@@ -35,16 +48,18 @@
 .milled-footer__links {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: var(--spacing-milled-2);
     margin: 0;
     padding: 0;
     list-style: none;
-    font-size: 0.875rem;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
 }
 
 .milled-footer__links a {
     color: var(--color-milled-ink);
     text-decoration: none;
+    transition: color var(--milled-duration-fast) var(--ease-milled-standard);
 }
 
 @media (hover: hover) {
@@ -56,9 +71,10 @@
 .milled-footer__bottom {
     /* Breite des Inhalts; in der App über --milled-site-max änderbar (gleicher Wert für Kopf, Inhalt und Fuß) */
     max-width: var(--milled-site-max, 72rem);
-    margin: 2rem auto 0;
-    padding-top: 1.5rem;
-    font-size: 0.8125rem;
+    margin: var(--spacing-milled-8) auto 0;
+    padding-top: var(--spacing-milled-6);
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
     color: var(--color-milled-muted);
     border-top: 1px solid var(--color-milled-line);
     /* Copyright links, Slot "bottom" gegenüber rechts (bricht auf kleinen Bildschirmen um) */
@@ -66,5 +82,5 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem 1.5rem;
+    gap: var(--spacing-milled-2) var(--spacing-milled-6);
 }

@@ -22,7 +22,8 @@
     }
 @endphp
 
-<li draggable="true" tabindex="0" data-milled-card data-id="{{ $id }}" aria-roledescription="{{ __('milled::milled.common.draggable_item') }}" {{ $attributes->class('milled-card-item') }}>
+{{-- aria-describedby zeigt auf den Bedienhinweis der Liste; <milled:sortable> setzt seine ID für den Platzhalter ein --}}
+<li draggable="true" tabindex="0" data-milled-card data-id="{{ $id }}" aria-roledescription="{{ __('milled::milled.common.draggable_item') }}" aria-describedby="__milled-kanban-hint__" {{ $attributes->class('milled-card-item') }}>
     <milled:icon name="bars-3" class="milled-card-item__grip" />
     <span>{{ $slot }}</span>
 </li>

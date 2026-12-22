@@ -52,6 +52,11 @@
         'x-on:dragend' => 'end()',
         'x-on:keydown' => 'key($event)',
     ]);
+
+    // Ein Bedienhinweis je Board; jede Karte verweist per aria-describedby darauf (Befund C5-26). Die Karten kennen die ID nicht
+    // (@aware sieht keine berechneten Werte), deshalb setzt das Board sie für den Platzhalter ein.
+    $hintId = ($attributes->get('id') ?: \Milled\Milled::id('kanban', $attributes)).'-hint';
+    $withHint = fn ($html) => new \Illuminate\Support\HtmlString(str_replace('__milled-kanban-hint__', e($hintId), (string) $html));
 @endphp
 
 @if ($editable)
@@ -69,11 +74,11 @@
         x-bind:data-editing="editing ? 'true' : 'false'"
         data-editing="false"
     >
-        <div class="milled-widget-board__bar">
+        <div class="milled-kanban-board__bar">
             <milled:switch :label="__('milled::milled.kanban.customize')" x-bind:checked="editing" x-on:change="toggleEditing()" />
         </div>
         <div x-ref="board" x-bind:class="editing ? 'milled-kanban--editable' : ''" {{ $attributes->class('milled-kanban') }}>
-            {{ $slot }}
+            {{ $withHint($slot) }}
             <button type="button" class="milled-kanban__add-column" data-milled-add-column>
                 <milled:icon name="plus" class="milled-kanban__icon" /> {{ __('milled::milled.kanban.add_column') }}
             </button>
@@ -82,11 +87,12 @@
         <template data-milled-column-template><milled:kanban-column id="__neu__" :title="__('milled::milled.kanban.new_column')" /></template>
         <template data-milled-card-template>
             @isset($newCard)
-                {{ $newCard }}
+                {{ $withHint($newCard) }}
             @else
-                <milled:kanban-card id="__neu__"><span class="milled-card-item__title" data-milled-card-title></span></milled:kanban-card>
+                <milled:kanban-card id="__neu__" :hint="$hintId"><span class="milled-card-item__title" data-milled-card-title></span></milled:kanban-card>
             @endisset
         </template>
+        <p id="{{ $hintId }}" class="milled-sr-only">{{ __('milled::milled.kanban.keyboard_hint') }}</p>
         <p class="milled-sr-only" aria-live="polite" x-text="status"></p>
     </div>
 @else
@@ -95,7 +101,8 @@
         {{ $drag }}
         {{ $attributes->class('milled-kanban') }}
     >
-        {{ $slot }}
+        {{ $withHint($slot) }}
+        <p id="{{ $hintId }}" class="milled-sr-only">{{ __('milled::milled.kanban.keyboard_hint') }}</p>
         <p class="milled-sr-only" aria-live="polite" x-text="status"></p>
     </div>
 @endif

@@ -35,6 +35,7 @@
       header       default | gray: grau getönter Tabellenkopf (Standard: default)
       sticky-header  true = Kopfzeile bleibt beim Scrollen oben stehen (mit max-height)
       max-height   höchste Höhe des Tabellenbereichs als CSS-Wert, z. B. 24rem; darüber scrollt er senkrecht
+      size         sm | md | lg: Zeilenhöhe 32 (dicht) | 40 (Standard) | 48 (luftig)
 
     Slots:
       default  <milled:table-columns> (Kopf) und <milled:table-rows> (Zeilen)
@@ -56,9 +57,17 @@
     'header' => 'default',
     'stickyHeader' => false,
     'maxHeight' => null,
+    'size' => 'md',
 ])
 
 @php
+    $size = match ($size) {
+        'xs', 'sm' => 'sm',
+        'lg', 'xl' => 'lg',
+        default => 'md',
+    };
+    // Nur einfache CSS-Längen (24rem, 60vh, calc(100vh - 8rem)) als Variable: keine Zeichen, mit denen weitere Eigenschaften entstehen
+    $maxHeight = is_string($maxHeight) && preg_match('/^[\w.%() +\-*\/]+$/', trim($maxHeight)) ? trim($maxHeight) : null;
     $hasFilters = isset($filters) && trim((string) $filters) !== '';
     $hasActions = isset($actions) && trim((string) $actions) !== '';
     $showToolbar = $searchable || $columns || $hasFilters || $hasActions;
@@ -84,34 +93,34 @@
         <div class="milled-table-toolbar">
             <div class="milled-table-toolbar__start">
                 @if ($searchable)
-                    <div class="w-full sm:w-60">
+                    <div class="milled-table-toolbar__search">
                         <milled:input type="search" size="sm" placeholder="{{ $placeholder }}" :aria-label="__('milled::milled.table.search')" x-model="query" x-on:input="filter()" />
                     </div>
                 @endif
                 @if ($hasFilters)
                     {{ $filters }}
                     <milled:button variant="ghost" size="sm" x-show="activeFilters() > 0" x-cloak x-on:click="clearAll()">
-                        <milled:icon name="x-mark" class="size-4" /> {{ __('milled::milled.table.reset_filters') }}
+                        <milled:icon name="x-mark" /> {{ __('milled::milled.table.reset_filters') }}
                     </milled:button>
                 @endif
             </div>
             <div class="milled-table-toolbar__end">
                 @if ($searchable || $hasFilters)
-                    <span class="font-milled-mono text-xs text-milled-muted" aria-live="polite"><span x-text="visible"></span> {{ __('milled::milled.table.entries') }}</span>
+                    <span class="milled-table__entries" aria-live="polite"><span x-text="visible"></span> {{ __('milled::milled.table.entries') }}</span>
                 @endif
                 {{ $actions ?? '' }}
                 @if ($columns)
                     <milled:dropdown placement="bottom-end">
                         <x-slot:trigger>
                             <milled:button variant="secondary" size="sm">
-                                <milled:icon name="adjustments-horizontal" class="size-4" /> Spalten
+                                <milled:icon name="adjustments-horizontal" /> {{ __('milled::milled.table.columns_button') }}
                                 <span class="milled-table__count" x-show="hiddenCount() > 0" x-cloak x-text="columns.length - hiddenCount() + '/' + columns.length"></span>
                             </milled:button>
                         </x-slot:trigger>
                         <milled:menu-label>{{ __('milled::milled.table.columns') }}</milled:menu-label>
                         <template x-for="column in hideableColumns()" x-bind:key="column.key">
                             <button type="button" role="menuitemcheckbox" tabindex="-1" class="milled-menu-item" x-bind:aria-checked="column.shown ? 'true' : 'false'" x-on:click="toggleColumn(column.key)">
-                                <span class="milled-menu-check" aria-hidden="true"><milled:icon name="check" class="size-4" /></span>
+                                <span class="milled-menu-check" aria-hidden="true"><milled:icon name="check" /></span>
                                 <span x-text="column.label"></span>
                             </button>
                         </template>
@@ -127,13 +136,13 @@
         x-ref="scroll"
         data-milled-scroll
         class="milled-table-scroll"
-        @if ($maxHeight) style="max-height: {{ $maxHeight }}; overflow-y: auto" @endif
+        @if ($maxHeight) data-max-height style="--milled-table-max-height: {{ $maxHeight }}" @endif
         x-on:scroll.passive="updateScroll()"
         x-on:resize.window="updateScroll()"
         x-bind:data-scroll-start="canScrollStart ? 'true' : 'false'"
         x-bind:data-scroll-end="canScrollEnd ? 'true' : 'false'"
     >
-        <table {{ $attributes->class(['milled-table', 'milled-table--selectable' => $selectable !== '', 'milled-table--striped' => $striped, 'milled-table--header-gray' => $header === 'gray', 'milled-table--sticky-header' => $stickyHeader, 'milled-table--sticky-first' => in_array($sticky, ['first', 'both'], true), 'milled-table--sticky-last' => in_array($sticky, ['last', 'both'], true)]) }}>
+        <table {{ $attributes->class(['milled-table', 'milled-table--'.$size => $size !== 'md', 'milled-table--selectable' => $selectable !== '', 'milled-table--striped' => $striped, 'milled-table--header-gray' => $header === 'gray', 'milled-table--sticky-header' => $stickyHeader, 'milled-table--sticky-first' => in_array($sticky, ['first', 'both'], true), 'milled-table--sticky-last' => in_array($sticky, ['last', 'both'], true)]) }}>
             @if ($caption)<caption class="milled-sr-only">{{ $caption }}</caption>@endif
             {!! $content !!}
         </table>

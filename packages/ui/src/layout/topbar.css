@@ -1,61 +1,70 @@
-/* Milled – topbar */
+/* Milled - topbar */
 
-/* ---------- Topbar (Leiste über dem Hauptbereich) ---------- */
+/* ---------- Topbar (Leiste über dem Hauptbereich) ----------
+   Höhe 56 px wie der Site-Header: Knopf sm (32) plus 12 oben und unten (Befund C4-43) */
 .milled-topbar {
     display: flex;
-    gap: 0.75rem;
+    gap: var(--spacing-milled-3);
     align-items: center;
-    min-height: 3.5rem;
-    padding: 0.5rem 1rem;
+    min-height: var(--milled-header-height, 3.5rem);
+    padding: var(--spacing-milled-2) var(--spacing-milled-4);
     font-family: var(--font-milled-sans);
-    font-size: 0.875rem;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-ink);
     background: var(--color-milled-bg);
     border-bottom: 1px solid var(--color-milled-line);
 }
 
-/* Bleibt beim Scrollen oben; liegt unter aufklappenden Menüs der Sidebar (z-index 30) */
+/* Bleibt beim Scrollen oben; liegt unter aufklappenden Menüs der Sidebar (Ebene header) */
 .milled-topbar--sticky {
     position: sticky;
     top: 0;
-    z-index: 20;
+    z-index: var(--milled-z-sticky);
 }
 
+/* Sidebar-Knopf: Icon-Only sm (32), gleicher Radius wie der Einklapp-Knopf der Sidebar (Befund C4-25).
+   Der negative Rand setzt das Symbol optisch bündig mit dem Seitenrand darunter. */
 .milled-topbar__toggle {
+    --milled-icon-size: var(--milled-icon-lg);
     display: inline-flex;
     flex: none;
     align-items: center;
     justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    margin-left: -0.375rem;
+    width: var(--milled-control-sm);
+    height: var(--milled-control-sm);
+    margin-left: calc(-1 * var(--spacing-milled-1));
     padding: 0;
     color: var(--color-milled-muted);
     cursor: pointer;
     background: transparent;
     border: 0;
-    border-radius: var(--radius-milled-input);
+    border-radius: var(--radius-milled-control);
+    transition:
+        background-color var(--milled-duration-fast) var(--ease-milled-standard),
+        color var(--milled-duration-fast) var(--ease-milled-standard);
 }
+
+.milled-topbar__toggle svg { width: var(--milled-icon-size); height: var(--milled-icon-size); flex: none; }
 
 @media (hover: hover) {
     .milled-topbar__toggle:hover {
         color: var(--color-milled-ink);
-        background: var(--color-milled-sunken);
+        background: var(--color-milled-hover);
     }
 }
-.milled-topbar__toggle:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; }
 
 .milled-topbar__separator {
     flex: none;
     width: 1px;
-    height: 1rem;
+    height: var(--spacing-milled-4);
     background: var(--color-milled-line-strong);
 }
 
 .milled-topbar__start {
     display: flex;
     flex: 1;
-    gap: 0.75rem;
+    gap: var(--spacing-milled-3);
     align-items: center;
     min-width: 0;
 }
@@ -63,7 +72,7 @@
 .milled-topbar__end {
     display: flex;
     flex: none;
-    gap: 0.75rem;
+    gap: var(--spacing-milled-3);
     align-items: center;
 }
 
@@ -73,20 +82,20 @@
 .milled-topbar .milled-breadcrumbs li { white-space: nowrap; }
 .milled-topbar .milled-breadcrumbs li:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
-@media (max-width: 39.99rem) {
+@media (width < 40rem) {
     .milled-topbar .milled-breadcrumbs li:not(:last-child) { display: none; }
 }
 
-/* Seitenrand wie beim Hauptbereich (1rem, ab sm 1.5rem, ab xl 2rem), damit Topbar und Inhalt bündig sind */
-@media (min-width: 40rem) {
-    .milled-topbar { padding-inline: 1.5rem; }
+/* Seitenrand wie beim Hauptbereich (16, ab sm 24, ab xl 32), damit Topbar und Inhalt bündig sind */
+@media (width >= 40rem) {
+    .milled-topbar { padding-inline: var(--spacing-milled-6); }
 }
 
-@media (min-width: 80rem) {
-    .milled-topbar { padding-inline: 2rem; }
+@media (width >= 80rem) {
+    .milled-topbar { padding-inline: var(--spacing-milled-8); }
 }
 
-@media (min-width: 64rem) {
+@media (width >= 64rem) {
 
     /* Am Desktop gibt es ohne collapsible nichts einzuklappen: Knopf und Trennstrich ausblenden */
     .milled-shell[data-collapsible='false'] .milled-topbar__toggle,

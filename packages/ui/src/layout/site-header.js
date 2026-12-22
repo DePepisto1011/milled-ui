@@ -5,7 +5,7 @@ import { focusables } from '../lib/focus.js';
 import { createOverlay } from '../lib/overlay.js';
 
 /** Ab dieser Breite zeigt die Kopfzeile die normale Navigation, das Handy-Menü ist dann ausgeblendet (site-header.css). */
-const DESKTOP = '(min-width: 768px)';
+const DESKTOP = '(min-width: 48rem)';
 
 /**
  * Kopfzeile: merkt sich, ob das Handy-Menü offen ist (open, per x-model an <milled:menu-toggle> gekoppelt) und ob die Seite

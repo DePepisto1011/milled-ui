@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cycleFocus, nextFocusIndex, trapFocus } from '../src/lib/focus.js';
+import { cycleFocus, nextFocusIndex, stepIndex, trapFocus } from '../src/lib/focus.js';
 
 /** Minimaler Container mit fokussierbaren Elementen; merkt sich, welches den Fokus bekommt. */
 function fakeRoot(count) {
@@ -87,4 +87,14 @@ test('trapFocus: andere Tasten bleiben unberührt', () => {
     trapFocus(root, enter, doc);
     assert.equal(doc.activeElement, items[1]);
     assert.equal(enter.prevented, false);
+});
+
+test('stepIndex: Pfeile gehen mit Umbruch weiter, Pos1 und Ende springen an die Enden', () => {
+    assert.equal(stepIndex(0, 1, 3), 1);
+    assert.equal(stepIndex(2, 1, 3), 0);
+    assert.equal(stepIndex(0, -1, 3), 2);
+    assert.equal(stepIndex(-1, 1, 3), 0);
+    assert.equal(stepIndex(1, 'first', 3), 0);
+    assert.equal(stepIndex(1, 'last', 3), 2);
+    assert.equal(stepIndex(0, 1, 0), -1);
 });

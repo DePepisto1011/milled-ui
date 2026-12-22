@@ -1,16 +1,17 @@
-/* Milled – toc (Sprungnavigation "Auf dieser Seite") */
+/* Milled - toc (Sprungnavigation "Auf dieser Seite") */
 .milled-toc {
     font-family: var(--font-milled-sans);
-    font-size: 0.8125rem;
-    line-height: 1.35;
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
 }
 
 .milled-toc__title {
-    margin: 0 0 0.5rem;
-    padding-left: 0.75rem;
+    margin: 0 0 var(--spacing-milled-2);
+    padding-left: var(--spacing-milled-3);
     font-family: var(--font-milled-mono);
-    font-size: 11px;
-    letter-spacing: 0.05em;
+    font-size: var(--text-milled-2xs);
+    line-height: var(--text-milled-2xs--line-height);
+    letter-spacing: var(--tracking-milled-caps);
     text-transform: uppercase;
     color: var(--color-milled-muted);
 }
@@ -22,17 +23,17 @@
     border-left: 1px solid var(--color-milled-line);
 }
 
-/* Der aktive Eintrag legt seine Markierung über die Linie der Liste (margin-left: -1px) */
+/* Der aktive Eintrag legt seine Markierung über die Linie der Liste (margin-left: -1px); Zeile 20 + 2 × 4 = 28 px */
 .milled-toc__link {
     display: block;
     margin-left: -1px;
-    padding: 0.3125rem 0.75rem;
+    padding: var(--spacing-milled-1) var(--spacing-milled-3);
     border-left: 2px solid transparent;
     color: var(--color-milled-muted);
     text-decoration: none;
     transition:
-        color 120ms ease,
-        border-color 120ms ease;
+        color var(--milled-duration-fast) var(--ease-milled-standard),
+        border-color var(--milled-duration-fast) var(--ease-milled-standard);
 }
 
 @media (hover: hover) {
@@ -42,32 +43,25 @@
 }
 
 .milled-toc__link:focus-visible {
-    outline: 2px solid var(--color-milled-primary);
-    outline-offset: -2px;
-    border-radius: var(--radius-milled-input);
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: calc(-1 * var(--milled-ring-width));
+    border-radius: var(--radius-milled-small);
 }
 
 /* Unterpunkt (h3): eingerückt */
 .milled-toc__link--sub {
-    padding-left: 1.5rem;
+    padding-left: var(--spacing-milled-6);
 }
 
 .milled-toc__link--active {
     border-left-color: var(--color-milled-primary);
     color: var(--color-milled-primary-text);
-    font-weight: 500;
+    font-weight: var(--font-weight-milled-medium);
 }
 
 @media (hover: hover) {
     .milled-toc__link--active:hover {
         border-left-color: var(--color-milled-primary);
         color: var(--color-milled-primary-text);
-        font-weight: 500;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .milled-toc__link {
-        transition: none;
     }
 }

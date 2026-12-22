@@ -48,6 +48,7 @@
 @import "./elements/badge.css" layer(components);
 @import "./elements/alert.css" layer(components);
 @import "./components/toast.css" layer(components);
+@import "./components/flash.css" layer(components);
 @import "./elements/tooltip.css" layer(components);
 @import "./elements/avatar/avatar.css" layer(components);
 @import "./elements/image/image.css" layer(components);

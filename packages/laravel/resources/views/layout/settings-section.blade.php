@@ -1,20 +1,26 @@
 {{--
-    Milled – Einstellungs-Sektion
+    Milled - Einstellungs-Sektion
 
-    Links Titel und Erklärung, rechts die Felder in einer Karte.
+    Links Titel und Erklärung, rechts die Felder in einer Karte. Die Sektion ist über ihren Titel benannt (Bereich für Screenreader).
 
     Props:
       title  Titel der Sektion
       description  Erklärung unter dem Titel
+      level  Ebene der Überschrift 2-6 (Standard: 2)
     Slots:
       default  Die Felder
       actions  Knöpfe unten rechts, z. B. Speichern
 --}}
-@props(['title', 'description' => null])
+@props(['title', 'description' => null, 'level' => 2])
 
-<section {{ $attributes->class('milled-settings') }}>
+@php
+    $heading = min(6, max(2, (int) $level));
+    $titleId = $attributes->get('id') ? $attributes->get('id').'-title' : \Milled\Milled::id('settings', $attributes);
+@endphp
+
+<section {{ $attributes->class('milled-settings') }} aria-labelledby="{{ $titleId }}">
     <div>
-        <h2 class="milled-settings__title">{{ $title }}</h2>
+        <h{{ $heading }} id="{{ $titleId }}" class="milled-settings__title">{{ $title }}</h{{ $heading }}>
         @if ($description)<p class="milled-settings__description">{{ $description }}</p>@endif
     </div>
     <div class="milled-settings__body">

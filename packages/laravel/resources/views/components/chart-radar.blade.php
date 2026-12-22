@@ -66,10 +66,12 @@
                 'values' => array_map(fn ($k) => isset($values[$k]) ? $format($values[$k]).$unit : '–', range(0, $count - 1)),
             ])->values()->all(),
         ] : null;
+        $uid = \Milled\Milled::id('chart', $attributes);
     @endphp
 
-    <figure @if ($animate || $tipOn) x-data="milledChart(@js(['animate' => (bool) $animate]))" @endif @if ($tipOn) data-milled-chart-tip="{{ json_encode($tip) }}" x-bind:data-hover="active !== null" @endif style="--milled-chart-stroke: {{ (float) $stroke }}; {{ $palette }}" {{ $attributes->class(['milled-chart', 'milled-chart--radar', 'milled-chart--dots' => $dots]) }}>
-        <svg @if ($tipOn) x-ref="svg" x-on:pointermove="moveRadar($event)" x-on:pointerdown="moveRadar($event)" x-on:pointerleave="leave()" @endif viewBox="0 0 {{ $width }} {{ $viewHeight }}" role="img" aria-label="{{ $label }}" style="max-width: {{ $width }}px; margin-inline: auto">
+    {{-- Mit Tooltip fokussierbar: Pfeile drehen die aktive Achse (Befund C5-22); den Namen liefert die Beschriftung der Datentabelle --}}
+    <figure @if ($animate || $tipOn) x-data="milledChart(@js(['animate' => (bool) $animate]))" @endif @if ($tipOn) data-milled-chart-tip="{{ json_encode($tip) }}" x-bind:data-hover="active !== null" tabindex="0" x-on:keydown="key($event)" x-on:blur="leave()" @endif aria-labelledby="{{ $uid }}-caption" style="--milled-chart-stroke: {{ (float) $stroke }}; {{ $palette }}" {{ $attributes->class(['milled-chart', 'milled-chart--radar', 'milled-chart--dots' => $dots]) }}>
+        <svg @if ($tipOn) x-ref="svg" x-on:pointermove="moveRadar($event)" x-on:pointerdown="moveRadar($event)" x-on:pointerleave="leave()" @endif viewBox="0 0 {{ $width }} {{ $viewHeight }}" aria-hidden="true" class="milled-chart__svg--fixed" style="--milled-chart-max: {{ $width }}px; --milled-chart-origin: {{ $cx }}px {{ $cy }}px">
             {{-- Netz: Ringe, Speichen, Werte an der senkrechten Achse --}}
             @for ($l = 1; $l <= $levels; $l++)
                 <polygon class="milled-chart__grid milled-chart__ring" points="{{ $polygon(array_fill(0, $count, $R * $l / $levels)) }}" />
@@ -93,7 +95,7 @@
                         $s = array_search($name, $names, true);
                         $radii = array_map(fn ($k) => $R * min(1, max(0, (float) ($values[$k] ?? 0) / $max)), range(0, $count - 1));
                     @endphp
-                    <polygon class="milled-chart__radar-area milled-chart__s{{ ($s % 5) + 1 }}{{ $fill ? '' : ' milled-chart__radar-area--open' }}" points="{{ $polygon($radii) }}" style="transform-origin: {{ $cx }}px {{ $cy }}px; --milled-i: {{ $s }}" />
+                    <polygon class="milled-chart__radar-area milled-chart__s{{ ($s % 5) + 1 }}{{ $fill ? '' : ' milled-chart__radar-area--open' }}" points="{{ $polygon($radii) }}" style="--milled-i: {{ $s }}" />
                     @foreach ($radii as $k => $radius)
                         @php [$px, $py] = $point($k, $radius) @endphp
                         <circle class="milled-chart__point milled-chart__s{{ ($s % 5) + 1 }}" cx="{{ $px }}" cy="{{ $py }}" r="4" style="--milled-i: {{ $k }}; --milled-n: {{ $count }}" @if ($tipOn) x-bind:data-active="active === {{ $k }}" @endif />
@@ -103,7 +105,7 @@
         </svg>
 
         @if ($tipOn)
-            <div class="milled-chart__tooltip" style="display: none" x-show="active !== null" x-bind:style="tipStyle" aria-hidden="true">
+            <div class="milled-chart__tooltip" x-cloak x-show="active !== null" x-bind:style="tipStyle" aria-hidden="true">
                 <div class="milled-chart__tooltip-title" x-show="title" x-text="title"></div>
                 <template x-for="row in rows" x-bind:key="row.name">
                     <div class="milled-chart__tooltip-row">
@@ -126,7 +128,7 @@
         {{-- Daten als Tabelle für Screenreader --}}
         <div class="milled-sr-only">
             <table>
-                <caption>{{ $label }}</caption>
+                <caption id="{{ $uid }}-caption">{{ $label }}</caption>
                 <thead><tr><th>{{ __('milled::milled.chart.position') }}</th>@foreach ($names as $name)<th>{{ $name }}</th>@endforeach</tr></thead>
                 <tbody>
                     @for ($k = 0; $k < $count; $k++)

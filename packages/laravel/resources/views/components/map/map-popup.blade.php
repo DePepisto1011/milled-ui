@@ -8,11 +8,12 @@
       latitude      Breitengrad (Pflicht)
       longitude     Längengrad (Pflicht)
       name          Name für Ereignisse (Standard: leer)
-      close-button  true = Schließen-Knopf; beim Schließen kommt das Ereignis milled-map-popup-close (Standard: false)
+      close-button  true = Schließen-Knopf; beim Schließen kommt das Ereignis milled-map-popup-close (Standard: true).
+                    Esc schließt das Fenster ebenfalls; mit false bleibt es nur per Esc schließbar
     Slots:
       default  Inhalt des Fensters
 --}}
-@props(['latitude', 'longitude', 'name' => null, 'closeButton' => false])
+@props(['latitude', 'longitude', 'name' => null, 'closeButton' => true])
 
 <div hidden data-milled-map-item="popup" data-lat="{{ (float) $latitude }}" data-lng="{{ (float) $longitude }}" data-name="{{ $name }}" data-close-button="{{ filter_var($closeButton, FILTER_VALIDATE_BOOLEAN) ? 'true' : 'false' }}">
     <div data-part="popup">{{ $slot }}</div>

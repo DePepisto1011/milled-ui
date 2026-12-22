@@ -1,19 +1,50 @@
-/* Milled – toast */
+/* Milled - toast */
 
 /* ---------- Toast ---------- */
 .milled-toasts {
+    --milled-toasts-edge: var(--spacing-milled-4);
     position: fixed;
-    z-index: 80;
+    z-index: var(--milled-z-toast);
     display: flex;
     flex-direction: column;
-    gap: 0.625rem;
-    width: min(24rem, calc(100vw - 2rem));
+    gap: var(--spacing-milled-2);
+    width: min(24rem, calc(100vw - 2 * var(--milled-toasts-edge)));
     pointer-events: none;
 }
 
-.milled-toasts--bottom-right { right: 1rem; bottom: 1rem; }
-.milled-toasts--bottom-left { left: 1rem; bottom: 1rem; }
-.milled-toasts--top-right { right: 1rem; top: 1rem; flex-direction: column-reverse; }
-.milled-toasts--top-left { left: 1rem; top: 1rem; flex-direction: column-reverse; }
+.milled-toasts--bottom-right { right: var(--milled-toasts-edge); bottom: var(--milled-toasts-edge); }
+.milled-toasts--bottom-left { left: var(--milled-toasts-edge); bottom: var(--milled-toasts-edge); }
+.milled-toasts--top-right { right: var(--milled-toasts-edge); top: var(--milled-toasts-edge); flex-direction: column-reverse; }
+.milled-toasts--top-left { left: var(--milled-toasts-edge); top: var(--milled-toasts-edge); flex-direction: column-reverse; }
 
-/* Die einzelne Meldung ist ein schwebendes Alert (siehe elements/alert.css): .milled-alert .milled-alert--floating */
+/* Ist unten eine Action Bar zu sehen, stehen die Meldungen darüber statt sie zu verdecken (C3-51):
+   Abstand der Leiste (24) + ihre Höhe (48) + 12 */
+html:has(.milled-action-bar--fixed > .milled-action-bar__wrapper[data-open='true']) :is(.milled-toasts--bottom-right, .milled-toasts--bottom-left) {
+    bottom: calc(var(--spacing-milled-6) + var(--milled-control-lg) + var(--spacing-milled-3));
+}
+
+/* Die einzelne Meldung ist ein schwebendes Alert (siehe elements/alert.css): .milled-alert .milled-alert--floating.
+   Sie fängt Klicks ab, damit Schließen-Knopf und Pause bei Mausberührung funktionieren. */
+.milled-toast {
+    pointer-events: auto;
+}
+
+/* Ein- und Ausblenden (x-transition-Klassen, C3-50): 8 px von unten herein, Ausgang kurz; bei reduzierter Bewegung 0 ms */
+.milled-toast--enter {
+    transition:
+        opacity var(--milled-duration-medium) var(--ease-milled-enter),
+        transform var(--milled-duration-medium) var(--ease-milled-enter);
+}
+
+.milled-toast--leave {
+    transition: opacity var(--milled-duration-exit) var(--ease-milled-exit);
+}
+
+.milled-toast--out {
+    opacity: 0;
+    transform: translateY(var(--spacing-milled-2));
+}
+
+.milled-toast--gone {
+    opacity: 0;
+}

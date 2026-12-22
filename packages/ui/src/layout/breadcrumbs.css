@@ -1,44 +1,50 @@
-/* Milled – breadcrumbs */
+/* Milled - breadcrumbs */
 
 /* ---------- Breadcrumbs ---------- */
 .milled-breadcrumbs ol {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.375rem;
+    gap: var(--spacing-milled-2);
     margin: 0;
     padding: 0;
     list-style: none;
     font-family: var(--font-milled-sans);
-    font-size: 0.875rem;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
 }
 
 .milled-breadcrumbs li {
     display: inline-flex;
     align-items: center;
-    gap: 0.375rem;
+    gap: var(--spacing-milled-2);
     color: var(--color-milled-muted);
 }
 
+/* Klickbare Krumen sind dezent unterstrichen, Zwischenpunkte ohne Link nicht (Befund C4-64) */
 .milled-breadcrumbs a {
     color: var(--color-milled-muted);
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-color: var(--color-milled-line-strong);
+    text-underline-offset: 3px;
+    transition:
+        color var(--milled-duration-fast) var(--ease-milled-standard),
+        text-decoration-color var(--milled-duration-fast) var(--ease-milled-standard);
 }
 
 @media (hover: hover) {
     .milled-breadcrumbs a:hover {
         color: var(--color-milled-ink);
-        text-decoration: underline;
+        text-decoration-color: currentColor;
     }
 }
 
 .milled-breadcrumbs [aria-current='page'] {
-    font-weight: 500;
+    font-weight: var(--font-weight-milled-medium);
     color: var(--color-milled-ink);
 }
 
 .milled-breadcrumbs__sep {
-    width: 0.875rem;
-    height: 0.875rem;
+    --milled-icon-size: var(--milled-icon-sm);
     color: var(--color-milled-line-strong);
 }

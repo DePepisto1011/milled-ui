@@ -30,7 +30,7 @@
     @if ($shortcutKey) aria-keyshortcuts="Control+{{ $shortcutKey }} Meta+{{ $shortcutKey }}" @endif
     {{ $attributes->class('milled-sidebar-search') }}
 >
-    <milled:icon name="magnifying-glass" class="size-4 shrink-0" />
+    <milled:icon name="magnifying-glass" />
     <span class="milled-collapse-hide">{{ $placeholder }}</span>
     @if ($shortcut)
         <milled:kbd-group class="milled-sidebar-search__key milled-collapse-hide" aria-hidden="true">

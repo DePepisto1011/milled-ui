@@ -1,14 +1,18 @@
 /*
- * Milled – Code-Block
+ * Milled - Code-Block
  *
  * Was: Heller Codekasten mit Mono-Schrift; optional Kopfzeile (Titel, Aktionen), Zeilennummern, Diff-Zeilen,
  *      hervorgehobene Zeilen, Umbruch, begrenzte Höhe, kleine Größe und rote Variante.
  * Vorlage: doc/entwuerfe/Codepreview.png und der Code-Block von shadcn/ui (Aufbau und Funktionen).
  */
 .milled-code {
-    --milled-code-font: 0.875rem;
-    --milled-code-pad-x: 1.25rem;
-    --milled-code-pad-y: 1rem;
+    --milled-code-font: var(--text-milled-base);
+    --milled-code-leading: var(--text-milled-md--line-height);
+    --milled-code-pad-x: var(--spacing-milled-5);
+    --milled-code-pad-y: var(--spacing-milled-4);
+    /* Aktionen: Icon-Knöpfe sm (32) in einer Kopfzeile md (40) */
+    --milled-code-action: var(--milled-control-sm);
+    --milled-code-header: var(--milled-control-md);
     position: relative;
     overflow: hidden;
     background: var(--color-milled-code-bg);
@@ -17,59 +21,76 @@
 }
 
 .milled-code--sm {
-    --milled-code-font: 0.75rem;
-    --milled-code-pad-x: 0.875rem;
-    --milled-code-pad-y: 0.625rem;
+    --milled-code-font: var(--text-milled-xs);
+    --milled-code-leading: var(--text-milled-sm--line-height);
+    --milled-code-pad-x: var(--spacing-milled-3);
+    --milled-code-pad-y: var(--spacing-milled-2);
+    --milled-code-action: var(--milled-control-xs);
+    --milled-code-header: var(--milled-control-sm);
     border-radius: var(--radius-milled-input);
 }
 
 /* Rote Variante, z. B. für Fehlermeldungen */
 .milled-code--destructive {
-    background: color-mix(in srgb, var(--color-milled-danger) 6%, var(--color-milled-code-bg));
-    border-color: color-mix(in srgb, var(--color-milled-danger) 35%, var(--color-milled-line));
+    background: var(--color-milled-danger-subtle);
+    border-color: var(--color-milled-danger-line);
 }
 
 .milled-code--destructive .milled-code__pre { color: var(--color-milled-danger-text); }
 
-/* Kopfzeile mit Titel und Aktionen */
+/* Kopfzeile mit Titel und Aktionen: Höhe aus der Matrix, Knöpfe mittig mit 4 Abstand zum Rand */
 .milled-code__header {
     display: flex;
-    gap: 0.75rem;
+    gap: var(--spacing-milled-3);
     align-items: center;
     justify-content: space-between;
-    min-height: 2.75rem;
-    padding: 0.375rem 0.5rem 0.375rem var(--milled-code-pad-x);
+    min-height: var(--milled-code-header);
+    padding: var(--spacing-milled-1) var(--spacing-milled-1) var(--spacing-milled-1) var(--milled-code-pad-x);
     font-family: var(--font-milled-sans);
-    font-size: 0.8125rem;
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
     color: var(--color-milled-muted);
     border-bottom: 1px solid var(--color-milled-line);
 }
 
-.milled-code--sm .milled-code__header { min-height: 2.25rem; font-size: 0.75rem; }
+.milled-code--sm .milled-code__header { font-size: var(--text-milled-xs); line-height: var(--text-milled-xs--line-height); }
 
 .milled-code__title {
     display: flex;
-    gap: 0.5rem;
+    gap: var(--spacing-milled-2);
     align-items: center;
     min-width: 0;
-    font-weight: 500;
+    font-weight: var(--font-weight-milled-medium);
+}
+
+.milled-code__icon {
+    flex: none;
+    width: var(--milled-icon-sm);
+    height: var(--milled-icon-sm);
+}
+
+.milled-code__title-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .milled-code__actions {
     display: flex;
     flex: none;
-    gap: 0.125rem;
+    gap: var(--spacing-milled-0-5); /* optisch: Knöpfe dicht beieinander */
     align-items: center;
 }
 
 /* Ohne Kopfzeile schweben die Aktionen oben rechts und erscheinen bei Hover oder Fokus (auf Touch-Geräten immer) */
 .milled-code__floating {
     position: absolute;
-    top: 0.5rem;
-    right: 0.5rem;
-    z-index: 1;
+    top: var(--spacing-milled-2);
+    right: var(--spacing-milled-2);
+    z-index: var(--milled-z-raised);
     opacity: 0;
-    transition: opacity 0.15s ease;
+    transition: opacity var(--milled-duration-base) var(--ease-milled-standard);
 }
 
 .milled-code:focus-within .milled-code__floating { opacity: 1; }
@@ -87,31 +108,31 @@
 .milled-code__action {
     display: grid;
     place-items: center;
-    width: 2rem;
-    height: 2rem;
+    width: var(--milled-code-action);
+    height: var(--milled-code-action);
     padding: 0;
     color: var(--color-milled-muted);
     cursor: pointer;
     background: transparent;
     border: 0;
     border-radius: var(--radius-milled-small);
-    transition: color 0.15s ease, background-color 0.15s ease;
+    transition: color var(--milled-duration-base) var(--ease-milled-standard), background-color var(--milled-duration-base) var(--ease-milled-standard);
 }
 
 .milled-code__floating .milled-code__action { background: var(--color-milled-surface); border: 1px solid var(--color-milled-line); }
 @media (hover: hover) {
     .milled-code__action:hover {
         color: var(--color-milled-ink);
-        background: var(--color-milled-sunken);
+        background: var(--color-milled-hover);
     }
 }
 .milled-code__action[aria-pressed='true'] { color: var(--color-milled-primary-text); }
-.milled-code__action:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 1px; }
+.milled-code__action:focus-visible { outline: var(--milled-ring-width) solid var(--color-milled-ring); outline-offset: 1px; }
 
-/* Touch: die Trefferfläche wächst auf 44 px, der Knopf selbst bleibt 32 px groß */
+/* Touch: die Trefferfläche wächst um 4 je Seite (32 → 40), der Knopf selbst bleibt gleich groß */
 @media (pointer: coarse) {
     .milled-code__action { position: relative; }
-    .milled-code__action::after { content: ''; position: absolute; inset: -6px; }
+    .milled-code__action::after { content: ''; position: absolute; inset: calc(var(--spacing-milled-1) * -1); }
 }
 
 /* Inhalt */
@@ -121,18 +142,21 @@
     overflow: auto;
     font-family: var(--font-milled-mono);
     font-size: var(--milled-code-font);
-    line-height: 1.75;
+    line-height: var(--milled-code-leading);
     color: var(--color-milled-code-text);
     white-space: pre;
     tab-size: 4;
 }
 
-.milled-code__floating ~ .milled-code__pre { padding-right: 3.5rem; }
+/* Höchste Höhe (Prop max-height): der Wert kommt als Variable aus dem Blade */
+.milled-code__pre[data-max-height] { max-height: var(--milled-code-max-height); }
+
+.milled-code__floating ~ .milled-code__pre { padding-right: var(--spacing-milled-12); }
 .milled-code__pre[data-wrap='true'] { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .milled-code__pre:focus-visible {
-    outline: 2px solid var(--color-milled-primary);
-    outline-offset: -2px;
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: calc(var(--milled-ring-width) * -1);
 }
 
 .milled-code__pre code { font: inherit; }
@@ -156,50 +180,37 @@
     user-select: none;
 }
 
-.milled-code__num { margin-right: 1.25rem; }
-.milled-code__marker { width: 1ch; margin-right: 0.75rem; }
+/* Breite der Zeilennummern: so viele Ziffern wie die höchste Nummer (Variable aus dem Blade) */
+.milled-code__num { min-width: var(--milled-code-gutter, 1ch); margin-right: var(--spacing-milled-5); }
+.milled-code__marker { width: 1ch; margin-right: var(--spacing-milled-3); }
 
-.milled-code__line--highlighted { background: color-mix(in srgb, var(--color-milled-primary) 10%, transparent); box-shadow: inset 2px 0 0 var(--color-milled-primary); }
-.milled-code__line--added { background: color-mix(in srgb, var(--color-milled-success) 12%, transparent); }
+/* Hervorhebung und Diff: Fläche plus sichtbares Zeichen (+/−) und sr-only-Text, nicht nur Farbe (Befund C5-69) */
+.milled-code__line--highlighted { background: var(--color-milled-selected); box-shadow: inset 2px 0 0 var(--color-milled-primary); }
+.milled-code__line--added { background: var(--color-milled-success-subtle); }
 .milled-code__line--added .milled-code__marker { color: var(--color-milled-success-text); }
-.milled-code__line--removed { background: color-mix(in srgb, var(--color-milled-danger) 10%, transparent); }
+.milled-code__line--removed { background: var(--color-milled-danger-subtle); }
 .milled-code__line--removed .milled-code__marker { color: var(--color-milled-danger-text); }
 
 .milled-code__footer {
     display: flex;
     justify-content: center;
-    padding: 0.375rem;
+    padding: var(--spacing-milled-1);
     border-top: 1px solid var(--color-milled-line);
 }
 
-/* Farben der Einfärbung */
-/* Palette der Sprach-Einfärbung: Kontrast mindestens 4,5:1 auf dem hellen und dem dunklen Code-Hintergrund */
+/*
+ * Palette der Sprach-Einfärbung (Code-Theme = eigene Primitive, Guidelines 5.1): Kontrast mindestens 4,5:1 auf dem hellen
+ * (#faf9f6) und dem dunklen Code-Hintergrund (#151518). light-dark() wählt nach dem color-scheme der Theme-Wurzel
+ * (theme.css setzt es für Frost und Graphite und für alle Dunkel-Schalter); so braucht es keine eigenen Theme-Selektoren mehr.
+ * Ziel (Befund C5-70): dieselben Werte als --color-milled-code-* in theme.css je Theme.
+ */
 .milled-code {
-    --milled-code-keyword: #6d28d9;
-    --milled-code-tag: #be123c;
-    --milled-code-attr: #b45309;
-    --milled-code-number: #9a3412;
-    --milled-code-function: #1d4ed8;
-    --milled-code-variable: #0e7490;
-}
-
-:is(.dark, .milled-dark, [data-milled-theme='dark']) .milled-code {
-    --milled-code-keyword: #c4b5fd;
-    --milled-code-tag: #fda4af;
-    --milled-code-attr: #fcd34d;
-    --milled-code-number: #fdba74;
-    --milled-code-function: #93c5fd;
-    --milled-code-variable: #67e8f9;
-}
-
-/* .milled-light innerhalb einer dunklen Seite: wieder die helle Palette */
-:is(.milled-light, [data-milled-theme='light']) .milled-code {
-    --milled-code-keyword: #6d28d9;
-    --milled-code-tag: #be123c;
-    --milled-code-attr: #b45309;
-    --milled-code-number: #9a3412;
-    --milled-code-function: #1d4ed8;
-    --milled-code-variable: #0e7490;
+    --milled-code-keyword: light-dark(#6d28d9, #c4b5fd);
+    --milled-code-tag: light-dark(#be123c, #fda4af);
+    --milled-code-attr: light-dark(#b45309, #fcd34d);
+    --milled-code-number: light-dark(#9a3412, #fdba74);
+    --milled-code-function: light-dark(#1d4ed8, #93c5fd);
+    --milled-code-variable: light-dark(#0e7490, #67e8f9);
 }
 
 .milled-code__string {
@@ -217,8 +228,4 @@
 .milled-code__comment {
     color: var(--color-milled-code-comment);
     font-style: italic;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .milled-code__floating { transition: none; }
 }

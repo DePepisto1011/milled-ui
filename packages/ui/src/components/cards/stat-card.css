@@ -1,19 +1,36 @@
-/* Milled – stat card */
+/* Milled - stat card */
 
-/* ===== Stat-Card ===== */
+/* ===== Stat-Card (auch Fortschritts-Karte; Guidelines 8.1: Innenabstand lg) ===== */
 .milled-stat-card {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    padding: 1.25rem 1.5rem;
+    gap: var(--spacing-milled-2);
+    padding: var(--milled-inset-lg);
     background: var(--color-milled-surface);
     border: 1px solid var(--color-milled-line);
     border-radius: var(--radius-milled-card);
-    box-shadow: var(--shadow-milled-surface);
+    box-shadow: var(--shadow-milled-1);
 }
 
 .milled-stat-card__label {
-    font-size: 0.875rem;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
+    color: var(--color-milled-muted);
+}
+
+/* Kopfzeile der Fortschritts-Karte: Titel links, Prozent rechts (statt Tailwind-Utilities; Befund C5-76) */
+.milled-stat-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-milled-3);
+}
+
+.milled-stat-card__meta {
+    font-family: var(--font-milled-mono);
+    font-size: var(--text-milled-xs);
+    line-height: var(--text-milled-xs--line-height);
+    font-variant-numeric: tabular-nums;
     color: var(--color-milled-muted);
 }
 
@@ -21,34 +38,41 @@
     display: flex;
     flex-wrap: wrap; /* wird es eng, rutscht der Trend unter den Wert */
     align-items: baseline;
-    gap: 0.75rem;
+    gap: var(--spacing-milled-3);
 }
 
+/* Kennzahl: gleich breite Ziffern, damit Werte nebeneinander nicht springen */
 .milled-stat-card__value {
     white-space: nowrap; /* Zahl und Einheit nie trennen (z. B. "48.210 €") */
-    font-size: 2.25rem;
-    font-weight: 500;
-    letter-spacing: -0.03em;
+    font-size: var(--text-milled-4xl);
+    line-height: var(--text-milled-4xl--line-height);
+    font-weight: var(--font-weight-milled-medium);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--tracking-milled-display);
 }
 
+/* Trend als kleine Pille mit Symbol xs (12) */
 .milled-trend {
+    --milled-icon-size: var(--milled-icon-xs);
     display: inline-flex;
     align-items: center;
-    gap: 0.125rem;
-    padding: 0.125rem 0.5rem;
+    gap: var(--spacing-milled-1);
+    padding: var(--spacing-milled-0-5) var(--spacing-milled-2); /* optisch: kleine Pille */
     font-family: var(--font-milled-mono);
-    font-size: 0.75rem;
+    font-size: var(--text-milled-xs);
+    line-height: var(--text-milled-xs--line-height);
+    font-variant-numeric: tabular-nums;
     border-radius: var(--radius-milled-pill);
 }
 
 .milled-trend--up {
     color: var(--color-milled-success-text);
-    background: color-mix(in srgb, var(--color-milled-success) 12%, transparent);
+    background: var(--color-milled-success-subtle);
 }
 
 .milled-trend--down {
     color: var(--color-milled-danger-text);
-    background: color-mix(in srgb, var(--color-milled-danger) 12%, transparent);
+    background: var(--color-milled-danger-subtle);
 }
 
 .milled-trend--flat {
@@ -57,6 +81,7 @@
 }
 
 .milled-stat-card__hint {
-    font-size: 0.8125rem;
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
     color: var(--color-milled-muted);
 }

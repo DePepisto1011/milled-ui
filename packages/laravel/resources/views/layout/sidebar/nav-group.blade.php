@@ -18,15 +18,20 @@
 @php
     // Stabile ID (gleich nach einem Livewire-Update); ein id-Attribut gehört dem Wurzelelement, die Unterpunkte hängen -items an
     $itemsId = $attributes->get('id') ? $attributes->get('id').'-items' : \Milled\Milled::id('nav-group', $attributes);
+    // Startzustand schon im Server-HTML: offen, wenn gewünscht oder ein Unterpunkt die aktuelle Seite ist (wie nav-group.js init)
+    $isOpen = (bool) $open || str_contains((string) $slot, 'aria-current="page"');
 @endphp
 
 <div
-    x-data="milledNavGroup({ open: @js((bool) $open) })"
+    x-data="milledNavGroup({ open: @js($isOpen) })"
     x-bind:data-open="open ? 'true' : 'false'"
     x-bind:data-flyout="flyout ? 'true' : 'false'"
-    data-open="{{ $open ? 'true' : 'false' }}"
+    data-open="{{ $isOpen ? 'true' : 'false' }}"
+    data-flyout="false"
     x-on:click.outside="closeFlyout()"
     x-on:keydown.escape="closeFlyout(true)"
+    {{-- Verlässt der Fokus die schwebende Liste (Tab), schließt sie (Befund C4-29) --}}
+    x-on:focusout="if ($event.relatedTarget && ! $el.contains($event.relatedTarget)) closeFlyout()"
     {{ $attributes->class('milled-nav-group') }}
 >
     <button
@@ -34,7 +39,7 @@
         x-ref="trigger"
         class="milled-nav-item milled-nav-group__trigger"
         aria-controls="{{ $itemsId }}"
-        aria-expanded="{{ $open ? 'true' : 'false' }}"
+        aria-expanded="{{ $isOpen ? 'true' : 'false' }}"
         x-bind:aria-expanded="expanded() ? 'true' : 'false'"
         {{-- Eingeklappt bleibt nur das Symbol: Beschriftung nur für Screenreader (zugänglicher Name), Tooltip für die Maus --}}
         x-bind:title="typeof collapsed !== 'undefined' && collapsed && ! (typeof compact !== 'undefined' && compact) && $el.closest('.milled-shell__sidebar') ? @js($label) : null"
@@ -42,7 +47,7 @@
     >
         @if ($icon)<milled:icon :name="$icon" class="milled-nav-item__icon" />@endif
         <span class="milled-nav-item__label">{{ $label }}</span>
-        @if ($badge !== null)<span class="milled-nav-item__badge">{{ $badge }}</span>@endif
+        @if ($badge !== null)<span class="milled-nav-item__badge milled-nav-item__badge--primary">{{ $badge }}</span>@endif
         <milled:icon name="chevron-right" class="milled-nav-group__chevron" />
     </button>
     {{-- Die Unterpunkte heißen wie die Gruppe (der Titel ist nur in der schwebenden Liste sichtbar, Screenreader lesen ihn über aria-labelledby) --}}

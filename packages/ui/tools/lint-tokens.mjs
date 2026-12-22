@@ -132,8 +132,12 @@ export function lintCss(source, name) {
         }
     });
 
+    // Bewegung ohne Abschaltung: Dauer-Tokens schalten sich bei reduzierter Bewegung zentral ab (theme.css). Ein eigener
+    // Block ist nur nötig bei festen Dauern oder Endlos-Animationen (infinite laufen trotz 0ms-Token nicht stabil still).
     const stripped = lines.join('\n');
-    if (/\b(transition|animation)\s*:/.test(stripped) && !/prefers-reduced-motion/.test(stripped)) {
+    const motion = [...stripped.matchAll(/\b(transition|animation)(-duration)?\s*:\s*([^;{}]+)/g)].map((m) => m[3]);
+    const needsBlock = motion.some((value) => /(?<![\w.-])\d*\.?\d+m?s\b/.test(value.replace(/\b0m?s\b/g, '')) || /\binfinite\b/.test(value));
+    if (needsBlock && !/prefers-reduced-motion/.test(stripped)) {
         add('no-reduced-motion', 1);
     }
 

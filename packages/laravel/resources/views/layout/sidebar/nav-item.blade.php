@@ -14,11 +14,12 @@
       badge          kleine Zahl oder Text rechts (optional)
       badge-color    primary | accent | neutral | success | warning | danger (Standard: primary)
       badge-variant  solid (getönte Fläche) | outline (nur Rahmen) (Standard: solid)
+      badge-label    Text für Screenreader, wenn badge=true nur einen Punkt zeigt (Standard: Neu)
       disabled       true = nicht bedienbar
     Slots:
       default  Beschriftung
 --}}
-@props(['href' => null, 'icon' => null, 'iconTrailing' => null, 'current' => null, 'active' => null, 'badge' => null, 'badgeColor' => 'primary', 'badgeVariant' => 'solid', 'disabled' => false])
+@props(['href' => null, 'icon' => null, 'iconTrailing' => null, 'current' => null, 'active' => null, 'badge' => null, 'badgeColor' => 'primary', 'badgeVariant' => 'solid', 'badgeLabel' => null, 'disabled' => false])
 
 @php
     $badgeColor = in_array($badgeColor, ['primary', 'accent', 'neutral', 'info', 'success', 'warning', 'danger'], true) ? $badgeColor : 'primary';
@@ -49,7 +50,12 @@
     @if ($icon)<milled:icon :name="$icon" class="milled-nav-item__icon" />@endif
     <span class="milled-nav-item__label">{{ $slot }}</span>
     @if ($badge !== null && $badge !== false)
-        <span class="milled-nav-item__badge milled-nav-item__badge--{{ $badgeColor }} milled-nav-item__badge--{{ $badgeVariant }}">{{ $badge === true ? '' : $badge }}</span>
+        @if ($badge === true)
+            {{-- Punkt ohne Text: die Bedeutung steht für Screenreader in badge-label (Befund C4-31) --}}
+            <span class="milled-nav-item__badge milled-nav-item__badge--dot milled-nav-item__badge--{{ $badgeColor }} milled-nav-item__badge--{{ $badgeVariant }}"><span class="milled-sr-only">{{ $badgeLabel ?? __('milled::milled.common.new') }}</span></span>
+        @else
+            <span class="milled-nav-item__badge milled-nav-item__badge--{{ $badgeColor }} milled-nav-item__badge--{{ $badgeVariant }}">{{ $badge }}</span>
+        @endif
     @endif
     @if ($iconTrailing)<milled:icon :name="$iconTrailing" class="milled-nav-item__icon milled-nav-item__icon--trailing" />@endif
 @if ($href)

@@ -4,49 +4,74 @@
 import { menuKeyboard, linkTrigger } from '../../lib/menu.js';
 import { floatingPosition } from '../../lib/table.js';
 
-/** Dropdown: öffnet beim Klick auf den Auslöser (Slot "trigger"). */
+/**
+ * In einem Bereich, der Überlauf abschneidet (data-milled-scroll, z. B. scrollende Tabelle oder Dialog-Körper), schwebt das
+ * Fenster mit position: fixed über allem; beim Scrollen oder Ändern der Fenstergröße ruft es onLeave() auf (schließen), damit es
+ * nicht vom Auslöser wegwandert. Gibt die Aufräumfunktion zurück (oder null, wenn nichts zu tun war).
+ *
+ * @param {HTMLElement} root      Wurzel der Komponente
+ * @param {HTMLElement|null} panel Menü oder Popover-Fläche (trägt milled-float--{placement})
+ * @param {HTMLElement|null} trigger Element, an dem das Fenster ausgerichtet wird
+ * @param {() => void} onLeave
+ * @returns {(() => void)|null}
+ */
+export function floatInScroll(root, panel, trigger, onLeave) {
+    if (!panel || !trigger || !root.closest('[data-milled-scroll]')) {
+        return null;
+    }
+    const placement = panel.className.match(/milled-float--((?:bottom|top|right)-(?:start|end))/)?.[1] ?? 'bottom-start';
+    const { top, left } = floatingPosition(trigger.getBoundingClientRect(), panel.getBoundingClientRect(), { width: window.innerWidth, height: window.innerHeight }, placement);
+    Object.assign(panel.style, { position: 'fixed', top: `${top}px`, left: `${left}px`, right: 'auto', bottom: 'auto' });
+    const onScroll = (event) => !panel.contains(event.target) && onLeave();
+    window.addEventListener('scroll', onScroll, true);
+    window.addEventListener('resize', onScroll);
+    return () => {
+        window.removeEventListener('scroll', onScroll, true);
+        window.removeEventListener('resize', onScroll);
+        for (const property of ['position', 'top', 'left', 'right', 'bottom']) {
+            panel.style.removeProperty(property);
+        }
+    };
+}
+
+/** Dropdown: öffnet beim Klick auf den Auslöser (Slot "trigger") oder mit Pfeil runter/hoch am Auslöser. */
 export function dropdown() {
     return {
         open: false,
         ...menuKeyboard,
         init() {
-            // aria-haspopup/aria-expanded gehören auf den Button, nicht auf den Container.
-            const trigger = linkTrigger(this.$refs.trigger, this.$refs.menu, 'menu');
-            this.$watch('open', (value) => trigger?.setAttribute('aria-expanded', String(value)));
+            // ARIA steht im Server-HTML am Knopf (x-bind:aria-expanded). Nur ein Auslöser ohne Knopf im Server-HTML
+            // (z. B. per JavaScript eingefügt) wird hier nachträglich verbunden.
+            const trigger = this.$refs.trigger?.querySelector('button, a[href], [tabindex]');
+            if (trigger && !trigger.hasAttribute('aria-haspopup')) {
+                linkTrigger(this.$refs.trigger, this.$refs.menu, 'menu');
+                this.$watch('open', (value) => trigger.setAttribute('aria-expanded', String(value)));
+            }
+        },
+        destroy() {
+            this.unfloat?.();
         },
         toggle() {
             this.open ? this.close() : this.show();
         },
-        show() {
+        /** Öffnen und einen Eintrag fokussieren (0 = erster, -1 = letzter). */
+        show(index = 0) {
             this.open = true;
             // Erst nach dem Rendern fokussieren, sonst ist der Eintrag noch unsichtbar.
             this.$nextTick(() => {
                 this.float();
-                this.focusItem(0);
+                this.focusItem(index);
             });
         },
-        // In einem Bereich, der Überlauf abschneidet (data-milled-scroll, z. B. scrollende Tabelle), schwebt das Menü
-        // mit position: fixed über allem; beim Scrollen schließt es, damit es nicht vom Auslöser wegwandert.
         float() {
-            const menu = this.$refs.menu;
-            if (!menu || !this.$el.closest('[data-milled-scroll]')) {
-                return;
-            }
-            const placement = menu.className.match(/milled-menu--([a-z-]+)/)?.[1] ?? 'bottom-start';
-            const trigger = (this.$refs.trigger.firstElementChild ?? this.$refs.trigger).getBoundingClientRect();
-            const { top, left } = floatingPosition(trigger, menu.getBoundingClientRect(), { width: window.innerWidth, height: window.innerHeight }, placement);
-            Object.assign(menu.style, { position: 'fixed', top: `${top}px`, left: `${left}px`, right: 'auto', bottom: 'auto' });
-            this.onScroll = (event) => !menu.contains(event.target) && this.close(false);
-            window.addEventListener('scroll', this.onScroll, true);
-            window.addEventListener('resize', this.onScroll);
+            this.unfloat?.();
+            const anchor = this.$refs.trigger?.firstElementChild ?? this.$refs.trigger;
+            this.unfloat = floatInScroll(this.$el, this.$refs.menu, anchor, () => this.close(false));
         },
         close(returnFocus = true) {
             this.open = false;
-            if (this.onScroll) {
-                window.removeEventListener('scroll', this.onScroll, true);
-                window.removeEventListener('resize', this.onScroll);
-                this.onScroll = null;
-            }
+            this.unfloat?.();
+            this.unfloat = null;
             if (returnFocus) {
                 // Fokus zurück zum Auslöser, damit Tastaturnutzer nicht "verloren" gehen.
                 this.$refs.trigger?.querySelector('button, a, [tabindex]')?.focus();
@@ -55,7 +80,7 @@ export function dropdown() {
     };
 }
 
-/** Context-Menu: öffnet per Rechtsklick direkt an der Mausposition. */
+/** Context-Menu: öffnet per Rechtsklick direkt an der Mausposition (oder mit Umschalt+F10 am Bereich). */
 export function contextMenu() {
     return {
         open: false,
@@ -74,8 +99,13 @@ export function contextMenu() {
                 this.focusItem(0);
             });
         },
-        close() {
+        /** Schließen; Fokus zurück auf den Bereich (tabindex="0"), sonst fiele er auf <body> (C3-28). */
+        close(returnFocus = true) {
+            const wasOpen = this.open;
             this.open = false;
+            if (returnFocus && wasOpen && this.$refs.menu?.contains(document.activeElement)) {
+                this.$el.focus?.();
+            }
         },
     };
 }

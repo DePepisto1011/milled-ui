@@ -33,5 +33,5 @@
     x-data="milledOverlayTrigger({ name: @js($name ?? 'search'), type: 'search' })"
     x-on:milled-overlay-state.window="onState($event)"
     x-on:click="$event.target.closest('a[href]') && $event.preventDefault(); $dispatch('milled-open', { name: @js($name ?? 'search'), type: 'search' })"
-    {{ $attributes->class('contents') }}
+    {{ $attributes->class('milled-trigger') }}
 >{!! $trigger !!}</span>

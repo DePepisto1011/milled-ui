@@ -74,7 +74,19 @@
 >
     {!! $teleportOpen !!}
     {{-- Esc und Klick auf den Hintergrund schließen über den Overlay-Kern (nur das oberste Overlay) --}}
-    <div x-ref="backdrop" x-show="open" x-cloak x-transition.opacity.duration.150ms class="milled-search-backdrop" x-on:click.self="outside($event)">
+    <div
+        x-ref="backdrop"
+        x-show="open"
+        x-cloak
+        x-transition:enter="milled-overlay--enter"
+        x-transition:enter-start="milled-overlay--out"
+        x-transition:enter-end="milled-overlay--in"
+        x-transition:leave="milled-overlay--leave"
+        x-transition:leave-start="milled-overlay--in"
+        x-transition:leave-end="milled-overlay--out"
+        class="milled-search-backdrop"
+        x-on:click.self="outside($event)"
+    >
         <div x-ref="panel" class="milled-search" role="dialog" aria-modal="true" aria-label="{{ $label }}" x-on:keydown.tab="trap($event)">
             <form role="search" class="milled-search__form" @if ($action) action="{{ $action }}" method="{{ $method }}" @else action="#" @endif x-on:submit="submit($event)">
                 <milled:icon name="magnifying-glass" variant="micro" class="milled-search__icon" />
@@ -84,6 +96,8 @@
                     x-on:input="onInput()"
                     x-on:keydown.arrow-down.prevent="move(1)"
                     x-on:keydown.arrow-up.prevent="move(-1)"
+                    x-on:keydown.home="edge($event, false)"
+                    x-on:keydown.end="edge($event, true)"
                     type="search"
                     name="{{ $param }}"
                     role="combobox"
@@ -91,7 +105,6 @@
                     aria-controls="{{ $uid }}-list"
                     x-bind:aria-expanded="results.length > 0 ? 'true' : 'false'"
                     x-bind:aria-activedescendant="active >= 0 ? optionId(active) : null"
-                    aria-expanded="false"
                     autocomplete="off"
                     spellcheck="false"
                     class="milled-search__input"
@@ -99,13 +112,12 @@
                     aria-label="{{ $label }}"
                 />
                 @if ($action)
-                    <button type="submit" class="milled-search__button" aria-label="{{ __('milled::milled.search.submit') }}" title="{{ __('milled::milled.search.submit') }}">
-                        <milled:icon name="arrow-turn-down-left" variant="micro" class="size-4" />
+                    {{-- Absenden und Schließen: gleiche Form (Ghost-Icon-Knopf sm, Radius control), C3-47 --}}
+                    <button type="submit" class="milled-btn milled-btn--ghost milled-btn--icon milled-btn--sm milled-search__button" aria-label="{{ __('milled::milled.search.submit') }}" title="{{ __('milled::milled.search.submit') }}">
+                        <milled:icon name="arrow-turn-down-left" variant="micro" />
                     </button>
                 @endif
-                <button type="button" class="milled-search__close" aria-label="{{ __('milled::milled.search.close') }}" title="{{ __('milled::milled.search.close') }}" x-on:click="close()">
-                    <milled:icon name="x-mark" variant="micro" class="size-4" />
-                </button>
+                <milled:close-button class="milled-search__close" label="{{ __('milled::milled.search.close') }}" title="{{ __('milled::milled.search.close') }}" x-on:click="close()" />
             </form>
 
             <div class="milled-search__body milled-scroll-fade" x-data="milledScrollFade">
@@ -113,12 +125,12 @@
                 <p x-show="loading" x-cloak class="milled-search__message">{{ $texts['loading'] }} …</p>
                 <p x-show="done && !loading && results.length === 0" x-cloak class="milled-search__message milled-search__message--empty" x-text="failed ? @js($texts['error']) : @js($texts['none'])"></p>
 
-                <div x-ref="list" id="{{ $uid }}-list" x-show="results.length > 0" x-cloak role="listbox" aria-label="{{ $label }}" class="milled-search__results milled-scrollbar">
+                <div x-ref="list" id="{{ $uid }}-list" x-show="results.length > 0" x-cloak role="listbox" aria-label="{{ __('milled::milled.search.results') }}" class="milled-search__results milled-scrollbar">
                     <template x-for="group in groups()" x-bind:key="group.name">
                         <div role="group" x-bind:aria-label="group.name || null">
                             <div class="milled-search__group" x-show="group.name" aria-hidden="true" x-text="group.name"></div>
                             <template x-for="item in group.items" x-bind:key="item.index">
-                                <a role="option" class="milled-search__item" x-bind:id="optionId(item.index)" x-bind:href="item.href" x-bind:aria-selected="active === item.index ? 'true' : 'false'" x-on:mousemove="active = item.index">
+                                <a role="option" tabindex="-1" class="milled-row milled-search__item" x-bind:id="optionId(item.index)" x-bind:href="item.href" x-bind:aria-selected="active === item.index ? 'true' : 'false'" x-on:mousemove="active = item.index">
                                     <span class="milled-search__item-label" x-text="item.label"></span>
                                     <span class="milled-search__item-description" x-show="item.description" x-text="item.description"></span>
                                 </a>
@@ -133,7 +145,7 @@
             </div>
 
             <div class="milled-search__footer" aria-hidden="true">
-                <span class="milled-search__hint"><kbd class="milled-kbd milled-kbd--sm"><milled:icon name="arrow-turn-down-left" variant="micro" class="size-3" /></kbd> {{ __('milled::milled.search.hint_select') }}</span>
+                <span class="milled-search__hint"><kbd class="milled-kbd milled-kbd--sm"><milled:icon name="arrow-turn-down-left" variant="micro" /></kbd> {{ __('milled::milled.search.hint_select') }}</span>
                 <span class="milled-search__hint"><kbd class="milled-kbd milled-kbd--sm">↑</kbd><kbd class="milled-kbd milled-kbd--sm">↓</kbd> {{ __('milled::milled.search.hint_navigate') }}</span>
                 <span class="milled-search__hint"><kbd class="milled-kbd milled-kbd--sm">esc</kbd> {{ __('milled::milled.search.hint_close') }}</span>
             </div>

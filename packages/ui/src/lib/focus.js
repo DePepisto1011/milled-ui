@@ -78,3 +78,23 @@ export function cycleFocus(items, event, fallback = null, doc = globalThis.docum
     const next = nextFocusIndex(items.indexOf(doc.activeElement), items.length, event.shiftKey);
     (items[next] ?? fallback)?.focus();
 }
+
+/**
+ * Ziel für Pfeiltasten in einer Gruppe von Knöpfen (z. B. Action Bar): Schritt vor/zurück mit Umbruch, 'first'/'last' für Pos1/Ende.
+ * @param {number} current  Index des aktuell fokussierten Elements (-1 = keines davon)
+ * @param {number|'first'|'last'} direction
+ * @param {number} length
+ * @returns {number} Index oder -1, wenn es nichts zu fokussieren gibt
+ */
+export function stepIndex(current, direction, length) {
+    if (length === 0) {
+        return -1;
+    }
+    if (direction === 'first') {
+        return 0;
+    }
+    if (direction === 'last') {
+        return length - 1;
+    }
+    return nextFocusIndex(current, length, Number(direction) < 0);
+}

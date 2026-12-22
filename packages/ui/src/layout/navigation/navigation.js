@@ -6,7 +6,7 @@
  *            denn es ist Website-Navigation und kein Anwendungsmenü).
  * mobileNav: Handy-Menü mit Unterebenen, die seitlich hineingleiten (Drill-down).
  */
-import { nextNavStack } from '../../lib/nav.js';
+import { nextNavMenuToggle, nextNavStack } from '../../lib/nav.js';
 
 /** Verzögerungen beim Überfahren mit der Maus: kurz warten, damit beim Vorbeiziehen nichts aufklappt oder flackert. */
 const HOVER_OPEN_MS = 90;
@@ -15,6 +15,8 @@ const HOVER_CLOSE_MS = 220;
 export function navMenu() {
     return {
         open: false,
+        /** Panel wurde per Überfahren geöffnet und noch nicht per Klick bestätigt */
+        openedByHover: false,
         timer: null,
         id: Math.random().toString(36).slice(2),
 
@@ -44,13 +46,17 @@ export function navMenu() {
         hide(focusTrigger = false) {
             clearTimeout(this.timer);
             this.open = false;
+            this.openedByHover = false;
             if (focusTrigger) {
                 this.$refs.trigger?.focus();
             }
         },
 
+        /** Klick: nach einem Öffnen per Überfahren bleibt das Panel offen (lib/nav.js nextNavMenuToggle) */
         toggle() {
-            this.open ? this.hide() : this.show();
+            const next = nextNavMenuToggle({ open: this.open, openedByHover: this.openedByHover });
+            this.openedByHover = next.openedByHover;
+            next.open ? this.show() : this.hide();
         },
 
         /** Nur bei echter Maus (nicht bei Touch, dort zählt der Tipp) */
@@ -61,12 +67,18 @@ export function navMenu() {
         enter() {
             if (this.canHover()) {
                 clearTimeout(this.timer);
-                this.timer = setTimeout(() => this.show(), HOVER_OPEN_MS);
+                this.timer = setTimeout(() => {
+                    if (!this.open) {
+                        this.openedByHover = true;
+                    }
+                    this.show();
+                }, HOVER_OPEN_MS);
             }
         },
 
         leave() {
             if (this.canHover()) {
+                this.openedByHover = false;
                 clearTimeout(this.timer);
                 this.timer = setTimeout(() => this.hide(), HOVER_CLOSE_MS);
             }

@@ -19,6 +19,88 @@ export function removeToast(items, id) {
     return items.filter((item) => item.id !== id);
 }
 
+/** Standard-Anzeigedauer einer Meldung in ms; Fehler (danger) bleiben stehen, bis sie jemand schließt (WCAG 2.2.1). */
+export const TOAST_TIMEOUT = 5000;
+
+/** Nach einer Pause bleibt eine Meldung mindestens so lange (ms) stehen, damit sie nicht sofort verschwindet. */
+export const TOAST_RESUME_MIN = 2000;
+
+/**
+ * Anzeigedauer einer Meldung: eine angegebene Zahl gilt (0 = bleibt stehen), sonst danger 0 und alle anderen 5 s.
+ * @param {string} variant
+ * @param {unknown} timeout
+ * @returns {number}
+ */
+export function toastTimeout(variant, timeout) {
+    if (typeof timeout === 'number' && Number.isFinite(timeout)) {
+        return Math.max(0, timeout);
+    }
+    return variant === 'danger' ? 0 : TOAST_TIMEOUT;
+}
+
+/**
+ * Zeitgeber für eine Meldung, der pausieren kann (WCAG 2.2.1 Timing Adjustable, C3-48): Solange die Maus darüber liegt oder der
+ * Fokus darin steht, läuft die Zeit nicht weiter. Jede Ursache (z. B. 'hover', 'focus') pausiert für sich; weiter geht es erst,
+ * wenn keine mehr besteht, dann mit der Restzeit (mindestens TOAST_RESUME_MIN).
+ *
+ * @param {number} timeout  ms bis zum Ablauf (0 = nie)
+ * @param {() => void} onExpire
+ * @param {{set?: Function, clear?: Function, now?: () => number}} [clock]  für Tests austauschbar
+ */
+export function toastTimer(timeout, onExpire, { set = (fn, ms) => setTimeout(fn, ms), clear = (handle) => clearTimeout(handle), now = () => Date.now() } = {}) {
+    let remaining = Math.max(0, Number(timeout) || 0);
+    let handle = null;
+    let startedAt = 0;
+    let done = remaining === 0;
+    const reasons = new Set();
+
+    const run = () => {
+        if (done || handle !== null || reasons.size > 0) {
+            return;
+        }
+        startedAt = now();
+        handle = set(() => {
+            handle = null;
+            done = true;
+            onExpire();
+        }, remaining);
+    };
+
+    run();
+
+    return {
+        pause(reason = 'hover') {
+            reasons.add(reason);
+            if (handle === null) {
+                return;
+            }
+            clear(handle);
+            handle = null;
+            remaining = Math.max(0, remaining - (now() - startedAt));
+        },
+        resume(reason = 'hover') {
+            reasons.delete(reason);
+            if (reasons.size === 0 && handle === null && !done) {
+                remaining = Math.max(remaining, TOAST_RESUME_MIN);
+            }
+            run();
+        },
+        cancel() {
+            if (handle !== null) {
+                clear(handle);
+            }
+            handle = null;
+            done = true;
+        },
+        isPaused() {
+            return reasons.size > 0;
+        },
+        remaining() {
+            return remaining;
+        },
+    };
+}
+
 const NUMBER_LIKE = /^-?\d+([.,]\d+)?$/;
 
 /**

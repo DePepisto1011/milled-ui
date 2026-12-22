@@ -72,11 +72,17 @@
             'AttributionControl.ToggleAttribution' => __('milled::milled.map.attribution'),
         ],
     ];
-    $inlineStyle = '--milled-map-ratio: '.$ratioValue.($height ? '; aspect-ratio: auto; height: '.preg_replace('/[^0-9a-z.%()+\- ]/i', '', (string) $height) : '');
+    // Nur Variablen im style (Vertrag 3.2): feste Höhe über --milled-map-height und data-height (map.css)
+    $height = $height ? preg_replace('/[^0-9a-z.%()+\- ]/i', '', (string) $height) : null;
+    $inlineStyle = '--milled-map-ratio: '.$ratioValue.($height ? '; --milled-map-height: '.$height : '');
+    // Textalternativen der Ebenen im Canvas (Routen, Bögen, Cluster mit label; Befunde C5-49, C5-50)
+    preg_match_all('/data-milled-map-item="(?:route|arc|cluster)"\s+data-label="([^"]*)"/', (string) $slot, $layerMatches);
+    $layerLabels = array_map(fn ($text) => html_entity_decode($text, ENT_QUOTES | ENT_HTML5), $layerMatches[1] ?? []);
 @endphp
 
 <div
     {{ $attributes->class(['milled-map']) }}
+    @if ($height) data-height @endif
     style="{{ $inlineStyle }}"
     role="group"
     aria-roledescription="{{ __('milled::milled.map.role') }}"
@@ -89,6 +95,11 @@
 
     {{-- Markierungen, Fenster, Routen, Bögen und Cluster als Daten: MapLibre übernimmt sie, sobald die Karte bereit ist --}}
     <div class="milled-map__items" hidden>{{ $slot }}</div>
+    @if ($layerLabels !== [])
+        <ul class="milled-sr-only" aria-label="{{ __('milled::milled.map.layers') }}">
+            @foreach ($layerLabels as $layerLabel)<li>{{ $layerLabel }}</li>@endforeach
+        </ul>
+    @endif
 
     <div class="milled-map__loader" x-show="!ready" x-transition.opacity.duration.200ms role="status">
         <span class="milled-map__loader-spinner" x-show="!failed" aria-hidden="true"></span>
@@ -99,25 +110,25 @@
         <div class="milled-map__controls milled-map__controls--{{ $controls }}">
             @if (in_array('zoom', $tools, true))
                 <div class="milled-map__control-group">
-                    <button type="button" class="milled-map__control" aria-label="{{ __('milled::milled.map.zoom_in') }}" x-bind:disabled="!ready || !canZoomIn" disabled x-on:click="zoomIn()"><milled:icon name="plus" class="size-4" /></button>
-                    <button type="button" class="milled-map__control" aria-label="{{ __('milled::milled.map.zoom_out') }}" x-bind:disabled="!ready || !canZoomOut" disabled x-on:click="zoomOut()"><milled:icon name="minus" class="size-4" /></button>
+                    <button type="button" class="milled-map__control" aria-label="{{ __('milled::milled.map.zoom_in') }}" x-bind:disabled="!ready || !canZoomIn" disabled x-on:click="zoomIn()"><milled:icon name="plus" /></button>
+                    <button type="button" class="milled-map__control" aria-label="{{ __('milled::milled.map.zoom_out') }}" x-bind:disabled="!ready || !canZoomOut" disabled x-on:click="zoomOut()"><milled:icon name="minus" /></button>
                 </div>
             @endif
             @if (array_intersect(['compass', 'locate', 'fullscreen'], $tools) !== [])
                 <div class="milled-map__control-group">
                     @if (in_array('compass', $tools, true))
                         <button type="button" class="milled-map__control" aria-label="{{ __('milled::milled.map.compass') }}" x-bind:disabled="!ready" disabled x-on:click="resetNorth()">
-                            <svg class="milled-map__compass" viewBox="0 0 24 24" aria-hidden="true" x-bind:style="'transform: rotate(' + (-bearing) + 'deg)'"><path d="M12 3 16.5 12h-9L12 3Z" fill="var(--color-milled-danger-text, #dc2626)"/><path d="M12 21 7.5 12h9L12 21Z" fill="currentColor" opacity="0.55"/></svg>
+                            <svg class="milled-map__compass" viewBox="0 0 24 24" aria-hidden="true" x-bind:style="'transform: rotate(' + (-bearing) + 'deg)'"><path class="milled-map__compass-north" d="M12 3 16.5 12h-9L12 3Z"/><path class="milled-map__compass-south" d="M12 21 7.5 12h9L12 21Z"/></svg>
                         </button>
                     @endif
                     @if (in_array('locate', $tools, true))
                         <button type="button" class="milled-map__control" aria-label="{{ __('milled::milled.map.locate') }}" x-bind:disabled="!ready || locating" disabled x-on:click="locate()">
-                            <span class="milled-map__spinner" x-show="locating" x-cloak style="display: none" aria-hidden="true"></span>
-                            <span x-show="!locating"><milled:icon name="map-pin" class="size-4" /></span>
+                            <span class="milled-map__spinner" x-show="locating" x-cloak aria-hidden="true"></span>
+                            <span x-show="!locating"><milled:icon name="map-pin" /></span>
                         </button>
                     @endif
                     @if (in_array('fullscreen', $tools, true))
-                        <button type="button" class="milled-map__control" aria-label="{{ __('milled::milled.map.fullscreen') }}" x-bind:aria-pressed="fullscreen ? 'true' : 'false'" x-on:click="toggleFullscreen()"><milled:icon name="arrows-pointing-out" class="size-4" /></button>
+                        <button type="button" class="milled-map__control" aria-label="{{ __('milled::milled.map.fullscreen') }}" x-bind:aria-pressed="fullscreen ? 'true' : 'false'" x-on:click="toggleFullscreen()"><milled:icon name="arrows-pointing-out" /></button>
                     @endif
                 </div>
             @endif

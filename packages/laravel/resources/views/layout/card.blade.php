@@ -80,7 +80,17 @@
 
 <{{ $tag }} {{ $attributes->class($classes) }} @if ($framed && $glowTone === 'accent') data-tone="accent" @endif @if ($labelled) aria-labelledby="{{ $id }}" @endif>
     <div @class(['milled-card__layout', 'milled-glow-card__inner' => $framed])>
-        @if ($href && ! $title)<a class="milled-card__link" href="{{ $href }}" @if ($label) aria-label="{{ $label }}" @endif></a>@endif
+        @if ($href && ! $title)
+            {{-- Ohne Titel braucht der Link einen Namen: label, sonst der Alternativtext des Bildes (Befund C4-50) --}}
+            @php
+                $linkName = $label ?: ($imageAlt ?: null);
+                // Hinweis im Log (lokal und in Tests), ohne die Seite abzubrechen
+                if ($linkName === null && app()->environment('local', 'testing')) {
+                    logger()->warning('milled:card: href without title needs a label, otherwise the link has no accessible name.', ['href' => $href]);
+                }
+            @endphp
+            <a class="milled-card__link" href="{{ $href }}" @if ($linkName) aria-label="{{ $linkName }}" @endif></a>
+        @endif
         @if ($hasMedia)
             <div class="milled-card__media" style="--milled-card-ratio: {{ $ratio }}">
                 @if ($image)<img class="milled-card__image" src="{{ $image }}" alt="{{ $imageAlt }}" loading="lazy" />@endif

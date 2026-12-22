@@ -1,10 +1,59 @@
-/* Milled – tabs */
+/* Milled - tabs */
 
-/* ---------- Tabs ---------- */
+/* ---------- Tabs ----------
+   Reiter aus der Höhen-Matrix (Befund C4-10): line = md (40) mit seitlichem Padding sm; pills = sm-Reiter (32) in einer
+   eingelassenen Fläche mit 4 px Rand, außen also wieder 40. Radius der Pille verschachtelt: pill bleibt pill. */
 .milled-tablist {
     display: flex;
-    gap: 0.25rem;
+    gap: var(--spacing-milled-1);
+    max-width: 100%;
     font-family: var(--font-milled-sans);
+    /* Viele Reiter auf schmalen Bildschirmen: die Leiste scrollt seitlich (ohne sichtbaren Balken) */
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.milled-tablist::-webkit-scrollbar { display: none; }
+.milled-tablist > .milled-tab { flex: none; }
+
+.milled-tab {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-milled-2);
+    height: var(--milled-control-md);
+    padding: 0 var(--milled-control-pad-sm);
+    font: inherit;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
+    font-weight: var(--font-weight-milled-medium);
+    white-space: nowrap;
+    color: var(--color-milled-muted);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    transition:
+        color var(--milled-duration-fast) var(--ease-milled-standard),
+        background-color var(--milled-duration-fast) var(--ease-milled-standard),
+        border-color var(--milled-duration-fast) var(--ease-milled-standard);
+}
+
+@media (hover: hover) {
+    .milled-tab:hover:not(:disabled) {
+        color: var(--color-milled-ink);
+    }
+}
+
+/* Die Leiste schneidet wegen overflow-x auch senkrecht ab: Fokus-Ring deshalb innen (Befund C4-09) */
+.milled-tablist .milled-tab:focus-visible {
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: calc(-1 * var(--milled-ring-width));
+}
+
+.milled-tab:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 /* Variante "line": Unterstreichung des aktiven Reiters */
@@ -26,57 +75,56 @@
 /* Variante "pills": runde Pille für den aktiven Reiter, eingelassener Hintergrund */
 .milled-tablist--pills {
     display: inline-flex;
-    padding: 0.25rem;
+    padding: var(--spacing-milled-1);
     background: var(--color-milled-sunken);
     border-radius: var(--radius-milled-pill);
 }
 
 .milled-tablist--pills .milled-tab {
+    height: var(--milled-control-sm);
     border-radius: var(--radius-milled-pill);
 }
 
-.milled-tablist--pills .milled-tab[aria-selected='true'],
-.milled-tablist--pills .milled-tab[aria-pressed='true'] {
+.milled-tablist--pills .milled-tab[aria-selected='true'] {
     color: var(--color-milled-ink);
     background: var(--color-milled-surface);
-    box-shadow: var(--shadow-milled-control);
+    box-shadow: var(--shadow-milled-1);
 }
 
-.milled-tab {
-    padding: 0.5rem 0.875rem;
-    font: inherit;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--color-milled-muted);
-    background: transparent;
-    border: 0;
-    cursor: pointer;
+/* Senkrecht (orientation="vertical"): Reiter untereinander links, Inhalt rechts daneben */
+.milled-tabs--vertical {
+    display: flex;
+    gap: var(--spacing-milled-6);
+    align-items: flex-start;
 }
 
-@media (hover: hover) {
-    .milled-tab:hover {
-        color: var(--color-milled-ink);
-    }
+.milled-tabs--vertical > .milled-tablist {
+    flex: none;
+    flex-direction: column;
+    overflow: visible;
 }
 
-.milled-tab:focus-visible {
-    outline: 2px solid var(--color-milled-primary);
-    outline-offset: 2px;
+.milled-tabs--vertical > .milled-tablist--line {
+    border-bottom: 0;
+    border-right: 1px solid var(--color-milled-line);
 }
 
-.milled-tab:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+.milled-tabs--vertical > .milled-tablist--line .milled-tab {
+    justify-content: flex-start;
+    margin: 0 -1px 0 0;
+    border-bottom: 0;
+    border-right: 2px solid transparent;
 }
+
+.milled-tabs--vertical > .milled-tablist--line .milled-tab[aria-selected='true'] { border-right-color: var(--color-milled-primary); }
+.milled-tabs--vertical > .milled-tablist--pills { border-radius: var(--radius-milled-card); }
+.milled-tabs--vertical > .milled-tablist--pills .milled-tab { justify-content: flex-start; }
+.milled-tabs--vertical > .milled-tab-panel { flex: 1; min-width: 0; padding-top: 0; }
 
 .milled-tab-panel {
-    padding-top: 1rem;
+    padding-top: var(--spacing-milled-4);
     font-family: var(--font-milled-sans);
-    font-size: 0.9375rem;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-ink);
 }
-
-/* Viele Reiter auf schmalen Bildschirmen: die Leiste scrollt seitlich (ohne sichtbaren Balken) */
-.milled-tablist { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-.milled-tablist::-webkit-scrollbar { display: none; }
-.milled-tablist > .milled-tab { flex: none; }

@@ -1,16 +1,19 @@
 /**
  * Milled - carousel (Alpine-Komponente)
  */
-import { autoplayRuns, toggleAutoplay } from '../../lib/carousel.js';
+import { autoplayRuns, slideAnnouncement, toggleAutoplay } from '../../lib/carousel.js';
 
 /**
  * Carousel: waagerecht scrollende Folien mit Einrasten (CSS scroll-snap).
  * Pfeile, Indikatoren und externe Bedienelemente (Name) steuern nur das Scrollen der Spur.
  * Autoplay: läuft nur ohne userPaused (Knopf "Anhalten" oder eigene Bedienung, bleibt) und ohne Maus oder Fokus im Carousel.
  */
-export function carousel({ name = '', advance = 'slide', scroll = 'smooth', wrap = 'none', autoplay = false, interval = 5000, drag = true } = {}) {
+export function carousel({ name = '', advance = 'slide', scroll = 'smooth', wrap = 'none', autoplay = false, interval = 5000, drag = true, slideOf = ':current / :total' } = {}) {
     return {
         name,
+        // Live-Ansage „Folie x von y“: erst nach eigener Bedienung, nie beim Autoplay (Befund C5-68)
+        announcement: '',
+        interacted: false,
         canPrev: false,
         canNext: false,
         current: 0,
@@ -48,6 +51,7 @@ export function carousel({ name = '', advance = 'slide', scroll = 'smooth', wrap
         },
         // Eigene Bedienung (Pfeile, Tasten, Punkte, Ziehen) hält das Autoplay dauerhaft an, bis man wieder "Abspielen" wählt
         pauseByUser() {
+            this.interacted = true;
             if (this.autoplayActive) {
                 this.userPaused = true;
             }
@@ -186,6 +190,12 @@ export function carousel({ name = '', advance = 'slide', scroll = 'smooth', wrap
             });
             // Am Ende der Spur zählt die letzte Folie als aktuell, auch wenn sie nicht ganz an den Rand rastet
             this.current = !this.canNext && slides.length ? slides.length - 1 : best;
+            if (this.interacted && !(this.autoplayActive && !this.userPaused)) {
+                const text = slideAnnouncement(slideOf, this.current, this.count);
+                if (text !== this.announcement) {
+                    this.announcement = text;
+                }
+            }
             if (name) {
                 window.dispatchEvent(new CustomEvent('milled-carousel-state', { detail: { name, canPrev: this.canPrev || wrap === 'rewind', canNext: this.canNext || wrap === 'rewind' } }));
             }

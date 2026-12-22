@@ -44,6 +44,11 @@ test('outline: none braucht einen Kommentar zum Ersatz, Transition ohne reduzier
     assert.deepEqual(hits['no-reduced-motion'], [1]);
 });
 
+test('Transition nur über Dauer-Tokens braucht keinen eigenen Block für reduzierte Bewegung, Endlos-Animation schon', () => {
+    assert.equal(lintCss('.a { transition: color var(--milled-duration-fast) var(--ease-milled-standard); }', 'x.css')['no-reduced-motion'], undefined);
+    assert.deepEqual(lintCss('.a { animation: spin var(--milled-duration-loop) linear infinite; }', 'x.css')['no-reduced-motion'], [1]);
+});
+
 test('Kommentare zählen nicht als Verstoß', () => {
     assert.deepEqual(lintCss('/* padding: 0.375rem; color: #fff; */', 'x.css'), {});
 });

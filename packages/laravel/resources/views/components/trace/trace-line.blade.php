@@ -38,11 +38,11 @@
             @if ($status === 'running')
                 <span class="milled-trace__spinner"></span>
             @elseif ($status === 'error')
-                <milled:icon name="exclamation-circle" class="size-4" />
+                <milled:icon name="exclamation-circle" />
             @elseif ($status === 'pending')
                 <span class="milled-trace__circle"></span>
             @elseif ($icon)
-                <milled:icon :name="$icon" class="size-4" />
+                <milled:icon :name="$icon" />
             @else
                 <span class="milled-trace__dot"></span>
             @endif

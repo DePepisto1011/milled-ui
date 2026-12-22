@@ -41,7 +41,8 @@
         x-bind:aria-expanded="open ? 'true' : 'false'"
         x-on:click="toggle()"
         x-on:keydown.arrow-down.prevent="firstLink()"
-        @if ($current) data-current @endif
+        {{-- Bereich der aktuellen Seite: sichtbar (data-current) und für Screenreader (Befund C4-37) --}}
+        @if ($current) data-current aria-current="true" @endif
     >
         @if ($icon)<milled:icon :name="$icon" class="milled-nav-item__icon" />@endif
         <span class="milled-nav-item__label">{{ $label }}</span>

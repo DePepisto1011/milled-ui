@@ -34,6 +34,7 @@ return [
         'select_all' => 'Select all',
         'dismiss_alert' => 'Dismiss notice',
         'dismiss_toast' => 'Dismiss message',
+        'context_menu' => 'Context menu',
         'toggle_sidebar' => 'Collapse or expand sidebar',
         'draggable_card' => 'draggable card',
         'draggable_item' => 'draggable item',
@@ -41,6 +42,10 @@ return [
         'copy' => 'Copy',
         'copied' => 'Copied',
         'new_tab' => '(opens in a new tab)',
+        'skip_to_content' => 'Skip to content',
+        'new' => 'New',
+        'view' => 'View',
+        'footer_navigation' => 'Footer navigation',
     ],
     'kbd' => [
         'ctrl' => 'Ctrl',
@@ -51,12 +56,15 @@ return [
         'copy' => 'Copy code',
         'copied' => 'Code copied',
         'wrap' => 'Wrap lines',
+        'added' => 'added:',
+        'removed' => 'removed:',
     ],
     'chart' => [
         'label' => 'Chart',
         'empty' => 'No data available.',
         'position' => 'Position',
         'value' => 'Value',
+        'values' => 'Values',
         'total' => 'Total',
     ],
     'comparison' => [
@@ -119,6 +127,8 @@ return [
         'clear' => 'Clear selection',
         'select_all' => 'Select all visible rows',
         'select_row' => 'Select row',
+        'select_row_named' => 'Select :name',
+        'columns_button' => 'Columns',
         'selection' => 'Selection',
     ],
     'map' => [
@@ -137,6 +147,8 @@ return [
         'gesture_mobile' => 'Use two fingers to move the map',
         'fullscreen' => 'Fullscreen',
         'close' => 'Close window',
+        'layers' => 'Routes and connections',
+        'places' => ':count place|:count places',
     ],
     'flash' => [
         'errors' => 'Please check your input',
@@ -144,6 +156,7 @@ return [
     'action_bar' => [
         'label' => 'Actions',
         'selected' => ':count selected',
+        'selected_label' => 'selected',
         'clear' => 'Clear selection',
     ],
     'date' => [
@@ -174,6 +187,7 @@ return [
         'down' => 'Scroll down',
         'left' => 'Scroll left',
         'right' => 'Scroll right',
+        'label' => 'Scrollable area',
     ],
 
     'carousel' => [
@@ -211,6 +225,18 @@ return [
         'empty' => 'No suggestions, your input will be used.',
         'one' => ':count suggestion',
         'many' => ':count suggestions',
+    ],
+    'status' => [
+        'success' => 'OK',
+        'warning' => 'Warning',
+        'danger' => 'Outage',
+        'info' => 'Notice',
+        'neutral' => 'Unknown',
+    ],
+    'timeline' => [
+        'done' => 'done',
+        'active' => 'current',
+        'pending' => 'pending',
     ],
     'trace' => [
         'running' => 'running',
@@ -266,6 +292,7 @@ return [
         'close' => 'Close search',
         'open' => 'Open search',
         'loading' => 'Searching',
+        'results' => 'Search results',
         'none' => 'No results found',
         'error' => 'Search is not available right now',
         'one' => ':count result',
@@ -396,6 +423,8 @@ return [
         'done' => 'Done',
         'rename_card' => 'Rename card',
         'delete_card' => 'Delete card',
+        'keyboard_hint' => 'Move: drag or press Alt plus arrow keys',
+        'sortable_hint' => 'Move: drag or press Alt plus arrow up or down',
     ],
     'widget' => [
         'widget' => 'Widget',
@@ -416,6 +445,7 @@ return [
         'add' => 'Add widget',
         'available' => 'Available widgets',
         'reset' => 'Reset',
+        'drop_here' => 'Drag a widget here',
     ],
     'widget_grid' => [
         'widget' => 'Widget',
@@ -425,11 +455,13 @@ return [
         'widget_added' => ':title added',
         'widget_removed' => ':title removed, available in the catalog',
         'widget_position' => ':title: column :column, position :position',
+        'saved' => 'Layout saved',
     ],
     'announcement' => [
         'previous' => 'Previous announcement',
         'next' => 'Next announcement',
         'pause' => 'Pause rotation',
         'resume' => 'Resume rotation',
+        'label' => 'Announcements',
     ],
 ];

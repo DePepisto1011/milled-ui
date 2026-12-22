@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { activeIndex, slugify, uniqueId } from '../src/lib/toc.js';
+import { activeIndex, isScrolledToEnd, slugify, uniqueId } from '../src/lib/toc.js';
 
 test('slugify: Umlaute, Sonderzeichen und leere Texte', () => {
     assert.equal(slugify('Mit Bild, Kategorie und Autor'), 'mit-bild-kategorie-und-autor');
@@ -26,4 +26,10 @@ test('activeIndex: letzte Überschrift über der Messlinie, sonst die erste', ()
 
 test('activeIndex: am Seitenende gilt die letzte Überschrift', () => {
     assert.equal(activeIndex([-400, 50, 500], 96, true), 2);
+});
+
+test('isScrolledToEnd: erst nach dem ersten Scrollen und mit 2 px Toleranz', () => {
+    assert.equal(isScrolledToEnd({ scrollTop: 0, clientHeight: 500, scrollHeight: 500 }), false);
+    assert.equal(isScrolledToEnd({ scrollTop: 499, clientHeight: 500, scrollHeight: 1000 }), true);
+    assert.equal(isScrolledToEnd({ scrollTop: 400, clientHeight: 500, scrollHeight: 1000 }), false);
 });

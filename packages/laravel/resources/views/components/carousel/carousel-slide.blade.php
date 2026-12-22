@@ -1,14 +1,11 @@
 {{--
-    Milled – Carousel-Folie
+    Milled - Carousel-Folie
 
-    Eine Folie im Carousel. Die Breite bestimmt eine Klasse, z. B. w-full (eine Folie), w-4/5 oder md:w-1/3 (mehrere sichtbar).
-    Ohne Breitenklasse füllt die Folie die ganze Breite.
+    Eine Folie im Carousel. Standard ist die ganze Breite (carousel.css); eine Breitenklasse der App überschreibt sie,
+    z. B. w-4/5 oder md:w-1/3 (mehrere sichtbar).
+    Die Folie heißt für Screenreader „Folie 3 von 8“; die Zahlen setzt das Carousel ein.
 
     Slots:
       default  Inhalt der Folie
 --}}
-@php
-    $hasWidth = str_contains((string) $attributes->get('class', ''), 'w-');
-@endphp
-
-<div {{ $attributes->class(['milled-carousel__slide', 'w-full' => ! $hasWidth]) }} role="group" aria-roledescription="{{ __('milled::milled.carousel.slide') }}">{{ $slot }}</div>
+<div {{ $attributes->class('milled-carousel__slide') }} role="group" aria-roledescription="{{ __('milled::milled.carousel.slide') }}" aria-label="__milled-carousel-slide__">{{ $slot }}</div>

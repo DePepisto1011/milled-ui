@@ -1,37 +1,41 @@
-/* Milled – settings section */
+/* Milled - settings section */
 
 /* ===== Einstellungs-Sektion ===== */
 .milled-settings {
     display: grid;
-    gap: 1.5rem;
-    padding: 1.5rem 0;
+    gap: var(--spacing-milled-6);
+    padding: var(--spacing-milled-6) 0;
     border-bottom: 1px solid var(--color-milled-line);
 }
 
-@media (min-width: 800px) {
+/* Zwei Spalten ab 48rem (einheitlicher Breakpoint statt 800px, Befund C4-63) */
+@media (width >= 48rem) {
     .milled-settings {
         grid-template-columns: 16rem 1fr;
-        gap: 3rem;
+        gap: var(--spacing-milled-12);
     }
 }
 
 .milled-settings__title {
     margin: 0;
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: var(--text-milled-md);
+    line-height: var(--text-milled-md--line-height);
+    font-weight: var(--font-weight-milled-semibold);
 }
 
 .milled-settings__description {
-    margin: 0.25rem 0 0;
-    font-size: 0.875rem;
+    margin: var(--spacing-milled-1) 0 0;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-muted);
 }
 
+/* Felder in einer Karte (Innenabstand inset-lg, DESIGN-GUIDELINES 8.1) */
 .milled-settings__body {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    padding: 1.5rem;
+    gap: var(--spacing-milled-4);
+    padding: var(--milled-inset-lg);
     background: var(--color-milled-surface);
     border: 1px solid var(--color-milled-line);
     border-radius: var(--radius-milled-card);
@@ -40,7 +44,7 @@
 .milled-settings__actions {
     display: flex;
     justify-content: flex-end;
-    gap: 0.5rem;
+    gap: var(--spacing-milled-2);
 }
 
 /* Spalten dürfen schmaler werden als ihr Inhalt (sonst ragen Felder am Handy über den Rand) */

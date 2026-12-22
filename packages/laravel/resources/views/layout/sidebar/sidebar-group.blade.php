@@ -18,7 +18,8 @@
     @endphp
     <div class="milled-sidebar__group" x-data="{ open: @js((bool) $expanded) }" {{ $attributes }}>
         <button type="button" class="milled-sidebar__group-toggle" aria-controls="{{ $bodyId }}" aria-expanded="{{ $expanded ? 'true' : 'false' }}" x-bind:aria-expanded="open ? 'true' : 'false'" x-on:click="open = !open">
-            <span>{{ $label }}</span>
+            {{-- Eingeklappte Sidebar: Text nur für Screenreader, sichtbar bleibt der Pfeil (Befund C4-23) --}}
+            <span class="milled-collapse-hide">{{ $label }}</span>
             <milled:icon name="chevron-down" class="milled-sidebar__group-caret" x-bind:data-open="open ? 'true' : 'false'" />
         </button>
         <div id="{{ $bodyId }}" class="milled-sidebar__group-body" x-show="open" @unless ($expanded) x-cloak @endunless>

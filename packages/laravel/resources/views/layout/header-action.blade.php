@@ -19,12 +19,14 @@
 @php
     $hasCount = $count !== null && (int) $count > 0;
     $name = $label.($hasCount ? ', '.(int) $count : '');
+    // Sichtbar höchstens zweistellig (99+), der zugängliche Name nennt die genaue Zahl
+    $countText = $hasCount ? ((int) $count > 99 ? '99+' : (string) (int) $count) : null;
 @endphp
 
-<span class="milled-header-action">
+<span @class(['milled-header-action', 'milled-header-action--text' => $text])>
     <milled:button variant="ghost" size="sm" :icon="! $text" :href="$href" :label="$name" {{ $attributes }}>
         <milled:icon :name="$icon" class="milled-header-action__icon" />
         @if ($text)<span class="milled-header-action__text">{{ $text }}</span>@endif
     </milled:button>
-    @if ($hasCount)<span class="milled-header-action__count" aria-hidden="true">{{ (int) $count }}</span>@endif
+    @if ($hasCount)<span class="milled-header-action__count" aria-hidden="true">{{ $countText }}</span>@endif
 </span>

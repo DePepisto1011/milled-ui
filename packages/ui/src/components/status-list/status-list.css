@@ -1,4 +1,4 @@
-/* Milled – status list */
+/* Milled - status list */
 
 /* ===== Status-Liste ===== */
 .milled-status-list {
@@ -10,25 +10,36 @@
     border-radius: var(--radius-milled-card);
 }
 
+/* Zeile lg (48), Höhe vor Padding; mehrzeilige Namen wachsen mit 8 oben und unten */
 .milled-status-list__item {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.875rem 1.25rem;
-    font-size: 0.875rem;
+    gap: var(--spacing-milled-3);
+    min-height: var(--milled-row-lg);
+    padding: var(--spacing-milled-2) var(--spacing-milled-5);
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
 }
 
 .milled-status-list__item + .milled-status-list__item {
     border-top: 1px solid var(--color-milled-line);
 }
 
+/* Der Name steht im DOM zuerst (Befund C5-57), die Markierung bleibt optisch vorn */
+.milled-status-list__badge {
+    order: -1;
+}
+
 .milled-status-list__name {
     flex: 1;
-    font-weight: 500;
+    min-width: 0;
+    font-weight: var(--font-weight-milled-medium);
 }
 
 .milled-status-list__meta {
     font-family: var(--font-milled-mono);
-    font-size: 0.75rem;
+    font-size: var(--text-milled-xs);
+    line-height: var(--text-milled-xs--line-height);
+    font-variant-numeric: tabular-nums;
     color: var(--color-milled-muted);
 }

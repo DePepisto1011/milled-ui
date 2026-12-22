@@ -1,8 +1,10 @@
-/* Milled – carousel */
+/* Milled - carousel */
 
 /* ---------- Carousel ---------- */
 .milled-carousel {
-    --milled-bleed: 1.5rem;
+    --milled-bleed: var(--spacing-milled-6);
+    /* Pfeile und Knopf: Icon-Knöpfe sm (32), wie milled:button size="sm" in Überschriftenzeilen (Befund C5-66) */
+    --milled-carousel-arrow: var(--milled-control-sm);
     position: relative;
     min-width: 0;
 }
@@ -11,15 +13,15 @@
     position: relative;
 }
 
+/* Fokus der Spur: der Ring kommt nur bei Tastaturfokus (:focus-visible unten) */
 .milled-carousel__track {
     position: relative;
     display: flex;
-    gap: 1rem;
+    gap: var(--spacing-milled-4);
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
     scrollbar-width: none;
-    outline: none;
 }
 
 .milled-carousel__track::-webkit-scrollbar { display: none; }
@@ -31,10 +33,12 @@
     .milled-carousel__track.is-dragging * { pointer-events: none; }
 }
 .milled-carousel__track[data-snap='mandatory'] { scroll-snap-type: x mandatory; }
-.milled-carousel__track:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; border-radius: var(--radius-milled-input); }
+.milled-carousel__track:focus-visible { outline: var(--milled-ring-width) solid var(--color-milled-ring); outline-offset: var(--milled-ring-offset); border-radius: var(--radius-milled-input); }
 
+/* Folie: Standard volle Breite; Breitenklassen der App (w-4/5, md:w-1/3) überschreiben das (Paket-CSS liegt im Layer components) */
 .milled-carousel__slide {
     flex: none;
+    width: 100%;
     min-width: 0;
     scroll-snap-align: start;
 }
@@ -46,53 +50,62 @@
     scroll-padding-inline: var(--milled-bleed);
 }
 
+/* Maske: nur Deckkraft zählt, die Farbe ist egal */
 .milled-carousel--fade .milled-carousel__viewport {
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 2rem, #000 calc(100% - 2rem), transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0, #000 2rem, #000 calc(100% - 2rem), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, black var(--spacing-milled-8), black calc(100% - var(--spacing-milled-8)), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, black var(--spacing-milled-8), black calc(100% - var(--spacing-milled-8)), transparent 100%);
 }
 
 .milled-carousel__arrow {
+    --milled-icon-size: var(--milled-icon-sm);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: var(--milled-carousel-arrow);
+    height: var(--milled-carousel-arrow);
+    padding: 0;
     color: var(--color-milled-ink);
     cursor: pointer;
     background: var(--color-milled-surface);
     border: 1px solid var(--color-milled-line);
     border-radius: var(--radius-milled-pill);
     box-shadow: var(--shadow-milled-control);
-    transition: opacity 0.15s ease, background-color 0.15s ease;
+    transition: opacity var(--milled-duration-base) var(--ease-milled-standard), background-color var(--milled-duration-base) var(--ease-milled-standard);
 }
 
 @media (hover: hover) {
     .milled-carousel__arrow:hover:not(:disabled) {
-        background: var(--color-milled-sunken);
+        background: var(--color-milled-hover);
     }
 }
-.milled-carousel__arrow:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; }
+.milled-carousel__arrow:focus-visible { outline: var(--milled-ring-width) solid var(--color-milled-ring); outline-offset: var(--milled-ring-offset); }
 .milled-carousel__arrow:disabled { opacity: 0.4; cursor: not-allowed; }
 
 /* Am Ende der Spur ganz ausblenden (disabled-arrows): bleibt im Layout, ist aber nicht sichtbar und nicht bedienbar */
 .milled-carousel--hide-disabled .milled-carousel__arrow:disabled { visibility: hidden; opacity: 0; pointer-events: none; }
-.milled-carousel--hide-disabled .milled-carousel__arrow { transition: opacity 0.15s ease, visibility 0.15s ease, background-color 0.15s ease; }
+.milled-carousel--hide-disabled .milled-carousel__arrow {
+    transition:
+        opacity var(--milled-duration-base) var(--ease-milled-standard),
+        visibility var(--milled-duration-base) var(--ease-milled-standard),
+        background-color var(--milled-duration-base) var(--ease-milled-standard);
+}
 
 .milled-carousel__arrow--prev,
 .milled-carousel__arrow--next {
     position: absolute;
     top: 50%;
-    z-index: 2;
+    z-index: calc(var(--milled-z-raised) + 1);
     transform: translateY(-50%);
 }
 
-.milled-carousel--arrows-inside .milled-carousel__arrow--prev { left: 0.5rem; }
-.milled-carousel--arrows-inside .milled-carousel__arrow--next { right: 0.5rem; }
-.milled-carousel--arrows-overlap .milled-carousel__arrow--prev { left: -1.125rem; }
-.milled-carousel--arrows-overlap .milled-carousel__arrow--next { right: -1.125rem; }
-.milled-carousel--arrows-outside { padding-inline: 3rem; }
-.milled-carousel--arrows-outside .milled-carousel__arrow--prev { left: -3rem; }
-.milled-carousel--arrows-outside .milled-carousel__arrow--next { right: -3rem; }
+.milled-carousel--arrows-inside .milled-carousel__arrow--prev { left: var(--spacing-milled-2); }
+.milled-carousel--arrows-inside .milled-carousel__arrow--next { right: var(--spacing-milled-2); }
+/* Überlappend: der Pfeil sitzt halb über der Kante */
+.milled-carousel--arrows-overlap .milled-carousel__arrow--prev { left: calc(var(--milled-carousel-arrow) / -2); }
+.milled-carousel--arrows-overlap .milled-carousel__arrow--next { right: calc(var(--milled-carousel-arrow) / -2); }
+.milled-carousel--arrows-outside { padding-inline: var(--spacing-milled-12); }
+.milled-carousel--arrows-outside .milled-carousel__arrow--prev { left: calc(var(--spacing-milled-12) * -1); }
+.milled-carousel--arrows-outside .milled-carousel__arrow--next { right: calc(var(--spacing-milled-12) * -1); }
 
 /* Anhalten/Abspielen beim Autoplay (WCAG 2.2.2): oben rechts in der Spur, quadratisch in der Matrix-Größe sm */
 .milled-carousel__toggle {
@@ -115,31 +128,46 @@
 }
 
 @media (hover: hover) {
-    .milled-carousel__toggle:hover { background: var(--color-milled-sunken); }
+    .milled-carousel__toggle:hover { background: var(--color-milled-hover); }
 }
 .milled-carousel__toggle:focus-visible { outline: var(--milled-ring-width) solid var(--color-milled-ring); outline-offset: var(--milled-ring-offset); }
 .milled-carousel__toggle-icon { width: var(--milled-icon-sm); height: var(--milled-icon-sm); }
 
-.milled-carousel__controls { display: inline-flex; gap: 0.5rem; }
+.milled-carousel__controls { display: inline-flex; gap: var(--spacing-milled-2); }
 
 .milled-carousel__dots {
     display: flex;
-    gap: 0.5rem;
+    gap: var(--spacing-milled-2);
     justify-content: center;
-    margin-top: 0.875rem;
+    margin-top: var(--spacing-milled-3);
 }
 
+/* Punkt 8 × 8, Trefferfläche 24 über ::before (WCAG 2.5.8; Befund C5-65) */
 .milled-carousel__dot {
-    width: 0.5rem;
-    height: 0.5rem;
+    position: relative;
+    width: var(--spacing-milled-2);
+    height: var(--spacing-milled-2);
     padding: 0;
     cursor: pointer;
     background: var(--color-milled-line-strong);
     border: 0;
     border-radius: var(--radius-milled-pill);
-    transition: width 0.2s ease, background-color 0.2s ease;
+    transition: width var(--milled-duration-medium) var(--ease-milled-standard), background-color var(--milled-duration-medium) var(--ease-milled-standard);
 }
 
-.milled-carousel__dot[data-active='true'] { width: 1.5rem; background: var(--color-milled-primary); }
-.milled-carousel__dot:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; }
+.milled-carousel__dot::before {
+    position: absolute;
+    inset: calc(var(--spacing-milled-2) * -1);
+    content: '';
+}
+
+.milled-carousel__dot[data-active='true'] { width: var(--spacing-milled-6); background: var(--color-milled-primary); }
+.milled-carousel__dot:focus-visible { outline: var(--milled-ring-width) solid var(--color-milled-ring); outline-offset: var(--milled-ring-offset); }
 .milled-carousel__dot:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Reduzierte Bewegung: der aktive Punkt wechselt die Breite ohne Übergang (stand früher in color-picker.css) */
+@media (prefers-reduced-motion: reduce) {
+    .milled-carousel__dot {
+        transition: none;
+    }
+}

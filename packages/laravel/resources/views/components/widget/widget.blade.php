@@ -55,7 +55,8 @@
     }
     if ($resizable) {
         $attributes = $attributes->merge([
-            'x-data' => '{ span: '.$span.', name: '.json_encode($name).', open: false, init() { if (this.name) { const saved = parseInt(localStorage.getItem(\'milled-widget-\' + this.name)); if (saved >= 1 && saved <= 12) { this.span = saved } } }, set(value) { this.span = value; if (this.name) { localStorage.setItem(\'milled-widget-\' + this.name, value) } } }',
+            // Breite merken über milledWidget (ui/src/components/widget/widget-grid.js): Speicherzugriff ohne Abbruch bei gesperrtem Speicher (Befund C5-37)
+            'x-data' => 'milledWidget('.\Illuminate\Support\Js::from(['span' => $span, 'name' => $name])->toHtml().')',
             'x-bind:style' => "'--milled-span: ' + span",
             'x-milled-dismiss' => 'open',
             'x-on:milled-dismiss' => 'open = false',
@@ -101,7 +102,7 @@
                         <milled:icon name="pencil-square" class="milled-widget__edit-icon" />
                     </button>
                     <div id="{{ $id }}-breite" class="milled-widget__edit-panel milled-panel" x-show="open" x-cloak role="group" aria-label="{{ __('milled::milled.widget.width_in_columns') }}">
-                        <p class="milled-widget__edit-title">{{ __('milled::milled.widget.width') }} <span class="tabular-nums" x-text="span + @js(' '.__('milled::milled.widget.of_twelve'))">{{ $span }} {{ __('milled::milled.widget.of_twelve') }}</span></p>
+                        <p class="milled-widget__edit-title">{{ __('milled::milled.widget.width') }} <span class="milled-widget__count" x-text="span + @js(' '.__('milled::milled.widget.of_twelve'))">{{ $span }} {{ __('milled::milled.widget.of_twelve') }}</span></p>
                         <div class="milled-widget__edit-bar" aria-hidden="true">
                             @for ($i = 1; $i <= 12; $i++)<span x-bind:data-on="{{ $i }} <= span ? 'true' : 'false'"></span>@endfor
                         </div>

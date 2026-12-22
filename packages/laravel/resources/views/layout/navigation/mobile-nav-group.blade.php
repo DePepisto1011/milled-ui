@@ -27,26 +27,26 @@
         <div class="milled-mobile-nav__split" x-bind:data-open="open ? 'true' : 'false'" data-open="{{ $open ? 'true' : 'false' }}">
             @if ($href)
                 <a href="{{ $href }}" class="milled-mobile-nav__row">
-                    @if ($icon)<span class="milled-mobile-nav__icon" aria-hidden="true"><milled:icon :name="$icon" class="size-5" /></span>@endif
+                    @if ($icon)<span class="milled-mobile-nav__icon" aria-hidden="true"><milled:icon :name="$icon" /></span>@endif
                     <span class="milled-mobile-nav__text">
                         <span>{{ $label }}</span>
                         @if ($description)<span class="milled-mobile-nav__description">{{ $description }}</span>@endif
                     </span>
                 </a>
                 <button type="button" class="milled-mobile-nav__toggle" aria-controls="{{ $name }}" x-bind:aria-expanded="open ? 'true' : 'false'" aria-expanded="{{ $open ? 'true' : 'false' }}" x-bind:aria-label="open ? @js(__('milled::milled.common.collapse', ['name' => $label])) : @js(__('milled::milled.common.expand', ['name' => $label]))" aria-label="{{ __('milled::milled.common.expand', ['name' => $label]) }}" x-on:click="open = !open">
-                    <milled:icon name="plus" class="size-5" x-show="!open" />
-                    <milled:icon name="minus" class="size-5" x-show="open" x-cloak />
+                    <milled:icon name="plus" x-show="!open" />
+                    <milled:icon name="minus" x-show="open" x-cloak />
                 </button>
             @else
                 <button type="button" class="milled-mobile-nav__row" aria-controls="{{ $name }}" x-bind:aria-expanded="open ? 'true' : 'false'" aria-expanded="{{ $open ? 'true' : 'false' }}" x-on:click="open = !open">
-                    @if ($icon)<span class="milled-mobile-nav__icon" aria-hidden="true"><milled:icon :name="$icon" class="size-5" /></span>@endif
+                    @if ($icon)<span class="milled-mobile-nav__icon" aria-hidden="true"><milled:icon :name="$icon" /></span>@endif
                     <span class="milled-mobile-nav__text">
                         <span>{{ $label }}</span>
                         @if ($description)<span class="milled-mobile-nav__description">{{ $description }}</span>@endif
                     </span>
                     <span class="milled-mobile-nav__toggle" aria-hidden="true">
-                        <milled:icon name="plus" class="size-5" x-show="!open" />
-                        <milled:icon name="minus" class="size-5" x-show="open" x-cloak />
+                        <milled:icon name="plus" x-show="!open" />
+                        <milled:icon name="minus" x-show="open" x-cloak />
                     </span>
                 </button>
             @endif
@@ -57,8 +57,8 @@
     </div>
 @else
 <div class="milled-mobile-nav__group">
-    <button type="button" class="milled-mobile-nav__row" data-milled-mobile-open="{{ $name }}" x-on:click="go(@js($name))" x-bind:aria-expanded="isOpen(@js($name)) ? 'true' : 'false'" aria-expanded="false">
-        @if ($icon)<span class="milled-mobile-nav__icon" aria-hidden="true"><milled:icon :name="$icon" class="size-5" /></span>@endif
+    <button type="button" class="milled-mobile-nav__row" data-milled-mobile-open="{{ $name }}" aria-controls="{{ $name }}" x-on:click="go(@js($name))" x-bind:aria-expanded="isOpen(@js($name)) ? 'true' : 'false'" aria-expanded="false">
+        @if ($icon)<span class="milled-mobile-nav__icon" aria-hidden="true"><milled:icon :name="$icon" /></span>@endif
         <span class="milled-mobile-nav__text">
             <span>{{ $label }}</span>
             @if ($description)<span class="milled-mobile-nav__description">{{ $description }}</span>@endif
@@ -67,6 +67,7 @@
     </button>
 
     <div
+        id="{{ $name }}"
         class="milled-mobile-nav__level"
         data-milled-mobile-level="{{ $name }}"
         role="group"
@@ -81,9 +82,9 @@
     >
         <div class="milled-mobile-nav__head">
             <button type="button" class="milled-mobile-nav__row milled-mobile-nav__back" data-milled-mobile-back aria-label="{{ __('milled::milled.common.back') }}" title="{{ __('milled::milled.common.back') }}" x-on:click="back()">
-                <span class="milled-mobile-nav__icon" aria-hidden="true"><milled:icon name="chevron-left" class="size-5" /></span>
+                <span class="milled-mobile-nav__icon" aria-hidden="true"><milled:icon name="chevron-left" /></span>
             </button>
-            <p class="milled-mobile-nav__heading">{{ $label }}</p>
+            <h2 class="milled-mobile-nav__heading">{{ $label }}</h2>
         </div>
         <div class="milled-mobile-nav__list milled-scroll-fade" x-data="milledScrollFade">{{ $slot }}</div>
     </div>

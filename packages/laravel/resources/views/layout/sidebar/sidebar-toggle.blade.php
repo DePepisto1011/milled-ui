@@ -10,8 +10,8 @@
 --}}
 @props(['label' => __('milled::milled.common.toggle_sidebar')])
 
-<button type="button" aria-label="{{ $label }}" title="{{ $label }}" x-data x-bind:aria-expanded="typeof collapsed === 'undefined' ? null : (collapsed ? 'false' : 'true')" x-on:click="$dispatch('milled-sidebar-collapse')" {{ $attributes->class('milled-sidebar-toggle') }}>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true">
+<button type="button" aria-label="{{ $label }}" title="{{ $label }}" x-data x-bind:aria-expanded="typeof collapsed === 'undefined' ? null : (collapsed ? 'false' : 'true')" x-bind:aria-controls="typeof sidebarId === 'undefined' ? null : sidebarId" x-on:click="$dispatch('milled-sidebar-collapse')" {{ $attributes->class('milled-sidebar-toggle') }}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="3" y="4" width="18" height="16" rx="2.5" />
         <path d="M9 4v16" />
         <path class="milled-sidebar-toggle__arrow" d="M15.5 10 13.5 12l2 2" />

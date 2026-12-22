@@ -238,7 +238,10 @@ export function bindHidden(component, input, { read, write }) {
 | Server → Overlay | `milled-open`, `milled-close` | `{ name, type }` | `Concerns\ControlsOverlays`. **Alle** Overlays hören auf beide (C3-02) |
 | Server → Toast | `milled-toast` | `{ title, message, variant→tone, timeout }` | `Milled::toast()` |
 | Komponente → App | `milled-{komponente}-{aktion}` | Objekt, kebab-case | z. B. `milled-kanban-move`, `milled-kanban-card-add`, `milled-otp-complete`, `milled-approval`, `milled-chat-action`, `milled-prompt` |
-| Overlay → App | `milled-overlay-state` (neu) | `{ name, type, open }` | Overlay-Kern. Auslöser setzen damit `aria-expanded` |
+| Overlay → App | `milled-overlay-state` | `{ name, type, open }` | Overlay-Kern (`lib/overlay.js`, Welle 3). Auslöser setzen damit `aria-expanded` |
+| Kind → Overlay | `milled-overlay-close` | – | `<milled:modal-close>` / `<milled:drawer-close>` ohne `name`: schließt das umgebende Overlay (bubbelt bis dorthin, Welle 5) |
+| Action-Bar → App | `milled-action-bar-state` | `{ name, open }` | `<milled:action-bar>` am window (Welle 5); `<milled:action-bar-trigger>` setzt damit `aria-expanded` |
+| Tabs → App | `milled-tabs-change` | `{ name }` | `<milled:tabs>` beim Reiterwechsel, bubbelt (Welle 5) |
 | intern | `milled-dismiss` | `{ reason, returnFocus }` | Directive `x-milled-dismiss` |
 
 - **MUSS:** Ereignisse bubbeln (`bubbles: true`) und werden am Wurzelelement der Komponente ausgelöst. Livewire hört mit `x-on:milled-kanban-move="$wire.move($event.detail)"` oder `#[On]` über `$dispatch`.

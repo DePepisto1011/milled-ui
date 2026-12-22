@@ -216,22 +216,36 @@ export function kanban() {
         },
         notifyColumn(column) {
             const index = this.columns().indexOf(column);
-            this.status = this.titleOf(column) + ' an Position ' + (index + 1) + ' von ' + this.columns().length;
+            // Ansage übersetzt (Befund C5-27)
+            this.status = t('kanban.column_moved', { title: this.titleOf(column), position: index + 1, total: this.columns().length });
             this.$dispatch('milled-kanban-column-move', { id: column.dataset.id ?? null, index });
         },
         announce(card) {
             const column = this.columnOf(card);
             const list = this.listOf(column);
-            this.status =
-                this.cardTitle(card).slice(0, 40) +
-                ' verschoben nach ' +
-                this.titleOf(column) +
-                ', Position ' +
-                (this.cards(list).indexOf(card) + 1) +
-                ' von ' +
-                this.cards(list).length;
+            this.status = t('kanban.card_moved', {
+                title: this.cardTitle(card).slice(0, 40),
+                column: this.titleOf(column),
+                position: this.cards(list).indexOf(card) + 1,
+                total: this.cards(list).length,
+            });
+        },
+        /** Rückfrage "Spalte löschen" schließen; der Fokus geht zurück an den Löschknopf der Spalte (Befund C5-28). */
+        cancelDelete(column) {
+            const box = column?.querySelector('[data-milled-confirm]');
+            if (box) {
+                box.hidden = true;
+            }
+            column?.querySelector('[data-action="delete-column"]')?.focus();
         },
         key(event) {
+            // Rückfrage beim Löschen einer Spalte: Esc wie Abbrechen
+            const confirm = event.target.closest?.('[data-milled-confirm]');
+            if (confirm && event.key === 'Escape') {
+                event.preventDefault();
+                this.cancelDelete(this.columnOf(confirm));
+                return;
+            }
             // Eingabefelder beim Umbenennen: Enter übernimmt, Escape verwirft
             if (event.target.matches?.('.milled-kanban__input')) {
                 if (event.key === 'Enter') {
@@ -317,7 +331,7 @@ export function kanban() {
                     this.deleteColumn(column);
                     break;
                 case 'cancel-delete-column':
-                    column.querySelector('[data-milled-confirm]').hidden = true;
+                    this.cancelDelete(column);
                     break;
                 case 'open-add-card':
                     this.openAdd(column);
@@ -409,7 +423,10 @@ export function kanban() {
                 this.listOf(target).appendChild(card);
                 this.notify(card);
             });
+            // Fokus vorher festlegen: der Löschknopf verschwindet mit der Spalte (Befund C5-29)
+            const focusTarget = target.querySelector('[data-milled-column-grip]') ?? this.board().querySelector('[data-milled-add-column]');
             column.remove();
+            focusTarget?.focus();
             this.refreshCounts();
             this.status = t('kanban.column_deleted', { count: moved.length, target: this.titleOf(target) });
             this.$dispatch('milled-kanban-column-delete', { id, to, moved: moved.length });

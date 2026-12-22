@@ -1,4 +1,4 @@
-/* Milled – accordion */
+/* Milled - accordion */
 
 /* ---------- Accordion ---------- */
 .milled-accordion {
@@ -12,58 +12,72 @@
     border-top: 1px solid var(--color-milled-line);
 }
 
+/* Überschrift (h2-h6 je nach level) ohne eigene Optik: Größe und Gewicht kommen vom Auslöser */
+.milled-accordion__heading {
+    margin: 0;
+    font: inherit;
+}
+
+/* Auslöser: Symbol links, Titel füllt den Platz, Pfeil bzw. Plus rechts (eine Regel, Befund C4-18) */
 .milled-accordion__trigger {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
+    justify-content: flex-start;
+    gap: var(--spacing-milled-3);
     width: 100%;
-    padding: 1rem 1.25rem;
+    min-height: var(--milled-row-lg);
+    padding: var(--spacing-milled-4) var(--spacing-milled-5);
     font: inherit;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    text-align: left;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
+    font-weight: var(--font-weight-milled-medium);
+    text-align: start;
     color: var(--color-milled-ink);
     background: transparent;
     border: 0;
     cursor: pointer;
 }
 
+/* Fokus innen; der Ring folgt der Karte nur an den äußeren Ecken (erster und letzter Eintrag), dazwischen eckig */
 .milled-accordion__trigger:focus-visible {
-    outline: 2px solid var(--color-milled-primary);
-    outline-offset: -2px;
-    border-radius: var(--radius-milled-card);
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: calc(-1 * var(--milled-ring-width));
+    border-radius: 0;
+}
+
+.milled-accordion__item:first-child .milled-accordion__trigger:focus-visible {
+    border-top-left-radius: max(0px, calc(var(--radius-milled-card) - 1px));
+    border-top-right-radius: max(0px, calc(var(--radius-milled-card) - 1px));
+}
+
+.milled-accordion__item:last-child:not(.milled-accordion__item--open) .milled-accordion__trigger:focus-visible {
+    border-bottom-left-radius: max(0px, calc(var(--radius-milled-card) - 1px));
+    border-bottom-right-radius: max(0px, calc(var(--radius-milled-card) - 1px));
 }
 
 .milled-accordion__chevron {
+    --milled-icon-size: var(--milled-icon-lg);
     flex: none;
-    width: 1.125rem;
-    height: 1.125rem;
     color: var(--color-milled-muted);
-    transition: transform 0.2s ease;
+    transition: transform var(--milled-duration-medium) var(--ease-milled-standard);
 }
 
 .milled-accordion__item--open .milled-accordion__chevron {
     transform: rotate(180deg);
 }
 
-/* Der Titel nimmt den restlichen Platz ein, Symbole stehen links (Icon) bzw. rechts (Pfeil/Plus) */
 .milled-accordion__title {
     flex: 1;
 }
 
 .milled-accordion__lead {
+    --milled-icon-size: var(--milled-icon-lg);
     flex: none;
-    width: 1.25rem;
-    height: 1.25rem;
     color: var(--color-milled-muted);
 }
 
-.milled-accordion__trigger {
-    justify-content: flex-start;
-}
-
 .milled-accordion__plusminus {
+    --milled-icon-size: var(--milled-icon-lg);
     display: grid;
     flex: none;
     place-items: center;
@@ -84,7 +98,7 @@
 .milled-accordion__panel {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows 0.2s ease;
+    transition: grid-template-rows var(--milled-duration-slow) var(--ease-milled-standard);
 }
 
 .milled-accordion__item--open .milled-accordion__panel {
@@ -96,16 +110,10 @@
     overflow: hidden;
 }
 
+/* Inhalt bündig mit dem Titel-Text; Fließtext mit etwas mehr Zeilenabstand */
 .milled-accordion__content {
-    padding: 0 1.25rem 1.25rem;
-    font-size: 0.875rem;
-    line-height: 1.6;
+    padding: 0 var(--spacing-milled-5) var(--spacing-milled-5);
+    font-size: var(--text-milled-base);
+    line-height: var(--leading-milled-relaxed);
     color: var(--color-milled-muted);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .milled-accordion__panel,
-    .milled-accordion__chevron {
-        transition: none;
-    }
 }
