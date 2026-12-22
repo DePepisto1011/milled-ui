@@ -12,7 +12,7 @@
       label     Beschriftung in beiden Zuständen (alternativ der Slot)
       on-label   Beschriftung im eingeschalteten Zustand
       off-label  Beschriftung im ausgeschalteten Zustand
-      size      xs | sm | md | lg (Standard: md; base = md) – Höhe 24/32/40/48 px wie Buttons und Eingabefelder
+      size      xs | sm | md | lg | xl (Standard: md; base = md) – Höhe 24/32/40/48/56 px wie Buttons und Eingabefelder
       variant   outline | filled | ghost | subtle (Standard: outline)
       color     Farbe des aktiven Zustands als CSS-Farbe oder Token (Standard: Primärfarbe)
       tooltip   Tooltip-Text; dient bei reinen Icon-Toggles auch als zugänglicher Name
@@ -20,30 +20,43 @@
       disabled  true = nicht bedienbar
     Slots:
       default  Beschriftung statt label
+    Attribute: name, value, form, required, wire:model* und x-model* landen an der versteckten Checkbox, wire:key am Rahmen,
+    alles andere (class, id, aria-*, data-*, x-on:* …) am sichtbaren Knopf. So zeigt <milled:field for> auf den Knopf.
+    Mit on-label/off-label wechselt der Name selbst den Zustand an; aria-pressed entfällt dann (APG: Name bleibt sonst konstant).
 --}}
 @props(['icon' => null, 'onIcon' => null, 'offIcon' => null, 'label' => null, 'onLabel' => null, 'offLabel' => null, 'size' => 'base', 'variant' => 'outline', 'color' => null, 'tooltip' => null, 'checked' => false, 'disabled' => false])
 
 @php
     // md ist der Standard; base bleibt als älterer Name dafür erlaubt
-    $size = match ($size) { 'xs', 'sm', 'lg' => $size, default => 'base' };
+    $size = match ($size) { 'xs', 'sm', 'lg', 'xl' => $size, default => 'base' };
     $variant = in_array($variant, ['outline', 'filled', 'ghost', 'subtle'], true) ? $variant : 'outline';
     $offIconName = $offIcon ?? $icon;
     $onIconName = $onIcon ?? $icon;
     $text = $label ?? ($slot->isNotEmpty() ? $slot : null);
     $hasText = $text !== null || $onLabel !== null || $offLabel !== null;
+    $switchesLabel = $onLabel !== null || $offLabel !== null;
     $style = $color ? '--milled-toggle-color: '.$color.';' : null;
+
+    // Feld-Attribute an die Checkbox, wire:key an den Rahmen, der Rest an den Knopf (Audit C2-22)
+    $isFieldAttribute = fn (string $key): bool => in_array($key, ['name', 'value', 'form', 'required'], true)
+        || (str_starts_with($key, 'wire:') && ! str_starts_with($key, 'wire:key'))
+        || str_starts_with($key, 'x-model');
+    $fieldAttributes = $attributes->filter(fn ($value, $key) => $isFieldAttribute((string) $key));
+    $buttonAttributes = $attributes->filter(fn ($value, $key) => ! $isFieldAttribute((string) $key) && $key !== 'wire:key');
 @endphp
 
-<span class="milled-toggle-wrap" x-data="milledToggle({ checked: @js((bool) $checked) })">
+<span class="milled-toggle-wrap" x-data="milledToggle({ checked: @js((bool) $checked) })" @if ($attributes->has('wire:key')) wire:key="{{ $attributes->get('wire:key') }}" @endif>
     <button
         type="button"
-        class="{{ \Illuminate\Support\Arr::toCssClasses(['milled-toggle', "milled-toggle--{$size}", "milled-toggle--{$variant}", 'milled-toggle--icon-only' => ! $hasText]) }}"
         @if ($style) style="{{ $style }}" @endif
-        aria-pressed="{{ $checked ? 'true' : 'false' }}"
-        x-bind:aria-pressed="on ? 'true' : 'false'"
+        @unless ($switchesLabel)
+            aria-pressed="{{ $checked ? 'true' : 'false' }}"
+            x-bind:aria-pressed="on ? 'true' : 'false'"
+        @endunless
         @if ($tooltip) title="{{ $tooltip }}" @if (! $hasText) aria-label="{{ $tooltip }}" @endif @endif
         @disabled($disabled)
         x-on:click="flip()"
+        {{ $buttonAttributes->class(['milled-toggle', "milled-toggle--{$size}", "milled-toggle--{$variant}", 'milled-toggle--icon-only' => ! $hasText]) }}
     >
         @if ($offIconName || $onIconName)
             @if ($offIconName)
@@ -64,5 +77,5 @@
             </span>
         @endif
     </button>
-    <input type="checkbox" hidden x-ref="box" @checked($checked) {{ $attributes }} />
+    <input type="checkbox" hidden x-ref="box" @checked($checked) {{ $fieldAttributes }} />
 </span>

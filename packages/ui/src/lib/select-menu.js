@@ -74,6 +74,24 @@ export function typeahead(options, visible, current, typed) {
 }
 
 /**
+ * Text für die Statusansage einer Vorschlagsliste (Audit C2-29): "3 Vorschläge", "1 Vorschlag" oder der Leer-Hinweis.
+ * Geschlossen oder während des Ladens bleibt die Ansage leer, damit nichts Veraltetes vorgelesen wird.
+ *
+ * @param {{open: boolean, loading?: boolean, count: number, messages?: {empty?: string, one?: string, many?: string}}} state
+ * @returns {string}
+ */
+export function listboxStatus({ open, loading = false, count, messages = {} }) {
+    if (!open || loading) {
+        return '';
+    }
+    if (count === 0) {
+        return messages.empty ?? '';
+    }
+    const text = count === 1 ? (messages.one ?? messages.many ?? '') : (messages.many ?? '');
+    return text.replace(':count', String(count));
+}
+
+/**
  * Optionen aus den gerenderten Listeneinträgen lesen (Audit C2-35).
  *
  * Was: Baut die Optionsliste aus data-index, data-value, data-label, data-group, data-href und aria-disabled der <li>.

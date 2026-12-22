@@ -59,6 +59,10 @@ export function timePicker({ value = '', step = 30, min = '00:00', max = '23:59'
         label(n) {
             return String(n).padStart(2, '0');
         },
+        // Roving-Tabindex (Audit C2-67): Tab-Stopp einer Liste ist die gewählte Zeit, sonst der erste Eintrag
+        tabStop(items, selected) {
+            return items.includes(selected) ? selected : items[0];
+        },
         // Spalten-Modus: nur Stunden/Minuten anbieten, die in den Zeiten vorkommen
         hours() {
             return [...new Set(this.slots.map((s) => parseTime(s).hour))];

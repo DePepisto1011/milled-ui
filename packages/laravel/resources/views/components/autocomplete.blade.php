@@ -25,7 +25,7 @@
       debounce     Pause in Millisekunden nach dem letzten Tastendruck, bevor gesucht wird (Standard: 250)
       min-chars    Zeichen, ab denen Vorschläge erscheinen (Standard: 1)
       empty        Hinweis, wenn nichts passt (Standard: Keine Vorschläge, deine Eingabe wird übernommen.)
-      size         xs | sm | md | lg (Standard: md) – Höhe 24/32/40/48 px, gleich wie Buttons und Eingabefelder
+      size         xs | sm | md | lg | xl (Standard: md) - Höhe 24/32/40/48/56 px, gleich wie Buttons und Eingabefelder
       variant      filled | outline (Standard: filled) – wie beim Input
       invalid      true = roter Rahmen und aria-invalid
       id           ID des Feldes (damit ein Label per for darauf zeigen kann)
@@ -51,6 +51,11 @@
     $filter = in_array($filter, ['server', 'remote'], true) ? $filter : 'client';
     // ohne Adresse gibt es nichts zu holen
     $filter = $filter === 'remote' && ! $url ? 'client' : $filter;
+    // Größe und Variante wie beim Input (Audit C2-31); base ist der ältere Name für md
+    $size = in_array($size, ['xs', 'sm', 'md', 'lg', 'xl'], true) ? $size : 'md';
+    $variant = $variant === 'outline' ? 'outline' : 'filled';
+    // Ansage der Trefferzahl (Audit C2-29)
+    $messages = ['empty' => $empty, 'one' => __('milled::milled.autocomplete.one'), 'many' => __('milled::milled.autocomplete.many')];
     $listId = \Milled\Milled::id('autocomplete', $attributes, $id ? $id.'-list' : null);
 
     // Vorschläge vereinheitlichen: Text, [schlüssel => text] oder ['label' => …, 'description' => …, 'value' => …]
@@ -62,7 +67,7 @@
 
 <div
     class="milled-autocomplete"
-    x-data="milledAutocomplete({ filter: @js($filter), minChars: {{ max(0, (int) $minChars) }}, url: @js($url), param: @js($param), debounce: {{ max(0, (int) $debounce) }} })"
+    x-data="milledAutocomplete({ filter: @js($filter), minChars: {{ max(0, (int) $minChars) }}, url: @js($url), param: @js($param), debounce: {{ max(0, (int) $debounce) }}, messages: @js($messages) })"
     x-on:click.outside="open && close()"
 >
     <input
@@ -104,4 +109,6 @@
         @endforeach
         <li role="presentation" class="milled-autocomplete__empty" x-show="visibleCount === 0 && !loading">{{ $empty }}</li>
     </ul>
+    {{-- Ansage für Screenreader: Zahl der Vorschläge bzw. "Keine Vorschläge" (Audit C2-29) --}}
+    <span class="milled-sr-only" role="status" x-text="status()"></span>
 </div>

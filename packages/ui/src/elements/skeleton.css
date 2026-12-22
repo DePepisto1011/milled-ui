@@ -1,21 +1,34 @@
 /* Milled – skeleton */
 
 /* ---------- Skeleton ---------- */
+/* Größe über --milled-skeleton-width/-height (Props width, height) oder eigene Klassen am Element */
 .milled-skeleton {
     display: block;
-    height: 1rem;
+    width: var(--milled-skeleton-width, auto);
+    height: var(--milled-skeleton-height, var(--milled-space-4));
     background: linear-gradient(
         90deg,
         var(--color-milled-sunken) 0%,
+        /* Ausnahme: Glanzlicht zwischen sunken und surface für den Schimmer, kein Flächen-Token liegt dazwischen */
         color-mix(in srgb, var(--color-milled-sunken) 55%, var(--color-milled-surface)) 50%,
         var(--color-milled-sunken) 100%
     );
     background-size: 200% 100%;
     border-radius: var(--radius-milled-small);
-    animation: milled-shimmer 1.4s ease-in-out infinite;
+    animation: milled-shimmer calc(var(--milled-duration-loop) * 2) ease-in-out infinite;
 }
 
 .milled-skeleton--circle { border-radius: 50%; }
+
+/* Zeilen (lines): untereinander, die letzte kürzer; width gilt für den Block, height für jede Zeile */
+.milled-skeleton-lines {
+    display: grid;
+    gap: var(--milled-space-2);
+    width: var(--milled-skeleton-width, auto);
+}
+
+.milled-skeleton-lines > .milled-skeleton { width: auto; }
+.milled-skeleton-lines > .milled-skeleton:nth-last-child(1 of .milled-skeleton):not(:nth-child(1 of .milled-skeleton)) { width: 60%; }
 
 @keyframes milled-shimmer {
     from { background-position: 200% 0; }

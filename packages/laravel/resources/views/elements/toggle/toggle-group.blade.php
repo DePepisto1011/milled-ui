@@ -10,7 +10,7 @@
       type         single | multiple (Standard: single)
       value        Startwert: Text (single) oder Liste (multiple)
       variant      default | outline (Standard: default)
-      size         xs | sm | md | lg (Standard: md; base = md) – Höhe 24/32/40/48 px wie Buttons und Eingabefelder
+      size         xs | sm | md | lg | xl (Standard: md; base = md) – Höhe 24/32/40/48/56 px wie Buttons und Eingabefelder
       spacing      true = Abstand zwischen den Knöpfen (Standard), false = verbundene Knöpfe
       vertical     true = untereinander statt nebeneinander
       disabled     true = ganze Gruppe gesperrt
@@ -25,7 +25,7 @@
     $type = $type === 'multiple' ? 'multiple' : 'single';
     $variant = $variant === 'outline' ? 'outline' : 'default';
     // md ist der Standard; base bleibt als älterer Name dafür erlaubt
-    $size = match ($size) { 'xs', 'sm', 'lg' => $size, default => 'base' };
+    $size = match ($size) { 'xs', 'sm', 'lg', 'xl' => $size, default => 'base' };
     $start = $type === 'multiple' ? array_values((array) ($value ?? [])) : ($value === null ? null : (string) $value);
 @endphp
 
@@ -45,7 +45,8 @@
         @if ($type === 'multiple')
             <template x-for="entry in value" x-bind:key="entry"><input type="hidden" name="{{ $name }}[]" x-bind:value="entry" /></template>
         @else
-            <input type="hidden" name="{{ $name }}" x-bind:value="value ?? ''" value="{{ $start }}" />
+            {{-- x-model statt x-bind: nach einem Livewire-Morph liest bindHidden die Bindung und zieht den zurückgesetzten Wert nach --}}
+            <input type="hidden" name="{{ $name }}" data-milled-toggle-hidden x-model="value" value="{{ $start }}" />
         @endif
     @endif
 </div>

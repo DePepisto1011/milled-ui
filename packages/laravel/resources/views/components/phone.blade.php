@@ -11,28 +11,28 @@
       countries     Liste der wählbaren Länder (ISO-Codes); schränkt eingegebene Nummern nicht ein
       country-order  Länder, die oben in der Auswahl stehen (ISO-Codes)
       placeholder   Hinweis im leeren Feld
-      size          xs | sm | md | lg (Standard: md; base = md) – Höhe 24/32/40/48 px wie Buttons und Eingabefelder
-      variant       outline | filled (Standard: outline)
+      size          xs | sm | md | lg | xl (Standard: md; base = md) - Höhe 24/32/40/48/56 px wie Buttons und Eingabefelder
+      variant       filled | outline (Standard: filled, wie Input und Select)
       disabled      true = Länderwahl und Feld gesperrt
       readonly      true = Wert bleibt, ist aber nicht änderbar
       invalid       true = roter Rahmen und aria-invalid
       id            ID des Nummernfelds (damit ein Label per for darauf zeigen kann)
 --}}
-@props(['value' => '', 'country' => '', 'countries' => null, 'countryOrder' => [], 'placeholder' => null, 'size' => 'base', 'variant' => 'outline', 'disabled' => false, 'readonly' => false, 'invalid' => false, 'id' => null])
+@props(['value' => '', 'country' => '', 'countries' => null, 'countryOrder' => [], 'placeholder' => null, 'size' => 'md', 'variant' => 'filled', 'disabled' => false, 'readonly' => false, 'invalid' => false, 'id' => null])
 
 @php
     // md ist der Standard; base bleibt als älterer Name dafür erlaubt
-    $size = match ($size) { 'xs', 'sm', 'lg' => $size, default => 'base' };
-    $variant = $variant === 'filled' ? 'filled' : 'outline';
+    $size = in_array($size, ['xs', 'sm', 'md', 'lg', 'xl'], true) ? $size : 'md';
+    // Standard filled wie Input, Select und Picker (Audit C2-45)
+    $variant = $variant === 'outline' ? 'outline' : 'filled';
     $listId = \Milled\Milled::id('phone', $attributes, $id ? $id.'-countries' : null);
     $locked = $disabled || $readonly;
 @endphp
 
 <div
-    class="milled-phone milled-phone--{{ $size }} milled-phone--{{ $variant }}"
+    @class(['milled-phone', "milled-phone--{$size}" => $size !== 'md', "milled-phone--{$variant}"])
     @if ($invalid) data-invalid="true" @endif
     @if ($disabled) data-disabled="true" @endif
-    data-flux-phone
     x-data="milledPhone({ value: @js((string) $value), country: @js((string) $country), countries: @js($countries), first: @js(array_values((array) $countryOrder)) })"
     x-milled-dismiss.outside="open"
     x-on:milled-dismiss="close()"
@@ -50,6 +50,7 @@
             aria-label="{{ __('milled::milled.phone.choose') }}"
             @disabled($locked)
             x-on:click="toggle()"
+            x-on:keydown.arrow-down.prevent="open || toggle()"
         >
             <span class="milled-flag milled-flag--xs" aria-hidden="true" x-bind:class="selected() ? 'milled-flag--' + country.toLowerCase() : ''"><milled:icon name="globe-alt" class="milled-flag__globe" x-show="!selected()" /></span>
             <span class="milled-phone__dial" x-show="selected()" x-text="selected() ? '+' + selected().dial : ''" x-cloak></span>

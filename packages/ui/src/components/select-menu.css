@@ -1,4 +1,4 @@
-/* Milled – select menu */
+/* Milled - select menu */
 
 /* ---------- Select Menu (eigene Selectbox) ---------- */
 .milled-select-menu {
@@ -6,21 +6,25 @@
     font-family: var(--font-milled-sans);
 }
 
-/* Auslöser: sieht aus wie ein Eingabefeld (Höhe, Fläche, Rahmen kommen von .milled-input) */
+/* Auslöser: sieht aus wie ein Eingabefeld (Höhe, Fläche, Rahmen, seitlicher Innenabstand kommen von .milled-input).
+   Rechts sitzt der Pfeil im gleichen Abstand wie beim nativen Select (Audit C2-08). */
 .milled-select-menu__trigger {
     display: flex;
-    gap: 0.5rem;
+    gap: var(--spacing-milled-2);
     align-items: center;
     justify-content: space-between;
-    padding-right: 0.625rem;
-    text-align: left;
+    padding-inline-end: var(--spacing-milled-3);
+    text-align: start;
     cursor: pointer;
 }
 
+.milled-select-menu__trigger.milled-input--xs { padding-inline-end: var(--milled-control-pad-xs); gap: var(--spacing-milled-1); }
+
 .milled-select-menu__trigger[aria-expanded='true'] {
     background-color: var(--color-milled-surface);
-    border-color: var(--color-milled-primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-milled-primary) 20%, transparent);
+    border-color: var(--color-milled-ring);
+    /* gleicher Ring wie das fokussierte Eingabefeld */
+    box-shadow: 0 0 0 1px var(--color-milled-ring); /* mit dem Rand zusammen 2 px, wie .milled-input:focus */
 }
 
 .milled-select-menu__value {
@@ -30,92 +34,131 @@
 }
 
 .milled-select-menu__value[data-placeholder='true'] { color: var(--color-milled-muted); }
-.milled-select-menu__chevron { flex: none; width: 1rem; height: 1rem; color: var(--color-milled-muted); }
+
+/* Pfeil: Icon-Größe der Matrix (xs 12, sm/md 16, lg/xl 20 px) */
+.milled-select-menu__chevron { flex: none; width: var(--milled-icon-md); height: var(--milled-icon-md); color: var(--color-milled-muted); }
+.milled-input--xs > .milled-select-menu__chevron { width: var(--milled-icon-xs); height: var(--milled-icon-xs); }
+.milled-input--lg > .milled-select-menu__chevron,
+.milled-input--xl > .milled-select-menu__chevron { width: var(--milled-icon-lg); height: var(--milled-icon-lg); }
 
 .milled-select-menu__panel {
     position: absolute;
-    top: calc(100% + 0.375rem);
+    top: calc(100% + var(--spacing-milled-1));
     left: 0;
-    z-index: 40;
+    z-index: var(--milled-z-dropdown);
     width: max(100%, 14rem);
     max-width: min(24rem, calc(100vw - 2rem));
-    padding: 0.375rem;
+    padding: var(--milled-inset-panel);
+    transition: opacity var(--milled-duration-medium) var(--ease-milled-enter);
 }
+
+/* Ein- und Ausblenden (statt x-transition-Literalen): Eingang 200 ms, Ausgang 120 ms */
+.milled-select-menu__panel--leave { transition-duration: var(--milled-duration-exit); transition-timing-function: var(--ease-milled-exit); }
+.milled-select-menu__panel--from { opacity: 0; }
 
 .milled-select-menu__search {
     position: relative;
-    margin-bottom: 0.375rem;
+    margin-bottom: var(--milled-inset-panel);
 }
 
 .milled-select-menu__search-icon {
     position: absolute;
     top: 50%;
-    left: 0.625rem;
-    width: 1rem;
-    height: 1rem;
+    left: var(--spacing-milled-2);
+    width: var(--milled-icon-sm);
+    height: var(--milled-icon-sm);
     color: var(--color-milled-muted);
     pointer-events: none;
     transform: translateY(-50%);
 }
 
+/* Suchfeld: Zeilenhöhe der Liste, Radius wie die Einträge, Fokus mit Ring (Audit C2-39) */
 .milled-select-menu__search-input {
     width: 100%;
-    height: var(--milled-control-sm);
-    padding: 0 0.75rem 0 2rem;
+    height: var(--milled-row-sm);
+    padding: 0 var(--spacing-milled-3) 0 var(--spacing-milled-8);
     font: inherit;
-    font-size: 0.875rem;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-ink);
-    background: var(--color-milled-sunken);
+    background: var(--color-milled-field);
     border: 1px solid transparent;
-    border-radius: max(0px, calc(var(--radius-milled-input) - 4px));
+    border-radius: max(0px, calc(var(--radius-milled-panel) - var(--milled-inset-panel)));
+    /* Ersatz: Rand in Ring-Farbe plus 1-px-Ring per box-shadow, zusammen 2 px (siehe :focus) */
     outline: none;
 }
 
-.milled-select-menu__search-input:focus { border-color: var(--color-milled-primary); }
+.milled-select-menu__search-input:focus {
+    border-color: var(--color-milled-ring);
+    box-shadow: 0 0 0 1px var(--color-milled-ring); /* mit dem Rand zusammen 2 px, wie .milled-input:focus */
+}
+
 .milled-select-menu__search-input::placeholder { color: var(--color-milled-muted); }
 
 .milled-select-menu__list {
     display: grid;
-    gap: 0.125rem;
     max-height: 18rem;
     margin: 0;
     padding: 0;
     overflow-y: auto;
     list-style: none;
+    /* Ersatz: die aktive Option trägt den Ring (siehe [data-active]), solange die Liste den Fokus hat */
     outline: none;
 }
 
 .milled-select-menu__group {
-    padding: 0.5rem 0.625rem 0.25rem;
+    padding: var(--spacing-milled-2) var(--spacing-milled-2) var(--spacing-milled-1);
     font-family: var(--font-milled-mono);
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.05em;
+    font-size: var(--text-milled-2xs);
+    line-height: var(--text-milled-2xs--line-height);
+    font-weight: var(--font-weight-milled-medium);
+    letter-spacing: var(--tracking-milled-caps);
     text-transform: uppercase;
     color: var(--color-milled-muted);
 }
 
+/* Option: Zeile der Listbox-Familie (Höhe row-sm, 8 px seitlich, Radius verschachtelt: panel - Innenrand) */
 .milled-select-menu__option {
     display: flex;
-    gap: 0.625rem;
+    gap: var(--spacing-milled-2);
     align-items: center;
-    padding: calc(0.5rem * var(--milled-density, 1)) 0.625rem;
-    font-size: 0.875rem;
+    min-height: var(--milled-row-sm);
+    padding: 0 var(--spacing-milled-2);
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-ink);
     cursor: pointer;
-    border-radius: max(0px, calc(var(--radius-milled-input) - 4px));
+    border-radius: max(0px, calc(var(--radius-milled-panel) - var(--milled-inset-panel)));
 }
 
-.milled-select-menu__option[data-active='true'] { background: var(--color-milled-sunken); }
+/* Mit Beschreibung zweizeilig: die Zeile wächst mit 8 px oben und unten */
+.milled-select-menu__option:has(.milled-select-menu__description) { padding-block: var(--spacing-milled-2); }
+
+.milled-select-menu__option[data-active='true'] { background: var(--color-milled-hover); }
+
+/* Fokusanzeige der aktiven Option (Audit C2-36): Ring, solange Liste oder Suchfeld den Fokus haben */
+.milled-select-menu__list:focus .milled-select-menu__option[data-active='true'],
+.milled-select-menu__search:focus-within ~ .milled-select-menu__list .milled-select-menu__option[data-active='true'] {
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: calc(var(--milled-ring-width) * -1);
+}
+
+.milled-select-menu__option[aria-selected='true'] { font-weight: var(--font-weight-milled-medium); }
 .milled-select-menu__option[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; }
-.milled-select-menu__icon { flex: none; width: 1.125rem; height: 1.125rem; color: var(--color-milled-muted); }
+.milled-select-menu__icon { flex: none; width: var(--milled-icon-sm); height: var(--milled-icon-sm); color: var(--color-milled-muted); }
 .milled-select-menu__text { display: grid; flex: 1; min-width: 0; }
-.milled-select-menu__description { font-size: 0.75rem; color: var(--color-milled-muted); }
+.milled-select-menu__description { font-size: var(--text-milled-xs); line-height: var(--text-milled-xs--line-height); color: var(--color-milled-muted); }
 .milled-select-menu__check { display: inline-flex; flex: none; color: var(--color-milled-primary-text); }
+.milled-select-menu__check svg { width: var(--milled-icon-sm); height: var(--milled-icon-sm); }
 
 .milled-select-menu__empty {
-    padding: 1rem 0.625rem;
-    font-size: 0.875rem;
+    padding: var(--spacing-milled-4) var(--spacing-milled-2);
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-muted);
     text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-select-menu__panel { transition: none; }
 }

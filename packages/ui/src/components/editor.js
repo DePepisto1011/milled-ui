@@ -7,6 +7,29 @@ import { t } from '../lib/i18n.js';
 import { htmlToMarkdown, markdownToHtml } from '../lib/markdown.js';
 
 /**
+ * Ziel eines Tastendrucks in einer Werkzeugleiste (Muster "Toolbar"): Pfeil links/rechts mit Umlauf, Pos1/Ende an den Rand.
+ *
+ * @returns {number|null} Nummer des nächsten Knopfes oder null, wenn die Taste die Leiste nicht betrifft
+ */
+export function toolbarIndex(key, index, length) {
+    if (length === 0) {
+        return null;
+    }
+    switch (key) {
+        case 'ArrowRight':
+            return (index + 1) % length;
+        case 'ArrowLeft':
+            return (index - 1 + length) % length;
+        case 'Home':
+            return 0;
+        case 'End':
+            return length - 1;
+        default:
+            return null;
+    }
+}
+
+/**
  * Rich-Text-Editor auf Basis von contenteditable.
  * Der Text wird als Markdown (Standard) oder als HTML in das versteckte Feld geschrieben. Im Markdown-Modus gibt es zusätzlich eine Quelltext-Ansicht.
  * Achtung: Der erzeugte Text ist NICHT bereinigt. Vor dem Anzeigen serverseitig bereinigen (<milled:rich-text>).
@@ -52,6 +75,29 @@ export function editor({ start = '', format = 'markdown' } = {}) {
         destroy() {
             this.stopHidden?.();
             document.removeEventListener('selectionchange', this.onSelection);
+        },
+        // ----- Werkzeugleiste mit Roving-Tabindex (Audit C2-56): ein Tab-Stopp, Pfeile wandern -----
+        /** Bedienbare Knöpfe der Leiste (ohne Einträge des Absatz-Menüs, ohne gesperrte) */
+        toolbarButtons() {
+            const toolbar = this.$refs.toolbar;
+            return toolbar ? [...toolbar.querySelectorAll('.milled-editor__btn')].filter((button) => !button.disabled) : [];
+        },
+        /** Den Knopf zum einzigen Tab-Stopp machen; gesperrte Knöpfe geben den Tab-Stopp an den ersten bedienbaren ab */
+        rove(target) {
+            const buttons = this.toolbarButtons();
+            const current = buttons.includes(target) ? target : (buttons.find((button) => button.tabIndex === 0) ?? buttons[0]);
+            this.$refs.toolbar?.querySelectorAll('.milled-editor__btn').forEach((button) => (button.tabIndex = button === current ? 0 : -1));
+        },
+        onToolbarKey(event) {
+            const buttons = this.toolbarButtons();
+            const index = buttons.indexOf(event.target);
+            const next = toolbarIndex(event.key, index, buttons.length);
+            if (index === -1 || next === null) {
+                return;
+            }
+            event.preventDefault();
+            this.rove(buttons[next]);
+            buttons[next].focus();
         },
         refreshState() {
             if (!this.$refs.content?.contains(document.getSelection()?.anchorNode ?? null)) {
@@ -146,7 +192,11 @@ export function editor({ start = '', format = 'markdown' } = {}) {
             if (!this.source) {
                 this.$refs.source.value = this.read();
                 this.source = true;
-                this.$nextTick(() => this.$refs.source.focus());
+                // Gesperrte Knöpfe verlieren den Tab-Stopp an den Markdown-Schalter
+                this.$nextTick(() => {
+                    this.rove(null);
+                    this.$refs.source.focus();
+                });
 
                 return;
             }

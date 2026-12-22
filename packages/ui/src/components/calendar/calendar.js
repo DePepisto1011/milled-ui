@@ -1,7 +1,7 @@
 /**
  * Milled – calendar (Alpine-Komponente)
  */
-import { addDays, buildMonth, clampToRange, focusInMonth, isOutOfRange, monthLabel, parseISODate, shiftMonth, toISODate, weekdayLabels } from '../../lib/calendar.js';
+import { addDays, buildMonth, clampToRange, focusInMonth, isOutOfRange, monthLabel, parseISODate, shiftMonth, toISODate, weekEdge, weekdayLabels } from '../../lib/calendar.js';
 import { boundValue } from '../../lib/forms.js';
 import { bindHidden, publish } from '../../lib/publish.js';
 
@@ -58,6 +58,10 @@ export function calendar({ value = '', min = '', max = '', locale = 'de-DE', wee
         weekdays() {
             return weekdayLabels(this.locale, this.weekStart);
         },
+        // Volle Namen der Wochentage für die Spaltenköpfe (Screenreader, Audit C2-72)
+        weekdayNames() {
+            return weekdayLabels(this.locale, this.weekStart, 'long');
+        },
         isDisabled(iso) {
             return isOutOfRange(iso, this.min, this.max);
         },
@@ -105,9 +109,15 @@ export function calendar({ value = '', min = '', max = '', locale = 'de-DE', wee
             if (event.key in steps) {
                 event.preventDefault();
                 this.focusDay(addDays(this.focused, steps[event.key]));
-            } else if (event.key === 'PageUp' || event.key === 'PageDown') {
+            } else if (event.key === 'Home' || event.key === 'End') {
+                // Wochenanfang bzw. -ende (Muster "Date Picker Dialog", Audit C2-71)
                 event.preventDefault();
-                const moved = shiftMonth(this.year, this.month, event.key === 'PageUp' ? -1 : 1);
+                this.focusDay(weekEdge(this.focused, this.weekStart, event.key === 'End'));
+            } else if (event.key === 'PageUp' || event.key === 'PageDown') {
+                // Bild auf/ab = Monat, mit Shift = Jahr
+                event.preventDefault();
+                const months = (event.key === 'PageUp' ? -1 : 1) * (event.shiftKey ? 12 : 1);
+                const moved = shiftMonth(this.year, this.month, months);
                 this.focusDay(focusInMonth(this.focused, moved.year, moved.month));
             }
         },

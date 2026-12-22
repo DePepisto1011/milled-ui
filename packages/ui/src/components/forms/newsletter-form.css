@@ -1,20 +1,48 @@
-/* Milled – newsletter form */
+/* Milled - Formular-Bausteine: Newsletter, Kontaktformular, Sprachwechsler (alle sind ein <form>) */
 
 /* ===== Newsletter ===== */
+/* Label/Hinweis 8 px unter der Zeile; Feld und Knopf gleich hoch (md) mit 8 px Abstand */
 .milled-newsletter {
     display: flex;
     flex-direction: column;
-    gap: 0.625rem;
+    gap: var(--spacing-milled-2);
     max-width: 28rem;
 }
 
 .milled-newsletter__row {
     display: flex;
-    gap: 0.5rem;
+    gap: var(--spacing-milled-2);
 }
 
+/* Das Feld nimmt den freien Platz; Radius und Innenabstand kommen vom Input (Audit C2-81) */
 .milled-newsletter__row .milled-input {
     flex: 1;
-    border-radius: var(--radius-milled-pill);
-    padding-inline: 1.125rem;
 }
+
+/* ===== Kontaktformular (Audit C2-77) ===== */
+/* Feld zu Feld 16 px; Name und E-Mail ab 640 px nebeneinander */
+.milled-contact-form {
+    display: grid;
+    gap: var(--spacing-milled-4);
+}
+
+.milled-contact-form__row {
+    display: grid;
+    gap: var(--spacing-milled-4);
+}
+
+@media (min-width: 40rem) {
+    .milled-contact-form__row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ===== Sprachwechsler (Audit C2-82) ===== */
+.milled-language__buttons {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-milled-1);
+    align-items: center;
+}
+
+.milled-language__chevron { width: var(--milled-icon-sm); height: var(--milled-icon-sm); }

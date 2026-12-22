@@ -54,12 +54,13 @@
     $rounded = in_array($rounded, ['none', 'sm', 'md', 'lg', 'full'], true) ? $rounded : 'none';
     $blendModes = ['normal', 'multiply', 'screen', 'overlay', 'darken', 'lighten', 'color-dodge', 'color-burn', 'hard-light', 'soft-light', 'difference', 'exclusion', 'hue', 'saturation', 'color', 'luminosity'];
     $blend = in_array($blend, $blendModes, true) ? $blend : 'normal';
+    $priority = \Milled\Props::bool($priority);
     $loading = $priority ? 'eager' : (in_array($loading, ['lazy', 'eager'], true) ? $loading : 'lazy');
 
     $ratio = $ratio !== null ? str_replace(':', '/', trim((string) $ratio)) : null;
     $ratio = $ratio !== null && preg_match('/^\d+(\.\d+)?(\s*\/\s*\d+(\.\d+)?)?$/', $ratio) ? $ratio : null;
 
-    $isDecorative = (bool) $decorative;
+    $isDecorative = \Milled\Props::bool($decorative);
     $missingAlt = $alt === null && ! $isDecorative && config('app.debug');
     $altText = $isDecorative ? '' : (string) ($alt ?? '');
 
@@ -84,28 +85,41 @@
         return $set ? ['type' => $source['type'] ?? null, 'media' => $source['media'] ?? null, 'srcset' => $set, 'sizes' => $source['sizes'] ?? $sizes ?? '100vw'] : null;
     })->filter()->values();
 
-    $styles = [];
+    // Datengetriebene Werte nur als --milled-image-*-Variablen (Vertrag 3.2); ein Wert darf keine weitere Deklaration öffnen
+    $cssValue = fn ($value) => is_string($value) && trim($value) !== '' && ! preg_match('/[;{}<>]/', $value) ? trim($value) : null;
+    $cssUrl = fn (string $url) => 'url("'.strtr($url, ['"' => '%22', "'" => '%27', '(' => '%28', ')' => '%29', '\\' => '%5C', "\n" => '', "\r" => '']).'")';
+
+    $vars = [];
     if ($ratio) {
-        $styles[] = '--milled-image-ratio: '.$ratio;
+        $vars['--milled-image-ratio'] = $ratio;
     }
-    if ($tint) {
-        $styles[] = 'background-color: '.e($tint);
+    if ($cssValue($tint)) {
+        $vars['--milled-image-bg'] = $cssValue($tint);
     }
     if ($placeholder) {
-        $isPicture = str_starts_with((string) $placeholder, 'data:') || str_contains((string) $placeholder, '/') || str_starts_with((string) $placeholder, 'url(');
-        $styles[] = $isPicture
-            ? 'background-image: url('.e(str_starts_with((string) $placeholder, 'url(') ? trim(substr((string) $placeholder, 4), ')') : $placeholder).'); background-size: cover; background-position: center'
-            : 'background-color: '.e($placeholder);
+        $placeholder = (string) $placeholder;
+        $isPicture = str_starts_with($placeholder, 'data:') || str_contains($placeholder, '/') || str_starts_with($placeholder, 'url(');
+        if ($isPicture) {
+            $vars['--milled-image-placeholder'] = $cssUrl(str_starts_with($placeholder, 'url(') ? trim(substr($placeholder, 4), ')"\' ') : $placeholder);
+        } elseif ($cssValue($placeholder)) {
+            $vars['--milled-image-bg'] = $cssValue($placeholder);
+        }
     }
+    if ($blend !== 'normal') {
+        $vars['--milled-image-blend'] = $blend;
+    }
+    if ($cssValue($position)) {
+        $vars['--milled-image-position'] = $cssValue($position);
+    }
+    $style = collect($vars)->map(fn ($value, $name) => "{$name}: {$value}")->implode('; ');
 
     $frameClasses = ['milled-image', "milled-image--fit-{$fit}", "milled-image--rounded-{$rounded}", 'milled-image--ratio' => (bool) $ratio, 'milled-image--blend' => $blend !== 'normal'];
-    $imgStyle = collect([$blend !== 'normal' ? 'mix-blend-mode: '.$blend : null, $position ? 'object-position: '.e($position) : null])->filter()->implode('; ');
 @endphp
 
 @if ($caption)<figure {{ $attributes->class(['milled-figure']) }}>@endif
 <div
     {{ ($caption ? new \Illuminate\View\ComponentAttributeBag() : $attributes)->class($frameClasses) }}
-    @if ($styles) style="{{ implode('; ', $styles) }}" @endif
+    @if ($style !== '') style="{{ $style }}" @endif
     x-data="{ failed: false }"
     x-init="const image = $el.querySelector('img'); if (image && image.complete && ! image.naturalWidth) { failed = true }"
     x-on:error.capture="failed = true"
@@ -115,16 +129,17 @@
             @foreach ($pictureSources as $source)
                 <source @if ($source['type']) type="{{ $source['type'] }}" @endif @if ($source['media']) media="{{ $source['media'] }}" @endif srcset="{{ $source['srcset'] }}" sizes="{{ $source['sizes'] }}">
             @endforeach
-            <img src="{{ $resolve($src) }}" alt="{{ $altText }}" @if ($mainSet) srcset="{{ $mainSet }}" sizes="{{ $mainSizes }}" @endif @if ($width) width="{{ (int) $width }}" @endif @if ($height) height="{{ (int) $height }}" @endif loading="{{ $loading }}" decoding="async" @if ($priority) fetchpriority="high" @endif @if ($imgStyle) style="{{ $imgStyle }}" @endif @if ($missingAlt) data-missing-alt @endif @if ($isDecorative) aria-hidden="true" @endif class="milled-image__img">
+            <img src="{{ $resolve($src) }}" alt="{{ $altText }}" @if ($mainSet) srcset="{{ $mainSet }}" sizes="{{ $mainSizes }}" @endif @if ($width) width="{{ (int) $width }}" @endif @if ($height) height="{{ (int) $height }}" @endif loading="{{ $loading }}" decoding="async" @if ($priority) fetchpriority="high" @endif @if ($missingAlt) data-missing-alt @endif @if ($isDecorative) aria-hidden="true" @endif x-bind:hidden="failed" class="milled-image__img">
         </picture>
     @else
-        <img src="{{ $resolve($src) }}" alt="{{ $altText }}" @if ($mainSet) srcset="{{ $mainSet }}" sizes="{{ $mainSizes }}" @endif @if ($width) width="{{ (int) $width }}" @endif @if ($height) height="{{ (int) $height }}" @endif loading="{{ $loading }}" decoding="async" @if ($priority) fetchpriority="high" @endif @if ($imgStyle) style="{{ $imgStyle }}" @endif @if ($missingAlt) data-missing-alt @endif @if ($isDecorative) aria-hidden="true" @endif class="milled-image__img">
+        <img src="{{ $resolve($src) }}" alt="{{ $altText }}" @if ($mainSet) srcset="{{ $mainSet }}" sizes="{{ $mainSizes }}" @endif @if ($width) width="{{ (int) $width }}" @endif @if ($height) height="{{ (int) $height }}" @endif loading="{{ $loading }}" decoding="async" @if ($priority) fetchpriority="high" @endif @if ($missingAlt) data-missing-alt @endif @if ($isDecorative) aria-hidden="true" @endif x-bind:hidden="failed" class="milled-image__img">
     @endif
-    <div class="milled-image__fallback" x-show="failed" x-cloak role="img" aria-label="{{ $altText !== '' ? $altText : __('milled::milled.image.failed') }}">
+    {{-- Dekorativ: auch die Ersatzfläche bleibt stumm; sonst trägt sie den Namen, das kaputte Bild ist per hidden ausgeblendet (Befund C1-51) --}}
+    <div class="milled-image__fallback" x-show="failed" x-cloak @if ($isDecorative) aria-hidden="true" @else role="img" aria-label="{{ $altText !== '' ? $altText : __('milled::milled.image.failed') }}" @endif>
         @if (! $slot->isEmpty())
             {{ $slot }}
         @else
-            <milled:icon name="photo" class="size-6" />
+            <milled:icon name="photo" class="milled-image__fallback-icon" />
             <span>{{ __('milled::milled.image.failed') }}</span>
         @endif
     </div>

@@ -1,10 +1,14 @@
 /* Milled – slider */
 
 /* ---------- Slider ---------- */
-/* --milled-fill (in Prozent) wird per Alpine gesetzt und färbt den Teil links vom Regler. */
+/* --milled-fill (in Prozent) wird per Alpine gesetzt und färbt den Teil vor dem Regler (links, in RTL rechts). */
 .milled-slider {
     --milled-fill: 50%;
+    --milled-slider-track: 0.375rem;
+    --milled-slider-thumb: 1.25rem;
+    --milled-slider-direction: to right;
     width: 100%;
+    /* Trefferfläche 24 px hoch (WCAG 2.5.8) */
     height: 1.5rem;
     margin: 0;
     background: transparent;
@@ -12,49 +16,55 @@
     cursor: pointer;
 }
 
+/* Rechts-nach-links: der Regler läuft von rechts, die Füllung muss mitgespiegelt werden (Audit C2-20) */
+.milled-slider:dir(rtl) {
+    --milled-slider-direction: to left;
+}
+
 .milled-slider::-webkit-slider-runnable-track {
-    height: 0.375rem;
+    height: var(--milled-slider-track);
     border-radius: var(--radius-milled-pill);
     background: linear-gradient(
-        to right,
+        var(--milled-slider-direction),
         var(--color-milled-primary) var(--milled-fill),
         var(--color-milled-line) var(--milled-fill)
     );
 }
 
 .milled-slider::-moz-range-track {
-    height: 0.375rem;
+    height: var(--milled-slider-track);
     border-radius: var(--radius-milled-pill);
     background: linear-gradient(
-        to right,
+        var(--milled-slider-direction),
         var(--color-milled-primary) var(--milled-fill),
         var(--color-milled-line) var(--milled-fill)
     );
 }
 
 .milled-slider::-webkit-slider-thumb {
-    width: 1.25rem;
-    height: 1.25rem;
-    margin-top: -0.4375rem;
+    width: var(--milled-slider-thumb);
+    height: var(--milled-slider-thumb);
+    /* senkrecht mittig auf der Spur */
+    margin-top: calc((var(--milled-slider-track) - var(--milled-slider-thumb)) / 2);
     background: var(--color-milled-surface);
     border: 2px solid var(--color-milled-primary);
     border-radius: 50%;
-    box-shadow: 0 1px 3px rgb(16 24 39 / 0.25);
+    box-shadow: var(--shadow-milled-thumb);
     appearance: none;
 }
 
 .milled-slider::-moz-range-thumb {
-    width: 1.25rem;
-    height: 1.25rem;
+    width: var(--milled-slider-thumb);
+    height: var(--milled-slider-thumb);
     background: var(--color-milled-surface);
     border: 2px solid var(--color-milled-primary);
     border-radius: 50%;
-    box-shadow: 0 1px 3px rgb(16 24 39 / 0.25);
+    box-shadow: var(--shadow-milled-thumb);
 }
 
 .milled-slider:focus-visible {
-    outline: 2px solid var(--color-milled-primary);
-    outline-offset: 4px;
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: var(--spacing-milled-1);
     border-radius: var(--radius-milled-pill);
 }
 
@@ -66,13 +76,15 @@
 .milled-slider-row {
     display: flex;
     align-items: center;
-    gap: 0.875rem;
+    gap: var(--spacing-milled-3);
 }
 
 .milled-slider-value {
     min-width: 2.5rem;
     font-family: var(--font-milled-mono);
-    font-size: 0.8125rem;
-    text-align: right;
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
     color: var(--color-milled-muted);
 }

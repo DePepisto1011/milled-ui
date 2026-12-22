@@ -1,10 +1,11 @@
 /* Milled – progress */
 
-/* ---------- Progress ---------- */
+/* ---------- Progress ----------
+   Spur nach DESIGN-GUIDELINES 3.3: xs 4, sm 4, md 8, lg 12 px. Der Balken muss ≥ 3 : 1 zur Spur (sunken) haben (WCAG 1.4.11). */
 .milled-progress {
     --milled-progress-color: var(--color-milled-primary);
     width: 100%;
-    height: 0.5rem;
+    height: var(--milled-space-2);
     overflow: hidden;
     background: var(--color-milled-sunken);
     border-radius: var(--radius-milled-pill);
@@ -13,22 +14,26 @@
 .milled-progress--accent { --milled-progress-color: var(--color-milled-accent); }
 .milled-progress--info { --milled-progress-color: var(--color-milled-info); }
 .milled-progress--success { --milled-progress-color: var(--color-milled-success); }
-.milled-progress--warning { --milled-progress-color: var(--color-milled-warning); }
+/* Warn-Grundfarbe hat auf sunken nur 2,4 : 1: der Balken nutzt warning-text (Befund C1-32) */
+.milled-progress--warning { --milled-progress-color: var(--color-milled-warning-text); }
 .milled-progress--danger { --milled-progress-color: var(--color-milled-danger); }
-.milled-progress--lg { height: 0.75rem; }
+
+.milled-progress--xs,
+.milled-progress--sm { height: var(--milled-space-1); }
+.milled-progress--lg { height: var(--milled-space-3); }
 
 .milled-progress__bar {
     width: var(--milled-progress-value, 0%);
     height: 100%;
     background: var(--milled-progress-color);
     border-radius: inherit;
-    transition: width 0.4s ease;
+    transition: width var(--milled-duration-slow) var(--ease-milled-standard);
 }
 
 /* Unbestimmt: ein Balken läuft hin und her */
 .milled-progress--indeterminate .milled-progress__bar {
     width: 40%;
-    animation: milled-indeterminate 1.3s ease-in-out infinite;
+    animation: milled-indeterminate calc(var(--milled-duration-loop) * 2) ease-in-out infinite;
 }
 
 @keyframes milled-indeterminate {
@@ -39,14 +44,21 @@
 .milled-progress-row {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: var(--milled-space-3);
     font-family: var(--font-milled-sans);
-    font-size: 0.8125rem;
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
     color: var(--color-milled-muted);
 }
 
 .milled-progress-row .milled-progress {
     flex: 1;
+}
+
+/* Prozentwert: Ziffern gleich breit, damit der Text beim Zählen nicht springt (Befund C1-34) */
+.milled-progress-row__value {
+    font-family: var(--font-milled-mono);
+    font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -28,7 +28,7 @@
 @if ($alerts !== [] || $messages !== [])
     <div {{ $attributes->class('milled-flash') }}>
         @if ($messages !== [])
-            <milled:alert variant="danger" :title="$errorsTitle ?? __('milled::milled.flash.errors')">
+            <milled:alert variant="danger" live="auto" :title="$errorsTitle ?? __('milled::milled.flash.errors')">
                 <ul class="list-disc pl-5">
                     @foreach ($messages as $message)
                         <li>{{ $message }}</li>
@@ -37,7 +37,7 @@
             </milled:alert>
         @endif
         @foreach ($alerts as $alert)
-            <milled:alert :variant="$alert['variant'] ?? 'info'" :title="$alert['title'] ?? null" :dismissible="$alert['dismissible'] ?? true">{{ $alert['message'] ?? '' }}</milled:alert>
+            <milled:alert live="auto" :variant="$alert['variant'] ?? 'info'" :title="$alert['title'] ?? null" :dismissible="$alert['dismissible'] ?? true">{{ $alert['message'] ?? '' }}</milled:alert>
         @endforeach
     </div>
 @endif

@@ -1,17 +1,17 @@
 {
   "generated": "2026-12-22",
   "totals": {
-    "offgrid-spacing": 285,
-    "raw-color": 99,
-    "font-size-literal": 268,
-    "z-index-literal": 54,
-    "duration-literal": 106,
-    "outline-none": 19,
-    "color-mix": 101,
-    "no-reduced-motion": 16,
-    "blade-utility": 196,
+    "offgrid-spacing": 198,
+    "raw-color": 59,
+    "font-size-literal": 198,
+    "z-index-literal": 38,
+    "duration-literal": 92,
+    "outline-none": 9,
+    "color-mix": 77,
+    "no-reduced-motion": 8,
+    "blade-utility": 164,
     "blade-uniqid": 0,
-    "blade-inline-style": 52,
+    "blade-inline-style": 42,
     "blade-x-init-aria": 0
   },
   "files": {
@@ -41,15 +41,6 @@
       "z-index-literal": 8,
       "raw-color": 2,
       "outline-none": 1
-    },
-    "ui/src/components/autocomplete.css": {
-      "offgrid-spacing": 4,
-      "z-index-literal": 1,
-      "font-size-literal": 3
-    },
-    "ui/src/components/calendar/calendar.css": {
-      "font-size-literal": 3,
-      "offgrid-spacing": 3
     },
     "ui/src/components/cards/login-card.css": {
       "font-size-literal": 3,
@@ -86,28 +77,10 @@
       "duration-literal": 2,
       "raw-color": 18
     },
-    "ui/src/components/color-picker.css": {
-      "raw-color": 21,
-      "color-mix": 3,
-      "offgrid-spacing": 6,
-      "font-size-literal": 4,
-      "duration-literal": 2,
-      "outline-none": 2,
-      "z-index-literal": 1
-    },
     "ui/src/components/command/command.css": {
       "raw-color": 2,
       "font-size-literal": 2,
       "outline-none": 1
-    },
-    "ui/src/components/datetime/date-picker.css": {
-      "z-index-literal": 1,
-      "offgrid-spacing": 1
-    },
-    "ui/src/components/datetime/time-picker.css": {
-      "offgrid-spacing": 1,
-      "raw-color": 4,
-      "font-size-literal": 1
     },
     "ui/src/components/description-list.css": {
       "offgrid-spacing": 3,
@@ -128,24 +101,8 @@
       "duration-literal": 1,
       "no-reduced-motion": 1
     },
-    "ui/src/components/editor.css": {
-      "color-mix": 2,
-      "offgrid-spacing": 13,
-      "font-size-literal": 7,
-      "outline-none": 2,
-      "raw-color": 1,
-      "no-reduced-motion": 1
-    },
     "ui/src/components/empty-state.css": {
       "font-size-literal": 2
-    },
-    "ui/src/components/file-upload.css": {
-      "color-mix": 2,
-      "font-size-literal": 4,
-      "no-reduced-motion": 1
-    },
-    "ui/src/components/forms/newsletter-form.css": {
-      "offgrid-spacing": 2
     },
     "ui/src/components/item/item.css": {
       "offgrid-spacing": 3,
@@ -167,20 +124,6 @@
       "offgrid-spacing": 7,
       "raw-color": 1
     },
-    "ui/src/components/otp.css": {
-      "font-size-literal": 1,
-      "outline-none": 1,
-      "color-mix": 1
-    },
-    "ui/src/components/phone.css": {
-      "font-size-literal": 7,
-      "duration-literal": 1,
-      "color-mix": 2,
-      "offgrid-spacing": 4,
-      "outline-none": 1,
-      "z-index-literal": 1,
-      "no-reduced-motion": 1
-    },
     "ui/src/components/popover.css": {
       "z-index-literal": 1,
       "font-size-literal": 1
@@ -200,28 +143,8 @@
       "duration-literal": 1,
       "no-reduced-motion": 1
     },
-    "ui/src/components/select-menu.css": {
-      "offgrid-spacing": 10,
-      "color-mix": 1,
-      "z-index-literal": 1,
-      "font-size-literal": 5,
-      "outline-none": 2
-    },
-    "ui/src/components/setting-picker/setting-picker.css": {
-      "duration-literal": 1,
-      "font-size-literal": 5,
-      "z-index-literal": 1,
-      "offgrid-spacing": 3,
-      "outline-none": 1,
-      "raw-color": 2,
-      "no-reduced-motion": 1
-    },
     "ui/src/components/status-list/status-list.css": {
       "offgrid-spacing": 1,
-      "font-size-literal": 2
-    },
-    "ui/src/components/stepper.css": {
-      "offgrid-spacing": 2,
       "font-size-literal": 2
     },
     "ui/src/components/table/table.css": {
@@ -262,105 +185,20 @@
       "z-index-literal": 1,
       "no-reduced-motion": 1
     },
-    "ui/src/elements/alert.css": {
-      "font-size-literal": 3,
-      "color-mix": 4,
-      "offgrid-spacing": 1,
-      "raw-color": 1
-    },
-    "ui/src/elements/avatar/avatar.css": {
-      "offgrid-spacing": 1
-    },
-    "ui/src/elements/badge.css": {
-      "offgrid-spacing": 3,
-      "font-size-literal": 2,
-      "color-mix": 1
-    },
-    "ui/src/elements/button/button.css": {
-      "z-index-literal": 4,
-      "duration-literal": 2,
-      "color-mix": 2
-    },
     "ui/src/elements/choice/choice.css": {
-      "color-mix": 3,
-      "duration-literal": 1,
-      "offgrid-spacing": 8,
-      "font-size-literal": 4,
-      "z-index-literal": 3
-    },
-    "ui/src/elements/field.css": {
-      "offgrid-spacing": 2,
-      "font-size-literal": 3
+      "color-mix": 1
     },
     "ui/src/elements/flag.css": {
       "color-mix": 1
     },
-    "ui/src/elements/image/image.css": {
-      "offgrid-spacing": 1,
-      "font-size-literal": 2
-    },
     "ui/src/elements/kbd/kbd.css": {
-      "offgrid-spacing": 1,
-      "font-size-literal": 2,
       "color-mix": 2
     },
-    "ui/src/elements/link.css": {
-      "duration-literal": 1,
-      "color-mix": 1,
-      "no-reduced-motion": 1
-    },
-    "ui/src/elements/marquee/marquee.css": {
-      "raw-color": 8,
-      "z-index-literal": 1
-    },
-    "ui/src/elements/menu-toggle.css": {
-      "offgrid-spacing": 5
-    },
-    "ui/src/elements/progress.css": {
-      "duration-literal": 2,
-      "font-size-literal": 1
-    },
-    "ui/src/elements/separator.css": {
-      "font-size-literal": 1
-    },
     "ui/src/elements/skeleton.css": {
-      "color-mix": 1,
-      "duration-literal": 1
-    },
-    "ui/src/elements/slider.css": {
-      "offgrid-spacing": 2,
-      "raw-color": 2,
-      "font-size-literal": 1
-    },
-    "ui/src/elements/switch.css": {
-      "color-mix": 1,
-      "duration-literal": 2,
-      "offgrid-spacing": 2,
-      "raw-color": 1,
-      "no-reduced-motion": 1
-    },
-    "ui/src/elements/text-field/text-field.css": {
-      "offgrid-spacing": 5,
-      "font-size-literal": 4,
-      "outline-none": 1,
-      "color-mix": 2,
-      "no-reduced-motion": 1
-    },
-    "ui/src/elements/toggle/toggle-group.css": {
-      "offgrid-spacing": 1,
-      "z-index-literal": 1
+      "color-mix": 1
     },
     "ui/src/elements/toggle/toggle.css": {
-      "offgrid-spacing": 4,
-      "font-size-literal": 4,
-      "duration-literal": 1,
-      "color-mix": 2,
-      "no-reduced-motion": 1
-    },
-    "ui/src/elements/tooltip.css": {
-      "z-index-literal": 1,
-      "offgrid-spacing": 2,
-      "font-size-literal": 1
+      "color-mix": 2
     },
     "ui/src/layout/announcement-bar.css": {
       "offgrid-spacing": 3,
@@ -546,9 +384,6 @@
       "blade-utility": 2,
       "blade-inline-style": 1
     },
-    "laravel/resources/views/components/calendar/calendar-body.blade.php": {
-      "blade-utility": 2
-    },
     "laravel/resources/views/components/cards/login-card.blade.php": {
       "blade-utility": 1
     },
@@ -577,31 +412,15 @@
       "blade-utility": 3,
       "blade-inline-style": 2
     },
-    "laravel/resources/views/components/color-picker.blade.php": {
-      "blade-utility": 4,
-      "blade-inline-style": 1
-    },
     "laravel/resources/views/components/dialog/drawer.blade.php": {
       "blade-inline-style": 1,
       "blade-utility": 9
     },
-    "laravel/resources/views/components/editor.blade.php": {
-      "blade-utility": 4
-    },
     "laravel/resources/views/components/empty-state.blade.php": {
-      "blade-utility": 1
-    },
-    "laravel/resources/views/components/file-upload.blade.php": {
       "blade-utility": 1
     },
     "laravel/resources/views/components/flash.blade.php": {
       "blade-utility": 2
-    },
-    "laravel/resources/views/components/forms/contact-form.blade.php": {
-      "blade-utility": 3
-    },
-    "laravel/resources/views/components/language-switcher.blade.php": {
-      "blade-utility": 5
     },
     "laravel/resources/views/components/map/map.blade.php": {
       "blade-utility": 4,
@@ -612,19 +431,6 @@
     },
     "laravel/resources/views/components/search/search.blade.php": {
       "blade-utility": 3
-    },
-    "laravel/resources/views/components/select-menu.blade.php": {
-      "blade-utility": 1
-    },
-    "laravel/resources/views/components/setting-picker/setting-picker.blade.php": {
-      "blade-inline-style": 2,
-      "blade-utility": 1
-    },
-    "laravel/resources/views/components/setting-picker/setting-swatch.blade.php": {
-      "blade-inline-style": 5
-    },
-    "laravel/resources/views/components/stepper.blade.php": {
-      "blade-utility": 1
     },
     "laravel/resources/views/components/table/table-filter.blade.php": {
       "blade-utility": 6
@@ -641,34 +447,6 @@
     },
     "laravel/resources/views/components/widget/widget-legend-item.blade.php": {
       "blade-inline-style": 1
-    },
-    "laravel/resources/views/elements/alert.blade.php": {
-      "blade-utility": 1
-    },
-    "laravel/resources/views/elements/avatar/avatar-group.blade.php": {
-      "blade-inline-style": 1
-    },
-    "laravel/resources/views/elements/choice/checkbox.blade.php": {
-      "blade-utility": 1
-    },
-    "laravel/resources/views/elements/choice/radio.blade.php": {
-      "blade-utility": 1
-    },
-    "laravel/resources/views/elements/close-button.blade.php": {
-      "blade-utility": 1
-    },
-    "laravel/resources/views/elements/image/image.blade.php": {
-      "blade-inline-style": 1,
-      "blade-utility": 1
-    },
-    "laravel/resources/views/elements/marquee/marquee.blade.php": {
-      "blade-utility": 2
-    },
-    "laravel/resources/views/elements/progress.blade.php": {
-      "blade-utility": 1
-    },
-    "laravel/resources/views/elements/skeleton.blade.php": {
-      "blade-utility": 2
     },
     "laravel/resources/views/layout/announcement-bar.blade.php": {
       "blade-inline-style": 1

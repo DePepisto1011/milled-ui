@@ -1,32 +1,58 @@
-/* Milled – otp */
+/* Milled - otp */
 
 /* ---------- OTP / PIN ---------- */
+/* Zellen aus der Höhen-Matrix: quadratisch in der Control-Höhe der Größe (Standard md = 40 px).
+   Die Ziffer ist eine Stufe größer als der Text eines Feldes derselben Größe, damit der Code gut lesbar bleibt. */
 .milled-otp {
+    --milled-otp-cell: var(--milled-control-md);
+    --milled-otp-text: var(--text-milled-lg);
+    --milled-otp-line: var(--text-milled-lg--line-height);
     display: inline-flex;
-    gap: 0.5rem;
+    gap: var(--spacing-milled-2);
 }
 
+.milled-otp--xs { --milled-otp-cell: var(--milled-control-xs); --milled-otp-text: var(--text-milled-sm); --milled-otp-line: var(--text-milled-sm--line-height); gap: var(--spacing-milled-1); }
+.milled-otp--sm { --milled-otp-cell: var(--milled-control-sm); --milled-otp-text: var(--text-milled-base); --milled-otp-line: var(--text-milled-base--line-height); }
+.milled-otp--lg { --milled-otp-cell: var(--milled-control-lg); --milled-otp-text: var(--text-milled-xl); --milled-otp-line: var(--text-milled-xl--line-height); }
+.milled-otp--xl { --milled-otp-cell: var(--milled-control-xl); --milled-otp-text: var(--text-milled-2xl); --milled-otp-line: var(--text-milled-2xl--line-height); gap: var(--spacing-milled-3); }
+
 .milled-otp__cell {
-    /* Schrumpft auf schmalen Bildschirmen bis 2rem, sonst 2.75rem */
-    flex: 0 1 2.75rem;
-    min-width: 2rem;
-    width: 2.75rem;
-    height: 3.25rem;
+    /* Schrumpft auf schmalen Bildschirmen bis zur nächstkleineren Stufe (mindestens 24 px), sonst quadratisch */
+    flex: 0 1 var(--milled-otp-cell);
+    min-width: var(--milled-control-xs);
+    width: var(--milled-otp-cell);
+    height: var(--milled-otp-cell);
     padding: 0;
     font-family: var(--font-milled-mono);
-    font-size: 1.25rem;
-    font-weight: 500;
+    font-size: var(--milled-otp-text);
+    line-height: var(--milled-otp-line);
+    font-weight: var(--font-weight-milled-medium);
     text-align: center;
     color: var(--color-milled-ink);
-    background-color: var(--color-milled-sunken);
+    /* Fläche wie das gefüllte Eingabefeld (text-field.css), ohne Unterkante */
+    background-color: var(--color-milled-field);
     border: 1px solid transparent;
     border-radius: var(--radius-milled-input);
+    /* Ersatz: Rand in Ring-Farbe plus 1-px-Ring per box-shadow, zusammen 2 px (siehe :focus) */
     outline: none;
     caret-color: var(--color-milled-primary);
+    transition:
+        border-color var(--milled-duration-fast) var(--ease-milled-standard),
+        box-shadow var(--milled-duration-fast) var(--ease-milled-standard);
 }
 
 .milled-otp__cell:focus {
     background-color: var(--color-milled-surface);
-    border-color: var(--color-milled-primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-milled-primary) 20%, transparent);
+    border-color: var(--color-milled-ring);
+    box-shadow: 0 0 0 1px var(--color-milled-ring); /* mit dem Rand zusammen 2 px, wie .milled-input:focus */
+}
+
+/* Ungültig (Audit C2-41): roter Rand an allen Zellen, auch im Fokus */
+.milled-otp__cell[aria-invalid='true'] { border-color: var(--color-milled-danger); }
+.milled-otp__cell[aria-invalid='true']:focus { box-shadow: 0 0 0 1px var(--color-milled-danger); }
+
+.milled-otp__cell:disabled { opacity: 0.5; cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-otp__cell { transition: none; }
 }

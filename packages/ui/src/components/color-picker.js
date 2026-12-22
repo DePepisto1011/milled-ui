@@ -1,7 +1,7 @@
 /**
  * Milled – color picker (Alpine-Komponente)
  */
-import { COLOR_FORMATS, formatColor, formatHasAlpha, formatPlaceholder, hsvToRgb, parseColor, rgbToHsv } from '../lib/color.js';
+import { COLOR_FORMATS, formatColor, formatHasAlpha, formatPlaceholder, hsvToRgb, parseColor, rgbToHsv, sliderKey } from '../lib/color.js';
 import { boundValue } from '../lib/forms.js';
 import { bindHidden, publish } from '../lib/publish.js';
 
@@ -135,28 +135,36 @@ export function colorPicker({ value = '', format = 'hex' } = {}) {
             window.addEventListener('pointermove', move);
             window.addEventListener('pointerup', stop);
         },
-        // Pfeiltasten auf Fläche und Reglern
-        keyArea(event) {
-            const step = event.shiftKey ? 0.1 : 0.02;
-            const map = { ArrowLeft: ['s', -step], ArrowRight: ['s', step], ArrowUp: ['v', step], ArrowDown: ['v', -step] };
-            if (map[event.key]) {
-                event.preventDefault();
-                const [key, delta] = map[event.key];
-                this[key] = Math.min(1, Math.max(0, this[key] + delta));
-                this.publishValue();
+        // Öffnen und Schließen; beim Öffnen liegt der Fokus auf der Farbfläche (Audit C2-53)
+        toggle() {
+            this.open = !this.open;
+            if (this.open) {
+                this.$nextTick(() => this.$refs.area?.focus());
             }
         },
-        keySlider(event, channel) {
-            const dir = event.key === 'ArrowRight' || event.key === 'ArrowUp' ? 1 : event.key === 'ArrowLeft' || event.key === 'ArrowDown' ? -1 : 0;
-            if (dir) {
-                event.preventDefault();
-                if (channel === 'alpha') {
-                    this.a = Math.min(1, Math.max(0, Math.round((this.a + dir * (event.shiftKey ? 0.1 : 0.01)) * 100) / 100));
-                } else {
-                    this.h = Math.min(360, Math.max(0, this.h + dir * (event.shiftKey ? 10 : 1)));
-                }
-                this.publishValue();
+        // Tasten auf Fläche und Reglern (Audit C2-49): Pfeile, Shift/Bild auf/ab = großer Schritt, Pos1/Ende = Rand
+        keyArea(event) {
+            // Auf der Fläche: links/rechts und Pos1/Ende = Sättigung, hoch/runter und Bild auf/ab = Helligkeit
+            const channel = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown'].includes(event.key) ? 'v' : 's';
+            const next = sliderKey(event, { value: this[channel], min: 0, max: 1, step: 0.02, page: 0.1 });
+            if (next === null) {
+                return;
             }
+            event.preventDefault();
+            this[channel] = next;
+            this.publishValue();
+        },
+        keySlider(event, channel) {
+            const next =
+                channel === 'alpha'
+                    ? sliderKey(event, { value: this.a, min: 0, max: 1, step: 0.01, page: 0.1 })
+                    : sliderKey(event, { value: this.h, min: 0, max: 360, step: 1, page: 10 });
+            if (next === null) {
+                return;
+            }
+            event.preventDefault();
+            this[channel === 'alpha' ? 'a' : 'h'] = channel === 'alpha' ? Math.round(next * 100) / 100 : next;
+            this.publishValue();
         },
         supportsDropper() {
             return typeof window.EyeDropper === 'function';

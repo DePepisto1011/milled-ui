@@ -4,6 +4,7 @@
 import { countryList, formatNational, splitE164, toE164 } from '../lib/phone.js';
 import { boundValue } from '../lib/forms.js';
 import { bindHidden, publish } from '../lib/publish.js';
+import { edgeActive, moveActive } from '../lib/select-menu.js';
 
 /** Phone: Länderauswahl plus Nummernfeld. Der Wert (E.164) steht im versteckten Feld. */
 export function phone({ value = '', country = '', countries = null, first = [] } = {}) {
@@ -80,14 +81,20 @@ export function phone({ value = '', country = '', countries = null, first = [] }
             }
             publish(this.$refs.hidden, toE164(text, this.country));
         },
+        // Tastatur wie beim Select Menu (Audit C2-46): Pfeile laufen an den Enden um, Home/Ende springen an den Rand
+        // (steht schon Text im Suchfeld, nur mit Strg, sonst bewegen sie dort den Cursor), Tab schließt die Liste.
         onKey(event) {
             const items = this.filtered();
-            if (event.key === 'ArrowDown') {
+            const all = items.map((_, index) => index);
+            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
                 event.preventDefault();
-                this.active = Math.min(items.length - 1, this.active + 1);
-            } else if (event.key === 'ArrowUp') {
+                this.active = Math.max(0, moveActive(items, all, this.active, event.key === 'ArrowDown' ? 1 : -1));
+            } else if ((event.key === 'Home' || event.key === 'End') && (event.target !== this.$refs.search || event.ctrlKey || this.query === '')) {
                 event.preventDefault();
-                this.active = Math.max(0, this.active - 1);
+                this.active = Math.max(0, edgeActive(items, all, event.key === 'End'));
+            } else if (event.key === 'Tab') {
+                this.open = false;
+                return;
             } else if (event.key === 'Enter') {
                 event.preventDefault();
                 if (items[this.active]) {

@@ -4,10 +4,11 @@
 .milled-separator {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: var(--milled-space-3);
     margin: 0;
     font-family: var(--font-milled-sans);
-    font-size: 0.8125rem;
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
     color: var(--color-milled-muted);
     border: 0;
 }

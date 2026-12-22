@@ -12,8 +12,9 @@
  * Muster: ARIA "Combobox mit Liste" (aria-activedescendant, der Fokus bleibt im Eingabefeld).
  */
 import { matchesSearch, normalizeSuggestions, suggestionUrl } from '../lib/forms.js';
+import { listboxStatus } from '../lib/select-menu.js';
 
-export function autocomplete({ filter = 'client', minChars = 1, url = null, param = 'q', debounce = 250 } = {}) {
+export function autocomplete({ filter = 'client', minChars = 1, url = null, param = 'q', debounce = 250, messages = {} } = {}) {
     return {
         open: false,
         active: -1,
@@ -27,7 +28,20 @@ export function autocomplete({ filter = 'client', minChars = 1, url = null, para
         init() {
             // Liste neu zählen, sobald sich die Vorschläge ändern (Filter im Browser oder neue Treffer von Livewire)
             this.count = () => (this.visibleCount = this.options().length);
-            this.observer = new MutationObserver(this.count);
+            // Neue Einträge (Livewire-Morph bei filter="server"): der Morph setzt aria-selected zurück und entfernt
+            // aria-activedescendant. Die Markierung wird deshalb aufgehoben, damit Enter keinen unmarkierten Vorschlag übernimmt
+            // (Audit C2-28); die Ladeanzeige endet mit der Antwort (Audit C2-30).
+            this.observer = new MutationObserver((mutations) => {
+                if (mutations.some((mutation) => mutation.type === 'childList')) {
+                    if (filter === 'server') {
+                        this.loading = false;
+                    }
+                    if (this.active >= 0) {
+                        this.setActive(-1);
+                    }
+                }
+                this.count();
+            });
             this.observer.observe(this.$refs.list, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
             this.count();
         },
@@ -62,6 +76,10 @@ export function autocomplete({ filter = 'client', minChars = 1, url = null, para
             this.setActive(-1);
             this.count();
             this.open = query.trim().length >= minChars;
+            // Livewire liefert die Treffer: bis zur Antwort nicht "Keine Vorschläge" zeigen (Audit C2-30)
+            if (filter === 'server') {
+                this.loading = this.open;
+            }
             if (filter === 'remote' && url) {
                 this.load(query);
             }
@@ -128,7 +146,7 @@ export function autocomplete({ filter = 'client', minChars = 1, url = null, para
                 list.insertBefore(li, anchor);
             });
             this.active = -1;
-            this.input().setAttribute('aria-activedescendant', '');
+            this.input().removeAttribute('aria-activedescendant');
             this.count();
         },
 
@@ -150,8 +168,18 @@ export function autocomplete({ filter = 'client', minChars = 1, url = null, para
             this.active = index;
             options.forEach((option, i) => option.setAttribute('aria-selected', i === index ? 'true' : 'false'));
             const current = options[index];
-            this.input().setAttribute('aria-activedescendant', current ? current.id : '');
+            // Ohne aktiven Vorschlag fehlt das Attribut ganz (eine leere ID-Referenz wäre ungültig, Audit C2-30)
+            if (current) {
+                this.input().setAttribute('aria-activedescendant', current.id);
+            } else {
+                this.input().removeAttribute('aria-activedescendant');
+            }
             current?.scrollIntoView({ block: 'nearest' });
+        },
+
+        /** Text der Statusansage: Zahl der Vorschläge oder der Hinweis "Keine Vorschläge" (Audit C2-29) */
+        status() {
+            return listboxStatus({ open: this.open, loading: this.loading, count: this.visibleCount, messages });
         },
 
         /** Enter: aktiven Vorschlag übernehmen; ohne aktiven Vorschlag bleibt die freie Eingabe (Formular wird normal abgeschickt) */

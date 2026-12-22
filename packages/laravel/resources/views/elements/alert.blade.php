@@ -12,12 +12,15 @@
                    box = getönte Box mit Rand (Meldungen in der Oberfläche)
                    bar = Balken links, ohne Kasten (Hinweise in Texten und Dokumentation, ohne Live-Region)
                    card = Karte mit Schatten und rundem Symbol (Hinweis mit Aktionen, z. B. im Dashboard)
-      dismissible  true = mit Schließen-Knopf (nicht bei bar)
+      dismissible  true = mit Schließen-Knopf (nicht bei bar); nach dem Schließen springt der Fokus zum nächsten Bedienelement
       icon         Name eines anderen Symbols; false = ohne Symbol
+      live         off | polite | assertive | auto: Live-Region für Meldungen, die nachträglich erscheinen (Standard: off).
+                   polite = role="status", assertive = role="alert", auto = alert bei warning/danger, sonst status.
+                   Ein Hinweis, der schon beim Laden der Seite dasteht, braucht keine Live-Region (nicht bei bar).
     Slots:
       default  Der Text; darin <milled:alert-actions> für Knöpfe unter dem Text
 --}}
-@props(['variant' => 'info', 'title' => null, 'appearance' => 'box', 'dismissible' => false, 'icon' => null])
+@props(['variant' => 'info', 'title' => null, 'appearance' => 'box', 'dismissible' => false, 'icon' => null, 'live' => 'off'])
 
 @php
     $given = (string) $variant;
@@ -32,26 +35,50 @@
     ];
     $iconName = $icon === false || $icon === 'false' ? null : ($icon ?: ($given === 'tip' ? 'sparkles' : $icons[$appearance][$variant]));
     $urgent = in_array($variant, ['warning', 'danger'], true);
-    $dismissible = filter_var($dismissible, FILTER_VALIDATE_BOOLEAN) && $appearance !== 'bar';
+    $dismissible = \Milled\Props::bool($dismissible) && $appearance !== 'bar';
     $tag = $appearance === 'bar' ? 'aside' : 'div';
+    $live = in_array($live, ['off', 'polite', 'assertive', 'auto'], true) ? $live : 'off';
+    $role = match (true) {
+        $appearance === 'bar', $live === 'off' => null,
+        $live === 'assertive', $live === 'auto' && $urgent => 'alert',
+        default => 'status',
+    };
 
-    // Karte: die Aktionen wandern aus dem Text in den Fuß der Karte (volle Breite)
+    // Karte: alle Aktionen wandern aus dem Text in den Fuß der Karte (volle Breite); in Box und Balken bleiben sie im Text,
+    // nur die Marker-Kommentare fallen weg (Befund C1-20)
     $body = (string) $slot;
     $footer = '';
-    if ($appearance === 'card' && preg_match('/<!--milled-alert-actions-->.*?<!--\/milled-alert-actions-->/s', $body, $found)) {
-        $footer = $found[0];
-        $body = str_replace($found[0], '', $body);
+    $marker = '/<!--milled-alert-actions-->(.*?)<!--\/milled-alert-actions-->/s';
+    if ($appearance === 'card' && preg_match_all($marker, $body, $found)) {
+        $footer = implode('', $found[1]);
+        $body = preg_replace($marker, '', $body);
+    } else {
+        $body = preg_replace($marker, '$1', $body);
     }
 @endphp
 
 <{{ $tag }}
-    @if ($dismissible) x-data="{ shown: true }" x-show="shown" @endif
-    @if ($appearance !== 'bar') role="{{ $urgent ? 'alert' : 'status' }}" @endif
+    @if ($dismissible)
+        {{-- Vor dem Ausblenden geht der Fokus zum nächsten Bedienelement nach dem Hinweis (sonst zum vorherigen), nicht auf body (Befund C1-14) --}}
+        x-data="{
+            shown: true,
+            dismiss() {
+                const items = [...document.querySelectorAll('a[href], button, input, select, textarea, [tabindex]')]
+                    .filter((item) => ! this.$root.contains(item) && item.tabIndex >= 0 && ! item.disabled && item.getClientRects().length);
+                const next = items.find((item) => this.$root.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_FOLLOWING)
+                    ?? items.findLast((item) => this.$root.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_PRECEDING);
+                this.shown = false;
+                next?.focus();
+            },
+        }"
+        x-show="shown"
+    @endif
+    @if ($role) role="{{ $role }}" @endif
     {{ $attributes->class(['milled-alert', "milled-alert--{$variant}", "milled-alert--{$appearance}" => $appearance !== 'box']) }}
 >
     @if ($iconName)
         @if ($appearance === 'card')
-            <span class="milled-alert__icon"><milled:icon :name="$iconName" class="size-5" /></span>
+            <span class="milled-alert__icon"><milled:icon :name="$iconName" /></span>
         @else
             <milled:icon :name="$iconName" class="milled-alert__icon" />
         @endif
@@ -61,7 +88,7 @@
         @if (trim($body) !== '')<div class="milled-alert__text">{!! $body !!}</div>@endif
     </div>
     @if ($dismissible)
-        <milled:close-button label="{{ __('milled::milled.common.dismiss_alert') }}" x-on:click="shown = false" />
+        <milled:close-button label="{{ __('milled::milled.common.dismiss_alert') }}" x-on:click="dismiss()" />
     @endif
     @if ($footer !== '')
         {!! $footer !!}

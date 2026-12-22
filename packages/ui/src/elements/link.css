@@ -11,7 +11,9 @@
     text-decoration-color: currentColor;
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
-    transition: text-decoration-color 0.15s ease, color 0.15s ease;
+    transition:
+        text-decoration-color var(--milled-duration-base) var(--ease-milled-standard),
+        color var(--milled-duration-base) var(--ease-milled-standard);
 }
 
 @media (hover: hover) {
@@ -21,11 +23,16 @@
     }
 }
 .milled-link:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; border-radius: 2px; }
-.milled-link--subtle { color: var(--color-milled-ink); text-decoration-color: color-mix(in srgb, var(--color-milled-ink) 25%, transparent); }
+/* subtle: Linie in line-control (≥ 3 : 1 zum Grund), damit der Link im Fließtext erkennbar bleibt */
+.milled-link--subtle { color: var(--color-milled-ink); text-decoration-color: var(--color-milled-line-control); }
 .milled-link--plain { text-decoration-color: transparent; }
 @media (hover: hover) {
     .milled-link--subtle:hover,
     .milled-link--plain:hover {
         text-decoration-color: currentColor;
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-link { transition: none; }
 }

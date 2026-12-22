@@ -1,64 +1,73 @@
-/* Milled – Autocomplete (Textfeld mit Vorschlägen) */
+/* Milled - Autocomplete (Textfeld mit Vorschlägen) */
 
 .milled-autocomplete {
     position: relative;
 }
 
+/* Liste: schwebende Fläche aus .milled-panel, Innenrand = Panel-Innenrand (4 px) */
 .milled-autocomplete__list {
     position: absolute;
-    top: calc(100% + 0.375rem);
+    top: calc(100% + var(--spacing-milled-1));
     right: 0;
     left: 0;
-    z-index: 50;
+    z-index: var(--milled-z-dropdown);
     max-height: 16rem;
     margin: 0;
-    padding: 0.375rem;
+    padding: var(--milled-inset-panel);
     overflow-y: auto;
     font-family: var(--font-milled-sans);
-    font-size: 0.875rem;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-ink);
     list-style: none;
 }
 
+/* Vorschlag: Zeile der Listbox-Familie (Höhe row-sm, 8 px seitlich, Radius verschachtelt: panel - Innenrand) */
 .milled-autocomplete__option {
     display: grid;
-    gap: 0.0625rem;
-    padding: 0.5rem 0.625rem;
+    align-content: center;
+    min-height: var(--milled-row-sm);
+    padding: 0 var(--spacing-milled-2);
     cursor: pointer;
-    border-radius: max(0px, calc(var(--radius-milled-input) - 4px));
+    border-radius: max(0px, calc(var(--radius-milled-panel) - var(--milled-inset-panel)));
+}
+
+/* Mit Beschreibung zweizeilig: die Zeile wächst mit 8 px oben und unten */
+.milled-autocomplete__option:has(.milled-autocomplete__description) {
+    padding-block: var(--spacing-milled-2);
 }
 
 .milled-autocomplete__option[hidden] {
     display: none;
 }
 
-/* Aktiver Vorschlag (Pfeiltasten) und Maus: gleiche Fläche */
-.milled-autocomplete__option[aria-selected='true'] {
-    background: var(--color-milled-sunken);
-}
 @media (hover: hover) {
     .milled-autocomplete__option:hover {
-        background: var(--color-milled-sunken);
+        background: var(--color-milled-hover);
     }
 }
 
+/* Aktiver Vorschlag (Pfeiltasten): Fläche plus Ring, denn die Fläche allein liegt unter 3 : 1 */
 .milled-autocomplete__option[aria-selected='true'] {
-    outline: 2px solid var(--color-milled-primary);
-    outline-offset: -2px;
+    background: var(--color-milled-hover);
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: calc(var(--milled-ring-width) * -1);
 }
 
 .milled-autocomplete__label {
-    font-weight: 500;
+    font-weight: var(--font-weight-milled-medium);
 }
 
 .milled-autocomplete__description {
-    font-size: 0.8125rem;
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
     color: var(--color-milled-muted);
 }
 
 .milled-autocomplete__empty {
-    padding: 0.625rem;
-    font-size: 0.8125rem;
+    padding: var(--spacing-milled-2);
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
     color: var(--color-milled-muted);
     text-align: center;
 }

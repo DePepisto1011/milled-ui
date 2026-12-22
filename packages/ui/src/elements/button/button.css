@@ -16,41 +16,44 @@
     --milled-btn-fg: var(--color-milled-ink);
     --milled-btn-border: var(--color-milled-line);
     --milled-btn-bg-hover: var(--color-milled-sunken);
-    /* Höhe aus der gemeinsamen Skala (--milled-control-*), damit Buttons neben Eingabefeldern gleich hoch sind */
+    /* Höhen-Matrix (DESIGN-GUIDELINES 3.1): Höhe aus --milled-control-*, Padding aus --milled-control-pad-*, Schrift und Icon je Stufe.
+       So ist ein Button genau so hoch wie ein Eingabefeld derselben Größe. */
     --milled-btn-height: var(--milled-control-md);
-    --milled-btn-font-size: 0.875rem;
-    --milled-btn-pad-x: 1rem;
-    --milled-btn-pad-y: 0.5rem;
-    --milled-btn-line: 1.5rem;
+    --milled-btn-pad-x: var(--milled-control-pad-md);
+    --milled-btn-font-size: var(--text-milled-base);
+    --milled-btn-line: var(--text-milled-base--line-height);
+    --milled-btn-icon: var(--milled-icon-md);
+    --milled-btn-gap: var(--milled-space-2);
+    /* Icons im Button folgen der Stufe (Grundregel :where(.milled-icon) in base.css liest die Variable) */
+    --milled-icon-size: var(--milled-btn-icon);
 
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    /* --milled-density (Preset: kompakt/normal/luftig) skaliert die Abstände */
-    height: calc(var(--milled-btn-height) * var(--milled-density, 1));
-    /* Innenabstand im 4er-Raster, seitlich doppelt so viel wie oben/unten (4/8, 8/16, 12/24, 16/32 px) */
-    padding: calc(var(--milled-btn-pad-y) * var(--milled-density, 1)) calc(var(--milled-btn-pad-x) * var(--milled-density, 1));
+    gap: var(--milled-btn-gap);
+    /* Dichte (Preset kompakt/normal/luftig) steckt in --milled-control-* als Pixelschritt; hier wird nicht mehr multipliziert */
+    height: var(--milled-btn-height);
+    /* Einzeiler: die feste Höhe bestimmt die Größe, oben und unten kein Innenabstand; der Text sitzt über align-items mittig */
+    padding: 0 var(--milled-btn-pad-x);
     font-family: var(--font-milled-sans);
     font-size: var(--milled-btn-font-size);
-    font-weight: 500;
-    /* Wie in Tailwind: Innenabstand und Zeilenhöhe bestimmen die Größe (md: py-2 px-4, leading-6 = 40 px). Die feste Höhe oben hält alle
-       Bedienelemente gleich hoch; der 1 px Rand zählt dabei mit und der Text bleibt mittig. */
-    line-height: calc(var(--milled-btn-line) * var(--milled-density, 1));
+    font-weight: var(--font-weight-milled-medium);
+    line-height: var(--milled-btn-line);
     white-space: nowrap;
     text-decoration: none;
     color: var(--milled-btn-fg);
     background-color: var(--milled-btn-bg);
     border: 1px solid var(--milled-btn-border);
-    border-radius: var(--radius-milled-pill);
+    /* Rolle control wie Input, Select und Toggle: gleiche Ecken nebeneinander in jedem Radius-Preset (Befund C1-06) */
+    border-radius: var(--radius-milled-control);
     cursor: pointer;
     user-select: none;
     transition:
-        background-color 0.15s ease,
-        border-color 0.15s ease,
-        color 0.15s ease,
-        transform 0.15s ease;
+        background-color var(--milled-duration-base) var(--ease-milled-standard),
+        border-color var(--milled-duration-base) var(--ease-milled-standard),
+        color var(--milled-duration-base) var(--ease-milled-standard),
+        transform var(--milled-duration-base) var(--ease-milled-standard);
 }
 
 @media (hover: hover) {
@@ -70,11 +73,11 @@
 .milled-btn--hover-fill::before {
     position: absolute;
     inset: 0 auto 0 0;
-    z-index: -1;
+    z-index: calc(var(--milled-z-base) - 1);
     width: 0;
     content: '';
     background: var(--milled-btn-bg-hover);
-    transition: width 0.3s ease;
+    transition: width var(--milled-duration-slow) var(--ease-milled-standard);
 }
 
 @media (hover: hover) {
@@ -128,12 +131,12 @@
     --milled-btn-bg-hover: var(--color-milled-sunken);
 }
 
-/* Outline: nur Rahmen und Text in Primärfarbe, Fläche bleibt durchsichtig. */
+/* Outline: nur Rahmen und Text in Primärfarbe, Fläche bleibt durchsichtig. Hover: getönte Auswahlfläche (primary 12 %). */
 .milled-btn--outline {
     --milled-btn-bg: transparent;
     --milled-btn-fg: var(--color-milled-primary-text);
     --milled-btn-border: var(--color-milled-primary);
-    --milled-btn-bg-hover: color-mix(in srgb, var(--color-milled-primary) 10%, transparent);
+    --milled-btn-bg-hover: var(--color-milled-selected);
 }
 
 /* Outline in Gefahr-Farbe, z. B. für "Konto löschen". Schrift in danger-text (≥ 4,5 : 1 auf allen Flächen, Befund C1-05),
@@ -142,7 +145,7 @@
     --milled-btn-bg: transparent;
     --milled-btn-fg: var(--color-milled-danger-text);
     --milled-btn-border: var(--color-milled-danger);
-    --milled-btn-bg-hover: color-mix(in srgb, var(--color-milled-danger) 10%, transparent);
+    --milled-btn-bg-hover: var(--color-milled-danger-subtle);
 }
 
 .milled-btn--outline-danger:focus-visible {
@@ -167,43 +170,52 @@
     outline-color: var(--color-milled-danger);
 }
 
-/* ---------- Größen ---------- */
+/* ---------- Größen (Matrix xs–xl: Höhe 24/32/40/48/56, Padding 8/12/16/20/24, Icon 12/16/16/20/20, Gap 4/8/8/8/12) ---------- */
 .milled-btn--xs {
     --milled-btn-height: var(--milled-control-xs);
-    --milled-btn-font-size: 0.75rem;
-    --milled-btn-pad-x: 0.5rem;
-    --milled-btn-pad-y: 0.25rem;
-    --milled-btn-line: 1rem;
+    --milled-btn-pad-x: var(--milled-control-pad-xs);
+    --milled-btn-font-size: var(--text-milled-xs);
+    --milled-btn-line: var(--text-milled-xs--line-height);
+    --milled-btn-icon: var(--milled-icon-xs);
+    --milled-btn-gap: var(--milled-space-1);
 }
 
 .milled-btn--sm {
     --milled-btn-height: var(--milled-control-sm);
-    --milled-btn-font-size: 0.8125rem;
-    --milled-btn-pad-x: 1rem;
-    --milled-btn-pad-y: 0.5rem;
-    --milled-btn-line: 1rem;
+    --milled-btn-pad-x: var(--milled-control-pad-sm);
+    --milled-btn-font-size: var(--text-milled-sm);
+    --milled-btn-line: var(--text-milled-sm--line-height);
+    --milled-btn-icon: var(--milled-icon-sm);
 }
 
 .milled-btn--md {
     --milled-btn-height: var(--milled-control-md);
-    --milled-btn-font-size: 0.875rem;
-    --milled-btn-pad-x: 1rem;
-    --milled-btn-pad-y: 0.5rem;
-    --milled-btn-line: 1.5rem;
+    --milled-btn-pad-x: var(--milled-control-pad-md);
+    --milled-btn-font-size: var(--text-milled-base);
+    --milled-btn-line: var(--text-milled-base--line-height);
+    --milled-btn-icon: var(--milled-icon-md);
 }
 
 .milled-btn--lg {
     --milled-btn-height: var(--milled-control-lg);
-    --milled-btn-font-size: 1rem;
-    --milled-btn-pad-x: 1.5rem;
-    --milled-btn-pad-y: 0.75rem;
-    --milled-btn-line: 1.5rem;
+    --milled-btn-pad-x: var(--milled-control-pad-lg);
+    --milled-btn-font-size: var(--text-milled-md);
+    --milled-btn-line: var(--text-milled-md--line-height);
+    --milled-btn-icon: var(--milled-icon-lg);
 }
 
-/* Icon-Button: quadratisch (Breite = Höhe), ohne seitlichen Innenabstand. */
+.milled-btn--xl {
+    --milled-btn-height: var(--milled-control-xl);
+    --milled-btn-pad-x: var(--milled-control-pad-xl);
+    --milled-btn-font-size: var(--text-milled-md);
+    --milled-btn-line: var(--text-milled-md--line-height);
+    --milled-btn-icon: var(--milled-icon-lg);
+    --milled-btn-gap: var(--milled-space-3);
+}
+
+/* Icon-Button: quadratisch (Breite = Höhe), ohne Innenabstand; das Icon folgt der Stufe (Befund C1-10). */
 .milled-btn--icon {
-    /* Quadrat: so breit wie hoch */
-    width: calc(var(--milled-btn-height) * var(--milled-density, 1));
+    width: var(--milled-btn-height);
     padding: 0;
 }
 
@@ -232,7 +244,7 @@
     border: 2px solid var(--milled-btn-fg);
     border-right-color: transparent;
     border-radius: 50%;
-    animation: milled-spin 0.7s linear infinite;
+    animation: milled-spin var(--milled-duration-loop) linear infinite;
 }
 
 @keyframes milled-spin {
@@ -257,60 +269,73 @@
 }
 
 /* ---------- Button-Gruppe ---------- */
-/* Verbindet mehrere Buttons zu einer Einheit: nur die äußeren Ecken bleiben rund. */
+/* Verbindet mehrere Buttons zu einer Einheit: nur die äußeren Ecken bleiben rund (Rolle control wie der Button selbst).
+   Buttons in einer Hülle (z. B. <milled:tooltip>) gehören genauso zur Gruppe. */
 .milled-btn-group {
     display: inline-flex;
 }
 
-.milled-btn-group > .milled-btn {
-    border-radius: 0;
-}
-
-.milled-btn-group > .milled-btn:first-child {
-    border-top-left-radius: var(--radius-milled-pill);
-    border-bottom-left-radius: var(--radius-milled-pill);
-}
-
-.milled-btn-group > .milled-btn:last-child {
-    border-top-right-radius: var(--radius-milled-pill);
-    border-bottom-right-radius: var(--radius-milled-pill);
-}
-
-/* Rahmen überlappen, damit zwischen den Buttons keine doppelte Linie entsteht. */
-.milled-btn-group > .milled-btn + .milled-btn {
-    margin-left: -1px;
-}
-
-/* Buttons in einer Hülle (z. B. <milled:tooltip>) gehören genauso zur Gruppe */
+.milled-btn-group > .milled-btn,
 .milled-btn-group > :not(.milled-btn) > .milled-btn {
     border-radius: 0;
 }
 
+.milled-btn-group > .milled-btn:first-child,
 .milled-btn-group > :not(.milled-btn):first-child > .milled-btn {
-    border-top-left-radius: var(--radius-milled-pill);
-    border-bottom-left-radius: var(--radius-milled-pill);
+    border-start-start-radius: var(--radius-milled-control);
+    border-end-start-radius: var(--radius-milled-control);
 }
 
+.milled-btn-group > .milled-btn:last-child,
 .milled-btn-group > :not(.milled-btn):last-child > .milled-btn {
-    border-top-right-radius: var(--radius-milled-pill);
-    border-bottom-right-radius: var(--radius-milled-pill);
+    border-start-end-radius: var(--radius-milled-control);
+    border-end-end-radius: var(--radius-milled-control);
 }
 
-.milled-btn-group > :not(.milled-btn) + *,
-.milled-btn-group > * + :not(.milled-btn) {
-    margin-left: -1px;
+/* Rahmen überlappen, damit zwischen den Buttons keine doppelte Linie entsteht. */
+.milled-btn-group > * + * {
+    margin-inline-start: -1px;
 }
 
-.milled-btn-group > :not(.milled-btn):has(> .milled-btn:hover, > .milled-btn:focus-visible) {
-    z-index: 1;
+/* Senkrecht: Buttons untereinander, gleich breit; runde Ecken oben am ersten und unten am letzten */
+.milled-btn-group--vertical {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.milled-btn-group--vertical > * + * {
+    margin-inline-start: 0;
+    margin-block-start: -1px;
+}
+
+.milled-btn-group--vertical > .milled-btn,
+.milled-btn-group--vertical > :not(.milled-btn) > .milled-btn {
+    border-radius: 0;
+}
+
+.milled-btn-group--vertical > .milled-btn:first-child,
+.milled-btn-group--vertical > :not(.milled-btn):first-child > .milled-btn {
+    border-start-start-radius: var(--radius-milled-input);
+    border-start-end-radius: var(--radius-milled-input);
+}
+
+.milled-btn-group--vertical > .milled-btn:last-child,
+.milled-btn-group--vertical > :not(.milled-btn):last-child > .milled-btn {
+    border-end-start-radius: var(--radius-milled-input);
+    border-end-end-radius: var(--radius-milled-input);
+}
+
+.milled-btn-group--vertical > :not(.milled-btn) > .milled-btn {
+    width: 100%;
 }
 
 /* Gehoverter/fokussierter Button liegt oben, damit sein Rahmen nicht verdeckt wird. */
+.milled-btn-group > :not(.milled-btn):has(> .milled-btn:hover, > .milled-btn:focus-visible),
 .milled-btn-group > .milled-btn:focus-visible {
-    z-index: 1;
+    z-index: var(--milled-z-raised);
 }
 @media (hover: hover) {
     .milled-btn-group > .milled-btn:hover {
-        z-index: 1;
+        z-index: var(--milled-z-raised);
     }
 }

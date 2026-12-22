@@ -7,19 +7,20 @@
 --}}
 <div class="milled-calendar__header">
     <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm milled-btn--icon" aria-label="{{ __('milled::milled.date.previous_month') }}" x-on:click="prevMonth()">
-        <svg class="size-4" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-5 5 5 5" /></svg>
+        <svg class="milled-calendar__arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-5 5 5 5" /></svg>
     </button>
     <div class="milled-calendar__title" aria-live="polite" x-text="title()"></div>
     <button type="button" class="milled-btn milled-btn--ghost milled-btn--sm milled-btn--icon" aria-label="{{ __('milled::milled.date.next_month') }}" x-on:click="nextMonth()">
-        <svg class="size-4" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5" /></svg>
+        <svg class="milled-calendar__arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5" /></svg>
     </button>
 </div>
 
 {{-- Raster: eine Kopfzeile mit Wochentagen, dann je Woche eine Zeile (role="row"). Jeder Tag trägt seinen vollen Namen als aria-label. --}}
 <div class="milled-calendar__grid" role="grid" x-bind:aria-label="title()">
     <div class="milled-calendar__row" role="row">
-        <template x-for="name in weekdays()" x-bind:key="name">
-            <div class="milled-calendar__weekday" role="columnheader" x-text="name"></div>
+        {{-- Sichtbar das Kürzel, für Screenreader der volle Name (Audit C2-72) --}}
+        <template x-for="(name, index) in weekdays()" x-bind:key="name">
+            <div class="milled-calendar__weekday" role="columnheader" x-bind:aria-label="weekdayNames()[index]"><span aria-hidden="true" x-text="name"></span></div>
         </template>
     </div>
     <template x-for="(week, weekIndex) in weeks()" x-bind:key="weekIndex">

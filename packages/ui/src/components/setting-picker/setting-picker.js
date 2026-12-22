@@ -2,7 +2,7 @@
  * Milled – setting picker (Alpine-Komponente)
  */
 import { bindHidden, publish } from '../../lib/publish.js';
-import { edgeActive, moveActive } from '../../lib/select-menu.js';
+import { edgeActive, moveActive, optionsFromElements } from '../../lib/select-menu.js';
 
 export function settingPicker({ value = '', options = [] } = {}) {
     return {
@@ -15,6 +15,14 @@ export function settingPicker({ value = '', options = [] } = {}) {
             // wire:model sitzt mit x-modelable an der Wurzel. Nach jedem Livewire-Update das versteckte Feld (name) nachziehen,
             // das der Morph auf den Startwert zurücksetzt; verlässt der Fokus die Komponente, bekommt die Wurzel "blur".
             this.stopHidden = bindHidden(this.$root, this.$root, () => {
+                // Geänderte Optionen (Livewire-Morph) aus den Einträgen lesen, wie beim Select Menu (Audit C2-74)
+                const items = this.$refs.list?.querySelectorAll('[role="option"][data-index]');
+                if (items?.length) {
+                    this.options = optionsFromElements(items).map(({ value, label, disabled }) => ({ value, label, disabled }));
+                }
+                if (this.active >= this.options.length) {
+                    this.active = 0;
+                }
                 const hidden = this.$refs.hidden;
                 if (hidden && hidden.value !== (this.value ?? '')) {
                     hidden.value = this.value ?? '';
@@ -70,7 +78,9 @@ export function settingPicker({ value = '', options = [] } = {}) {
                 this.choose(this.active);
                 return;
             } else if (event.key === 'Escape') {
+                // Nur die Liste schließen, nicht auch einen umgebenden Dialog
                 event.preventDefault();
+                event.stopPropagation();
                 this.close();
                 return;
             } else if (event.key === 'Tab') {

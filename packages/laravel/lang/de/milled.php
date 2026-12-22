@@ -40,10 +40,12 @@ return [
         'email' => 'E-Mail',
         'copy' => 'Kopieren',
         'copied' => 'Kopiert',
+        'new_tab' => '(öffnet in neuem Tab)',
     ],
     'kbd' => [
         'ctrl' => 'Strg',
         'control' => 'Steuerung',
+        'command' => 'Befehlstaste',
     ],
     'code' => [
         'copy' => 'Code kopieren',
@@ -62,6 +64,7 @@ return [
     ],
     'otp' => [
         'label' => 'Code',
+        'cell' => ':label, Zeichen :index von :total',
     ],
     'editor' => [
         'label' => 'Texteingabe',
@@ -103,6 +106,8 @@ return [
         'alpha' => 'Transparenz',
         'eyedropper' => 'Farbe vom Bildschirm aufnehmen',
         'swatches' => 'Farbfelder',
+        'area_text' => 'Sättigung :s Prozent, Helligkeit :v Prozent',
+        'percent' => ':value Prozent',
     ],
     'table' => [
         'search' => 'Tabelle durchsuchen',
@@ -204,6 +209,8 @@ return [
     ],
     'autocomplete' => [
         'empty' => 'Keine Vorschläge, deine Eingabe wird übernommen.',
+        'one' => ':count Vorschlag',
+        'many' => ':count Vorschläge',
     ],
     'trace' => [
         'running' => 'läuft',
@@ -215,6 +222,7 @@ return [
         'busy' => 'beschäftigt',
         'away' => 'abwesend',
         'offline' => 'offline',
+        'more' => ':count weitere',
     ],
     'command' => [
         'label' => 'Befehlspalette',
@@ -238,6 +246,11 @@ return [
         'placeholder' => 'deine@mail.de',
         'email' => 'E-Mail-Adresse',
         'hint' => 'Kein Spam. Abmeldung jederzeit möglich.',
+        'submit' => 'Anmelden',
+    ],
+    'stepper' => [
+        'done' => 'abgeschlossen',
+        'todo' => 'offen',
     ],
     'pricing' => [
         'period' => 'Abrechnungszeitraum',

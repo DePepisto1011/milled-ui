@@ -1,30 +1,60 @@
-/* Milled – date picker */
+/* Milled - date picker */
 
 /* ---------- Aufklappfeld (Datepicker / Timepicker) ---------- */
+/* Das Feld ist ein .milled-input (Höhe, Fläche, Schrift je Größe). Das Icon sitzt wie der Pfeil des Select Menu:
+   Icon-Größe der Matrix, rechts 12 px (xs 8, lg 16, xl 20). */
 .milled-picker {
+    --milled-picker-icon: var(--milled-icon-md);
+    --milled-picker-inset: var(--spacing-milled-3);
     position: relative;
     display: block;
 }
 
+.milled-picker--xs { --milled-picker-icon: var(--milled-icon-xs); --milled-picker-inset: var(--milled-control-pad-xs); }
+.milled-picker--lg { --milled-picker-icon: var(--milled-icon-lg); --milled-picker-inset: var(--spacing-milled-4); }
+.milled-picker--xl { --milled-picker-icon: var(--milled-icon-lg); --milled-picker-inset: var(--spacing-milled-5); }
+
 .milled-picker__panel {
     position: absolute;
-    z-index: 50;
-    top: calc(100% + 0.375rem);
+    z-index: var(--milled-z-dropdown);
+    top: calc(100% + var(--spacing-milled-1));
     left: 0;
 }
 
 .milled-picker__icon {
     position: absolute;
     top: 50%;
-    right: 0.75rem;
-    width: 1.125rem;
-    height: 1.125rem;
+    right: var(--milled-picker-inset);
+    width: var(--milled-picker-icon);
+    height: var(--milled-picker-icon);
     color: var(--color-milled-muted);
     pointer-events: none;
     transform: translateY(-50%);
 }
 
+/* Platz für das Icon: Abstand rechts + Icon + 8 px */
 .milled-picker .milled-input {
-    padding-right: 2.25rem;
+    padding-inline-end: calc(var(--milled-picker-inset) + var(--milled-picker-icon) + var(--spacing-milled-2));
     cursor: pointer;
 }
+
+/* Das Feld ist readonly (nur der Kalender bzw. die Liste setzt den Wert), soll sich aber wie ein bedienbares Feld verhalten:
+   Hover-Rand und Fokus-Ring wie beim Select Menu statt des Readonly-Looks aus text-field.css (Audit C2-65, C2-68) */
+.milled-picker .milled-input[readonly] { cursor: pointer; }
+
+@media (hover: hover) {
+    .milled-picker .milled-input[readonly]:hover:not(:focus, :disabled, [aria-invalid='true']) { border-color: var(--color-milled-line); }
+    .milled-picker .milled-input--outline[readonly]:hover:not(:focus, :disabled, [aria-invalid='true']) { border-color: var(--color-milled-muted); }
+}
+
+.milled-picker .milled-input[readonly]:focus,
+.milled-picker .milled-input[readonly][aria-expanded='true'] {
+    background-color: var(--color-milled-surface);
+    border-color: var(--color-milled-ring);
+    box-shadow: 0 0 0 1px var(--color-milled-ring); /* mit dem Rand zusammen 2 px, wie .milled-input:focus */
+    /* Ersatz: Rand in Ring-Farbe plus 1-px-Ring per box-shadow, zusammen 2 px */
+    outline: none;
+}
+
+.milled-picker .milled-input[readonly][aria-invalid='true'] { border-color: var(--color-milled-danger); }
+.milled-picker .milled-input[readonly][aria-invalid='true']:focus { box-shadow: 0 0 0 1px var(--color-milled-danger); }

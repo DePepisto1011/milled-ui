@@ -1,14 +1,24 @@
 /* Milled – marquee */
 
+/* Hülle: Spur (mit weichen Rändern) und darunter der Pause-Knopf. Die Maske liegt nur auf der Spur, der Knopf bleibt voll sichtbar (Befund C1-58). */
 .milled-marquee {
     position: relative;
     display: flex;
-    gap: var(--milled-marquee-gap);
-    overflow: hidden;
+    flex-direction: column;
     max-width: 100%;
 }
 
-/* Zwei gleiche Gruppen nebeneinander; jede wandert um ihre eigene Breite plus Abstand, dann beginnt die Schleife unsichtbar neu */
+.milled-marquee__track {
+    display: flex;
+    flex: 1;
+    gap: var(--milled-marquee-gap);
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Zwei gleiche Gruppen nebeneinander (die zweite ist die Kopie aus dem Browser); jede wandert um ihre eigene Breite plus Abstand,
+   dann beginnt die Schleife unsichtbar neu */
 .milled-marquee__group {
     display: flex;
     flex: none;
@@ -22,13 +32,18 @@
 
 .milled-marquee--reverse .milled-marquee__group { animation-direction: reverse; }
 
+/* Ohne Kopie (kein JavaScript) gibt es keine nahtlose Schleife: die Leiste steht still und lässt sich wischen */
+.milled-marquee__copy:empty { display: none; }
+.milled-marquee:has(.milled-marquee__copy:empty) .milled-marquee__group { animation: none; }
+.milled-marquee:has(.milled-marquee__copy:empty) .milled-marquee__track { overflow: auto; }
+
 @keyframes milled-marquee-x {
     from { transform: translateX(0); }
     to { transform: translateX(calc(-100% - var(--milled-marquee-gap))); }
 }
 
 /* Senkrecht: die Höhe bestimmt der Aufrufer (Klasse am Marquee) */
-.milled-marquee--vertical { flex-direction: column; }
+.milled-marquee--vertical .milled-marquee__track { flex-direction: column; }
 .milled-marquee--vertical .milled-marquee__group { flex-direction: column; min-width: 0; min-height: 100%; animation-name: milled-marquee-y; }
 
 @keyframes milled-marquee-y {
@@ -40,7 +55,7 @@
 .milled-marquee-rows {
     display: flex;
     flex-direction: column;
-    gap: var(--milled-marquee-rows-gap, 1rem);
+    gap: var(--milled-marquee-rows-gap, var(--milled-space-4));
 }
 
 .milled-marquee-rows--vertical { flex-direction: row; justify-content: center; }
@@ -48,21 +63,26 @@
 .milled-marquee-rows--alternate > .milled-marquee:nth-child(even) .milled-marquee__group { animation-direction: reverse; }
 .milled-marquee-rows--alternate > .milled-marquee--reverse:nth-child(even) .milled-marquee__group { animation-direction: normal; }
 
+/* Versatz je Reihe: mit sibling-index() für beliebig viele Reihen, sonst bis zur sechsten Reihe (Befund C1-60) */
 .milled-marquee-rows > .milled-marquee:nth-child(2) { --milled-marquee-offset: calc(var(--milled-marquee-stagger, 0.2) * 1); }
 .milled-marquee-rows > .milled-marquee:nth-child(3) { --milled-marquee-offset: calc(var(--milled-marquee-stagger, 0.2) * 2); }
 .milled-marquee-rows > .milled-marquee:nth-child(4) { --milled-marquee-offset: calc(var(--milled-marquee-stagger, 0.2) * 3); }
 .milled-marquee-rows > .milled-marquee:nth-child(5) { --milled-marquee-offset: calc(var(--milled-marquee-stagger, 0.2) * 4); }
 .milled-marquee-rows > .milled-marquee:nth-child(6) { --milled-marquee-offset: calc(var(--milled-marquee-stagger, 0.2) * 5); }
 
-/* Weiche Ränder */
-.milled-marquee--fade {
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+@supports (z-index: sibling-index()) {
+    .milled-marquee-rows > .milled-marquee { --milled-marquee-offset: calc(var(--milled-marquee-stagger, 0.2) * (sibling-index() - 1)); }
 }
 
-.milled-marquee--fade.milled-marquee--vertical {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
+/* Weiche Ränder: nur die Spur */
+.milled-marquee--fade .milled-marquee__track {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, black 8%, black 92%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, black 8%, black 92%, transparent 100%);
+}
+
+.milled-marquee--fade.milled-marquee--vertical .milled-marquee__track {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 12%, black 88%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, black 12%, black 88%, transparent 100%);
 }
 
 /* Anhalten: Hover nur mit Maus, Fokus per Tastatur, Pause-Knopf */
@@ -72,36 +92,24 @@
 .milled-marquee--pause-on-hover:focus-within .milled-marquee__group,
 .milled-marquee[data-paused='true'] .milled-marquee__group { animation-play-state: paused; }
 
-/* Pause-Knopf: klein in der Ecke, mit Treffer-Fläche von 44 px auf Touch-Geräten */
+/* Pause-Knopf: Icon-Button sm (32 px) unter der Leiste, rechtsbündig; auf Touch-Geräten md (40 px) */
 .milled-marquee__control {
-    position: absolute;
-    top: 0.25rem;
-    right: 0.25rem;
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2rem;
-    height: 2rem;
-    color: var(--color-milled-ink);
-    cursor: pointer;
-    background: var(--color-milled-surface);
-    border: 1px solid var(--color-milled-line);
-    border-radius: var(--radius-milled-pill);
-    box-shadow: var(--shadow-milled-control);
+    flex: none;
+    align-self: flex-end;
+    margin-top: var(--milled-space-2);
 }
 
-.milled-marquee__control:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; }
+.milled-marquee__control-icon { display: inline-flex; }
 .milled-marquee__control [x-cloak] { display: none; }
 
 @media (pointer: coarse) {
-    .milled-marquee__control { width: 2.75rem; height: 2.75rem; }
+    .milled-marquee__control { --milled-btn-height: var(--milled-control-md); }
 }
 
-/* Bewegung reduzieren: keine Animation, die Leiste lässt sich wischen; die Kopie entfällt */
+/* Bewegung reduzieren: keine Animation, die Leiste lässt sich wischen; Kopie und Knopf entfallen */
 @media (prefers-reduced-motion: reduce) {
-    .milled-marquee { overflow: auto; -webkit-mask-image: none; mask-image: none; }
+    .milled-marquee__track { overflow: auto; -webkit-mask-image: none; mask-image: none; }
     .milled-marquee__group { animation: none; }
-    .milled-marquee__group[aria-hidden='true'] { display: none; }
+    .milled-marquee__copy { display: none; }
     .milled-marquee__control { display: none; }
 }

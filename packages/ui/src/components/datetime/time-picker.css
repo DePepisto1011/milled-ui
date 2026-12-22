@@ -1,4 +1,4 @@
-/* Milled – time picker */
+/* Milled - time picker */
 
 /* ---------- Timepicker ---------- */
 /* Zwei gleich breite Spalten (Stunde, Minute) mit eigener Scroll-Leiste, darunter eine Fußzeile mit Aktionen. */
@@ -20,12 +20,12 @@
     font-family: var(--font-milled-sans);
 }
 
+/* Spalte: Innenrand des Panels (4 px), Einträge ohne Abstand untereinander wie in jeder Listbox */
 .milled-time__column {
     display: flex;
     flex-direction: column;
-    gap: 0.125rem;
     height: 14rem;
-    padding: 0.5rem;
+    padding: var(--milled-inset-panel);
     overflow-y: auto;
     overscroll-behavior: contain;
     /* Kein sichtbarer Scrollbalken: gescrollt wird per Mausrad, Touch und Pfeiltasten */
@@ -36,46 +36,57 @@
     display: none;
 }
 
-/* Einzelne Liste: etwa sieben Zeilen hoch; oben und unten blendet ein Verlauf aus, damit man erkennt, dass es weitergeht */
+/* Einzelne Liste: etwa acht Zeilen hoch; oben und unten blendet ein Verlauf aus, damit man erkennt, dass es weitergeht.
+   Ausnahme (Farbe): eine Maske wertet nur die Deckkraft aus, black ist hier keine sichtbare Farbe */
 .milled-time__column--single {
     height: auto;
     max-height: 16.5rem;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 0.75rem, #000 calc(100% - 0.75rem), transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0, #000 0.75rem, #000 calc(100% - 0.75rem), transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, black var(--spacing-milled-3), black calc(100% - var(--spacing-milled-3)), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, black var(--spacing-milled-3), black calc(100% - var(--spacing-milled-3)), transparent 100%);
 }
 
 .milled-time__column + .milled-time__column {
-    border-left: 1px solid var(--color-milled-line);
+    border-inline-start: 1px solid var(--color-milled-line);
 }
 
+/* Option: Zeile der Listbox-Familie (Höhe row-sm, Radius verschachtelt: panel - Innenrand, Audit C2-68) */
 .milled-time__option {
     flex: none;
-    height: 2.25rem;
-    padding: 0;
+    min-height: var(--milled-row-sm);
+    padding: 0 var(--spacing-milled-2);
     font-family: var(--font-milled-mono);
-    font-size: 0.875rem;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-ink);
     background: transparent;
     border: 0;
-    border-radius: var(--radius-milled-input);
+    border-radius: max(0px, calc(var(--radius-milled-panel) - var(--milled-inset-panel)));
     cursor: pointer;
 }
 
 @media (hover: hover) {
     .milled-time__option:hover {
-        background: var(--color-milled-sunken);
+        background: var(--color-milled-hover);
     }
 }
 
+/* Fokus (Pfeiltasten): Ring innen, damit er in der Spalte nicht abgeschnitten wird */
+.milled-time__option:focus-visible {
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: calc(var(--milled-ring-width) * -1);
+}
+
 .milled-time__option--selected {
-    font-weight: 600;
+    font-weight: var(--font-weight-milled-semibold);
     color: var(--color-milled-primary-contrast);
     background: var(--color-milled-primary);
 }
 
+/* Fokus auf der gewählten Zeit: heller Ring auf der Primärfläche */
+.milled-time__option--selected:focus-visible { outline-color: var(--color-milled-primary-contrast); }
+
 @media (hover: hover) {
     .milled-time__option--selected:hover {
-        font-weight: 600;
         color: var(--color-milled-primary-contrast);
         background: var(--color-milled-primary);
     }
@@ -84,6 +95,6 @@
 .milled-time__footer {
     display: flex;
     justify-content: space-between;
-    padding: 0.5rem;
+    padding: var(--spacing-milled-2);
     border-top: 1px solid var(--color-milled-line);
 }

@@ -13,8 +13,9 @@
     display: flex;
     flex: 1;
     align-items: center;
-    gap: 0.625rem;
-    font-size: 0.875rem;
+    gap: var(--spacing-milled-2);
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-muted);
 }
 
@@ -26,7 +27,8 @@
     content: '';
     flex: 1;
     height: 2px;
-    margin-right: 0.625rem;
+    /* logisch, damit die Linie in RTL richtig sitzt (Audit C2-87) */
+    margin-inline-end: var(--spacing-milled-2);
     background: var(--color-milled-line);
 }
 
@@ -38,15 +40,19 @@
     display: grid;
     flex: none;
     place-items: center;
-    width: 1.875rem;
-    height: 1.875rem;
+    /* Kreis aus der Matrix (control-sm = 32 px) statt 30 px (Audit C2-87) */
+    width: var(--milled-control-sm);
+    height: var(--milled-control-sm);
     font-family: var(--font-milled-mono);
-    font-size: 0.8125rem;
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
     color: var(--color-milled-muted);
     background: var(--color-milled-surface);
     border: 1.5px solid var(--color-milled-line);
     border-radius: 50%;
 }
+
+.milled-stepper__marker svg { width: var(--milled-icon-sm); height: var(--milled-icon-sm); }
 
 .milled-stepper__item--done .milled-stepper__marker {
     color: var(--color-milled-primary-contrast);
@@ -55,7 +61,7 @@
 }
 
 .milled-stepper__item--current {
-    font-weight: 600;
+    font-weight: var(--font-weight-milled-semibold);
     color: var(--color-milled-ink);
 }
 

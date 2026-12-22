@@ -22,6 +22,16 @@ test('Ungültige Codes und Werte fallen auf den Standard zurück', () => {
     assert.equal(encodePreset({ base: 'gibtsnicht' }), 'm1583106');
 });
 
+test('Dichte als Pixelschritt: Preset setzt den Schritt und deklariert die Höhen im Bereich neu', () => {
+    assert.equal(presetVariables({ density: 'kompakt' }).shared['--milled-density-step'], '-0.25rem');
+    assert.equal(presetVariables({ density: 'normal' }).shared['--milled-density-step'], '0px');
+    assert.equal(presetVariables({ density: 'luftig' }).shared['--milled-density-step'], '0.25rem');
+    const shared = presetVariables({ density: 'luftig' }).shared;
+    assert.equal(shared['--milled-control-md'], 'calc(2.5rem + var(--milled-density-step))');
+    assert.match(shared['--milled-control-xs'], /^max\(1\.5rem/);
+    assert.ok(presetCss({ density: 'kompakt' }, '[data-vorschau]').includes('--milled-row-sm: calc(2rem + var(--milled-density-step));'));
+});
+
 test('Variablen: Radius, Dichte, Schriften und Farben für hell und dunkel', () => {
     const vars = presetVariables({ radius: 'eckig', density: 'luftig', font: 'system', primary: 'gruen', heading: 'gleich' });
     assert.equal(vars.shared['--radius-milled-pill'], '0px');

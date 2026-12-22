@@ -1,65 +1,122 @@
 /* Milled – toggle */
 
-/* ---------- Toggle ---------- */
+/* ---------- Toggle ----------
+   Höhen-Matrix wie beim Button (DESIGN-GUIDELINES 3.1): xs 24, sm 32, md 40, lg 48, xl 56 px; seitlicher Innenabstand aus
+   --milled-control-pad-* (Audit C2-24), Schrift und Icon je Stufe. Die Dichte steckt als Pixelschritt in --milled-control-*. */
 .milled-toggle-wrap {
     display: inline-flex;
 }
 
 .milled-toggle {
     --milled-toggle-color: var(--color-milled-primary);
+    --milled-toggle-height: var(--milled-control-md);
+    --milled-toggle-pad: var(--milled-control-pad-md);
+    --milled-toggle-font: var(--text-milled-base);
+    --milled-toggle-line: var(--text-milled-base--line-height);
+    --milled-icon-size: var(--milled-icon-md);
     display: inline-flex;
-    gap: 0.5rem;
+    gap: var(--spacing-milled-2);
     align-items: center;
     justify-content: center;
-    /* Höhe aus der gemeinsamen Skala, gleich hoch wie Buttons und Eingabefelder */
-    height: calc(var(--milled-control-md) * var(--milled-density, 1));
-    padding: 0 0.875rem;
+    height: var(--milled-toggle-height);
+    padding: 0 var(--milled-toggle-pad);
     font-family: var(--font-milled-sans);
-    font-size: 0.875rem;
-    font-weight: 500;
+    font-size: var(--milled-toggle-font);
+    line-height: var(--milled-toggle-line);
+    font-weight: var(--font-weight-milled-medium);
     color: var(--color-milled-muted);
     cursor: pointer;
-    background: transparent;
+    background-color: transparent;
     border: 1px solid transparent;
     border-radius: var(--radius-milled-control);
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    transition:
+        background-color var(--milled-duration-fast) var(--ease-milled-standard),
+        color var(--milled-duration-fast) var(--ease-milled-standard),
+        border-color var(--milled-duration-fast) var(--ease-milled-standard);
 }
 
-.milled-toggle--lg { height: calc(var(--milled-control-lg) * var(--milled-density, 1)); padding: 0 1.125rem; font-size: 1rem; }
-.milled-toggle--sm { height: calc(var(--milled-control-sm) * var(--milled-density, 1)); padding: 0 0.625rem; font-size: 0.8125rem; }
-.milled-toggle--xs { height: calc(var(--milled-control-xs) * var(--milled-density, 1)); padding: 0 0.375rem; font-size: 0.75rem; gap: 0.25rem; }
+.milled-toggle--xs {
+    --milled-toggle-height: var(--milled-control-xs);
+    --milled-toggle-pad: var(--milled-control-pad-xs);
+    --milled-toggle-font: var(--text-milled-xs);
+    --milled-toggle-line: var(--text-milled-xs--line-height);
+    --milled-icon-size: var(--milled-icon-xs);
+    gap: var(--spacing-milled-1);
+}
+
+.milled-toggle--sm {
+    --milled-toggle-height: var(--milled-control-sm);
+    --milled-toggle-pad: var(--milled-control-pad-sm);
+    --milled-toggle-font: var(--text-milled-sm);
+    --milled-toggle-line: var(--text-milled-sm--line-height);
+    --milled-icon-size: var(--milled-icon-sm);
+}
+
+.milled-toggle--lg {
+    --milled-toggle-height: var(--milled-control-lg);
+    --milled-toggle-pad: var(--milled-control-pad-lg);
+    --milled-toggle-font: var(--text-milled-md);
+    --milled-toggle-line: var(--text-milled-md--line-height);
+    --milled-icon-size: var(--milled-icon-lg);
+}
+
+.milled-toggle--xl {
+    --milled-toggle-height: var(--milled-control-xl);
+    --milled-toggle-pad: var(--milled-control-pad-xl);
+    --milled-toggle-font: var(--text-milled-md);
+    --milled-toggle-line: var(--text-milled-md--line-height);
+    --milled-icon-size: var(--milled-icon-lg);
+    gap: var(--spacing-milled-3);
+}
+
 /* Nur Icon: quadratisch, so breit wie hoch */
-.milled-toggle--icon-only { width: calc(var(--milled-control-md) * var(--milled-density, 1)); padding: 0; }
-.milled-toggle--icon-only.milled-toggle--lg { width: calc(var(--milled-control-lg) * var(--milled-density, 1)); }
-.milled-toggle--icon-only.milled-toggle--sm { width: calc(var(--milled-control-sm) * var(--milled-density, 1)); }
-.milled-toggle--icon-only.milled-toggle--xs { width: calc(var(--milled-control-xs) * var(--milled-density, 1)); }
+.milled-toggle--icon-only {
+    width: var(--milled-toggle-height);
+    padding: 0;
+}
 
-.milled-toggle__icon { width: 1.125rem; height: 1.125rem; flex: none; }
-.milled-toggle--lg .milled-toggle__icon { width: 1.25rem; height: 1.25rem; }
-.milled-toggle--sm .milled-toggle__icon { width: 1rem; height: 1rem; }
-.milled-toggle--xs .milled-toggle__icon { width: 0.875rem; height: 0.875rem; }
+.milled-toggle__icon {
+    flex: none;
+    width: var(--milled-icon-size);
+    height: var(--milled-icon-size);
+}
 
-.milled-toggle--outline { background: var(--color-milled-surface); border-color: var(--color-milled-line-strong); color: var(--color-milled-ink); }
-.milled-toggle--filled { background: var(--color-milled-sunken); color: var(--color-milled-ink); }
+.milled-toggle--outline { background-color: var(--color-milled-surface); border-color: var(--color-milled-line-strong); color: var(--color-milled-ink); }
+.milled-toggle--filled { background-color: var(--color-milled-field); color: var(--color-milled-ink); }
 .milled-toggle--ghost { color: var(--color-milled-ink); }
 .milled-toggle--subtle { color: var(--color-milled-muted); }
 
+/* Hover: Interaktions-Ton als Schicht über der jeweiligen Fläche (auch über "an") */
 @media (hover: hover) {
     .milled-toggle:hover:not(:disabled) {
-        background: var(--color-milled-sunken);
+        background-image: linear-gradient(var(--color-milled-hover), var(--color-milled-hover));
         color: var(--color-milled-ink);
     }
 }
-@media (hover: hover) {
-    .milled-toggle--outline:hover:not(:disabled) {
-        background: var(--color-milled-sunken);
-    }
+
+.milled-toggle:active:not(:disabled) {
+    background-image: linear-gradient(var(--color-milled-active), var(--color-milled-active));
 }
 
-/* An: Fläche bleibt neutral, nur das Icon (und bei Text die Schrift) nimmt die Farbe an */
-.milled-toggle[aria-pressed='true'] { background: color-mix(in srgb, var(--milled-toggle-color) 12%, var(--color-milled-surface)); color: var(--color-milled-ink); }
+/* An: Fläche zart getönt, das Icon (und bei Text die Schrift) nimmt die Farbe an */
+.milled-toggle[aria-pressed='true'] {
+    /* Ausnahme: die Farbe ist per Prop "color" frei wählbar, deshalb kein festes Auswahl-Token */
+    background-color: color-mix(in srgb, var(--milled-toggle-color) 12%, var(--color-milled-surface));
+    color: var(--color-milled-ink);
+}
 .milled-toggle[aria-pressed='true'] .milled-toggle__icon { color: var(--milled-toggle-color); }
-.milled-toggle--outline[aria-pressed='true'] { border-color: color-mix(in srgb, var(--milled-toggle-color) 55%, var(--color-milled-line-strong)); }
+.milled-toggle--outline[aria-pressed='true'] {
+    /* Ausnahme: Rand aus der frei wählbaren Farbe (Prop "color") */
+    border-color: color-mix(in srgb, var(--milled-toggle-color) 55%, var(--color-milled-line-strong));
+}
 
-.milled-toggle:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 2px; }
+.milled-toggle:focus-visible {
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: var(--milled-ring-offset);
+}
+
 .milled-toggle:disabled { opacity: 0.5; cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-toggle { transition: none; }
+}

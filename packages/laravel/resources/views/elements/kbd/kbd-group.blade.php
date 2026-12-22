@@ -5,8 +5,8 @@
 
     Props:
       keys       Tasten als Text, mit + getrennt, z. B. "mod+K" oder "Shift+Enter"; mod = Strg bzw. ⌘ je nach System
-      size       sm | md (Standard: md) – Größe der Tasten aus keys
-      separator  Zeichen zwischen den Tasten (Standard: keins; z. B. "+")
+      size       xs | sm | md (Standard: md) – Größe der Tasten aus keys
+      separator  Text zwischen den Tasten aus keys, z. B. "+", "/" oder "dann" (Standard: keiner). Mit Tasten im Slot wirkt nur "+".
     Slots:
       default  die <milled:kbd>-Tasten (wenn keys nicht gesetzt ist)
 --}}
@@ -19,6 +19,7 @@
         ->filter(fn ($taste) => $taste !== '')
         ->map(fn ($taste) => mb_strlen($taste) === 1 ? mb_strtoupper($taste) : $taste)
         ->values();
+    $separator = is_string($separator) && trim($separator) !== '' ? trim($separator) : null;
 @endphp
 
-<kbd {{ $attributes->class(['milled-kbd-group', 'milled-kbd-group--plus' => $separator === '+']) }}>@if ($tasten->isNotEmpty())@foreach ($tasten as $taste)@if (strtolower($taste) === 'mod')<milled:kbd :mod="true" :size="$size" />@else<milled:kbd :size="$size">{{ $taste }}</milled:kbd>@endif @endforeach @else{{ $slot }}@endif</kbd>
+<kbd {{ $attributes->class(['milled-kbd-group', 'milled-kbd-group--plus' => $tasten->isEmpty() && $separator === '+']) }}>@if ($tasten->isNotEmpty())@foreach ($tasten as $taste)@if (! $loop->first && $separator)<span class="milled-kbd-group__sep" aria-hidden="true">{{ $separator }}</span>@endif @if (strtolower($taste) === 'mod')<milled:kbd :mod="true" :size="$size" />@else<milled:kbd :size="$size">{{ $taste }}</milled:kbd>@endif @endforeach @else{{ $slot }}@endif</kbd>

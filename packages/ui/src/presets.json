@@ -620,17 +620,20 @@
         {
             "id": "kompakt",
             "label": "Kompakt",
-            "value": "0.85"
+            "value": "0.85",
+            "step": "-0.25rem"
         },
         {
             "id": "normal",
             "label": "Normal",
-            "value": "1"
+            "value": "1",
+            "step": "0px"
         },
         {
             "id": "luftig",
             "label": "Luftig",
-            "value": "1.15"
+            "value": "1.15",
+            "step": "0.25rem"
         }
     ],
     "shadow": [

@@ -5,7 +5,7 @@
     gibt es das Select Menu, für freie Eingabe mit Vorschlägen das Autocomplete. Ein Label, Hilfetext und Fehler liefert das Field drumherum.
 
     Props:
-      size         xs | sm | md | lg (Standard: md) – Höhe 24/32/40/48 px, gleich wie Buttons derselben Größe
+      size         xs | sm | md | lg (Standard: md) – Höhe 24/32/40/48/56 px, gleich wie Buttons derselben Größe
       variant      filled | outline (Standard: filled = getönte Fläche; outline = weiße Fläche mit Rahmen)
       placeholder  Hinweis, solange nichts gewählt ist (erste, nicht wählbare Option; Wert leer)
       invalid      true = roter Rahmen und aria-invalid
@@ -15,7 +15,7 @@
 @props(['size' => 'md', 'variant' => 'filled', 'placeholder' => null, 'invalid' => false])
 
 @php
-    $size = in_array($size, ['xs', 'sm', 'md', 'lg'], true) ? $size : 'md';
+    $size = in_array($size, ['xs', 'sm', 'md', 'lg', 'xl'], true) ? $size : 'md';
     $variant = $variant === 'outline' ? 'outline' : 'filled';
 @endphp
 

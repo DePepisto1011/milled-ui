@@ -7,6 +7,7 @@
  *        damit wire:model und x-model den neuen Zustand mitbekommen.
  */
 import { checkAllState } from '../../lib/forms.js';
+import { onMorphed } from '../../lib/livewire.js';
 
 export function checkAll() {
     return {
@@ -21,10 +22,13 @@ export function checkAll() {
             };
             this.group.addEventListener('change', this.listener);
             this.sync();
+            // Livewire tauscht Zeilen aus (Paginierung) oder setzt "checked" vom Server zurück, ohne change auszulösen (Audit C2-14)
+            this.stopMorph = onMorphed(this.$el, () => this.sync());
         },
 
         destroy() {
             this.group?.removeEventListener('change', this.listener);
+            this.stopMorph?.();
         },
 
         /** Alle bedienbaren Einträge der Gruppe (ohne diese Checkbox und ohne gesperrte). */

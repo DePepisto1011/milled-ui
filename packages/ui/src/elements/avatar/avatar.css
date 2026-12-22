@@ -1,6 +1,30 @@
 /* Milled – avatar */
 
-/* ---------- Avatar ---------- */
+/* Farbe der Initialen je Theme: Farbton kommt aus dem Namen (--milled-avatar-hue an .milled-avatar__initials), Sättigung und
+   Helligkeit hier. Die Werte stehen an jeder Theme-Wurzel, damit ein heller Bereich in einer dunklen Seite (und umgekehrt) stimmt.
+   Rechnerisch für alle 360 Farbtöne: Frost ≥ 4,92 : 1, Graphite ≥ 7,59 : 1 (Befund C1-41, ersetzt den Helligkeitsfilter). */
+:root,
+[data-theme='frost'],
+.milled-light,
+[data-milled-theme='light'] {
+    --milled-avatar-bg-s: 70%;
+    --milled-avatar-bg-l: 92%;
+    --milled-avatar-fg-s: 45%;
+    --milled-avatar-fg-l: 30%;
+}
+
+.dark:not(.milled-light, [data-milled-theme='light'], [data-theme='frost']),
+.milled-dark:not(.milled-light, [data-milled-theme='light'], [data-theme='frost']),
+[data-milled-theme='dark']:not(.milled-light, [data-theme='frost']),
+[data-theme='graphite']:not(.milled-light, [data-milled-theme='light']) {
+    --milled-avatar-bg-s: 35%;
+    --milled-avatar-bg-l: 22%;
+    --milled-avatar-fg-s: 60%;
+    --milled-avatar-fg-l: 85%;
+}
+
+/* ---------- Avatar ----------
+   Größen nach DESIGN-GUIDELINES 3.3: 24/32/40/48/64 px, xs bis lg so hoch wie Controls derselben Größe (Befund C1-42). */
 .milled-avatar {
     --milled-avatar-size: 2.5rem;
     position: relative;
@@ -11,25 +35,39 @@
     width: var(--milled-avatar-size);
     height: var(--milled-avatar-size);
     font-family: var(--font-milled-sans);
-    font-size: calc(var(--milled-avatar-size) * 0.38);
-    font-weight: 600;
+    /* Mindestens 11 px, damit Initialen auch bei xs lesbar bleiben (Befund C1-43) */
+    font-size: max(var(--text-milled-2xs), calc(var(--milled-avatar-size) * 0.38));
+    font-weight: var(--font-weight-milled-semibold);
+    line-height: 1;
     color: var(--color-milled-ink);
     background: var(--color-milled-sunken);
     border-radius: 50%;
     user-select: none;
 }
 
-.milled-avatar--square { border-radius: 28%; }
+/* Abgerundetes Quadrat: höchstens der kleine Rollen-Radius, im Preset „eckig“ 0 (Befund C1-44) */
+.milled-avatar--square { border-radius: min(28%, var(--radius-milled-small)); }
 .milled-avatar--xs { --milled-avatar-size: 1.5rem; }
 .milled-avatar--sm { --milled-avatar-size: 2rem; }
 .milled-avatar--md { --milled-avatar-size: 2.5rem; }
-.milled-avatar--lg { --milled-avatar-size: 3.25rem; }
-.milled-avatar--xl { --milled-avatar-size: 4.5rem; }
+.milled-avatar--lg { --milled-avatar-size: 3rem; }
+.milled-avatar--xl { --milled-avatar-size: 4rem; }
 
 .milled-avatar img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    border-radius: inherit;
+}
+
+/* Initialen auf eigener, aus dem Namen gefärbter Fläche */
+.milled-avatar__initials {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: hsl(var(--milled-avatar-hue) var(--milled-avatar-fg-s) var(--milled-avatar-fg-l));
+    background: hsl(var(--milled-avatar-hue) var(--milled-avatar-bg-s) var(--milled-avatar-bg-l));
     border-radius: inherit;
 }
 
@@ -40,31 +78,47 @@
     color: var(--color-milled-muted);
 }
 
+/* „+N“ am Ende einer Gruppe */
+.milled-avatar--more {
+    color: var(--color-milled-muted);
+}
+
+/* Status-Punkt mit Ring in der Farbe des Untergrunds (--milled-avatar-ring, z. B. bg in der Sidebar; Befund C1-45) */
 .milled-avatar__status {
     position: absolute;
     right: 0;
     bottom: 0;
     width: 28%;
     height: 28%;
-    min-width: 0.5rem;
-    min-height: 0.5rem;
+    min-width: var(--milled-space-2);
+    min-height: var(--milled-space-2);
     background: var(--color-milled-muted);
-    border: 2px solid var(--color-milled-surface);
+    border: 2px solid var(--milled-avatar-ring, var(--color-milled-surface));
     border-radius: 50%;
 }
 
 .milled-avatar__status--online { background: var(--color-milled-success); }
 .milled-avatar__status--busy { background: var(--color-milled-danger); }
-.milled-avatar__status--away { background: var(--color-milled-warning); }
+/* Warn-Grundfarbe hat auf surface nur 2,9 : 1: der Punkt nutzt warning-text */
+.milled-avatar__status--away { background: var(--color-milled-warning-text); }
 
+/* ---------- Gruppe ---------- */
 .milled-avatar-group {
     display: inline-flex;
 }
 
+/* Mit size an der Gruppe haben alle Avatare dieselbe Größe (Befund C1-48) */
+.milled-avatar-group--xs > .milled-avatar { --milled-avatar-size: 1.5rem; }
+.milled-avatar-group--sm > .milled-avatar { --milled-avatar-size: 2rem; }
+.milled-avatar-group--md > .milled-avatar { --milled-avatar-size: 2.5rem; }
+.milled-avatar-group--lg > .milled-avatar { --milled-avatar-size: 3rem; }
+.milled-avatar-group--xl > .milled-avatar { --milled-avatar-size: 4rem; }
+
 .milled-avatar-group > .milled-avatar {
-    box-shadow: 0 0 0 2px var(--color-milled-surface);
+    box-shadow: 0 0 0 2px var(--milled-avatar-ring, var(--color-milled-surface));
 }
 
+/* Überlappung: ein Viertel der Größe, bei jeder Stufe gleich stark (Befund C1-47) */
 .milled-avatar-group > .milled-avatar + .milled-avatar {
-    margin-left: -0.625rem;
+    margin-inline-start: calc(var(--milled-avatar-size) * -0.25);
 }

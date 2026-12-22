@@ -20,18 +20,37 @@
     Livewire: Die Bearbeitungsfläche und der Markdown-Quelltext füllt das Skript selbst; beide tragen wire:ignore, damit ein Render der Eltern-Komponente sie nicht leert.
               wire:model gehört an das versteckte Feld (über die Attribute des Editors) und läuft weiter.
 
-    Barrierefreiheit: Die Werkzeugleiste hat role="toolbar", jeder Knopf einen Namen und (bei Umschaltern) aria-pressed.
+    Barrierefreiheit: Die Werkzeugleiste hat role="toolbar" und ist ein einziger Tab-Stopp: Pfeil links/rechts wandern zwischen den Knöpfen,
+                      Pos1/Ende springen an den Rand. Jeder Knopf hat einen Namen und (bei Umschaltern) aria-pressed.
+                      Mit id zeigt <milled:field for> auf die Textfläche: Hilfe und Fehler werden verknüpft, das Label des Feldes ist ihr Name.
 
     Props:
       value        Start-Text im gewählten Format (Markdown oder HTML)
       format       markdown | html: Format des gespeicherten Textes (Standard: markdown)
       tools        Liste oder kommagetrennter Text der Werkzeuge (Standard: die üblichen des Formats ohne undo und redo, siehe oben)
       placeholder  Platzhalter, solange der Editor leer ist
-      label        Zugänglicher Name des Textbereichs (Standard: Texteingabe)
+      label        Zugänglicher Name des Textbereichs (Standard: das Label des umgebenden <milled:field>, sonst "Texteingabe")
+      id           ID der Textfläche (damit <milled:field for> sie findet)
+      invalid      true = roter Rahmen und aria-invalid
+      required     true = aria-required an der Textfläche
 --}}
-@props(['value' => '', 'format' => 'markdown', 'tools' => null, 'placeholder' => __('milled::milled.editor.placeholder'), 'label' => __('milled::milled.editor.label')])
+@props(['value' => '', 'format' => 'markdown', 'tools' => null, 'placeholder' => __('milled::milled.editor.placeholder'), 'label' => null, 'id' => null, 'invalid' => false, 'required' => false])
+@aware(['for' => null])
 
 @php
+    // Name der Textfläche (Audit C2-57): eigener Prop, sonst das Label des Feldes, das per for auf diese Fläche zeigt
+    $fieldLabel = $id && $for === $id ? $__env->getConsumableComponentData('label') : null;
+    $label = $label ?? (is_string($fieldLabel) && $fieldLabel !== '' ? $fieldLabel : __('milled::milled.editor.label'));
+    $invalid = \Milled\Props::bool($invalid);
+    $required = \Milled\Props::bool($required);
+    // Nur der erste Knopf der Leiste ist per Tab erreichbar, die übrigen über die Pfeiltasten (Audit C2-56)
+    $tabStop = true;
+    $tabindex = function () use (&$tabStop): string {
+        $value = $tabStop ? '0' : '-1';
+        $tabStop = false;
+
+        return $value;
+    };
     $format = $format === 'html' ? 'html' : 'markdown';
     $isMarkdown = $format === 'markdown';
     // HTML aus der Datenbank wird beim Start bereinigt; Markdown wird im Browser in die Bearbeitungsansicht umgewandelt (und dort maskiert)
@@ -85,36 +104,36 @@
     }
 @endphp
 
-<div class="milled-editor" x-data="milledEditor({ start: @js($start), format: @js($format) })">
+<div class="milled-editor" @if ($invalid) data-invalid="true" @endif x-data="milledEditor({ start: @js($start), format: @js($format) })">
     {{-- Knöpfe zeigen ein Zeichen oder Icon; der Name für Screenreader steht als unsichtbarer Text daneben --}}
-    <div class="milled-editor__toolbar" role="toolbar" aria-label="{{ __('milled::milled.editor.toolbar') }}">
+    <div class="milled-editor__toolbar" role="toolbar" aria-label="{{ __('milled::milled.editor.toolbar') }}" x-ref="toolbar" x-on:keydown="onToolbarKey($event)" x-on:focusin="rove($event.target)">
         @foreach ($items as $tool)
             @if ($tool === '|')
                 <span class="milled-editor__sep" role="separator"></span>
             @elseif ($tool === 'heading')
                 <milled:dropdown class="milled-editor__block">
                     <x-slot:trigger>
-                        <button type="button" class="milled-editor__btn milled-editor__btn--select" aria-haspopup="menu" aria-label="{{ __('milled::milled.editor.block_format') }}" title="{{ __('milled::milled.editor.block_format') }}" x-bind:disabled="source">
+                        <button type="button" class="milled-editor__btn milled-editor__btn--select" tabindex="{{ $tabindex() }}" aria-haspopup="menu" aria-label="{{ __('milled::milled.editor.block_format') }}" title="{{ __('milled::milled.editor.block_format') }}" x-bind:disabled="source">
                             <span x-text="{ p: @js(__('milled::milled.editor.paragraph')), h1: @js(__('milled::milled.editor.heading_level', ['level' => 1])), h2: @js(__('milled::milled.editor.heading_level', ['level' => 2])), h3: @js(__('milled::milled.editor.heading_level', ['level' => 3])) }[blockValue()]"></span>
-                            <milled:icon name="chevron-down" class="size-3.5" />
+                            <milled:icon name="chevron-down" />
                         </button>
                     </x-slot:trigger>
-                    @foreach (['p' => __('milled::milled.editor.paragraph'), 'h1' => __('milled::milled.editor.heading_level', ['level' => 1]), 'h2' => __('milled::milled.editor.heading_level', ['level' => 2]), 'h3' => __('milled::milled.editor.heading_level', ['level' => 3])] as $value => $text)
-                        <milled:menu-item x-on:click="setBlock('{{ $value }}')" x-bind:aria-current="blockValue() === '{{ $value }}' ? 'true' : null">{{ $text }}<milled:icon name="check" class="milled-editor__check size-4" x-show="blockValue() === '{{ $value }}'" /></milled:menu-item>
+                    @foreach (['p' => __('milled::milled.editor.paragraph'), 'h1' => __('milled::milled.editor.heading_level', ['level' => 1]), 'h2' => __('milled::milled.editor.heading_level', ['level' => 2]), 'h3' => __('milled::milled.editor.heading_level', ['level' => 3])] as $blockKey => $blockText)
+                        <milled:menu-item x-on:click="setBlock('{{ $blockKey }}')" x-bind:aria-current="blockValue() === '{{ $blockKey }}' ? 'true' : null">{{ $blockText }}<milled:icon name="check" class="milled-editor__check" x-show="blockValue() === '{{ $blockKey }}'" /></milled:menu-item>
                     @endforeach
                 </milled:dropdown>
             @elseif ($tool === 'source')
                 <span class="milled-editor__sep milled-editor__sep--grow" role="separator"></span>
-                <button type="button" class="milled-editor__btn milled-editor__btn--text" title="{{ __('milled::milled.editor.source') }}" x-bind:aria-pressed="source" x-on:click="toggleSource()"><milled:icon name="code-bracket-square" class="size-4" /><span aria-hidden="true">Markdown</span><span class="milled-sr-only">{{ __('milled::milled.editor.source') }}</span></button>
+                <button type="button" class="milled-editor__btn milled-editor__btn--text" tabindex="{{ $tabindex() }}" title="{{ __('milled::milled.editor.source') }}" x-bind:aria-pressed="source" x-on:click="toggleSource()"><milled:icon name="code-bracket-square" /><span aria-hidden="true">Markdown</span><span class="milled-sr-only">{{ __('milled::milled.editor.source') }}</span></button>
             @else
-                @php([$label, $glyph, $pressed, $click] = $definitions[$tool])
-                <button type="button" class="milled-editor__btn" title="{{ __('milled::milled.editor.'.$label) }}" @if (! in_array($tool, $htmlOnly, true) || $isMarkdown) x-bind:disabled="source" @endif @if ($pressed) x-bind:aria-pressed="{!! $pressed !!}" @endif x-on:click="{!! $click !!}">
+                @php([$toolLabel, $glyph, $pressed, $click] = $definitions[$tool])
+                <button type="button" class="milled-editor__btn" tabindex="{{ $tabindex() }}" title="{{ __('milled::milled.editor.'.$toolLabel) }}" @if (! in_array($tool, $htmlOnly, true) || $isMarkdown) x-bind:disabled="source" @endif @if ($pressed) x-bind:aria-pressed="{!! $pressed !!}" @endif x-on:click="{!! $click !!}">
                     @if (str_starts_with($glyph, '<'))
                         {!! $glyph !!}
                     @else
-                        <milled:icon :name="$glyph" class="size-4" />
+                        <milled:icon :name="$glyph" />
                     @endif
-                    <span class="milled-sr-only">{{ __('milled::milled.editor.'.$label) }}</span>
+                    <span class="milled-sr-only">{{ __('milled::milled.editor.'.$toolLabel) }}</span>
                 </button>
             @endif
         @endforeach
@@ -123,11 +142,14 @@
         x-ref="content"
         wire:ignore
         x-show="! source"
+        @if ($id) id="{{ $id }}" @endif
         class="milled-editor__content"
         contenteditable="true"
         role="textbox"
         aria-multiline="true"
         aria-label="{{ $label }}"
+        @if ($invalid) aria-invalid="true" @endif
+        @if ($required) aria-required="true" @endif
         data-placeholder="{{ $placeholder }}"
         x-on:input="sync()"
         x-on:paste="onPaste($event)"

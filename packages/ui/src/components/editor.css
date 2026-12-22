@@ -1,4 +1,4 @@
-/* Milled – editor */
+/* Milled - editor */
 
 /* ---------- Rich-Text-Editor ---------- */
 .milled-editor {
@@ -7,45 +7,59 @@
     border: 1px solid var(--color-milled-line);
     border-radius: var(--radius-milled-input);
     transition:
-        border-color 0.15s ease,
-        box-shadow 0.15s ease;
+        border-color var(--milled-duration-base) var(--ease-milled-standard),
+        box-shadow var(--milled-duration-base) var(--ease-milled-standard);
 }
 
 .milled-editor:focus-within {
-    border-color: var(--color-milled-primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-milled-primary) 20%, transparent);
+    border-color: var(--color-milled-ring);
+    box-shadow: 0 0 0 1px var(--color-milled-ring); /* mit dem Rand zusammen 2 px, wie .milled-input:focus */
 }
 
+/* Ungültig (Audit C2-57): per Prop oder per aria-invalid, das <milled:field error> an der Textfläche setzt */
+.milled-editor[data-invalid='true'],
+.milled-editor:has(.milled-editor__content[aria-invalid='true']) { border-color: var(--color-milled-danger); }
+
+.milled-editor[data-invalid='true']:focus-within,
+.milled-editor:has(.milled-editor__content[aria-invalid='true']):focus-within { box-shadow: 0 0 0 1px var(--color-milled-danger); }
+
+/* Werkzeugleiste: Knöpfe sm (32 px) mit 4 px Rand = Leiste 40 px hoch */
 .milled-editor__toolbar {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.125rem;
-    padding: 0.375rem;
+    gap: var(--spacing-milled-1);
+    padding: var(--milled-inset-panel);
     background: var(--color-milled-bg);
     border-bottom: 1px solid var(--color-milled-line);
-    border-radius: var(--radius-milled-input) var(--radius-milled-input) 0 0;
+    /* innerhalb der 1-px-Umrandung: Radius - 1px */
+    border-radius: max(0px, calc(var(--radius-milled-input) - 1px)) max(0px, calc(var(--radius-milled-input) - 1px)) 0 0;
 }
 
 .milled-editor__btn {
     display: inline-flex;
+    gap: var(--spacing-milled-1);
     align-items: center;
     justify-content: center;
-    min-width: 2rem;
-    height: 2rem;
-    padding: 0 0.5rem;
+    min-width: var(--milled-control-sm);
+    height: var(--milled-control-sm);
+    padding: 0 var(--spacing-milled-2);
     font: inherit;
-    font-size: 0.8125rem;
-    font-weight: 600;
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
+    font-weight: var(--font-weight-milled-semibold);
     color: var(--color-milled-ink);
     background: transparent;
     border: 0;
-    border-radius: max(0px, calc(var(--radius-milled-input) - 4px));
+    /* verschachtelt: Radius der Fläche - Innenrand der Leiste */
+    border-radius: max(0px, calc(var(--radius-milled-input) - var(--milled-inset-panel)));
     cursor: pointer;
 }
 
+.milled-editor__btn svg { width: var(--milled-icon-sm); height: var(--milled-icon-sm); }
+
 @media (hover: hover) {
-    .milled-editor__btn:hover {
-        background: var(--color-milled-sunken);
+    .milled-editor__btn:hover:not(:disabled) {
+        background: var(--color-milled-hover);
     }
 }
 
@@ -54,18 +68,35 @@
     background: var(--color-milled-primary);
 }
 
+.milled-editor__btn:disabled { cursor: not-allowed; opacity: 0.4; }
+.milled-editor__btn:focus-visible { outline: var(--milled-ring-width) solid var(--color-milled-ring); outline-offset: var(--milled-ring-offset); }
+.milled-editor__btn--text { font-size: var(--text-milled-xs); line-height: var(--text-milled-xs--line-height); }
+
 .milled-editor__sep {
     width: 1px;
-    margin: 0.375rem 0.25rem;
+    margin: var(--spacing-milled-2) var(--spacing-milled-1);
     background: var(--color-milled-line);
 }
 
+/* Platzhalter, der den Markdown-Schalter nach rechts schiebt */
+.milled-editor__sep--grow { flex: 1; width: 0; margin: 0; background: transparent; }
+
+/* Textformat (Absatz, Überschriften): gestaltetes Dropdown mit Auswahl */
+.milled-editor__btn--select { min-width: 7.5rem; justify-content: space-between; padding-inline: var(--milled-control-pad-sm); font-weight: var(--font-weight-milled-medium); }
+.milled-editor__btn--select svg { width: var(--milled-icon-xs); height: var(--milled-icon-xs); }
+.milled-editor__block .milled-menu-item > span { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: var(--spacing-milled-4); white-space: nowrap; }
+.milled-editor__check { margin-inline-start: auto; color: var(--color-milled-primary-text); }
+.milled-editor__check svg,
+svg.milled-editor__check { width: var(--milled-icon-sm); height: var(--milled-icon-sm); }
+
+/* Bearbeitungsfläche: Fließtext (16/24) */
 .milled-editor__content {
     min-height: 9rem;
-    padding: 0.75rem 0.875rem;
-    font-size: 0.9375rem;
-    line-height: 1.6;
+    padding: var(--spacing-milled-3) var(--spacing-milled-4);
+    font-size: var(--text-milled-md);
+    line-height: var(--text-milled-md--line-height);
     color: var(--color-milled-ink);
+    /* Ersatz: der Rahmen des Editors zeigt den Fokus (.milled-editor:focus-within) */
     outline: none;
 }
 
@@ -75,82 +106,55 @@
     color: var(--color-milled-muted);
 }
 
-.milled-editor__content h2 {
-    margin: 0.5rem 0 0.25rem;
-    font-size: 1.25rem;
-    font-weight: 600;
-}
-
-.milled-editor__content ul,
-.milled-editor__content ol {
-    margin: 0.25rem 0;
-    padding-left: 1.5rem;
-}
-
-.milled-editor__content ul {
-    list-style: disc;
-}
-
-.milled-editor__content ol {
-    list-style: decimal;
-}
-
-.milled-editor__content blockquote {
-    margin: 0.5rem 0;
-    padding-left: 0.875rem;
-    color: var(--color-milled-muted);
-    border-left: 3px solid var(--color-milled-line);
-}
-
-.milled-editor__content a {
-    color: var(--color-milled-primary-hover);
-    text-decoration: underline;
-}
-
-/* Knopf mit Beschriftung (Markdown-Schalter) und Platzhalter, der den Rest nach rechts schiebt */
-.milled-editor__btn { gap: 0.375rem; }
-.milled-editor__btn:disabled { cursor: not-allowed; opacity: 0.4; }
-.milled-editor__btn:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: 1px; }
-.milled-editor__btn--text { font-size: 0.75rem; }
-.milled-editor__sep--grow { flex: 1; width: 0; margin: 0; background: transparent; }
-
 /* Markdown-Quelltext */
 .milled-editor__source {
     display: block;
     width: 100%;
     min-height: 9rem;
-    padding: 0.75rem 0.875rem;
+    padding: var(--spacing-milled-3) var(--spacing-milled-4);
     font-family: var(--font-milled-mono);
-    font-size: 0.8125rem;
-    line-height: 1.6;
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
     color: var(--color-milled-ink);
     resize: vertical;
     background: transparent;
     border: 0;
+    /* Ersatz: der Rahmen des Editors zeigt den Fokus (.milled-editor:focus-within) */
     outline: none;
 }
 
 .milled-editor__source[x-cloak] { display: none; }
 
-/* Weitere Elemente der Bearbeitungsansicht (Markdown kennt alle Überschriften, Zitate, Code und Trennlinien) */
-.milled-editor__content h1 { margin: 0.5rem 0 0.25rem; font-size: 1.5rem; font-weight: 600; }
+/* Elemente der Bearbeitungsansicht (Markdown kennt alle Überschriften, Zitate, Code und Trennlinien) */
+.milled-editor__content h1 { margin: var(--spacing-milled-2) 0 var(--spacing-milled-1); font-size: var(--text-milled-2xl); line-height: var(--text-milled-2xl--line-height); font-weight: var(--font-weight-milled-semibold); }
+.milled-editor__content h2 { margin: var(--spacing-milled-2) 0 var(--spacing-milled-1); font-size: var(--text-milled-xl); line-height: var(--text-milled-xl--line-height); font-weight: var(--font-weight-milled-semibold); }
 .milled-editor__content h3,
 .milled-editor__content h4,
 .milled-editor__content h5,
-.milled-editor__content h6 { margin: 0.5rem 0 0.25rem; font-size: 1.0625rem; font-weight: 600; }
-.milled-editor__content p { margin: 0 0 0.5rem; }
+.milled-editor__content h6 { margin: var(--spacing-milled-2) 0 var(--spacing-milled-1); font-size: var(--text-milled-md); line-height: var(--text-milled-md--line-height); font-weight: var(--font-weight-milled-semibold); }
+.milled-editor__content p { margin: 0 0 var(--spacing-milled-2); }
+
+.milled-editor__content ul,
+.milled-editor__content ol {
+    margin: var(--spacing-milled-1) 0;
+    padding-inline-start: var(--spacing-milled-6);
+}
+
+.milled-editor__content ul { list-style: disc; }
+.milled-editor__content ol { list-style: decimal; }
+
 .milled-editor__content a { color: var(--color-milled-primary-text); text-decoration: underline; }
-.milled-editor__content blockquote { margin: 0.5rem 0; padding-left: 0.875rem; color: var(--color-milled-muted); border-left: 3px solid var(--color-milled-line-strong); }
-.milled-editor__content code { padding: 0.1rem 0.3rem; font-family: var(--font-milled-mono); font-size: 0.85em; background: var(--color-milled-sunken); border-radius: 0.25rem; }
-.milled-editor__content pre { margin: 0.5rem 0; padding: 0.625rem 0.75rem; overflow-x: auto; background: var(--color-milled-sunken); border-radius: var(--radius-milled-small, 0.5rem); }
+.milled-editor__content blockquote { margin: var(--spacing-milled-2) 0; padding-inline-start: var(--spacing-milled-3); color: var(--color-milled-muted); border-inline-start: 3px solid var(--color-milled-line-strong); }
+.milled-editor__content code { padding: 0 var(--spacing-milled-1); font-family: var(--font-milled-mono); font-size: 0.85em; background: var(--color-milled-sunken); border-radius: calc(var(--radius-milled-small) / 2); }
+.milled-editor__content pre { margin: var(--spacing-milled-2) 0; padding: var(--spacing-milled-2) var(--spacing-milled-3); overflow-x: auto; background: var(--color-milled-sunken); border-radius: var(--radius-milled-small); }
 .milled-editor__content pre code { padding: 0; background: transparent; }
-.milled-editor__content hr { margin: 0.75rem 0; border: 0; border-top: 1px solid var(--color-milled-line); }
+.milled-editor__content hr { margin: var(--spacing-milled-3) 0; border: 0; border-top: 1px solid var(--color-milled-line); }
 
-/* Textformat (Absatz, Überschriften): gestaltetes Dropdown mit Auswahl */
-.milled-editor__btn--select { min-width: 7.5rem; justify-content: space-between; padding-inline: 0.625rem; font-weight: 500; }
-.milled-editor__block .milled-menu-item > span { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 1rem; white-space: nowrap; }
-.milled-editor__check { margin-left: auto; color: var(--color-milled-primary-text); }
-
-.milled-editor__content mark { padding: 0 0.15rem; color: inherit; background: color-mix(in srgb, #facc15 45%, transparent); border-radius: 0.2rem; }
+/* Markierung: getönte Warnfläche statt fester Gelbfarbe (Audit C2-59) */
+.milled-editor__content mark { padding: 0 var(--spacing-milled-0-5); /* optisch */ color: inherit; background: var(--color-milled-warning-line); border-radius: calc(var(--radius-milled-small) / 4); }
 .milled-editor__content sub,
 .milled-editor__content sup { font-size: 0.75em; }
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-editor { transition: none; }
+}

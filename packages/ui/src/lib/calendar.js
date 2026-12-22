@@ -69,6 +69,19 @@ export function addDays(iso, days) {
     return toISODate(date);
 }
 
+/**
+ * Erster bzw. letzter Tag der Woche, in der iso liegt (Pos1/Ende im Datumsraster, Audit C2-71).
+ *
+ * @param {string} iso
+ * @param {number} weekStart 0 = Sonntag, 1 = Montag
+ * @param {boolean} end true = letzter Tag der Woche
+ */
+export function weekEdge(iso, weekStart = 1, end = false) {
+    const date = parseISODate(iso) ?? new Date();
+    const offset = (date.getDay() - weekStart + 7) % 7;
+    return addDays(toISODate(date), end ? 6 - offset : -offset);
+}
+
 /** Verschiebt (year, month) um eine Anzahl Monate und liefert das neue Paar. */
 export function shiftMonth(year, month, delta) {
     const date = new Date(year, month + delta, 1);
@@ -97,8 +110,9 @@ export function focusInMonth(focused, year, month, min = '', max = '') {
 }
 
 /** Kurze Wochentagsnamen in der gewünschten Sprache, beginnend mit weekStart. */
-export function weekdayLabels(locale = 'de-DE', weekStart = 1) {
-    const formatter = new Intl.DateTimeFormat(locale, { weekday: 'short' });
+export function weekdayLabels(locale = 'de-DE', weekStart = 1, width = 'short') {
+    // width "long" liefert die vollen Namen (für aria-label der Spaltenköpfe, Audit C2-72)
+    const formatter = new Intl.DateTimeFormat(locale, { weekday: width === 'long' ? 'long' : 'short' });
     // 2024-01-07 war ein Sonntag.
     return Array.from({ length: 7 }, (_, i) => formatter.format(new Date(2024, 0, 7 + ((weekStart + i) % 7))));
 }

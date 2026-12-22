@@ -5,7 +5,7 @@
          und jede Reihe startet um einen Bruchteil eines Durchlaufs versetzt, so entsteht das lebendige Bild einer Wand aus Karten, Logos oder Bildern.
     Warum: Die Versetzung ist reines CSS (negative Startverzögerung je Reihe), es braucht kein JavaScript. Jede Reihe ist ein normales Marquee und
            behält ihre eigenen Einstellungen (duration, direction, offset …); unterschiedliche duration je Reihe wirkt zusätzlich lebendig.
-           Die Versetzung gilt für bis zu sechs Reihen.
+           Die Versetzung gilt für beliebig viele Reihen in Browsern mit sibling-index(), sonst für bis zu sechs Reihen.
 
     Props:
       alternate  true = jede zweite Reihe läuft gegenläufig zur Richtung des Marquees (Standard: true)
@@ -19,6 +19,7 @@
 
 @php
     $stagger = max(0, min(1, (float) $stagger));
+    $gap = is_string($gap) && preg_match('/^\d*\.?\d+(px|rem|em)$/', trim($gap)) ? trim($gap) : '1rem';
 @endphp
 
-<div {{ $attributes->class(['milled-marquee-rows', 'milled-marquee-rows--alternate' => $alternate, 'milled-marquee-rows--vertical' => $vertical]) }} style="--milled-marquee-rows-gap: {{ $gap }}; --milled-marquee-stagger: {{ $stagger }}">{{ $slot }}</div>
+<div {{ $attributes->class(['milled-marquee-rows', 'milled-marquee-rows--alternate' => \Milled\Props::bool($alternate), 'milled-marquee-rows--vertical' => \Milled\Props::bool($vertical)]) }} style="--milled-marquee-rows-gap: {{ $gap }}; --milled-marquee-stagger: {{ $stagger }}">{{ $slot }}</div>

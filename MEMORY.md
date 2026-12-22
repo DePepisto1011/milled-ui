@@ -62,6 +62,40 @@
     - **Pixelvergleich gegen Welle 2:** Desktop (Docs, Layout, Select-Menu, Tabs, Modal, Galerie datentabelle/einstellungen/kanban/ki-chat) identisch. Galerie analytics weicht nur durch den Zeitpunkt der Diagramm-Animation ab. Mobil 430 px analytics identisch.
     - **Beobachtung (schon vorher so):** In Edge headless bei 430 px wirken die Karten in Galerie analytics rechts abgeschnitten. In Welle 5 (Responsive) im echten Browser prüfen.
     - **Tests:** JS 280 bestanden, 1 todo (A-18). Pest 636 bestanden, 2 übersprungen. Lint-Ausgangslage aktualisiert.
+  - **Welle 4 (Raster, Größen, Tokens: Elemente und Formulare) erledigt:**
+    - **Zentral (Haupt-Agent):**
+      - Dichte als Pixelschritt: `--milled-density-step` in presets.json (step), preset.js (`DENSITY_TOKENS`) und preset.blade.php; die Höhen-Tokens werden im Preset-Bereich neu deklariert. Höhen werden nicht mehr mit `--milled-density` multipliziert (button, toggle, text-field, phone, color-picker).
+      - Neues Token `--shadow-milled-thumb`. Avatar-Filterregel aus theme.css entfernt. Flash und Login-Card mit `live="auto"`.
+    - **Elemente (Agent):** alle C1-Befunde; offen sind nur C1-14 (Ereignis milled-alert-dismissed) und C1-40 (Tooltip-Randerkennung, Umbruch vorhanden).
+      - Button-Matrix xs–xl mit Radius control und Laden ohne Fokusverlust.
+      - Badge 16/20/24/28, Kbd 16/20/24, Avatar 24–64, Flagge mit Höhe als Basis.
+      - Alert: Prop `live`, Standard off.
+      - Neue Klasse `Milled\Props::bool()`.
+      - Marquee: Kopie per JS hinter wire:ignore, Pausenknopf standardmäßig an.
+      - Kbd: Beschriftung je Betriebssystem über `html[data-milled-os]`.
+    - **Formulare 1 (Agent):**
+      - Input, Select, Textarea, Toggle mit `--milled-control-pad-*` und xl.
+      - Fokus: Rand plus 1px-Ring.
+      - Checkbox/Radio 16 (ab lg 20) mit 24px Trefferfläche; Switch 20×36.
+      - Toggle-Group: versteckte Felder mit bindHidden. Bei type=multiple (x-for) ist das Überstehen eines Morphs nicht geprüft.
+    - **Formulare 2 (Agent):** alle C2-Befunde dieser Dateien.
+      - Optionszeilen 32px mit Radius small und Ring am aktiven Eintrag.
+      - OTP 40×40, Kalender 32px-Zellen, Stepper 32.
+      - Phone und Color standardmäßig gefüllt.
+      - Editor-Fehler behoben: Schleifenvariablen überschrieben $value/$label.
+      - Kontaktformular-IDs heißen jetzt `{formular-id}-name` (Breaking für Nutzer, die alte IDs referenzieren).
+      - Offen: C2-33 (QuerySource), C2-84/85 (Preset-Cache/preset.js), gemeinsame `.milled-row`-Klasse.
+    - **Entscheidung nach Pixelprüfung:** Die von den Agenten eingeführte Unterkante (line-control) bei gefüllten Feldern ist wieder entfernt. Bei Pillen-Radius war sie eine gebogene, auslaufende Linie. Regel jetzt (Guidelines 5.3): Gefüllte Felder brauchen ein sichtbares Label, Felder ohne Label nutzen variant="outline".
+    - **Sichtbar geändert (bewusst):**
+      - Icons in md-Buttons 16px.
+      - Badge, Kbd, Avatar, Flagge, Checkbox, Switch, OTP und Kalender in der Matrix.
+      - Alert-Tönung 12 %.
+      - Label-Abstand 8px.
+      - Button sm/lg Innenabstand 12/20.
+      - Marquee-Pausenknopf unter der Leiste.
+    - **Hinweise für Welle 5:** panel.css noch surface/input/raised (Ziel: raised, Schatten 3, Radius panel); color-picker.css enthält eine Carousel-Regel; Marquee und Widget-Grid sind Inline-Alpine (später als Alpine.data registrieren).
+    - **Tests:** JS 301 bestanden, 1 todo (A-18). Pest 704 bestanden, 2 übersprungen.
+    - **Lint:** offgrid 198 (vorher 285), font-size 198 (268), raw-color 59 (99), z-index 38, duration 92, outline-none 9, color-mix 77, no-reduced-motion 8, blade-utility 164 (196), inline-style 42.
 
 - **Stand 16.12. abends (Aufräumlauf, Map, Card, Hinweise):** Erledigt und committet: Anpassen-Schalter = <milled:switch>; x-milled-dismiss (Esc/Klick aussen) in 10 Komponenten; .milled-panel (Optik schwebender Flaechen); close-button; lib/storage.js; menu-item/command-item ein Element; setting-picker ueberspringt gesperrte Optionen, Modell-Auswahl nutzt lib/select-menu.js (Pille statt Haken); Prompt-Input voice (halten zum Sprechen, Wellenanzeige mit Mikrofonpegel in der Werkzeugzeile); Docs-Gruppe Navigation, Seite heisst Mega-Menü; Map = MapLibre GL + OpenFreeMap (lazy, Hell/Dunkel, Marker/Popup/Route/Arc/Cluster, Handy geprueft); Card zusammengelegt (image, href, inset, container queries; article-card/media-card entfernt; Widget = Huelle um card inset); Badges auf getoenten Karten lesbar; Alert = box/bar/card (callout, alert-card entfernt), Toast = schwebendes Alert; Statusfarben als feste Tokens (info blau, success gruen, warning gelb, danger rot) mit info-Variante bei Badge/Progress/Loader/Sidebar-Badge, Abschnitt auf der Theme-Seite. Installationsanleitung fuer eine andere Herd-Instanz: INSTALLATION.md im Projektstamm.
 - **Noch offen (aus dem Audit):** Icon-Kaestchen in >=10 Varianten vereinheitlichen; Overlay-Basis (Fokusfalle in dialog.js/search.js/command, modal/drawer nahezu gleich); Esc/Klick-aussen in Modal, Drawer, Search, Command, Autocomplete, Sidebar-Flyout, Widget, Navbar, Menu-Toggle, Action-Bar, Map noch mit eigener Logik; Hover-/Aktiv-Toene uneinheitlich; Auswahl-Komponenten abgrenzen (Entscheidungsblock in den Docs); Markierung gewaehlter Eintrag bei Select-Menue/Setting-Picker wie bei der Modell-Auswahl.

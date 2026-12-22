@@ -1,12 +1,12 @@
-/* Milled – file upload */
+/* Milled - file upload */
 
 /* ---------- Datei-Upload / Dropzone ---------- */
 .milled-dropzone {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.25rem;
-    padding: 1.75rem 1rem;
+    gap: var(--spacing-milled-1);
+    padding: var(--spacing-milled-8) var(--spacing-milled-4);
     font-family: var(--font-milled-sans);
     text-align: center;
     color: var(--color-milled-muted);
@@ -15,53 +15,70 @@
     border-radius: var(--radius-milled-card);
     cursor: pointer;
     transition:
-        border-color 0.15s ease,
-        background-color 0.15s ease;
+        border-color var(--milled-duration-base) var(--ease-milled-standard),
+        background-color var(--milled-duration-base) var(--ease-milled-standard);
 }
 
+/* Ziehen und Hover: Primär-Rand auf ausgewählter Fläche */
 .milled-dropzone--active {
     border-color: var(--color-milled-primary);
-    background: color-mix(in srgb, var(--color-milled-primary) 7%, var(--color-milled-surface));
+    background: var(--color-milled-selected);
 }
 
 @media (hover: hover) {
-    .milled-dropzone:hover {
+    .milled-dropzone:not([aria-disabled='true']):hover {
         border-color: var(--color-milled-primary);
-        background: color-mix(in srgb, var(--color-milled-primary) 7%, var(--color-milled-surface));
+        background: var(--color-milled-selected);
     }
 }
 
 .milled-dropzone:focus-visible {
-    outline: 2px solid var(--color-milled-primary);
-    outline-offset: 2px;
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: var(--milled-ring-offset);
 }
 
+/* Die Kinder fangen keine Zieh-Ereignisse ab (sonst flackert --active, Audit C2-62) */
+.milled-dropzone > * { pointer-events: none; }
+
+.milled-dropzone[data-invalid='true'] { border-color: var(--color-milled-danger); }
+.milled-dropzone[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; }
+
+.milled-dropzone__icon { width: var(--milled-icon-xl); height: var(--milled-icon-xl); }
+
 .milled-dropzone__title {
-    font-size: 0.9375rem;
-    font-weight: 500;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
+    font-weight: var(--font-weight-milled-medium);
     color: var(--color-milled-ink);
 }
 
 .milled-dropzone__hint {
-    font-size: 0.8125rem;
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
 }
+
+/* Fehlerzeilen unter der Fläche (Audit C2-61, statt der Utility mt-2) */
+.milled-filelist-errors { margin-top: var(--spacing-milled-2); }
 
 .milled-filelist {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    margin: 0.75rem 0 0;
+    gap: var(--spacing-milled-2);
+    margin: var(--spacing-milled-3) 0 0;
     padding: 0;
     list-style: none;
 }
 
+/* Datei-Zeile: Höhe 48 (Knopf sm 32 mit 8 px Rand), Radius verschachtelt um den Knopf */
 .milled-filelist__item {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.5rem 0.75rem;
+    gap: var(--spacing-milled-3);
+    min-height: var(--milled-row-lg);
+    padding: 0 var(--spacing-milled-2) 0 var(--spacing-milled-3);
     font-family: var(--font-milled-sans);
-    font-size: 0.875rem;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     background: var(--color-milled-surface);
     border: 1px solid var(--color-milled-line);
     border-radius: var(--radius-milled-input);
@@ -76,6 +93,13 @@
 
 .milled-filelist__size {
     font-family: var(--font-milled-mono);
-    font-size: 0.75rem;
+    font-size: var(--text-milled-xs);
+    line-height: var(--text-milled-xs--line-height);
     color: var(--color-milled-muted);
+}
+
+.milled-filelist__remove-icon { width: var(--milled-icon-sm); height: var(--milled-icon-sm); }
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-dropzone { transition: none; }
 }

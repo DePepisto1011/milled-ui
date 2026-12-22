@@ -26,7 +26,7 @@
     <form action="{{ $action }}" method="{{ strtoupper($method) === 'GET' ? 'GET' : 'POST' }}" class="milled-auth__form">
         @csrf
         @if (count($messages) > 0)
-            <milled:alert variant="danger">
+            <milled:alert variant="danger" live="auto">
                 @foreach ($messages as $message)<div>{{ $message }}</div>@endforeach
             </milled:alert>
         @endif

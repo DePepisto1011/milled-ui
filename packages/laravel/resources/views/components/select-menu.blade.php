@@ -19,7 +19,7 @@
       searchable         true = Suchfeld oben in der Liste (für lange Listen)
       search-placeholder  Platzhalter des Suchfelds (Standard: Suchen …)
       empty              Text, wenn die Suche nichts findet (Standard: Keine Treffer.)
-      size               xs | sm | md | lg (Standard: md) – Höhe 24/32/40/48 px, gleich wie Buttons und Eingabefelder
+      size               xs | sm | md | lg | xl (Standard: md) - Höhe 24/32/40/48/56 px, gleich wie Buttons und Eingabefelder
       variant            filled | outline (Standard: filled) – wie beim Input
       invalid            true = roter Rahmen
       disabled           true = nicht bedienbar
@@ -43,7 +43,8 @@
 ])
 
 @php
-    $size = in_array($size, ['xs', 'sm', 'md', 'lg'], true) ? $size : 'md';
+    $size = in_array($size, ['xs', 'sm', 'md', 'lg', 'xl'], true) ? $size : 'md';
+    $variant = $variant === 'outline' ? 'outline' : 'filled';
     // Stabile IDs (Audit C2-34): gleiche IDs nach jedem Livewire-Update, damit aria-activedescendant trifft
     $listId = \Milled\Milled::id('select-menu', $attributes, $id ? $id.'-list' : null);
     $triggerId = $id ?? $listId.'-trigger';
@@ -88,6 +89,8 @@
         id="{{ $triggerId }}"
         x-ref="trigger"
         @class(['milled-input', 'milled-select-menu__trigger', "milled-input--{$size}" => $size !== 'md', 'milled-input--outline' => $variant === 'outline'])
+        {{-- Muster "Select-only Combobox" (Audit C2-37): Name kommt vom Label, der gewählte Eintrag im Inhalt wird als Wert angesagt --}}
+        role="combobox"
         aria-haspopup="listbox"
         aria-controls="{{ $listId }}"
         aria-expanded="false"
@@ -103,7 +106,16 @@
         <milled:icon name="chevron-up-down" class="milled-select-menu__chevron" />
     </button>
 
-    <div x-ref="panel" x-show="open" x-cloak x-transition.opacity.duration.100ms class="milled-panel milled-select-menu__panel" x-on:keydown="onKey($event)">
+    <div
+        x-ref="panel"
+        x-show="open"
+        x-cloak
+        x-transition:enter-start="milled-select-menu__panel--from"
+        x-transition:leave="milled-select-menu__panel--leave"
+        x-transition:leave-end="milled-select-menu__panel--from"
+        class="milled-panel milled-select-menu__panel"
+        x-on:keydown="onKey($event)"
+    >
         @if ($searchable)
             <div class="milled-select-menu__search">
                 <milled:icon name="magnifying-glass" class="milled-select-menu__search-icon" />
@@ -158,7 +170,7 @@
                         <span>{{ $item['label'] }}</span>
                         @if (! empty($item['description']))<span class="milled-select-menu__description">{{ $item['description'] }}</span>@endif
                     </span>
-                    <span class="milled-select-menu__check" x-show="value === @js($item['value'])" aria-hidden="true"><milled:icon name="check" class="size-4" /></span>
+                    <span class="milled-select-menu__check" x-show="value === @js($item['value'])" aria-hidden="true"><milled:icon name="check" /></span>
                 </li>
             @endforeach
         </ul>

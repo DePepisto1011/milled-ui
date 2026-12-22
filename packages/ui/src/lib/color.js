@@ -143,3 +143,28 @@ export function formatColor(color, format = 'hex') {
 export function formatPlaceholder(format) {
     return formatColor({ r: 0, g: 0, b: 0, a: 1 }, format);
 }
+
+/**
+ * Neuer Wert eines Reglers nach einem Tastendruck (Muster "Slider", Audit C2-49).
+ * Pfeil rechts/hoch = +step, links/runter = -step, Shift + Pfeil oder Bild auf/ab = +-page, Pos1/Ende = min/max.
+ *
+ * @param {{key: string, shiftKey?: boolean}} event
+ * @param {{value: number, min: number, max: number, step: number, page: number}} range
+ * @returns {number|null} neuer Wert (auf min..max begrenzt) oder null, wenn die Taste den Regler nicht betrifft
+ */
+export function sliderKey(event, { value, min, max, step, page }) {
+    const arrows = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 };
+    let next;
+    if (event.key in arrows) {
+        next = value + arrows[event.key] * (event.shiftKey ? page : step);
+    } else if (event.key === 'PageUp' || event.key === 'PageDown') {
+        next = value + (event.key === 'PageUp' ? page : -page);
+    } else if (event.key === 'Home') {
+        next = min;
+    } else if (event.key === 'End') {
+        next = max;
+    } else {
+        return null;
+    }
+    return clamp(next, min, max);
+}

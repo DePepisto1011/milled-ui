@@ -33,8 +33,14 @@ export function datePicker(options = {}) {
             }
             this.$nextTick(() => this.$root.querySelector(`[data-iso="${this.focused}"]`)?.focus());
         },
-        close() {
+        // Fokus zurück ans Feld (Audit C2-64): sonst bliebe er auf einem ausgeblendeten Tag und fiele auf <body>.
+        // Ein Klick außerhalb schließt ohne Rückgabe (returnFocus = false aus x-milled-dismiss).
+        close(returnFocus = true) {
+            const wasOpen = this.open;
             this.open = false;
+            if (wasOpen && returnFocus !== false) {
+                this.$nextTick(() => (this.$refs.field ?? this.$root.querySelector('.milled-input'))?.focus());
+            }
         },
         pick(iso) {
             if (this.isDisabled(iso)) {

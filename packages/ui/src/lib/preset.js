@@ -225,6 +225,18 @@ export function primaryContrastReport(hex, baseId = data.defaults.base, role = '
 }
 const option = (key, id) => data[key].find((o) => o.id === id) ?? data[key][0];
 
+/** Höhen der Bedienelemente und Zeilen mit Dichte-Schritt (gleiche Formeln wie in theme.css und preset.blade.php) */
+export const DENSITY_TOKENS = {
+    '--milled-control-xs': 'max(1.5rem, calc(1.5rem + var(--milled-density-step)))',
+    '--milled-control-sm': 'calc(2rem + var(--milled-density-step))',
+    '--milled-control-md': 'calc(2.5rem + var(--milled-density-step))',
+    '--milled-control-lg': 'calc(3rem + var(--milled-density-step))',
+    '--milled-control-xl': 'calc(3.5rem + var(--milled-density-step))',
+    '--milled-row-sm': 'calc(2rem + var(--milled-density-step))',
+    '--milled-row-md': 'calc(2.5rem + var(--milled-density-step))',
+    '--milled-row-lg': 'calc(3rem + var(--milled-density-step))',
+};
+
 /**
  * Theme-Variablen eines Presets.
  *
@@ -280,6 +292,10 @@ export function presetVariables(preset) {
             '--radius-milled-check': radius.check ?? radius.small,
         '--radius-milled-control': radius.control ?? radius.pill,
             '--milled-density': option('density', p.density).value,
+            // Dichte als Pixelschritt (−4 / 0 / +4 px): Höhen bleiben im 4-px-Raster. Die Höhen-Tokens werden hier neu
+            // deklariert, damit ein Bereich mit eigenem Preset sie mit seinem Schritt berechnet (var() löst an der Deklaration auf).
+            '--milled-density-step': option('density', p.density).step ?? '0px',
+            ...DENSITY_TOKENS,
             '--font-milled-sans': font.family,
             '--font-milled-heading': heading.family ?? 'var(--font-milled-sans)',
         },

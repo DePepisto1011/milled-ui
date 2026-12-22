@@ -231,7 +231,7 @@ innerRadius = max(0, outerRadius − inset)
 | `accent-text` (Graphite ohne Preset) | 4,5 | – | **3,04 ✗** (Vererbungsfehler, Audit A-04) |
 | Fokus-Ring (`primary`) auf sunken, alle Presets | 3,0 | min. 3,87 (Rose) | min. 5,24 (Winterblau) |
 
-- **MUSS:** Gefüllte Felder (`variant="filled"`) bekommen im Ruhezustand eine untere oder umlaufende 1px-Linie in `line-control`, oder das Feld trägt ein sichtbares Label (Label + Fläche zusammen identifizieren das Feld). Fokus-Zustand: Ring 2 px.
+- **MUSS:** Gefüllte Felder (`variant="filled"`, Standard) tragen immer ein sichtbares Label (Label + Fläche identifizieren das Feld). Eine Unterkante gibt es bewusst nicht: Bei runden Feldern (Radius `control` = Pille) liefe sie als gebogene, auslaufende Linie (in Welle 4 ausprobiert und verworfen). Felder ohne sichtbares Label (Suchfeld in einer Leiste, Inline-Bearbeitung) nutzen `variant="outline"` mit Rahmen in `line-control` (≥ 3 : 1). Fokus-Zustand: Ring 2 px.
 - **MUSS:** Neue Presets durchlaufen den Kontrast-Test (`ui/test/preset.test.js` erweitern): alle Paare dieser Tabelle für jede Kombination Basis × Primär × Akzent in beiden Modi.
 
 ---

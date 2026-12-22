@@ -1,113 +1,152 @@
-/* Milled – phone */
+/* Milled - phone */
 
 /* ---------- Phone ---------- */
+/* Größen aus der Höhen-Matrix: Höhe, seitlicher Innenabstand (--milled-control-pad-*), Schrift und Icon wie beim Input */
 .milled-phone {
+    --milled-phone-height: var(--milled-control-md);
+    --milled-phone-pad: var(--milled-control-pad-md);
+    --milled-phone-inner: var(--spacing-milled-3);
+    --milled-phone-text: var(--text-milled-base);
+    --milled-phone-line: var(--text-milled-base--line-height);
+    --milled-phone-icon: var(--milled-icon-md);
     position: relative;
     font-family: var(--font-milled-sans);
 }
+
+.milled-phone--xs { --milled-phone-height: var(--milled-control-xs); --milled-phone-pad: var(--milled-control-pad-xs); --milled-phone-inner: var(--spacing-milled-2); --milled-phone-text: var(--text-milled-xs); --milled-phone-line: var(--text-milled-xs--line-height); --milled-phone-icon: var(--milled-icon-xs); }
+.milled-phone--sm { --milled-phone-height: var(--milled-control-sm); --milled-phone-pad: var(--milled-control-pad-sm); --milled-phone-inner: var(--spacing-milled-2); --milled-phone-text: var(--text-milled-sm); --milled-phone-line: var(--text-milled-sm--line-height); --milled-phone-icon: var(--milled-icon-sm); }
+.milled-phone--lg { --milled-phone-height: var(--milled-control-lg); --milled-phone-pad: var(--milled-control-pad-lg); --milled-phone-text: var(--text-milled-md); --milled-phone-line: var(--text-milled-md--line-height); --milled-phone-icon: var(--milled-icon-lg); }
+.milled-phone--xl { --milled-phone-height: var(--milled-control-xl); --milled-phone-pad: var(--milled-control-pad-xl); --milled-phone-text: var(--text-milled-md); --milled-phone-line: var(--text-milled-md--line-height); --milled-phone-icon: var(--milled-icon-lg); }
 
 .milled-phone__field {
     display: flex;
     align-items: stretch;
     /* Höhe aus der gemeinsamen Skala, gleich hoch wie Buttons und Eingabefelder */
-    height: calc(var(--milled-control-md) * var(--milled-density, 1));
+    height: var(--milled-phone-height);
     overflow: hidden;
-    font-size: 0.875rem;
+    font-size: var(--milled-phone-text);
+    line-height: var(--milled-phone-line);
     color: var(--color-milled-ink);
+    /* outline: helle Fläche mit Rand in line-control (≥ 3 : 1), wie .milled-input--outline */
     background: var(--color-milled-surface);
-    border: 1px solid var(--color-milled-line-strong);
+    border: 1px solid var(--color-milled-line-control);
     border-radius: var(--radius-milled-control);
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition:
+        border-color var(--milled-duration-base) var(--ease-milled-standard),
+        box-shadow var(--milled-duration-base) var(--ease-milled-standard);
 }
 
-.milled-phone--filled .milled-phone__field { background: var(--color-milled-sunken); border-color: transparent; }
-.milled-phone--lg .milled-phone__field { height: calc(var(--milled-control-lg) * var(--milled-density, 1)); font-size: 1rem; }
-.milled-phone--sm .milled-phone__field { height: calc(var(--milled-control-sm) * var(--milled-density, 1)); font-size: 0.8125rem; }
-.milled-phone--xs .milled-phone__field { height: calc(var(--milled-control-xs) * var(--milled-density, 1)); font-size: 0.75rem; }
+/* Gefüllt (Standard, wie Input, Select und Picker): Feldfläche ohne Unterkante, erkennbar über das Label */
+.milled-phone--filled .milled-phone__field { background: var(--color-milled-field); border-color: transparent; }
+
+@media (hover: hover) {
+    /* Hover nur ohne Fokus und Fehler, sonst überdeckte er den Ring- bzw. Fehler-Rand */
+    .milled-phone--filled:not([data-invalid='true']) .milled-phone__field:hover:not(:focus-within, :has([aria-invalid='true'])) { border-color: var(--color-milled-line); }
+    .milled-phone--outline:not([data-invalid='true']) .milled-phone__field:hover:not(:focus-within, :has([aria-invalid='true'])) { border-color: var(--color-milled-muted); }
+}
 
 .milled-phone__field:focus-within {
-    border-color: var(--color-milled-primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-milled-primary) 20%, transparent);
+    background: var(--color-milled-surface);
+    border-color: var(--color-milled-ring);
+    box-shadow: 0 0 0 1px var(--color-milled-ring); /* mit dem Rand zusammen 2 px, wie .milled-input:focus */
 }
 
-.milled-phone[data-invalid='true'] .milled-phone__field { border-color: var(--color-milled-danger); }
+/* Ungültig: per Prop (data-invalid) oder per aria-invalid, das <milled:field error> am Nummernfeld setzt (Audit C2-44) */
+.milled-phone[data-invalid='true'] .milled-phone__field,
+.milled-phone__field:has([aria-invalid='true']) { border-color: var(--color-milled-danger); }
+
+.milled-phone[data-invalid='true'] .milled-phone__field:focus-within,
+.milled-phone__field:has([aria-invalid='true']):focus-within { box-shadow: 0 0 0 1px var(--color-milled-danger); }
+
 .milled-phone[data-disabled='true'] { opacity: 0.5; }
 .milled-phone[data-disabled='true'] .milled-phone__field { cursor: not-allowed; }
 
+/* Länderknopf: außen der Innenabstand der Größe, innen 8 px bis zur Trennlinie */
 .milled-phone__country {
     display: inline-flex;
-    gap: 0.375rem;
+    gap: var(--spacing-milled-1);
     align-items: center;
-    padding: 0 0.625rem;
+    padding: 0 var(--spacing-milled-2) 0 var(--milled-phone-pad);
     font: inherit;
     color: inherit;
     cursor: pointer;
     background: transparent;
     border: 0;
-    border-right: 1px solid var(--color-milled-line);
+    border-inline-end: 1px solid var(--color-milled-line);
 }
 
 @media (hover: hover) {
     .milled-phone__country:hover:not(:disabled) {
-        background: var(--color-milled-sunken);
+        background: var(--color-milled-hover);
     }
 }
-@media (hover: hover) {
-    .milled-phone--filled .milled-phone__country:hover:not(:disabled) {
-        background: color-mix(in srgb, var(--color-milled-ink) 6%, transparent);
-    }
-}
-.milled-phone__country:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: -2px; }
+
+.milled-phone__country:focus-visible { outline: var(--milled-ring-width) solid var(--color-milled-ring); outline-offset: calc(var(--milled-ring-width) * -1); }
 .milled-phone__country:disabled { cursor: inherit; }
 
 .milled-phone__flag { font-size: 1.125em; line-height: 1; }
 .milled-phone__dial { font-family: var(--font-milled-mono); font-size: 0.875em; color: var(--color-milled-muted); }
-.milled-phone__caret { width: 0.875rem; height: 0.875rem; color: var(--color-milled-muted); }
+.milled-phone__caret { width: var(--milled-phone-icon); height: var(--milled-phone-icon); color: var(--color-milled-muted); }
 
 .milled-phone__input {
     flex: 1;
     min-width: 0;
-    padding: 0 0.75rem;
+    padding: 0 var(--milled-phone-pad) 0 var(--milled-phone-inner);
     font: inherit;
     color: inherit;
     background: transparent;
     border: 0;
+    /* Ersatz: der Rahmen des Feldes zeigt den Fokus (.milled-phone__field:focus-within) */
     outline: none;
 }
 
 .milled-phone__input::placeholder { color: var(--color-milled-muted); }
 
+/* Länderliste: schwebende Fläche aus .milled-panel, Innenrand 4 px */
 .milled-phone__panel {
     position: absolute;
-    z-index: 50;
-    top: calc(100% + 0.375rem);
+    z-index: var(--milled-z-dropdown);
+    top: calc(100% + var(--spacing-milled-1));
     left: 0;
     width: 18rem;
     max-width: 100%;
-    padding: 0.5rem;
+    padding: var(--milled-inset-panel);
 }
 
 .milled-phone__list {
     max-height: 14rem;
-    margin: 0.5rem 0 0;
+    margin: var(--milled-inset-panel) 0 0;
     padding: 0;
     overflow-y: auto;
     list-style: none;
 }
 
+/* Option: Zeile der Listbox-Familie (Höhe row-sm, 8 px seitlich, Radius verschachtelt: panel - Innenrand) */
 .milled-phone__option {
     display: flex;
-    gap: 0.5rem;
+    gap: var(--spacing-milled-2);
     align-items: center;
-    padding: 0.4rem 0.5rem;
-    font-size: 0.875rem;
+    min-height: var(--milled-row-sm);
+    padding: 0 var(--spacing-milled-2);
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-ink);
     cursor: pointer;
-    border-radius: var(--radius-milled-input);
+    border-radius: max(0px, calc(var(--radius-milled-panel) - var(--milled-inset-panel)));
 }
 
-.milled-phone__option[data-active='true'] { background: var(--color-milled-sunken); }
-.milled-phone__option[aria-selected='true'] { font-weight: 600; }
+/* Aktive Option: Fläche plus Ring (die Fläche allein liegt unter 3 : 1); der Fokus steht im Suchfeld */
+.milled-phone__option[data-active='true'] {
+    background: var(--color-milled-hover);
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: calc(var(--milled-ring-width) * -1);
+}
+
+.milled-phone__option[aria-selected='true'] { font-weight: var(--font-weight-milled-semibold); }
 .milled-phone__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.milled-phone__code { font-family: var(--font-milled-mono); font-size: 0.8125rem; color: var(--color-milled-muted); }
-.milled-phone__empty { padding: 0.75rem; font-size: 0.875rem; color: var(--color-milled-muted); text-align: center; list-style: none; }
+.milled-phone__code { font-family: var(--font-milled-mono); font-size: var(--text-milled-sm); line-height: var(--text-milled-sm--line-height); color: var(--color-milled-muted); }
+.milled-phone__empty { padding: var(--spacing-milled-3); font-size: var(--text-milled-base); line-height: var(--text-milled-base--line-height); color: var(--color-milled-muted); text-align: center; list-style: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-phone__field { transition: none; }
+}

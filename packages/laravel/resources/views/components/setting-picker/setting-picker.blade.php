@@ -28,6 +28,8 @@
     $listId = \Milled\Milled::id('setting-picker', $attributes).'-list';
     $outer = $attributes->filter(fn ($v, $k) => preg_match('/^(wire:|x-|@|:)/', $k) || $k === 'class');
     $inner = $attributes->filter(fn ($v, $k) => ! preg_match('/^(wire:|x-|@|:)/', $k) && $k !== 'class');
+    // Werte landen in einer CSS-Variablen: Zeichen, die die Deklaration beenden könnten, werden entfernt
+    $cssValue = fn ($value) => trim(str_replace([';', '{', '}'], '', (string) $value));
     $clientItems = collect($items)->map(fn ($o) => ['value' => (string) $o['value'], 'label' => $o['label'], 'disabled' => (bool) ($o['disabled'] ?? false)])->all();
 @endphp
 
@@ -56,20 +58,27 @@
         </span>
         <span class="milled-setting__preview">
             @foreach ($items as $index => $option)
-                <span x-show="value === @js((string) $option['value'])" @if ((string) $option['value'] !== (string) $value) style="display: none" @endif><milled:setting-swatch :option="$option" /></span>
+                <span x-bind:hidden="value !== @js((string) $option['value'])" @if ((string) $option['value'] !== (string) $value) hidden @endif><milled:setting-swatch :option="$option" /></span>
             @endforeach
         </span>
         <milled:icon name="chevron-up-down" class="milled-setting__chevron" />
     </button>
 
-    <div x-show="open" x-cloak x-transition.opacity.duration.100ms class="milled-panel milled-setting__panel">
+    <div
+        x-show="open"
+        x-cloak
+        x-transition:enter-start="milled-setting__panel--from"
+        x-transition:leave="milled-setting__panel--leave"
+        x-transition:leave-end="milled-setting__panel--from"
+        class="milled-panel milled-setting__panel"
+    >
         <ul
             id="{{ $listId }}"
             x-ref="list"
             role="listbox"
             tabindex="-1"
             aria-label="{{ $label }}"
-            x-bind:aria-activedescendant="'{{ $listId }}-' + active"
+            x-bind:aria-activedescendant="active >= 0 ? @js($listId.'-') + active : null"
             class="milled-setting__list milled-scrollbar"
             x-on:keydown="onKey($event)"
         >
@@ -77,6 +86,8 @@
                 <li
                     id="{{ $listId }}-{{ $index }}"
                     data-index="{{ $index }}"
+                    data-value="{{ $option['value'] }}"
+                    data-label="{{ $option['label'] }}"
                     role="option"
                     class="milled-setting__option"
                     x-bind:data-active="active === {{ $index }} ? 'true' : 'false'"
@@ -87,10 +98,11 @@
                 >
                     <milled:setting-swatch :option="$option" />
                     <span class="milled-setting__option-text">
-                        <span class="milled-setting__option-label" @if (! empty($option['font'])) style="font-family: {{ $option['font'] }}" @endif>{{ $option['label'] }}@if (! empty($option['badge'])) <milled:badge variant="accent" size="sm">{{ $option['badge'] }}</milled:badge>@endif</span>
+                        <span class="milled-setting__option-label" @if (! empty($option['font'])) style="--milled-swatch-font: {{ $cssValue($option['font']) }}" @endif>{{ $option['label'] }}@if (! empty($option['badge'])) <milled:badge variant="accent" size="sm">{{ $option['badge'] }}</milled:badge>@endif</span>
                         @if (! empty($option['description']))<span class="milled-setting__option-description">{{ $option['description'] }}</span>@endif
                     </span>
-                    <span class="milled-setting__check" x-show="value === '{{ $option['value'] }}'" aria-hidden="true"><milled:icon name="check" class="size-4" /></span>
+                    {{-- @js statt eines HTML-maskierten JS-Strings: Werte mit Apostroph (O'Neil) bleiben gültig (Audit C2-73) --}}
+                    <span class="milled-setting__check" x-show="value === @js((string) $option['value'])" aria-hidden="true"><milled:icon name="check" /></span>
                 </li>
             @endforeach
         </ul>

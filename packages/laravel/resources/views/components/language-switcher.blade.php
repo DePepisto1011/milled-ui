@@ -31,7 +31,7 @@
     <form method="POST" action="{{ $action }}" {{ $attributes->class('milled-language') }}>
         @csrf
         @if ($variant === 'buttons')
-            <div role="group" aria-label="{{ $name }}" class="inline-flex flex-wrap items-center gap-1">
+            <div role="group" aria-label="{{ $name }}" class="milled-language__buttons">
                 @foreach ($languages as $code => $language)
                     <milled:button type="submit" name="locale" :value="$code" :lang="$code" :variant="$code === $current ? 'secondary' : 'ghost'" size="sm" :aria-pressed="$code === $current ? 'true' : 'false'">
                         @if ($flagFor($code))<milled:flag :country="$flagFor($code)" size="xs" />@endif
@@ -45,7 +45,7 @@
                     <milled:button type="button" variant="ghost" size="sm" :label="$name.': '.$languages[$current]" aria-haspopup="menu">
                         @if ($flagFor($current))<milled:flag :country="$flagFor($current)" size="xs" />@endif
                         <span aria-hidden="true">{{ strtoupper($current) }}</span>
-                        <milled:icon name="chevron-down" class="size-4" />
+                        <milled:icon name="chevron-down" class="milled-language__chevron" />
                     </milled:button>
                 </x-slot:trigger>
                 @foreach ($languages as $code => $language)

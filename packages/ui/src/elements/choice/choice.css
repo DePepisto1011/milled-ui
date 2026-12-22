@@ -1,23 +1,24 @@
 /* Milled – choice */
 
-/* ---------- Checkbox & Radio ---------- */
+/* ---------- Checkbox & Radio ----------
+   Kästchen 16 px (xs–md) bzw. 20 px (lg, xl), DESIGN-GUIDELINES 3.1. Die Größe kommt über --milled-check-size von der Zeile
+   (.milled-check--lg) oder der Gruppe (.milled-choices--lg); einzelne Felder ohne Zeile bleiben 16 px. */
 .milled-checkbox,
 .milled-radio {
     flex: none;
-    width: 1.125rem;
-    height: 1.125rem;
+    width: var(--milled-check-size, 1rem);
+    height: var(--milled-check-size, 1rem);
     margin: 0;
     background-color: var(--color-milled-surface);
     background-position: center;
     background-repeat: no-repeat;
-    /* Rand mit mindestens 3 : 1 Kontrast (WCAG 1.4.11) auf Karte, Hintergrund und eingelassener Fläche, in jedem Grundton;
-       line-strong allein wäre zu blass, das leere Feld wirkte kleiner als das angehakte */
-    border: 1.5px solid color-mix(in srgb, var(--color-milled-muted) 80%, var(--color-milled-surface));
+    /* Rand mit mindestens 3 : 1 Kontrast (WCAG 1.4.11) auf Karte, Hintergrund und eingelassener Fläche, in jedem Grundton */
+    border: 1.5px solid var(--color-milled-line-control);
     appearance: none;
     cursor: pointer;
     transition:
-        background-color 0.15s ease,
-        border-color 0.15s ease;
+        background-color var(--milled-duration-fast) var(--ease-milled-standard),
+        border-color var(--milled-duration-fast) var(--ease-milled-standard);
 }
 
 .milled-checkbox {
@@ -36,14 +37,14 @@
 }
 
 .milled-checkbox::after {
-    width: 0.75rem;
-    height: 0.75rem;
+    width: calc(var(--milled-check-size, 1rem) * 0.75);
+    height: calc(var(--milled-check-size, 1rem) * 0.75);
     content: '';
     background: var(--color-milled-primary-contrast);
     -webkit-mask: var(--milled-checkbox-mark) center / contain no-repeat;
     mask: var(--milled-checkbox-mark) center / contain no-repeat;
     transform: scale(0);
-    transition: transform 0.12s ease;
+    transition: transform var(--milled-duration-fast) var(--ease-milled-standard);
 }
 
 .milled-checkbox:checked,
@@ -67,6 +68,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .milled-checkbox,
+    .milled-radio,
     .milled-checkbox::after { transition: none; }
 }
 
@@ -83,8 +86,8 @@
 .milled-checkbox:focus-visible,
 .milled-radio:focus-visible,
 .milled-switch:focus-visible {
-    outline: 2px solid var(--color-milled-primary);
-    outline-offset: 2px;
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: var(--milled-ring-offset);
 }
 
 .milled-checkbox:disabled,
@@ -94,19 +97,45 @@
     cursor: not-allowed;
 }
 
-/* Zeile aus Auswahlelement und Beschriftung */
+/* Zeile aus Auswahlelement und Beschriftung.
+   Trefferfläche ≥ 24 px (WCAG 2.5.8): Text 20 px + 2 px oben und unten, das Label macht die ganze Zeile klickbar. */
 .milled-check {
+    --milled-check-line: var(--text-milled-base--line-height);
     display: inline-flex;
     align-items: flex-start;
-    gap: 0.625rem;
+    gap: var(--spacing-milled-2);
+    min-height: 1.5rem;
+    padding-block: var(--spacing-milled-0-5); /* optisch: 20 px Zeile → 24 px Trefferfläche */
     font-family: var(--font-milled-sans);
-    font-size: 0.875rem;
+    font-size: var(--text-milled-base);
+    line-height: var(--milled-check-line);
     color: var(--color-milled-ink);
     cursor: pointer;
 }
 
+/* Größen: Kästchen 20 px ab lg (Zeile, Gruppe) */
+.milled-check--lg,
+.milled-check--xl,
+.milled-choices--lg,
+.milled-choices--xl {
+    --milled-check-size: 1.25rem;
+}
+
+/* Auswahlfeld mittig zur ersten Textzeile */
 .milled-check > input {
-    margin-top: 0.125rem;
+    margin-top: calc((var(--milled-check-line) - var(--milled-check-size, 1rem)) / 2);
+}
+
+/* Ohne sichtbaren Text (z. B. "Alle auswählen" im Tabellenkopf): Trefferfläche 24 × 24 px um das Kästchen (Audit C2-13) */
+.milled-check--bare {
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    padding: 0;
+}
+
+.milled-check--bare > input {
+    margin-top: 0;
 }
 
 .milled-check__text {
@@ -118,7 +147,7 @@
 .milled-choices {
     display: grid;
     align-content: start; /* in höheren Rasterzellen nicht über die Höhe verteilen */
-    gap: 0.75rem;
+    gap: var(--spacing-milled-3);
     min-width: 0;
     margin: 0;
     padding: 0;
@@ -130,46 +159,54 @@
     width: 100%;
     padding: 0;
     font-family: var(--font-milled-sans);
-    font-size: 0.875rem;
-    font-weight: 600;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
+    font-weight: var(--font-weight-milled-semibold);
     color: var(--color-milled-ink);
 }
 
 .milled-choices__legend + .milled-choices__description {
-    margin-top: -0.5rem;
+    margin-top: calc(var(--spacing-milled-2) * -1);
 }
 
 .milled-choices__items {
     display: grid;
-    gap: 0.75rem;
+    gap: var(--spacing-milled-3);
 }
 
 .milled-choices--horizontal .milled-choices__items {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem 1.5rem;
+    gap: var(--spacing-milled-3) var(--spacing-milled-6);
 }
 
 .milled-check__label {
-    font-weight: 500;
+    font-weight: var(--font-weight-milled-medium);
 }
 
 .milled-check__eyebrow {
-    font-size: 0.75rem;
+    font-size: var(--text-milled-xs);
+    line-height: var(--text-milled-xs--line-height);
     color: var(--color-milled-muted);
 }
 
+/* Icon vor dem Text: Größe über --milled-icon-size statt einer Utility-Klasse (Audit C2-09, C2-10) */
 .milled-check__icon {
+    --milled-icon-size: var(--milled-icon-lg);
     display: grid;
     flex: none;
     place-items: center;
     color: var(--color-milled-muted);
 }
 
-/* Gesperrte Einträge in allen Varianten */
+/* Gesperrte Einträge in allen Varianten: nur die Zeile abblenden, das Feld nicht zusätzlich (sonst 0,25 Deckkraft, Audit C2-11) */
 .milled-check:has(> input:disabled) {
     cursor: not-allowed;
-    opacity: 0.55;
+    opacity: 0.5;
+}
+
+.milled-check > input:disabled {
+    opacity: 1;
 }
 
 /* ---------- Karten (cards) ---------- */
@@ -192,15 +229,15 @@
     background: var(--color-milled-surface);
     border: 1px solid var(--color-milled-line);
     transition:
-        border-color 0.15s ease,
-        box-shadow 0.15s ease,
-        background-color 0.15s ease;
+        border-color var(--milled-duration-base) var(--ease-milled-standard),
+        box-shadow var(--milled-duration-base) var(--ease-milled-standard),
+        background-color var(--milled-duration-base) var(--ease-milled-standard);
 }
 
 .milled-choices--cards .milled-check {
     align-items: flex-start;
-    gap: 0.75rem;
-    padding: 1rem;
+    gap: var(--spacing-milled-3);
+    padding: var(--spacing-milled-4);
     border-radius: var(--radius-milled-input);
 }
 
@@ -214,10 +251,11 @@
     flex: 1; /* eigener Inhalt (z. B. Preis rechts) nutzt die ganze Breite */
 }
 
+/* Icon-Kästchen 32 px (Matrix sm), oben bündig mit der ersten Textzeile */
 .milled-choices--cards .milled-check__icon {
-    width: 2.25rem;
-    height: 2.25rem;
-    margin-top: -0.25rem;
+    width: var(--milled-control-sm);
+    height: var(--milled-control-sm);
+    margin-top: calc(var(--spacing-milled-1) * -1);
     background: var(--color-milled-sunken);
     border-radius: var(--radius-milled-small);
 }
@@ -231,6 +269,7 @@
 
 .milled-choices--cards .milled-check:has(> input:checked),
 .milled-choices--tiles .milled-check:has(> input:checked) {
+    /* Ausnahme: zarte 5-%-Tönung der gewählten Karte; --color-milled-selected (12 %) wäre auf großen Flächen zu kräftig */
     background: color-mix(in srgb, var(--color-milled-primary) 5%, var(--color-milled-surface));
     border-color: var(--color-milled-primary);
     box-shadow: 0 0 0 1px var(--color-milled-primary);
@@ -245,15 +284,15 @@
     flex-direction: column;
     align-items: stretch; /* Bildbereich und Text über die volle Breite der Kachel */
     gap: 0;
-    padding: 0.375rem;
+    padding: var(--spacing-milled-2);
     border-radius: var(--radius-milled-card);
 }
 
 .milled-choices--tiles .milled-check > input {
     position: absolute;
-    top: 0.875rem;
-    right: 0.875rem;
-    z-index: 1;
+    top: var(--spacing-milled-4);
+    right: var(--spacing-milled-4);
+    z-index: var(--milled-z-raised);
     margin: 0; /* gleiche Größe wie alle anderen Auswahlfelder */
     box-shadow: var(--shadow-milled-control);
 }
@@ -264,7 +303,8 @@
     overflow: hidden;
     place-items: center;
     background: var(--color-milled-sunken);
-    border-radius: calc(var(--radius-milled-card) - 0.375rem);
+    /* verschachtelt: Kachel-Radius minus Innenabstand (DESIGN-GUIDELINES 4.2) */
+    border-radius: max(0px, calc(var(--radius-milled-card) - var(--spacing-milled-2)));
 }
 
 .milled-check__media > img {
@@ -274,21 +314,40 @@
 }
 
 .milled-choices--tiles .milled-check__text {
-    gap: 0.125rem;
-    padding: 0.75rem 0.625rem 0.5rem;
+    gap: var(--spacing-milled-0-5); /* optisch: Titel und Beschreibung gehören eng zusammen */
+    padding: var(--spacing-milled-3) var(--spacing-milled-2) var(--spacing-milled-2);
 }
 
 .milled-choices--tiles .milled-check__label {
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.35;
+    font-size: var(--text-milled-md);
+    line-height: var(--text-milled-md--line-height);
+    font-weight: var(--font-weight-milled-semibold);
 }
+
+/* ---------- Pills und Buttons: Höhe aus der Matrix ----------
+   Ohne size: Pills sm (32 px), Buttons md (40 px) wie bisher. Mit size (xs–xl) gilt die Matrix: Höhe, seitlicher Innenabstand
+   und Schrift wie beim Button derselben Größe (Audit C2-12). Die Dichte steckt als Pixelschritt in --milled-control-*. */
+.milled-choices--pills {
+    --milled-choices-height: var(--milled-control-sm);
+    --milled-choices-pad: var(--milled-control-pad-sm);
+}
+
+.milled-choices--buttons {
+    --milled-choices-height: var(--milled-control-md);
+    --milled-choices-pad: var(--milled-control-pad-md);
+}
+
+.milled-choices--xs { --milled-choices-height: var(--milled-control-xs); --milled-choices-pad: var(--milled-control-pad-xs); --milled-choices-font: var(--text-milled-xs); --milled-choices-line: var(--text-milled-xs--line-height); }
+.milled-choices--sm { --milled-choices-height: var(--milled-control-sm); --milled-choices-pad: var(--milled-control-pad-sm); --milled-choices-font: var(--text-milled-sm); --milled-choices-line: var(--text-milled-sm--line-height); }
+.milled-choices--md { --milled-choices-height: var(--milled-control-md); --milled-choices-pad: var(--milled-control-pad-md); --milled-choices-font: var(--text-milled-base); --milled-choices-line: var(--text-milled-base--line-height); }
+.milled-choices--lg { --milled-choices-height: var(--milled-control-lg); --milled-choices-pad: var(--milled-control-pad-lg); --milled-choices-font: var(--text-milled-md); --milled-choices-line: var(--text-milled-md--line-height); }
+.milled-choices--xl { --milled-choices-height: var(--milled-control-xl); --milled-choices-pad: var(--milled-control-pad-xl); --milled-choices-font: var(--text-milled-md); --milled-choices-line: var(--text-milled-md--line-height); }
 
 /* ---------- Pills: kompakte Schlagworte, das Auswahlfeld selbst ist unsichtbar (bleibt aber bedienbar) ---------- */
 .milled-choices--pills .milled-choices__items {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: var(--spacing-milled-2);
 }
 
 .milled-choices--pills .milled-check > input,
@@ -302,18 +361,25 @@
     pointer-events: none;
 }
 
-.milled-choices--pills .milled-check {
+.milled-choices--pills .milled-check,
+.milled-choices--buttons .milled-check {
     position: relative;
     align-items: center;
-    height: var(--milled-control-sm);
-    padding: 0 0.875rem;
+    height: var(--milled-choices-height);
+    min-height: 0;
+    padding: 0 var(--milled-choices-pad);
+    font-size: var(--milled-choices-font, var(--text-milled-base));
+    line-height: var(--milled-choices-line, var(--text-milled-base--line-height));
     background: var(--color-milled-surface);
     border: 1px solid var(--color-milled-line-strong);
-    border-radius: var(--radius-milled-pill);
     transition:
-        background-color 0.15s ease,
-        border-color 0.15s ease,
-        color 0.15s ease;
+        background-color var(--milled-duration-base) var(--ease-milled-standard),
+        border-color var(--milled-duration-base) var(--ease-milled-standard),
+        color var(--milled-duration-base) var(--ease-milled-standard);
+}
+
+.milled-choices--pills .milled-check {
+    border-radius: var(--radius-milled-pill);
 }
 
 @media (hover: hover) {
@@ -337,18 +403,8 @@
 }
 
 .milled-choices--buttons .milled-check {
-    position: relative;
-    align-items: center;
-    gap: 0.5rem;
-    height: var(--milled-control-md);
-    padding: 0 1rem;
+    gap: var(--spacing-milled-2);
     margin-left: -1px;
-    background: var(--color-milled-surface);
-    border: 1px solid var(--color-milled-line-strong);
-    transition:
-        background-color 0.15s ease,
-        border-color 0.15s ease,
-        color 0.15s ease;
 }
 
 .milled-choices--buttons .milled-check:first-child {
@@ -369,9 +425,10 @@
 }
 
 .milled-choices--buttons .milled-check:has(> input:checked) {
-    z-index: 1;
-    color: var(--color-milled-primary-text);
-    background: color-mix(in srgb, var(--color-milled-primary) 10%, var(--color-milled-surface));
+    z-index: var(--milled-z-raised);
+    color: var(--color-milled-selected-text);
+    /* Auswahl-Ton über der hellen Fläche (vorher 10 % Primär, jetzt das Token mit 12 %) */
+    background: linear-gradient(var(--color-milled-selected), var(--color-milled-selected)), var(--color-milled-surface);
     border-color: var(--color-milled-primary);
 }
 
@@ -384,9 +441,16 @@
 .milled-choices--tiles .milled-check:has(> input:focus-visible),
 .milled-choices--pills .milled-check:has(> input:focus-visible),
 .milled-choices--buttons .milled-check:has(> input:focus-visible) {
-    z-index: 2;
-    outline: 2px solid var(--color-milled-primary);
-    outline-offset: 2px;
+    z-index: calc(var(--milled-z-raised) + 1);
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: var(--milled-ring-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-choices--cards .milled-check,
+    .milled-choices--tiles .milled-check,
+    .milled-choices--pills .milled-check,
+    .milled-choices--buttons .milled-check { transition: none; }
 }
 
 /* Windows-Kontrastmodus: Hintergründe fallen weg, daher den Zustand über den Rand zeigen */

@@ -1,33 +1,54 @@
 /* Milled – switch */
 
-/* ---------- Switch ---------- */
+/* ---------- Switch ----------
+   Spur 20 × 36 px (md), 16 × 28 px (sm), 24 × 44 px (lg); der Knopf ist 4 px kleiner als die Spur (DESIGN-GUIDELINES 3.1).
+   Die Größe kommt über die Zeile: .milled-check--xs/sm = sm, md = Standard, lg/xl = lg. */
 .milled-switch {
+    --milled-switch-height: 1.25rem;
+    --milled-switch-width: 2.25rem;
     position: relative;
     flex: none;
-    width: 2.5rem;
-    height: 1.5rem;
+    width: var(--milled-switch-width);
+    height: var(--milled-switch-height);
     margin: 0;
-    /* Aus-Zustand mit mindestens 3 : 1 Kontrast zur Fläche (WCAG 1.4.11), gleiche Mischung wie der Rand der Checkbox */
-    background-color: color-mix(in srgb, var(--color-milled-muted) 80%, var(--color-milled-surface));
+    /* Aus-Zustand mit mindestens 3 : 1 Kontrast zur Fläche (WCAG 1.4.11), gleiche Linie wie der Rand der Checkbox */
+    background-color: var(--color-milled-line-control);
     border-radius: var(--radius-milled-pill);
     appearance: none;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: background-color var(--milled-duration-base) var(--ease-milled-standard);
 }
 
-/* Der "Knopf", der beim Einschalten nach rechts wandert */
+.milled-check--xs > .milled-switch,
+.milled-check--sm > .milled-switch {
+    --milled-switch-height: 1rem;
+    --milled-switch-width: 1.75rem;
+}
+
+.milled-check--lg > .milled-switch,
+.milled-check--xl > .milled-switch {
+    --milled-switch-height: 1.5rem;
+    --milled-switch-width: 2.75rem;
+}
+
+/* In der Zeile mittig zur ersten Textzeile (überschreibt die Ausrichtung der Kästchen aus choice.css) */
+.milled-check > .milled-switch {
+    margin-top: calc((var(--milled-check-line) - var(--milled-switch-height)) / 2);
+}
+
+/* Der "Knopf", der beim Einschalten zur anderen Seite wandert */
 .milled-switch::after {
     content: '';
     position: absolute;
-    top: 0.1875rem;
-    left: 0.1875rem;
-    width: 1.125rem;
-    height: 1.125rem;
+    top: var(--spacing-milled-0-5); /* optisch: Knopf = Spur − 4 px, rundum 2 px */
+    left: var(--spacing-milled-0-5); /* optisch */
+    width: calc(var(--milled-switch-height) - var(--spacing-milled-1));
+    height: calc(var(--milled-switch-height) - var(--spacing-milled-1));
     background: var(--color-milled-surface);
     /* Knopf folgt der Rundung der Spur (Radius-Preset): rund bleibt rund, eckig wird eckig */
-    border-radius: max(0px, calc(var(--radius-milled-pill) - 3px));
-    box-shadow: 0 1px 2px rgb(16 24 39 / 0.25);
-    transition: transform 0.2s ease;
+    border-radius: max(0px, calc(var(--radius-milled-pill) - var(--spacing-milled-0-5)));
+    box-shadow: var(--shadow-milled-thumb);
+    transition: transform var(--milled-duration-base) var(--ease-milled-standard);
 }
 
 .milled-switch:checked {
@@ -35,5 +56,23 @@
 }
 
 .milled-switch:checked::after {
-    transform: translateX(1rem);
+    transform: translateX(calc(var(--milled-switch-width) - var(--milled-switch-height)));
+}
+
+/* Rechts-nach-links: der Knopf startet rechts und wandert nach links */
+.milled-switch:dir(rtl)::after {
+    right: var(--spacing-milled-0-5); /* optisch */
+    left: auto;
+}
+
+.milled-switch:dir(rtl):checked::after {
+    transform: translateX(calc((var(--milled-switch-width) - var(--milled-switch-height)) * -1));
+}
+
+/* Reduzierte Bewegung: die Dauer-Tokens sind dann 0 ms; zusätzlich ausdrücklich ohne Übergang (Audit C2-17) */
+@media (prefers-reduced-motion: reduce) {
+    .milled-switch,
+    .milled-switch::after {
+        transition: none;
+    }
 }

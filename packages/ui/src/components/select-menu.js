@@ -146,7 +146,9 @@ export function selectMenu({ value = null, options = [], listId = 'milled-select
                 this.choose(this.active);
                 return;
             } else if (event.key === 'Escape') {
+                // Nur die Liste schließen, nicht auch einen umgebenden Dialog (Audit C2-38)
                 event.preventDefault();
+                event.stopPropagation();
                 this.close();
                 return;
             } else if (event.key === 'Tab') {

@@ -139,11 +139,11 @@
     /* ---------- Höhen der Bedienelemente ----------
      * Gilt für Buttons, Eingabefelder, Selects, Autocomplete, Picker, Phone, Color Picker und Toggles, damit sie
      * nebeneinander immer gleich hoch sind. Die Dichte des Presets (--milled-density) wird jeweils dazugerechnet. */
-    --milled-control-xs: 1.5rem; /* 24px */
-    --milled-control-sm: 2rem; /* 32px */
-    --milled-control-md: 2.5rem; /* 40px */
-    --milled-control-lg: 3rem; /* 48px */
-    --milled-control-xl: 3.5rem; /* 56px */
+    --milled-control-xs: max(1.5rem, calc(1.5rem + var(--milled-density-step))); /* 24px */
+    --milled-control-sm: calc(2rem + var(--milled-density-step)); /* 32px */
+    --milled-control-md: calc(2.5rem + var(--milled-density-step)); /* 40px */
+    --milled-control-lg: calc(3rem + var(--milled-density-step)); /* 48px */
+    --milled-control-xl: calc(3.5rem + var(--milled-density-step)); /* 56px */
     /* Seitlicher Innenabstand je Größe (Text-Bedienelemente) */
     --milled-control-pad-xs: 0.5rem;
     --milled-control-pad-sm: 0.75rem;
@@ -151,16 +151,16 @@
     --milled-control-pad-lg: 1.25rem;
     --milled-control-pad-xl: 1.5rem;
     /* Zeilen in Listen, Menüs, Tabellen, Sidebar: Höhe vor Padding (min-height, padding-block 0) */
-    --milled-row-sm: 2rem; /* 32 */
-    --milled-row-md: 2.5rem; /* 40 */
-    --milled-row-lg: 3rem; /* 48 */
+    --milled-row-sm: calc(2rem + var(--milled-density-step)); /* 32 */
+    --milled-row-md: calc(2.5rem + var(--milled-density-step)); /* 40 */
+    --milled-row-lg: calc(3rem + var(--milled-density-step)); /* 48 */
     /* Icon-Größe je Control-Größe */
     --milled-icon-xs: 0.75rem;
     --milled-icon-sm: 1rem;
     --milled-icon-md: 1rem;
     --milled-icon-lg: 1.25rem;
     --milled-icon-xl: 1.5rem;
-    /* Dichte als Pixelschritt (kompakt -4px, luftig +4px): Ziel für Welle 4, dann ersetzt er die Multiplikation mit --milled-density */
+    /* Dichte als Pixelschritt (kompakt -4px, luftig +4px; Preset setzt ihn): Höhen bleiben im 4-px-Raster. Komponenten multiplizieren Höhen NICHT mehr mit --milled-density. */
     --milled-density-step: 0px;
 
     /* ---------- Schatten (weich, leicht bläulich) ---------- */
@@ -177,6 +177,7 @@
     --shadow-milled-2: 0 1px 2px rgb(16 24 39 / 0.06), 0 10px 28px rgb(16 24 39 / 0.14);
     --shadow-milled-3: 0 2px 4px rgb(16 24 39 / 0.06), 0 12px 32px rgb(16 24 39 / 0.16);
     --shadow-milled-4: 0 4px 8px rgb(16 24 39 / 0.08), 0 24px 64px rgb(16 24 39 / 0.22);
+    --shadow-milled-thumb: 0 1px 3px rgb(16 24 39 / 0.25); /* Knopf von Switch und Slider */
 
     /* ---------- Schriften ----------
      * Inter und JetBrains Mono werden NICHT mitgeliefert (keine Drittanbieter-Dateien im Paket).
@@ -352,6 +353,7 @@
     --shadow-milled-2: 0 1px 2px rgb(16 24 39 / 0.06), 0 10px 28px rgb(16 24 39 / 0.14);
     --shadow-milled-3: 0 2px 4px rgb(16 24 39 / 0.06), 0 12px 32px rgb(16 24 39 / 0.16);
     --shadow-milled-4: 0 4px 8px rgb(16 24 39 / 0.08), 0 24px 64px rgb(16 24 39 / 0.22);
+    --shadow-milled-thumb: 0 1px 3px rgb(16 24 39 / 0.25); /* Knopf von Switch und Slider */
 }
 
 /* Graphite: [data-theme='graphite'] ist der kanonische Schalter; .dark, .milled-dark und data-milled-theme bleiben gültig.
@@ -428,15 +430,9 @@
     --shadow-milled-2: 0 1px 2px rgb(0 0 0 / 0.5), 0 10px 28px rgb(0 0 0 / 0.5);
     --shadow-milled-3: 0 0 0 1px var(--color-milled-line), 0 12px 32px rgb(0 0 0 / 0.55);
     --shadow-milled-4: 0 0 0 1px var(--color-milled-line), 0 24px 64px rgb(0 0 0 / 0.65);
+    --shadow-milled-thumb: 0 1px 3px rgb(0 0 0 / 0.5);
 }
 
 /* Dark-Variante für Tailwind-Utilities (dark:…): gilt bei allen Dunkel-Schaltern, ein heller Bereich schaltet zurück.
    Kommt aus dem Paket, damit dark: und die Milled-Tokens immer dasselbe meinen (Audit A-19). */
 @custom-variant dark (&:where([data-theme='graphite'], [data-theme='graphite'] *, [data-milled-theme='dark'], [data-milled-theme='dark'] *, .milled-dark, .milled-dark *, .dark, .dark *):not(:where([data-theme='frost'], [data-theme='frost'] *, [data-milled-theme='light'], [data-milled-theme='light'] *, .milled-light *, .milled-light)));
-
-/* Weißer Text auf Farbflächen (Badges, Alert-Icons …) bleibt im Dunkelmodus lesbar */
-.dark .milled-avatar[style],
-.milled-dark .milled-avatar[style],
-[data-milled-theme='dark'] .milled-avatar[style] {
-    filter: brightness(0.82);
-}

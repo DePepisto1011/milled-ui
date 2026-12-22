@@ -173,13 +173,24 @@
             '--radius-milled-check' => $radius['check'] ?? $radius['small'],
             '--radius-milled-control' => $radius['control'] ?? $radius['pill'],
             '--milled-density' => $option('density')['value'],
+            // Dichte als Pixelschritt; die Höhen-Tokens werden im Bereich neu berechnet (gleich wie DENSITY_TOKENS in lib/preset.js)
+            '--milled-density-step' => $option('density')['step'] ?? '0px',
+            '--milled-control-xs' => 'max(1.5rem, calc(1.5rem + var(--milled-density-step)))',
+            '--milled-control-sm' => 'calc(2rem + var(--milled-density-step))',
+            '--milled-control-md' => 'calc(2.5rem + var(--milled-density-step))',
+            '--milled-control-lg' => 'calc(3rem + var(--milled-density-step))',
+            '--milled-control-xl' => 'calc(3.5rem + var(--milled-density-step))',
+            '--milled-row-sm' => 'calc(2rem + var(--milled-density-step))',
+            '--milled-row-md' => 'calc(2.5rem + var(--milled-density-step))',
+            '--milled-row-lg' => 'calc(3rem + var(--milled-density-step))',
             '--font-milled-sans' => $font['family'],
             '--font-milled-heading' => $heading['family'] ?? 'var(--font-milled-sans)',
         ];
         $block = fn (string $selectors, array $vars) => $selectors." {\n".collect($vars)->map(fn ($v, $k) => "    {$k}: {$v};")->implode("\n")."\n}";
 
         // Gleicher Aufbau wie presetCss() in src/lib/preset.js
-        $s = $scope;
+        // Der Bereich landet ungefiltert im <style>: nur Zeichen eines Selektors zulassen (kein <, {, }, ;), sonst :root (Audit C2-83)
+        $s = is_string($scope) && preg_match('/^[\w\s\-.#:\[\]="\',>()*+~^$|]+$/u', $scope) ? $scope : ':root';
         $dark = '.dark, .milled-dark, [data-milled-theme="dark"]';
         $light = '.milled-light, [data-milled-theme="light"]';
         $css = implode("\n\n", [

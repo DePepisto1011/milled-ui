@@ -1,31 +1,105 @@
 /* Milled – text field */
 
-/* ---------- Text-Felder (Input, Textarea, Select) ---------- */
+/* ---------- Text-Felder (Input, Textarea, Select) ----------
+   Jede Größe setzt nur Variablen; Höhe, Innenabstand, Schrift und Pfeil-Icon lesen sie (Höhen-Matrix, DESIGN-GUIDELINES 3.1).
+   Einzeilige Felder sind exakt so hoch wie Buttons derselben Größe: xs 24, sm 32, md 40, lg 48, xl 56 px.
+   Die Dichte des Presets steckt als Pixelschritt bereits in --milled-control-*; hier wird nichts multipliziert. */
+.milled-input,
+.milled-textarea,
+.milled-select,
+.milled-select-wrap__icon {
+    --milled-field-height: var(--milled-control-md);
+    --milled-field-pad: var(--milled-control-pad-md);
+    --milled-field-font: var(--text-milled-base);
+    --milled-field-line: var(--text-milled-base--line-height);
+    --milled-field-icon: var(--milled-icon-md);
+    /* Textarea: Innenabstand oben/unten und Mindesthöhe (3 Zeilen + Innenabstand, auf das Raster gerundet) */
+    --milled-field-pad-block: var(--spacing-milled-2);
+    --milled-field-min-height: 5rem;
+}
+
+.milled-input--xs,
+.milled-select--xs,
+.milled-textarea--xs,
+.milled-select--xs + .milled-select-wrap__icon {
+    --milled-field-height: var(--milled-control-xs);
+    --milled-field-pad: var(--milled-control-pad-xs);
+    --milled-field-font: var(--text-milled-xs);
+    --milled-field-line: var(--text-milled-xs--line-height);
+    --milled-field-icon: var(--milled-icon-xs);
+    --milled-field-pad-block: var(--spacing-milled-1);
+    --milled-field-min-height: 3.5rem; /* 3 × 16 + 2 × 4 = 56 */
+}
+
+.milled-input--sm,
+.milled-select--sm,
+.milled-textarea--sm,
+.milled-select--sm + .milled-select-wrap__icon {
+    --milled-field-height: var(--milled-control-sm);
+    --milled-field-pad: var(--milled-control-pad-sm);
+    --milled-field-font: var(--text-milled-sm);
+    --milled-field-line: var(--text-milled-sm--line-height);
+    --milled-field-icon: var(--milled-icon-sm);
+    --milled-field-pad-block: var(--spacing-milled-2);
+    --milled-field-min-height: 5rem; /* 3 × 20 + 2 × 8 = 76 → 80 */
+}
+
+.milled-input--lg,
+.milled-select--lg,
+.milled-textarea--lg,
+.milled-select--lg + .milled-select-wrap__icon {
+    --milled-field-height: var(--milled-control-lg);
+    --milled-field-pad: var(--milled-control-pad-lg);
+    --milled-field-font: var(--text-milled-md);
+    --milled-field-line: var(--text-milled-md--line-height);
+    --milled-field-icon: var(--milled-icon-lg);
+    --milled-field-pad-block: var(--spacing-milled-3);
+    --milled-field-min-height: 6rem; /* 3 × 24 + 2 × 12 = 96 */
+}
+
+.milled-input--xl,
+.milled-select--xl,
+.milled-textarea--xl,
+.milled-select--xl + .milled-select-wrap__icon {
+    --milled-field-height: var(--milled-control-xl);
+    --milled-field-pad: var(--milled-control-pad-xl);
+    --milled-field-font: var(--text-milled-md);
+    --milled-field-line: var(--text-milled-md--line-height);
+    --milled-field-icon: var(--milled-icon-lg);
+    --milled-field-pad-block: var(--spacing-milled-4);
+    --milled-field-min-height: 6.5rem; /* 3 × 24 + 2 × 16 = 104 */
+}
+
 .milled-input,
 .milled-textarea,
 .milled-select {
     width: 100%;
-    /* Höhe aus der gemeinsamen Skala, gleich hoch wie Buttons derselben Größe */
-    height: calc(var(--milled-control-md) * var(--milled-density, 1));
-    padding: 0 0.875rem;
+    height: var(--milled-field-height);
+    padding: 0 var(--milled-field-pad);
     font-family: var(--font-milled-sans);
-    font-size: 0.875rem;
+    font-size: var(--milled-field-font);
+    line-height: var(--milled-field-line);
     color: var(--color-milled-ink);
-    background-color: var(--color-milled-sunken);
+    background-color: var(--color-milled-field);
+    /* Gefüllt: Die Fläche grenzt sich nur 1,2 : 1 ab. Erkennbar wird das Feld über sein sichtbares Label (DESIGN-GUIDELINES 5.3).
+       Keine Unterkante: Bei runden Feldern (Radius control = Pille) liefe sie als gebogene, auslaufende Linie. Wer ein Feld ohne Label
+       braucht, nimmt variant="outline" (Rahmen in line-control, ≥ 3 : 1). */
     border: 1px solid transparent;
-    border-radius: var(--radius-milled-input);
-    outline: none;
+    /* Einzeilige Felder haben den Radius der Bedienelemente, gleich wie Buttons daneben */
+    border-radius: var(--radius-milled-control);
+    outline: none; /* Ersatz: Rahmen plus 1px-Ring in --color-milled-ring beim Fokus (zusammen 2px, siehe :focus) */
     transition:
-        background-color 0.15s ease,
-        border-color 0.15s ease,
-        box-shadow 0.15s ease;
+        background-color var(--milled-duration-base) var(--ease-milled-standard),
+        border-color var(--milled-duration-base) var(--ease-milled-standard),
+        box-shadow var(--milled-duration-base) var(--ease-milled-standard);
 }
 
+/* Textarea: mehrzeilig, daher Flächen-Radius (voll rund sähe falsch aus) und Mindesthöhe von drei Zeilen */
 .milled-textarea {
     height: auto;
-    min-height: 6rem;
-    padding: 0.625rem 0.875rem;
-    line-height: 1.5;
+    min-height: var(--milled-field-min-height);
+    padding-block: var(--milled-field-pad-block);
+    border-radius: var(--radius-milled-input);
     resize: vertical;
 }
 
@@ -34,27 +108,36 @@
     color: var(--color-milled-muted);
 }
 
+/* Variante outline: helle Fläche mit sichtbarem Rahmen (line-control, ≥ 3 : 1) statt getönter Fläche */
+.milled-input--outline,
+.milled-textarea--outline,
+.milled-select--outline {
+    background-color: var(--color-milled-surface);
+    border-color: var(--color-milled-line-control);
+}
+
+/* Hover nur ohne Fokus, Fehler, Sperre und Schreibschutz: sonst überdeckte er den Primär- bzw. Fehler-Rand (Audit C2-05) */
 @media (hover: hover) {
-    .milled-input:hover,
-.milled-textarea:hover,
-.milled-select:hover {
+    .milled-input:hover:not(:focus, :disabled, [readonly], [aria-invalid='true']),
+    .milled-textarea:hover:not(:focus, :disabled, [readonly], [aria-invalid='true']),
+    .milled-select:hover:not(:focus, :disabled, [aria-invalid='true']) {
         border-color: var(--color-milled-line);
+    }
+
+    .milled-input--outline:hover:not(:focus, :disabled, [readonly], [aria-invalid='true']),
+    .milled-textarea--outline:hover:not(:focus, :disabled, [readonly], [aria-invalid='true']),
+    .milled-select--outline:hover:not(:focus, :disabled, [aria-invalid='true']) {
+        border-color: var(--color-milled-muted);
     }
 }
 
+/* Fokus: Rand und 1px-Ring außen in der Ring-Farbe ergeben einen 2px-Ring (≥ 3 : 1 auf jeder Fläche, DESIGN-GUIDELINES 5.3) */
 .milled-input:focus,
 .milled-textarea:focus,
 .milled-select:focus {
     background-color: var(--color-milled-surface);
-    border-color: var(--color-milled-primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-milled-primary) 20%, transparent);
-}
-
-/* Einzeilige Felder (Input, Select) haben den Radius der Bedienelemente, gleich wie Buttons daneben;
-   die Textarea behält den Flächen-Radius (mehrzeilig sähe voll rund falsch aus) */
-.milled-input,
-.milled-select {
-    border-radius: var(--radius-milled-control);
+    border-color: var(--color-milled-ring);
+    box-shadow: 0 0 0 1px var(--color-milled-ring);
 }
 
 /* Ungültig: roter Rahmen (gesetzt über aria-invalid="true") */
@@ -67,7 +150,29 @@
 .milled-input[aria-invalid='true']:focus,
 .milled-textarea[aria-invalid='true']:focus,
 .milled-select[aria-invalid='true']:focus {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-milled-danger) 20%, transparent);
+    box-shadow: 0 0 0 1px var(--color-milled-danger);
+}
+
+/* Schreibgeschützt: Wert ist lesbar und kopierbar; kein Hover und kein Eingabe-Ring, der Fokus zeigt den allgemeinen Ring */
+.milled-input[readonly],
+.milled-textarea[readonly] {
+    cursor: default;
+}
+
+.milled-input[readonly]:focus,
+.milled-textarea[readonly]:focus {
+    background-color: var(--color-milled-field);
+    border-color: transparent;
+    box-shadow: none;
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: var(--milled-ring-offset);
+}
+
+/* outline bleibt beim Fokus hell, sonst spränge die Fläche (Audit C2-06) */
+.milled-input--outline[readonly]:focus,
+.milled-textarea--outline[readonly]:focus {
+    background-color: var(--color-milled-surface);
+    border-color: var(--color-milled-line-control);
 }
 
 .milled-input:disabled,
@@ -75,67 +180,6 @@
 .milled-select:disabled {
     opacity: 0.5;
     cursor: not-allowed;
-}
-
-/* Variante outline: weiße Fläche mit sichtbarem Rahmen statt getönter Fläche */
-.milled-input--outline {
-    background-color: var(--color-milled-surface);
-    border-color: var(--color-milled-line-strong);
-}
-
-@media (hover: hover) {
-    .milled-input--outline:hover {
-        border-color: var(--color-milled-muted);
-    }
-}
-
-/* Schreibgeschützt: Wert ist lesbar und kopierbar, das Feld reagiert aber nicht auf Hover/Fokus-Hervorhebung wie ein Eingabefeld */
-.milled-input[readonly],
-.milled-textarea[readonly] {
-    cursor: default;
-}
-
-@media (hover: hover) {
-    .milled-input[readonly]:not([aria-invalid='true']):hover,
-.milled-textarea[readonly]:not([aria-invalid='true']):hover {
-        border-color: transparent;
-    }
-}
-
-@media (hover: hover) {
-    .milled-input--outline[readonly]:hover {
-        border-color: var(--color-milled-line-strong);
-    }
-}
-
-.milled-input[readonly]:focus,
-.milled-textarea[readonly]:focus {
-    background-color: var(--color-milled-sunken);
-    border-color: var(--color-milled-line-strong);
-    box-shadow: none;
-    outline: 2px solid var(--color-milled-primary);
-    outline-offset: 2px;
-}
-
-/* Größen (Höhen wie bei Buttons: xs 24, sm 32, md 40, lg 48 px) */
-.milled-input--xs,
-.milled-select--xs {
-    height: calc(var(--milled-control-xs) * var(--milled-density, 1));
-    padding-inline: 0.5rem;
-    font-size: 0.75rem;
-}
-
-.milled-input--sm,
-.milled-select--sm {
-    height: calc(var(--milled-control-sm) * var(--milled-density, 1));
-    padding-inline: 0.75rem;
-    font-size: 0.8125rem;
-}
-
-.milled-input--lg,
-.milled-select--lg {
-    height: calc(var(--milled-control-lg) * var(--milled-density, 1));
-    font-size: 1rem;
 }
 
 /* Select: natives Element ohne Browser-Pfeil; der Pfeil ist ein SVG im Rahmen (.milled-select-wrap).
@@ -148,44 +192,34 @@
     height: fit-content;
 }
 
+/* Pfeil: so weit vom rechten Rand wie der Text vom linken, Größe aus der Icon-Spalte der Matrix (Audit C2-08) */
 .milled-select-wrap__icon {
     position: absolute;
     top: 50%;
-    right: 0.75rem;
-    width: 1.125rem;
-    height: 1.125rem;
+    right: var(--milled-field-pad);
+    width: var(--milled-field-icon);
+    height: var(--milled-field-icon);
     color: var(--color-milled-muted);
     pointer-events: none;
     transform: translateY(-50%);
 }
 
 .milled-select {
-    --milled-select-height: var(--milled-control-md);
-    --milled-select-line: 1.25rem;
     height: auto;
-    padding-block: calc((var(--milled-select-height) * var(--milled-density, 1) - var(--milled-select-line) - 2px) / 2);
-    padding-right: 2.25rem;
-    line-height: var(--milled-select-line);
+    padding-block: calc((var(--milled-field-height) - var(--milled-field-line) - 2px) / 2); /* optisch: 2px = Rahmen oben und unten */
+    padding-inline-end: calc(var(--milled-field-pad) + var(--milled-field-icon) + var(--spacing-milled-2));
     appearance: none;
     cursor: pointer;
-}
-
-.milled-select--xs { --milled-select-height: var(--milled-control-xs); --milled-select-line: 1rem; height: auto; padding-right: 1.75rem; }
-.milled-select--sm { --milled-select-height: var(--milled-control-sm); height: auto; }
-.milled-select--lg { --milled-select-height: var(--milled-control-lg); height: auto; }
-.milled-select--xs + .milled-select-wrap__icon { right: 0.375rem; width: 0.875rem; height: 0.875rem; }
-/* Variante outline wie beim Input */
-.milled-select--outline {
-    background-color: var(--color-milled-surface);
-    border-color: var(--color-milled-line-strong);
-}
-
-@media (hover: hover) {
-    .milled-select--outline:hover {
-        border-color: var(--color-milled-muted);
-    }
 }
 
 /* Platzhalter-Option: gedämpft, solange sie gewählt ist */
 .milled-select:has(option[value=""]:checked) { color: var(--color-milled-muted); }
 .milled-select option { color: var(--color-milled-ink); background: var(--color-milled-surface); }
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-input,
+    .milled-textarea,
+    .milled-select {
+        transition: none;
+    }
+}

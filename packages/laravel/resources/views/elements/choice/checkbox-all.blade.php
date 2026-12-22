@@ -12,7 +12,8 @@
 --}}
 @props(['label' => __('milled::milled.common.select_all'), 'description' => null, 'hideLabel' => false])
 
-<label class="milled-check milled-check--all" x-data="milledCheckAll" @if ($hideLabel) title="{{ $label }}" @endif>
+{{-- Ohne sichtbaren Text bekommt das Kästchen eine 24 × 24 px große Trefferfläche (milled-check--bare, Audit C2-13) --}}
+<label @class(['milled-check', 'milled-check--all', 'milled-check--bare' => $hideLabel]) x-data="milledCheckAll" @if ($hideLabel) title="{{ $label }}" @endif>
     <input type="checkbox" x-ref="box" data-milled-check-all x-on:change="toggleAll()" @if ($hideLabel) aria-label="{{ $label }}" @endif {{ $attributes->class('milled-checkbox') }} />
     @unless ($hideLabel)
         <span class="milled-check__text">

@@ -40,10 +40,12 @@ return [
         'email' => 'Email',
         'copy' => 'Copy',
         'copied' => 'Copied',
+        'new_tab' => '(opens in a new tab)',
     ],
     'kbd' => [
         'ctrl' => 'Ctrl',
         'control' => 'Control',
+        'command' => 'Command',
     ],
     'code' => [
         'copy' => 'Copy code',
@@ -62,6 +64,7 @@ return [
     ],
     'otp' => [
         'label' => 'Code',
+        'cell' => ':label, character :index of :total',
     ],
     'editor' => [
         'label' => 'Text input',
@@ -103,6 +106,8 @@ return [
         'alpha' => 'Opacity',
         'eyedropper' => 'Pick a color from the screen',
         'swatches' => 'Swatches',
+        'area_text' => 'Saturation :s percent, brightness :v percent',
+        'percent' => ':value percent',
     ],
     'table' => [
         'search' => 'Search table',
@@ -204,6 +209,8 @@ return [
     ],
     'autocomplete' => [
         'empty' => 'No suggestions, your input will be used.',
+        'one' => ':count suggestion',
+        'many' => ':count suggestions',
     ],
     'trace' => [
         'running' => 'running',
@@ -215,6 +222,7 @@ return [
         'busy' => 'busy',
         'away' => 'away',
         'offline' => 'offline',
+        'more' => ':count more',
     ],
     'command' => [
         'label' => 'Command palette',
@@ -238,6 +246,11 @@ return [
         'placeholder' => 'you@example.com',
         'email' => 'Email address',
         'hint' => 'No spam. Unsubscribe at any time.',
+        'submit' => 'Subscribe',
+    ],
+    'stepper' => [
+        'done' => 'completed',
+        'todo' => 'not started',
     ],
     'pricing' => [
         'period' => 'Billing period',

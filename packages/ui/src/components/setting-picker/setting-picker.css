@@ -1,4 +1,4 @@
-/* Milled – setting picker */
+/* Milled - setting picker */
 
 /* ---------- Einstellungsliste und -auswahl ---------- */
 .milled-setting-list {
@@ -7,28 +7,31 @@
     border-radius: var(--radius-milled-card);
 }
 
+/* Erste und letzte Zeile liegen innerhalb der 1-px-Umrandung: Radius der Karte - 1px (Audit C2-76) */
 .milled-setting-list > .milled-setting + .milled-setting { border-top: 1px solid var(--color-milled-line); }
-.milled-setting-list > .milled-setting:first-child .milled-setting__trigger { border-radius: var(--radius-milled-card) var(--radius-milled-card) 0 0; }
-.milled-setting-list > .milled-setting:last-child .milled-setting__trigger { border-radius: 0 0 var(--radius-milled-card) var(--radius-milled-card); }
+.milled-setting-list > .milled-setting:first-child .milled-setting__trigger { border-radius: max(0px, calc(var(--radius-milled-card) - 1px)) max(0px, calc(var(--radius-milled-card) - 1px)) 0 0; }
+.milled-setting-list > .milled-setting:last-child .milled-setting__trigger { border-radius: 0 0 max(0px, calc(var(--radius-milled-card) - 1px)) max(0px, calc(var(--radius-milled-card) - 1px)); }
+.milled-setting-list > .milled-setting:only-child .milled-setting__trigger { border-radius: max(0px, calc(var(--radius-milled-card) - 1px)); }
 
 .milled-setting {
     position: relative;
     font-family: var(--font-milled-sans);
 }
 
+/* Zeile: Titel (12/16) und Wert (14/20) übereinander, 12 px oben und unten, 16 px seitlich */
 .milled-setting__trigger {
     display: flex;
-    gap: 0.75rem;
+    gap: var(--spacing-milled-3);
     align-items: center;
     width: 100%;
-    padding: calc(0.75rem * var(--milled-density, 1)) 1rem;
+    padding: var(--spacing-milled-3) var(--spacing-milled-4);
     font: inherit;
     color: var(--color-milled-ink);
-    text-align: left;
+    text-align: start;
     cursor: pointer;
     background: transparent;
     border: 0;
-    transition: background-color 0.15s ease;
+    transition: background-color var(--milled-duration-fast) var(--ease-milled-standard);
 }
 
 .milled-setting:not(.milled-setting-list > *) .milled-setting__trigger {
@@ -37,72 +40,100 @@
     border-radius: var(--radius-milled-input);
 }
 
-.milled-setting__trigger[aria-expanded='true'] { background: var(--color-milled-sunken); }
+.milled-setting__trigger[aria-expanded='true'] { background: var(--color-milled-hover); }
 
 @media (hover: hover) {
     .milled-setting__trigger:hover {
-        background: var(--color-milled-sunken);
+        background: var(--color-milled-hover);
     }
 }
-.milled-setting__trigger:focus-visible { outline: 2px solid var(--color-milled-primary); outline-offset: -2px; }
+
+.milled-setting__trigger:focus-visible { outline: var(--milled-ring-width) solid var(--color-milled-ring); outline-offset: calc(var(--milled-ring-width) * -1); }
 .milled-setting__trigger:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .milled-setting__text { display: grid; flex: 1; min-width: 0; }
-.milled-setting__label { font-size: 0.75rem; color: var(--color-milled-muted); }
-.milled-setting__value { overflow: hidden; font-size: 0.875rem; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.milled-setting__label { font-size: var(--text-milled-xs); line-height: var(--text-milled-xs--line-height); color: var(--color-milled-muted); }
+.milled-setting__value { overflow: hidden; font-size: var(--text-milled-base); line-height: var(--text-milled-base--line-height); font-weight: var(--font-weight-milled-medium); text-overflow: ellipsis; white-space: nowrap; }
 .milled-setting__preview { display: flex; flex: none; align-items: center; }
-.milled-setting__chevron { flex: none; width: 1rem; height: 1rem; color: var(--color-milled-muted); }
+.milled-setting__chevron { flex: none; width: var(--milled-icon-sm); height: var(--milled-icon-sm); color: var(--color-milled-muted); }
 
+/* Auswahlliste: schwebende Fläche aus .milled-panel, Innenrand 4 px */
 .milled-setting__panel {
     position: absolute;
-    inset-inline: 0.5rem;
-    top: calc(100% - 0.25rem);
-    z-index: 40;
-    padding: 0.375rem;
+    inset-inline: var(--spacing-milled-2);
+    top: calc(100% - var(--spacing-milled-1));
+    z-index: var(--milled-z-dropdown);
+    padding: var(--milled-inset-panel);
+    transition: opacity var(--milled-duration-medium) var(--ease-milled-enter);
 }
+
+/* Ein- und Ausblenden (statt x-transition-Literalen): Eingang 200 ms, Ausgang 120 ms */
+.milled-setting__panel--leave { transition-duration: var(--milled-duration-exit); transition-timing-function: var(--ease-milled-exit); }
+.milled-setting__panel--from { opacity: 0; }
 
 /* Liste rechts neben der Zeile (placement="right"); auf schmalen Bildschirmen bleibt sie darunter */
 @media (min-width: 64rem) {
-    .milled-setting--right .milled-setting__panel { inset-inline: auto; top: 0; left: calc(100% + 0.5rem); width: 16rem; }
+    .milled-setting--right .milled-setting__panel { inset-inline: auto; top: 0; left: calc(100% + var(--spacing-milled-2)); width: 16rem; }
 }
 
 .milled-setting__list {
     display: grid;
-    gap: 0.125rem;
     max-height: 26rem;
     margin: 0;
     padding: 0;
     overflow-y: auto;
     list-style: none;
+    /* Ersatz: die aktive Option trägt den Ring (siehe unten), solange die Liste den Fokus hat */
     outline: none;
 }
 
+/* Option: Zeile der Listbox-Familie (Höhe row-sm, 8 px seitlich, Radius verschachtelt: panel - Innenrand) */
 .milled-setting__option {
     display: flex;
-    gap: 0.75rem;
+    gap: var(--spacing-milled-3);
     align-items: center;
-    padding: calc(0.5rem * var(--milled-density, 1)) 0.625rem;
-    font-size: 0.875rem;
+    min-height: var(--milled-row-sm);
+    padding: 0 var(--spacing-milled-2);
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-ink);
     cursor: pointer;
-    border-radius: var(--radius-milled-input);
+    border-radius: max(0px, calc(var(--radius-milled-panel) - var(--milled-inset-panel)));
 }
 
-.milled-setting__option[data-active='true'] { background: var(--color-milled-sunken); }
+/* Mit Beschreibung zweizeilig: die Zeile wächst mit 8 px oben und unten */
+.milled-setting__option:has(.milled-setting__option-description) { padding-block: var(--spacing-milled-2); }
+
+.milled-setting__option[data-active='true'] { background: var(--color-milled-hover); }
+
+/* Fokusanzeige der aktiven Option (Audit C2-75): Ring, solange die Liste den Fokus hat */
+.milled-setting__list:focus .milled-setting__option[data-active='true'] {
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
+    outline-offset: calc(var(--milled-ring-width) * -1);
+}
+
 .milled-setting__option[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; }
 .milled-setting__option-text { display: grid; flex: 1; min-width: 0; }
-.milled-setting__option-description { font-size: 0.75rem; color: var(--color-milled-muted); }
+.milled-setting__option-label { font-family: var(--milled-swatch-font); }
+.milled-setting__option-description { font-size: var(--text-milled-xs); line-height: var(--text-milled-xs--line-height); color: var(--color-milled-muted); }
 .milled-setting__check { display: inline-flex; color: var(--color-milled-primary-text); }
-.milled-setting__footer { padding: 0 1rem 0.75rem; }
+.milled-setting__check svg { width: var(--milled-icon-sm); height: var(--milled-icon-sm); }
+.milled-setting__footer { padding: 0 var(--spacing-milled-4) var(--spacing-milled-3); }
 
-/* Kleine Vorschauen (Farbstreifen, Farbpunkt, Ecke, Icon, Schrift) */
+/* Kleine Vorschauen (Farbstreifen, Farbpunkt, Ecke, Icon, Schrift). Die Werte der Option kommen als --milled-swatch-* aus dem Markup. */
 /* inline-block: Breite/Höhe wirken sonst bei <span> nicht (Punkt und Ecke wären nur ein Strich) */
 .milled-swatch { flex: none; display: inline-block; }
-.milled-swatch--strip { display: flex; width: 2.25rem; height: 1.25rem; overflow: hidden; border: 1px solid rgb(0 0 0 / 0.1); border-radius: var(--radius-milled-small); }
-.milled-swatch--strip > span { flex: 1; }
-.milled-swatch--dot { width: 1.25rem; height: 1.25rem; border: 1px solid rgb(0 0 0 / 0.1); border-radius: 50%; }
-.milled-swatch--corner { width: 1rem; height: 1rem; border: 2px solid var(--color-milled-ink); border-right: 0; border-bottom: 0; }
+/* Rand in line-strong statt fester Schwarz-Deckkraft: auch im Dunkelmodus sichtbar (Audit C2-76) */
+.milled-swatch--strip { display: flex; width: 2.25rem; height: 1.25rem; overflow: hidden; border: 1px solid var(--color-milled-line-strong); border-radius: var(--radius-milled-small); }
+.milled-swatch--strip > span { flex: 1; background: var(--milled-swatch-color, transparent); }
+.milled-swatch--dot { width: 1.25rem; height: 1.25rem; background: var(--milled-swatch-color, transparent); border: 1px solid var(--color-milled-line-strong); border-radius: 50%; }
+.milled-swatch--corner { width: 1rem; height: 1rem; border: 2px solid var(--color-milled-ink); border-right: 0; border-bottom: 0; border-top-left-radius: var(--milled-swatch-radius, 0); }
 /* Schatten: kleine Fläche mit Rand, darunter der Schatten der Option */
-.milled-swatch--shadow { width: 1.125rem; height: 0.875rem; background: var(--color-milled-sunken); border: 1px solid var(--color-milled-line); border-radius: 3px; }
+.milled-swatch--shadow { width: 1.125rem; height: 0.875rem; background: var(--color-milled-sunken); border: 1px solid var(--color-milled-line); border-radius: calc(var(--radius-milled-small) / 2); box-shadow: var(--milled-swatch-shadow, none); }
 .milled-swatch--icon { width: 1.125rem; height: 1.125rem; color: var(--color-milled-ink); }
-.milled-swatch--font { width: 1.5rem; font-size: 0.875rem; font-weight: 600; color: var(--color-milled-ink); text-align: center; }
+.milled-swatch--font { width: 1.5rem; font-family: var(--milled-swatch-font); font-size: var(--text-milled-base); line-height: var(--text-milled-base--line-height); font-weight: var(--font-weight-milled-semibold); color: var(--color-milled-ink); text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+    .milled-setting__trigger,
+    .milled-setting__panel { transition: none; }
+}

@@ -45,12 +45,25 @@ export function toggle({ checked = false } = {}) {
 /**
  * Toggle-Gruppe: single = höchstens ein Wert (nochmal klicken schaltet aus), multiple = Liste von Werten.
  * Pfeiltasten/Home/Ende wechseln den Fokus zwischen den Knöpfen (nur einer ist per Tab erreichbar).
+ *
+ * Das versteckte name-Feld (single, data-milled-toggle-hidden) hängt per x-model am Zustand. Ein Livewire-Morph setzt sein
+ * value-Attribut auf den Startwert vom Server zurück, ohne dass Alpine neu schreibt (der Zustand hat sich ja nicht
+ * geändert). bindHidden liest danach über boundValue die Bindung und zieht das Feld nach; der Zustand bleibt führend.
  */
 export function toggleGroup({ type = 'single', value = null, disabled = false } = {}) {
     return {
         type,
         value: type === 'multiple' ? [...(value ?? [])] : value,
         disabled,
+        init() {
+            // Der Zustand ist die Quelle: read() übernimmt nichts, boundValue schreibt das Feld dabei aus der Bindung neu
+            // Das Feld steht im Server-HTML; querySelector statt $refs, weil Kinder-Refs bei init() evtl. noch fehlen
+            const hidden = this.$root.querySelector?.('input[data-milled-toggle-hidden]');
+            this.stopHidden = bindHidden(this.$root, hidden, () => {});
+        },
+        destroy() {
+            this.stopHidden?.();
+        },
         isOn(entry) {
             return this.type === 'multiple' ? this.value.includes(entry) : this.value === entry;
         },

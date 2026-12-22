@@ -10,31 +10,52 @@
     position: absolute;
     /* Text und Tastenkürzel nebeneinander */
     display: inline-flex;
-    gap: 0.5rem;
+    gap: var(--milled-space-2);
     align-items: center;
-    z-index: 60;
+    z-index: var(--milled-z-tooltip);
     left: 50%;
-    bottom: calc(100% + 0.5rem);
-    padding: 0.375rem 0.625rem;
+    bottom: calc(100% + var(--milled-space-2));
+    /* Einzeilig 24 px hoch (4 + 16 + 4); lange Texte brechen um, statt am Bildschirmrand aus dem Bild zu laufen (Befund C1-40) */
+    width: max-content;
+    max-width: min(20rem, calc(100vw - var(--milled-space-8)));
+    padding: var(--milled-space-1) var(--milled-space-2);
     font-family: var(--font-milled-sans);
-    font-size: 0.75rem;
-    font-weight: 500;
-    white-space: nowrap;
+    font-size: var(--text-milled-xs);
+    font-weight: var(--font-weight-milled-medium);
+    line-height: var(--text-milled-xs--line-height);
+    white-space: normal;
+    overflow-wrap: break-word;
     color: var(--color-milled-surface);
     background: var(--color-milled-ink);
     border-radius: var(--radius-milled-small);
     opacity: 0;
-    pointer-events: none;
-    transform: translate(-50%, 0.25rem);
+    /* Die Blase lässt sich mit dem Zeiger erreichen, ohne zu verschwinden (WCAG 1.4.13 „hoverable“, Befund C1-38) */
+    pointer-events: auto;
+    transform: translate(-50%, var(--milled-space-1));
     transition:
-        opacity 0.12s ease,
-        transform 0.12s ease;
+        opacity var(--milled-duration-fast) var(--ease-milled-standard),
+        transform var(--milled-duration-fast) var(--ease-milled-standard);
+}
+
+/* Brücke über die Lücke zwischen Auslöser und Blase: der Zeiger verlässt die Hülle auf dem Weg nicht */
+.milled-tooltip__bubble::before {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    height: var(--milled-space-2);
+    content: '';
 }
 
 .milled-tooltip--bottom .milled-tooltip__bubble {
-    top: calc(100% + 0.5rem);
+    top: calc(100% + var(--milled-space-2));
     bottom: auto;
-    transform: translate(-50%, -0.25rem);
+    transform: translate(-50%, calc(-1 * var(--milled-space-1)));
+}
+
+.milled-tooltip--bottom .milled-tooltip__bubble::before {
+    top: auto;
+    bottom: 100%;
 }
 
 .milled-tooltip:focus-within .milled-tooltip__bubble {
@@ -59,12 +80,12 @@
 @starting-style {
     .milled-tooltip:focus-within .milled-tooltip__bubble {
         opacity: 0;
-        transform: translate(-50%, 0.25rem);
+        transform: translate(-50%, var(--milled-space-1));
     }
     @media (hover: hover) {
         .milled-tooltip:hover .milled-tooltip__bubble {
             opacity: 0;
-            transform: translate(-50%, 0.25rem);
+            transform: translate(-50%, var(--milled-space-1));
         }
     }
 }

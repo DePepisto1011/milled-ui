@@ -1,9 +1,12 @@
-/* Milled – calendar */
+/* Milled - calendar */
 
 /* ---------- Kalender ---------- */
+/* Raster aus der Matrix: Tage 32 px (control-sm) mit 4 px Abstand, 16 px Innenrand. Die Breite ergibt sich daraus (7 × 32 + 6 × 4 + 2 × 16 = 280 px). */
 .milled-calendar {
-    width: 18.5rem;
-    padding: 1rem;
+    --milled-calendar-cell: var(--milled-control-sm);
+    --milled-calendar-gap: var(--spacing-milled-1);
+    width: max-content;
+    padding: var(--spacing-milled-4);
     font-family: var(--font-milled-sans);
     color: var(--color-milled-ink);
 }
@@ -12,19 +15,22 @@
     background: var(--color-milled-surface);
     border: 1px solid var(--color-milled-line);
     border-radius: var(--radius-milled-card);
-    box-shadow: var(--shadow-milled-surface);
+    box-shadow: var(--shadow-milled-1);
 }
 
 .milled-calendar__header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 0.75rem;
+    margin-bottom: var(--spacing-milled-3);
 }
 
+.milled-calendar__arrow { width: var(--milled-icon-sm); height: var(--milled-icon-sm); }
+
 .milled-calendar__title {
-    font-size: 0.9375rem;
-    font-weight: 600;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
+    font-weight: var(--font-weight-milled-semibold);
 }
 
 .milled-calendar__grid {
@@ -34,28 +40,32 @@
 /* Jede Woche ist eine Zeile mit sieben gleich breiten Spalten */
 .milled-calendar__row {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 0.125rem;
+    grid-template-columns: repeat(7, var(--milled-calendar-cell));
+    gap: var(--milled-calendar-gap);
 }
 
 .milled-calendar__row + .milled-calendar__row {
-    margin-top: 0.125rem;
+    margin-top: var(--milled-calendar-gap);
 }
 
+/* Wochentage: Kürzel in Großbuchstaben, 12 px (Audit C2-72) */
 .milled-calendar__weekday {
-    padding-bottom: 0.375rem;
+    padding-bottom: var(--spacing-milled-1);
     font-family: var(--font-milled-mono);
-    font-size: 0.6875rem;
+    font-size: var(--text-milled-xs);
+    line-height: var(--text-milled-xs--line-height);
+    letter-spacing: var(--tracking-milled-caps);
     text-transform: uppercase;
     color: var(--color-milled-muted);
 }
 
 .milled-calendar__day {
-    width: 100%;
-    aspect-ratio: 1;
+    width: var(--milled-calendar-cell);
+    height: var(--milled-calendar-cell);
     padding: 0;
     font: inherit;
-    font-size: 0.8125rem;
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
     color: var(--color-milled-ink);
     background: transparent;
     border: 1px solid transparent;
@@ -65,12 +75,12 @@
 
 @media (hover: hover) {
     .milled-calendar__day:hover {
-        background: var(--color-milled-sunken);
+        background: var(--color-milled-hover);
     }
 }
 
 .milled-calendar__day:focus-visible {
-    outline: 2px solid var(--color-milled-primary);
+    outline: var(--milled-ring-width) solid var(--color-milled-ring);
     outline-offset: 1px;
 }
 
@@ -105,5 +115,5 @@
 .milled-calendar__footer {
     display: flex;
     justify-content: space-between;
-    margin-top: 0.75rem;
+    margin-top: var(--spacing-milled-3);
 }
