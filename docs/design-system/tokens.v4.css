@@ -1,11 +1,13 @@
 /*
- * Milled UI – Referenz-Tokens für Tailwind CSS v4 (Entwurf, Stand 22.12.2026)
+ * Milled UI – Referenz-Tokens für Tailwind CSS v4 (Stand 23.12.2026, nach Welle 7)
  * ===========================================================================
  *
  * ZWECK
- *   Blaupause für das Update von milled/packages/ui/src/theme.css (Welle 1 im Refactoring-Plan).
- *   Diese Datei wird NICHT ausgeliefert und nicht importiert. Sie ist der verbindliche Zielzustand, gegen den
- *   theme.css, base.css und alle Komponenten-CSS-Dateien angeglichen werden. Regeln: DESIGN-GUIDELINES.md,
+ *   Blaupause, nach der milled/packages/ui/src/theme.css in Welle 1 umgebaut wurde.
+ *   Diese Datei wird NICHT ausgeliefert und nicht importiert. Die tatsächlich gültigen Werte stehen in theme.css;
+ *   bei einer Abweichung gilt theme.css. Bewusste Abweichungen (Zielwerte, die noch nicht umgesetzt sind):
+ *     - Graphite --color-milled-sunken: Ziel #141417, im Code #202025 (offen, Audit A-16, Entscheidung ausstehend)
+ *     - Werte stehen in theme.css als Hex-Literale je Theme-Block, nicht als Primitive (siehe AUFBAU) Regeln: DESIGN-GUIDELINES.md,
  *   technischer Vertrag: ARCHITECTURE-CONTRACT.md.
  *
  * BEGRIFFE
@@ -19,8 +21,9 @@
  *   2. Semantik   (--color-milled-*, --shadow-milled-* …)   in @theme, erzeugen Tailwind-Utilities, Komponenten lesen NUR diese
  *   3. Komponente (--milled-btn-*, --milled-field-* …)      lokale Variablen in der Komponenten-Datei, gespeist aus Ebene 2
  *
- *   Heute stehen die Frost-Werte doppelt in theme.css (@theme und .milled-light, Kommentar "hier ändern, dort ändern").
- *   Mit den Primitiven verweisen beide Stellen auf dieselbe Variable; ein Wert wird genau einmal gepflegt.
+ *   Umgesetzt wurde Ebene 2 und 3. Die Primitiven (Ebene 1) gibt es in theme.css nicht: die Werte stehen als
+ *   Hex-Literale in drei Blöcken (@theme, Frost-Schalter, Graphite-Schalter), weil die Theme-Seite der Doku und
+ *   MilledThemeTest sie dort auslesen. MilledThemeTest prüft, dass die Frost-Blöcke gleich sind.
  *
  * ÄNDERUNGEN GEGENÜBER DEM IST-STAND (theme.css)
  *   + Höhe xl (56 px), Dichte als Pixelschritt (--milled-density-step) statt Faktor: alle Höhen bleiben im 4-px-Raster
@@ -29,8 +32,9 @@
  *   + Status-Flächen und -Linien (subtle, line) für info, success, warning, danger, primary
  *   + Elevation 0–4, z-index-Skala, Motion-Tokens (Dauer, Easing) mit zentraler Abschaltung bei reduzierter Bewegung
  *   + Fokus-Ring als Token
- *   ~ Graphite: --color-milled-sunken wird dunkler als surface (heute heller: #202025 > #19191d, liest sich als erhaben);
- *     die bisherige helle Feld-Fläche heißt künftig --color-milled-field
+ *   + --color-milled-field für gefüllte Felder (Graphite #202025)
+ *   ~ ZIEL, NOCH NICHT UMGESETZT: Graphite --color-milled-sunken dunkler als surface (#141417). Im Code gilt weiter
+ *     #202025 (heller als surface #19191d). Audit A-16, Entscheidung offen.
  *
  * KONTRASTE (rechnerisch nach WCAG 2.2, relative Luminanz; Werte siehe UI-UX-AUDIT.md, Teil A.3)
  *   Alle *-text-Tokens ≥ 4,5 : 1 auf bg, surface, sunken und auf ihrer eigenen subtle-Fläche (12 %).
@@ -105,7 +109,7 @@
     --milled-graphite-bg: #111114;
     --milled-graphite-surface: #19191d;
     --milled-graphite-raised: #222227;         /* im Dunkeln trägt die hellere Fläche die Höhe, nicht der Schatten */
-    --milled-graphite-sunken: #141417;         /* NEU dunkler als surface (Ist: #202025 heller als surface) */
+    --milled-graphite-sunken: #141417;         /* ZIEL (offen, A-16): dunkler als surface. Im Code gilt #202025 */
     --milled-graphite-field: #202025;          /* = bisheriges sunken: gefüllte Felder heben sich auf surface ab */
     --milled-graphite-line: #2c2c32;
     --milled-graphite-line-strong: #3d3d44;

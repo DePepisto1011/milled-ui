@@ -22,10 +22,11 @@ Diese Regeln gelten bei JEDER Arbeit an `packages/ui` (`@milled/ui`), `packages/
 ## Tokens (hart)
 - Nur Tokens. Keine Hex-/rgb()-Farben und keine px/rem-Literale in Komponenten-CSS. Ausnahmen: `0`, `1px` Linien, `2px` Ring oder optischer Ausgleich mit `/* optisch */`.
 - Abstände nur im 4-px-Raster (`--spacing-milled-*` bzw. `--milled-space-*`). 6/10/14 px sind verboten. Einzeilige Elemente bekommen ihre Höhe aus der Matrix, `padding-block: 0`.
-- Höhen: `--milled-control-xs/sm/md/lg/xl` = 24/32/40/48/56, Zeilen `--milled-row-sm/md/lg` = 32/40/48. Icon-Only ist quadratisch in einer Matrix-Größe. Sondergrößen 28/36 px sind verboten.
+- Höhen: `--milled-control-xs/sm/md/lg/xl` = 24/32/40/48/56, Zeilen `--milled-row-sm/md/lg` = 32/40/48. Icon-Only ist quadratisch in einer Matrix-Größe. Sondergrößen 28/36 px sind verboten. Icons in Controls: xs 12, sm/md 16, lg/xl 20 px (`--milled-icon-xl` = 24 px nur für freistehende Icons).
 - Schrift: Skala `--text-milled-2xs … display` mit gekoppelter Zeilenhöhe. Nur die Gewichte 400/500/600. Text unter 12 px nur in Großbuchstaben.
 - Radius: Rollen-Tokens (`pill control card panel input small check`). Verschachtelt gilt `inner = max(0, outer − inset)`.
 - Farbe: Hover/Active/Selected/Scrim/Statusflächen nur über Tokens, kein neues `color-mix()` in Komponenten. Text nie mit `opacity` abschwächen. Auf Farbflächen steht `*-contrast` in voller Deckkraft. Symbole auf neutraler Fläche nutzen `*-text`.
+- Graphite: `sunken` ist im Code #202025 (heller als `surface`; Abdunklung auf #141417 offen, A-16). Gefüllte Eingabeflächen nehmen `field`, nicht `sunken`. Bei Abweichung zwischen `tokens.v4.css` und `theme.css` gilt `theme.css`.
 - Abgeleitete Tokens werden an jeder Theme-Wurzel neu deklariert (`var()` wird an der Deklaration aufgelöst, Befund A-04).
 - Elevation `--shadow-milled-0…4`, Ebenen `--milled-z-*`, Motion `--milled-duration-*` und `--ease-milled-*`. Keine Literale.
 
@@ -38,10 +39,10 @@ Diese Regeln gelten bei JEDER Arbeit an `packages/ui` (`@milled/ui`), `packages/
 - Ziele ≥ 24 × 24 px, auf Touch-Flächen 40 bis 48 px.
 
 ## Props
-`size` = `xs sm md lg xl` (Standard `md`) · `variant` = Form · `tone` = `neutral primary accent info success warning danger` · `status` = Prozess (nie `state`) · `label` ist Pflicht bei Icon-Only · `level` für Überschriften · Booleans über `Milled\Props::bool()`. Umbenennungen mit einem Alias über eine Minor-Version (Vertrag 4.4).
+`size` = `xs sm md lg xl` (Standard `md`, `Props::size()`) · `variant` = Form · `tone` = `neutral primary accent info success warning danger` (`Props::tone()`/`toneOr()`) · `status` = Prozess nach Vertrag 4.3 (nie `state`, kein `idle`) · `label` ist Pflicht bei Icon-Only · `level` für Überschriften · Booleans über `Milled\Props::bool()`. Umbenennungen mit einem Alias über eine Minor-Version (Vertrag 4.4, `Props::deprecated()`). Bewusste Ausnahme: Button/Menu-Toggle/Header-Action und Announcement-Bar tragen die Farbe in `variant` (Vertrag 4.2), neue Komponenten nicht.
 
 ## Doku (`/dashboard/docs`)
 - Der Beispiel-Code ist identisch mit dem gerenderten Beispiel. Jede Komponente wird in Frost und Graphite gezeigt, mit Props-Tabelle, Tastatur-Tabelle, Livewire-Beispiel und Hinweis auf Deprecations.
 
 ## Fertig heißt
-Lint (`tools/lint-tokens.mjs`, sobald vorhanden) ohne Treffer · `node --test test/` grün · betroffene Pest-Tests grün · `vendor/bin/pint --dirty` (Host) · Abnahme-Checkliste Guidelines 10 erfüllt · `MEMORY.md` aktualisiert.
+Token-Lint (`npm run lint:tokens` in `packages/ui`) ohne neue Treffer · `node --test test/` grün · betroffene Pest-Tests grün · `vendor/bin/pint --dirty` (Host) · Abnahme-Checkliste Guidelines 10 erfüllt · `MEMORY.md` aktualisiert.

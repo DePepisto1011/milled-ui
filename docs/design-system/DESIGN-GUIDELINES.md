@@ -1,6 +1,6 @@
 # Milled UI – Verbindliche Design-Richtlinien
 
-> Stand 22.12.2026 · gilt für `@milled/ui` (`packages/ui`), `milled/laravel` (`packages/laravel`) und die Doku im Host-Projekt (`/dashboard/docs`).
+> Stand 23.12.2026 (nach Welle 7) · gilt für `@milled/ui` (`packages/ui`), `milled/laravel` (`packages/laravel`) und die Doku im Host-Projekt (`/dashboard/docs`).
 > Abgeleitet aus dem Gesamtaudit (`UI-UX-AUDIT.md`, 210 Blade-Dateien, 155 CSS/JS-Dateien). Token-Werte: `tokens.v4.css`. Technischer Vertrag: `ARCHITECTURE-CONTRACT.md`.
 > **MUSS** = verpflichtend, Abweichung nur mit Kommentar `/* Ausnahme: Grund */` im Code. **SOLL** = Standard, begründete Abweichung erlaubt.
 
@@ -10,7 +10,7 @@
 
 1. **Eine Quelle der Wahrheit.** Jeder sichtbare Wert (Farbe, Abstand, Höhe, Radius, Schrift, Schatten, Dauer, Ebene) kommt aus einem Token. In Komponenten-CSS stehen keine Hex-, rgb()- oder px/rem-Literale außer `0`, `1px` (Linien), `2px` (Fokus-Ring, optischer Ausgleich, siehe 1.3) und Prozentwerten in Layouts.
 2. **Höhe vor Padding.** Einzeilige Elemente (Controls, Zeilen, Menüeinträge, Tabellenzeilen) bekommen ihre Höhe aus der Matrix (Abschnitt 3). Sie werden mit `min-height` und `align-items: center` gebaut, `padding-block` ist 0. Das verhindert die heutigen 6/10/14-px-Paddings (198 Off-Grid-Stellen, Audit A-02).
-3. **Gleiches sieht gleich aus.** Ein Icon-Knopf ist überall ein `<milled:button icon>` bzw. `.milled-btn--icon` in einer Matrix-Größe. Heute gibt es dafür eigene Klassen mit 28 px und 36 px in 14 Dateien (Audit A-05).
+3. **Gleiches sieht gleich aus.** Ein Icon-Knopf ist überall ein `<milled:button icon>` bzw. `.milled-btn--icon` in einer Matrix-Größe. Die früheren eigenen Klassen mit 28 px und 36 px in 14 Dateien sind in Welle 4/5 entfallen (Audit A-05).
 4. **Frost und Graphite sind gleichwertig.** Jede Regel wird in beiden Themes geprüft. Werte mit `color-mix()` werden an jeder Theme-Wurzel neu berechnet (`tokens.v4.css`, Abschnitt 3b).
 5. **Zugänglich ab Werk.** WCAG 2.2 AA ist die Untergrenze: Text ≥ 4,5 : 1, große Schrift und UI-Grenzen ≥ 3 : 1, Fokus immer sichtbar, Ziele ≥ 24 × 24 px, jede Bewegung abschaltbar.
 
@@ -20,7 +20,7 @@
 
 ### 1.1 Skala
 
-| Token (Tailwind) | Alias (Ist) | Wert | Typische Verwendung |
+| Token (Tailwind) | Alias (bleibt gültig) | Wert | Typische Verwendung |
 |---|---|---|---|
 | `--spacing-milled-0-5` | – | 2 px | **nur** optischer Ausgleich in xs-Elementen (Badge, Kbd), Abstand Linie ↔ Inhalt |
 | `--spacing-milled-1` | `--milled-space-1` | 4 px | Icon ↔ Text in xs, Panel-Innenrand (`--milled-inset-panel`), Abstand zwischen Menüeinträgen |
@@ -76,7 +76,7 @@
 ### 2.2 Regeln
 
 - **MUSS:** Es gibt genau drei Gewichte: 400 (`regular`), 500 (`medium`, Bedienelemente und Labels), 600 (`semibold`, Titel, Werte, aktive Zustände). Kein 700 im UI.
-- **MUSS:** Die Ist-Größen werden so umgestellt: 0,9375rem (15 px, 17 Stellen) → `base` (14) in UI bzw. `md` (16) in Fließtext; 1,0625rem (17 px, 6 Stellen) → `md`; 1,375rem (22 px) → `xl` oder `2xl`; 1,75rem (28 px) → `3xl`; 10,5 px / 11 px / 11,5 px → `2xs` bzw. `xs`. Ergebnis: 11 statt 29 verschiedene `font-size`-Werte.
+- **Erledigt (Welle 4/5):** Die früheren Größen wurden so umgestellt: 0,9375rem (15 px, 17 Stellen) → `base` (14) in UI bzw. `md` (16) in Fließtext; 1,0625rem (17 px, 6 Stellen) → `md`; 1,375rem (22 px) → `xl` oder `2xl`; 1,75rem (28 px) → `3xl`; 10,5 px / 11 px / 11,5 px → `2xs` bzw. `xs`. Ergebnis: 11 statt 29 verschiedene `font-size`-Werte. Neue Werte außerhalb der Skala meldet der Token-Lint.
 - **MUSS:** `text-milled-2xs` nur mit Großbuchstaben und `tracking-milled-caps`. Normaler Text unter 12 px ist verboten.
 - **SOLL:** Fluid-Typo kombiniert rem und vw im Mittelwert (`clamp(2.25rem, 1.75rem + 2.5vw, 3.75rem)`). Das heutige `clamp(2.25rem, 5vw, 3.75rem)` im Hero erfüllt WCAG 1.4.4, weil die rem-Untergrenze mitwächst (Audit Cluster 7). Der rem-Anteil glättet aber den Übergang zwischen Breakpoints. **MUSS:** Lange Wörter im Display-Titel brechen um (`overflow-wrap: anywhere; hyphens: auto`, WCAG 1.4.10).
 - **MUSS:** Zahlen in Tabellen, Kennzahlen, Zählern, Timern: `font-variant-numeric: tabular-nums`.
@@ -92,16 +92,17 @@
 
 Gilt für **alle** nebeneinander nutzbaren Controls: `<milled:button>`, `<milled:input>`, `<milled:select>`, `<milled:select-menu>`, `<milled:autocomplete>`, `<milled:phone>`, `<milled:color-picker>`, `<milled:date-picker>`, `<milled:time-picker>`, `<milled:toggle>`, `<milled:toggle-group>`, `<milled:menu-toggle>`, `<milled:otp>` (Zellenhöhe), `<milled:prompt-input>`-Knöpfe, Pagination-Knöpfe, Header-Actions.
 
-| Größe | Höhe (`--milled-control-*`) | Padding seitlich | Schrift | Icon | Gap Icon ↔ Text | Radius | Touch |
+| Größe | Höhe (`--milled-control-*`) | Padding seitlich | Schrift | Icon im Control | Gap Icon ↔ Text | Radius | Touch |
 |---|---|---|---|---|---|---|---|
-| `xs` | 24 px | 8 px | `xs` 12/16 | 12 px | 4 px | `control` | nur mit 24-px-Abstand zum Nachbarn (WCAG 2.5.8) |
-| `sm` | 32 px | 12 px | `sm` 13/20 | 16 px | 8 px | `control` | ok |
-| `md` (Standard) | 40 px | 16 px | `base` 14/20 | 16 px | 8 px | `control` | ok |
-| `lg` | 48 px | 20 px | `md` 16/24 | 20 px | 8 px | `control` | empfohlen für Touch |
-| `xl` | 56 px | 24 px | `md` 16/24 | 20 px | 12 px | `control` | Hero-CTA, Kiosk |
+| `xs` | 24 px | 8 px | `xs` 12/16 | 12 px (`--milled-icon-xs`) | 4 px | `control` | nur mit 24-px-Abstand zum Nachbarn (WCAG 2.5.8) |
+| `sm` | 32 px | 12 px | `sm` 13/20 | 16 px (`--milled-icon-sm`) | 8 px | `control` | ok |
+| `md` (Standard) | 40 px | 16 px | `base` 14/20 | 16 px (`--milled-icon-md`) | 8 px | `control` | ok |
+| `lg` | 48 px | 20 px | `md` 16/24 | 20 px (`--milled-icon-lg`) | 8 px | `control` | empfohlen für Touch |
+| `xl` | 56 px | 24 px | `md` 16/24 | 20 px (`--milled-icon-lg`) | 12 px | `control` | Hero-CTA, Kiosk |
 
-- **MUSS:** Prop heißt `size`, Werte `xs|sm|md|lg|xl`, Standard `md`. Die Ist-Werte `base` (`phone`, `color-picker`, `toggle`, `toggle-group`) und `default` (`code-block`) entfallen (Alias für eine Version, dann Fehler).
-- **MUSS:** Icon-Only = quadratisch: `width = height = --milled-control-*`. Die heutigen Sondergrößen 36 px (`pagination.css:19`, `topbar.css:29`, `shell.css:109`, `navigation.css:416`, `carousel.css:58`, `choice.css:218`, `time-picker.css:53`, `announcement-bar.css:7`, `widget.css:286`, `ai.css:1221`) werden zu `sm` (32) oder `md` (40); 28 px (`widget.css:30/82/203`, `kanban.css:265`, `color-picker.css:98`) zu `xs` (24) mit 32-px-Trefferfläche oder `sm` (32).
+- **MUSS:** Icons in Bedienelementen folgen der Spalte „Icon im Control“: Auch `xl` nutzt 20 px (`--milled-icon-lg`), weil das Icon neben 16-px-Schrift sonst zu schwer wirkt. Das Token `--milled-icon-xl` (24 px) ist für freistehende Icons gedacht (Icon-Box lg, Empty State, Dropzone; Tabelle 3.3), nicht für Controls.
+- **MUSS:** Prop heißt `size`, Werte `xs|sm|md|lg|xl`, Standard `md`, gelesen über `Milled\Props::size()`. Die alten Werte `base` (`phone`, `color-picker`, `toggle`, `toggle-group`) und `default` (`code-block`) gelten seit Welle 6 als Alias für `md` (Hinweis im Debug-Log) und entfallen mit der nächsten Minor-Version.
+- **MUSS:** Icon-Only = quadratisch: `width = height = --milled-control-*`. Die früheren Sondergrößen 36 px (`pagination.css:19`, `topbar.css:29`, `shell.css:109`, `navigation.css:416`, `carousel.css:58`, `choice.css:218`, `time-picker.css:53`, `announcement-bar.css:7`, `widget.css:286`, `ai.css:1221`) sind in Welle 4/5 auf `sm` (32) oder `md` (40) umgestellt, die früheren 28 px (`widget.css`, `kanban.css`, `color-picker.css`) auf `xs` (24) mit 32-px-Trefferfläche oder `sm` (32).
 - **MUSS:** Felder innerhalb von Feldern (Clear-Knopf, Augen-Knopf, Einheiten-Select) sind zwei Stufen kleiner als das Feld (md-Feld → xs-Knopf) und sitzen mit `(Feldhöhe − Knopfhöhe) / 2` Abstand zum Rand. Radius: `max(var(--radius-milled-small), calc(var(--radius-milled-control) − Abstand))`.
 - **MUSS:** Checkbox und Radio: Kästchen 16 px (sm/md) bzw. 20 px (lg), Trefferfläche über Label ≥ 24 px. Switch: Spur 20 × 36 px (md), 16 × 28 px (sm), Knopf = Spur − 4 px.
 - **MUSS:** Textarea: Mindesthöhe = 3 Zeilen + Padding = `3 × 20 + 2 × 8 = 76` → auf Raster 80 px; Radius `input` (nicht `control`, damit Pille-Radius nicht mehrzeilig wirkt); seitliches Padding = Control-Padding derselben Größe.
@@ -115,7 +116,7 @@ Gilt für **alle** nebeneinander nutzbaren Controls: `<milled:button>`, `<milled
 | `--milled-row-lg` | 48 px | Tabellenzeile `relaxed`, `<milled:mobile-nav-item>`, Einträge im Drawer auf Touch |
 
 - **MUSS:** Zeile = `min-height` aus der Tabelle, `padding-inline` 8 px (in Panels) bzw. 12/16 px (Tabelle), `padding-block: 0`, Text einzeilig mittig; mehrzeilige Zeilen wachsen mit `padding-block: var(--spacing-milled-2)`.
-- **MUSS:** Menüeinträge, Sidebar-Einträge, Command-Einträge, Select-Menü-Optionen und Model-Selector-Optionen teilen sich EINE Basisklasse (Ziel: `.milled-row`), die Höhe, Padding, Radius, Hover/Active/Selected und Fokus definiert.
+- **MUSS:** Menüeinträge, Sidebar-Einträge, Command-Einträge, Select-Menü-Optionen und Model-Selector-Optionen teilen sich EINE Basisklasse (`.milled-row` in `components/panel.css`), die Höhe, Padding, Radius, Hover/Active/Selected und Fokus definiert.
 
 ### 3.3 Weitere Größen-Skalen (an der Control-Matrix ausgerichtet)
 
@@ -128,8 +129,8 @@ Gilt für **alle** nebeneinander nutzbaren Controls: `<milled:button>`, `<milled
 | `<milled:loader>` / Spinner | 12 | 16 | 20 | 24 | 32 |
 | Icon in Fläche (Feature, Empty State, Stat) | – | 32 Kasten / 16 Icon | 40 / 20 | 48 / 24 | 64 / 32 |
 
-- **MUSS:** Ein Badge in einem Control hat die halbe Control-Höhe: md-Button (40) → Badge `sm` (20), lg-Button (48) → Badge `md` (24), sm-Button (32) → Badge `xs` (16). Ist-Werte: Badge 21 / 15,75 px, Kbd 22 / 18 px (Audit Cluster 1).
-- **MUSS:** Icon-Kästchen (heute ≥ 10 Varianten laut MEMORY.md): eine Klasse `.milled-icon-box` mit Größen aus der Tabelle, Radius verschachtelt (Abschnitt 4).
+- **MUSS:** Ein Badge in einem Control hat die halbe Control-Höhe: md-Button (40) → Badge `sm` (20), lg-Button (48) → Badge `md` (24), sm-Button (32) → Badge `xs` (16). (Früher Badge 21 / 15,75 px, Kbd 22 / 18 px; umgestellt in Welle 4, Audit Cluster 1.)
+- **SOLL (offen):** Icon-Kästchen: eine gemeinsame Klasse `.milled-icon-box` mit Größen aus der Tabelle, Radius verschachtelt (Abschnitt 4). Stand 23.12.: Die Klasse gibt es noch nicht; die Kästchen stehen je Komponente (`__icon`-Elemente), nehmen aber Größen aus `--milled-control-*`/`--milled-icon-*`. Neue Kästchen folgen der Tabelle.
 
 ---
 
@@ -142,7 +143,7 @@ Gilt für **alle** nebeneinander nutzbaren Controls: `<milled:button>`, `<milled
 | `--radius-milled-pill` | 999 px | Buttons, Badges, Tabs-Pille, Chips |
 | `--radius-milled-control` | 999 px | einzeilige Felder (Input, Select, Picker) |
 | `--radius-milled-card` | 20 px | Karten, Dialoge, Drawer-Kante, Widgets |
-| `--radius-milled-panel` (neu) | 12 px | schwebende Panels: Menü, Popover, Listbox, Command, Search, Tooltip groß |
+| `--radius-milled-panel` | 12 px | schwebende Panels: Menü, Popover, Listbox, Command, Search, Tooltip groß |
 | `--radius-milled-input` | 12 px | Textarea, Alert, Code-Block, Dropzone |
 | `--radius-milled-small` | 8 px | Einträge in Panels, Icon-Knöpfe in Feldern, Farbfelder, Bild in kompakter Karte |
 | `--radius-milled-check` | 999 px | Checkbox |
@@ -169,7 +170,7 @@ innerRadius = max(0, outerRadius − inset)
 | Dialog | 20 | 0 | Kopf/Fuß-Fläche | obere bzw. untere Ecken 20 |
 
 - **MUSS:** Gilt `inset ≥ outerRadius`, wird nicht verschachtelt gerechnet, sondern der Rollen-Radius des Kindes genutzt.
-- **MUSS:** Presets „eckig“ (alle 0) und „klein“ müssen mit derselben Formel funktionieren; keine Komponente setzt feste px-Radien (Ist: 0,25rem, 0,375rem, 0,3rem, 0,2rem, 2px je einmal).
+- **MUSS:** Presets „eckig“ (alle 0) und „klein“ müssen mit derselben Formel funktionieren; keine Komponente setzt feste px-Radien (die früheren festen Radien 0,25rem, 0,375rem, 0,3rem, 0,2rem und 2px sind umgestellt; der Token-Lint prüft es).
 
 ---
 
@@ -181,19 +182,20 @@ innerRadius = max(0, outerRadius − inset)
 |---|---|---|---|---|
 | Seite | `bg` | #f4f3ef | #111114 | nur `body`, Shell, Sektionen |
 | Fläche | `surface` | #ffffff | #19191d | Karten, Tabellen, Sidebar |
-| schwebend | `raised` (neu) | #ffffff | #222227 | Menü, Popover, Dialog, Toast |
-| eingelassen | `sunken` | #ebe9e3 | #141417 (neu, Ist #202025) | Segmented Control, Tabellenkopf, Code-Leisten |
-| Feld | `field` (neu) | #ebe9e3 | #202025 | gefüllte Eingabefelder |
-| Scrim | `scrim` (neu) | ink 48 % | schwarz 64 % | hinter Dialog, Drawer, Command, Search, Mobile-Nav |
-| Hover | `hover` (neu) | ink 6 % | ink 8 % | jede klickbare Zeile/Fläche ohne eigene Hover-Farbe |
-| Gedrückt | `active` (neu) | ink 10 % | ink 12 % | `:active`, gedrückter Toggle |
-| Ausgewählt | `selected` (neu) | primary 12 % | primary 16 % | aktive Option, aktiver Nav-Punkt, gewählte Tabellenzeile; Text darauf `selected-text` |
+| schwebend | `raised` | #ffffff | #222227 | Menü, Popover, Dialog, Toast |
+| eingelassen | `sunken` | #ebe9e3 | #202025 (heller als surface, siehe Hinweis unten) | Segmented Control, Tabellenkopf, Code-Leisten |
+| Feld | `field` | #ebe9e3 | #202025 | gefüllte Eingabefelder (heute gleich sunken) |
+| Scrim | `scrim` | ink 48 % | schwarz 64 % | hinter Dialog, Drawer, Command, Search, Mobile-Nav |
+| Hover | `hover` | ink 6 % | ink 8 % | jede klickbare Zeile/Fläche ohne eigene Hover-Farbe |
+| Gedrückt | `active` | ink 10 % | ink 12 % | `:active`, gedrückter Toggle |
+| Ausgewählt | `selected` | primary 12 % | primary 16 % | aktive Option, aktiver Nav-Punkt, gewählte Tabellenzeile; Text darauf `selected-text` |
 | Linie dekorativ | `line` | #e0ddd5 | #2c2c32 | Trennlinien, Kartenrahmen |
 | Linie betont | `line-strong` | #bcb8ad | #3d3d44 | Dropzone, Hover-Rahmen |
-| Linie Bedienelement | `line-control` (neu) | #878683 | #6b6a67 | Rahmen von Outline-Feldern, Checkbox, Radio, Switch-Spur aus (≥ 3 : 1) |
-| Fokus | `ring` (neu) | = primary | = primary | Fokus-Ring |
+| Linie Bedienelement | `line-control` | #878683 | #6b6a67 | Rahmen von Outline-Feldern, Checkbox, Radio, Switch-Spur aus (≥ 3 : 1) |
+| Fokus | `ring` | = primary | = primary | Fokus-Ring |
 
-- **MUSS:** Hover-, Active- und Selected-Töne kommen nur aus diesen Tokens. Ist: 101 `color-mix()`-Aufrufe mit 11 verschiedenen Prozentwerten in 25 Kombinationen aus Token und Prozentwert (Audit A-06).
+- **Hinweis `sunken` in Graphite (offen, Audit A-16):** Im Code ist `sunken` in Graphite #202025 und damit heller als `surface` (#19191d), „eingelassene“ Flächen wirken dort leicht erhaben. Geplant war #141417 (dunkler als surface); das ändert viele Flächen sichtbar und ist deshalb noch nicht umgesetzt (Entscheidung offen). Bis dahin gilt der Code: `field` und `sunken` sind in beiden Themes gleich. Wer einen gefüllten Eingabebereich meint, nimmt `field`, damit eine spätere Abdunklung von `sunken` ihn nicht trifft.
+- **MUSS:** Hover-, Active- und Selected-Töne kommen nur aus diesen Tokens. Früher waren es 101 `color-mix()`-Aufrufe mit 11 Prozentwerten (Audit A-06). Stand 23.12. stehen in Komponenten noch 22, jede mit `/* Ausnahme: … */` begründet (frei wählbare Farben, currentColor-Tönungen). Neue Ausnahmen brauchen dieselbe Begründung.
 - **MUSS:** Status-Paare: Fläche `{status}` + Text `{status}-contrast`; getönte Fläche `{status}-subtle` + Text `{status}-text`; Rahmen `{status}-line`; Symbole auf neutraler Fläche: `{status}-text` (nicht `{status}`: Warnung #ca8a04 auf Weiß = 2,94 : 1).
 - **MUSS:** Text auf `primary`/`accent`-Fläche ist `primary-contrast` in **voller** Deckkraft. Abschwächung per `opacity` auf Farbflächen ist verboten (Audit C7-01: 3,94 : 1, C7-02: 4,19 : 1).
 - **MUSS:** Text mit `opacity < 1` ist generell verboten (Shimmer, Atmen, Platzhalter). Abschwächung nur über `muted`. Animationen pulsieren Symbole, nicht Text (Audit C6-03: 1,96 : 1, C6-04: 2,3 : 1).
@@ -205,34 +207,36 @@ innerRadius = max(0, outerRadius − inset)
 | Stufe | Token | Frost | Graphite | Verwendung | Ebene (`--milled-z-*`) |
 |---|---|---|---|---|---|
 | 0 | `--shadow-milled-0` | flach | flach | Seite, eingelassene Flächen | `base` |
-| 1 | `--shadow-milled-1` | soft (Ist `surface`) | Schatten + `line`-Rahmen | Karte, Widget, Tabelle | `base` |
+| 1 | `--shadow-milled-1` | soft (Alias `--shadow-milled-surface`) | Schatten + `line`-Rahmen | Karte, Widget, Tabelle | `base` |
 | 2 | `--shadow-milled-2` | raised | Schatten + `line` | gehobene Karte (Hover), Sticky-Leiste | `sticky`/`header` |
-| 3 | `--shadow-milled-3` | weich, 12/32 | 1px `line`-Ring + Schatten, Fläche `raised` | Menü, Popover, Listbox, Tooltip, Toast | `dropdown`/`toast`/`tooltip` |
-| 4 | `--shadow-milled-4` | stark, 24/64 | 1px `line`-Ring + Schatten, Fläche `raised` | Dialog, Drawer, Command, Search | `modal` über `overlay` |
+| 3 | `--shadow-milled-3` | weich, 12/32 | Schatten; den 1px-Rahmen `line` setzt die Komponente (`.milled-panel`), Fläche `raised` | Menü, Popover, Listbox, Tooltip, Toast | `dropdown`/`toast`/`tooltip` |
+| 4 | `--shadow-milled-4` | stark, 24/64 | Schatten; 1px-Rahmen `line` von der Komponente, Fläche `raised` | Dialog, Drawer, Command, Search | `modal` über `overlay` |
 
 - **MUSS:** In Graphite wird Höhe durch hellere Fläche (`raised`) + 1px-Rahmen ausgedrückt; Schatten allein reichen auf #111114 nicht.
-- **MUSS:** Jede schwebende Fläche nutzt `.milled-panel` (heute in `components/panel.css`) als Basis: Fläche `raised`, Rahmen `line`, Radius `panel`, Schatten 3, Innenrand 4 px.
-- **MUSS:** z-index nur über `--milled-z-*` (Ist: 18 verschiedene Literale von −2 bis 80).
+- **MUSS:** Jede schwebende Fläche nutzt `.milled-panel` (`components/panel.css`) als Basis: Fläche `raised`, Rahmen `line`, Radius `panel`, Schatten 3, Innenrand 4 px.
+- **MUSS:** z-index nur über `--milled-z-*` (die früheren 18 Literale von −2 bis 80 sind umgestellt; der Token-Lint prüft es).
 
 ### 5.3 Kontrast-Pflichten (rechnerisch prüfen)
 
-| Paar | Minimum | Frost (Ist) | Graphite (Ist) |
+| Paar | Minimum | Frost | Graphite |
 |---|---|---|---|
 | `ink` auf bg/surface/sunken | 4,5 | 16,98 / 18,85 / 15,53 | 16,98 / 15,79 / 14,61 |
 | `muted` auf bg/surface/sunken | 4,5 | 5,35 / 5,94 / **4,89** | 7,28 / 6,77 / 6,27 |
 | `primary-text` auf bg/surface/sunken | 4,5 | 5,18 / 5,76 / **4,74** | 7,61 / 7,08 / 6,55 |
 | `primary-text` auf `primary-subtle` 12 % | 4,5 | 4,95 | 5,85 |
-| `primary-text` auf primary 20 % | 4,5 | **4,43 ✗** (6 Stellen nutzen 20 %) | 5,37 (16 %) |
+| `primary-text` auf primary 20 % | 4,5 | **4,43 ✗** (früher 6 Stellen mit 20 %; heute `selected` = 12 %) | 5,37 (16 %) |
 | `primary-contrast` auf `primary` | 4,5 | 4,77 | 7,50 |
 | `danger` als Text auf sunken | 4,5 | **3,98 ✗** → `danger-text` nutzen | 5,11 |
 | `warning` als Symbol auf surface | 3,0 | **2,94 ✗** → `warning-text` | 9,14 |
 | `line-strong` als Feldgrenze | 3,0 | **1,98 ✗** → `line-control` | **1,63 ✗** |
 | `sunken`/`field` gegen surface (gefülltes Feld ohne Rahmen) | 3,0 | **1,21 ✗** | **1,08 ✗** |
-| `accent-text` (Graphite ohne Preset) | 4,5 | – | **3,04 ✗** (Vererbungsfehler, Audit A-04) |
+| `accent-text` (Graphite ohne Preset) | 4,5 | – | **3,04 ✗** (Vererbungsfehler vor Welle 1, behoben: A-04) |
 | Fokus-Ring (`primary`) auf sunken, alle Presets | 3,0 | min. 3,87 (Rose) | min. 5,24 (Winterblau) |
 
+Die Werte gelten für die heutigen Token-Werte aus `theme.css` (Graphite `sunken` = #202025). Die mit ✗ markierten Paare sind die verbotenen Kombinationen aus dem Audit: Komponenten nutzen dort das rechts genannte Token (`danger-text`, `warning-text`, `line-control`, `selected`), der Kontrast-Test `ui/test/contrast.test.js` prüft die erlaubten Paare für alle Presets.
+
 - **MUSS:** Gefüllte Felder (`variant="filled"`, Standard) tragen immer ein sichtbares Label (Label + Fläche identifizieren das Feld). Eine Unterkante gibt es bewusst nicht: Bei runden Feldern (Radius `control` = Pille) liefe sie als gebogene, auslaufende Linie (in Welle 4 ausprobiert und verworfen). Felder ohne sichtbares Label (Suchfeld in einer Leiste, Inline-Bearbeitung) nutzen `variant="outline"` mit Rahmen in `line-control` (≥ 3 : 1). Fokus-Zustand: Ring 2 px.
-- **MUSS:** Neue Presets durchlaufen den Kontrast-Test (`ui/test/preset.test.js` erweitern): alle Paare dieser Tabelle für jede Kombination Basis × Primär × Akzent in beiden Modi.
+- **MUSS:** Neue Presets durchlaufen den Kontrast-Test (`ui/test/contrast.test.js`): alle Paare dieser Tabelle für jede Kombination Basis × Primär × Akzent in beiden Modi.
 
 ---
 
@@ -251,7 +255,7 @@ innerRadius = max(0, outerRadius − inset)
 | `--ease-milled-exit` | `cubic-bezier(0.4, 0, 1, 1)` | Ausgang |
 | `--ease-milled-spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | nur Mikro-Feedback ≤ 200 ms |
 
-- **MUSS:** `transition`/`animation` nutzen nur diese Tokens. Ist: 25 verschiedene Dauern, `ease` (56×) plus 4 Kurven.
+- **MUSS:** `transition`/`animation` nutzen nur diese Tokens. (Früher 25 verschiedene Dauern, `ease` 56× plus 4 Kurven; umgestellt, der Token-Lint prüft die Dauern.)
 - **MUSS:** Nur `opacity`, `transform`, `background-color`, `border-color`, `color`, `box-shadow` animieren. Keine Animation von `width`, `height`, `top`, `left` (Ausnahme: Akkordeon mit `grid-template-rows: 0fr → 1fr`, `interpolate-size`).
 - **MUSS:** Reduzierte Bewegung wirkt zentral über die Dauer-Tokens (`tokens.v4.css`). Endlos-Animationen (Marquee, Shimmer, Carousel-Autoplay, Atmen) stoppen dann ganz; Spinner drehen weiter. Ist: 16 Dateien mit Transition ohne `prefers-reduced-motion`.
 - **MUSS:** Automatisch laufende Inhalte > 5 s (Marquee, Carousel, Announcement-Bar) haben einen sichtbaren Pause-Knopf (WCAG 2.2.2).
@@ -276,7 +280,7 @@ innerRadius = max(0, outerRadius − inset)
 
 - **MUSS:** Fokus-Ring aus `base.css` (`--milled-ring-*`). `outline: none` nur mit gleichwertigem Ersatz (Ring per `box-shadow: 0 0 0 2px var(--color-milled-ring)` oder Innen-Outline `outline-offset: -2px`). Ein Ersatz nur über Hintergrundfarbe ist verboten (Audit C6-05: 1,1 : 1).
 - **MUSS:** Versteckte Beschriftungen (eingeklappte Sidebar) nutzen `milled-sr-only`, nie `display: none` (Audit C4-01 bis C4-03).
-- **MUSS:** Alle IDs werden pro Instanz erzeugt (`Str::random`/`uniqid` + Prop-Override), nie aus Namen allein (Audit C4-06).
+- **MUSS:** Alle IDs kommen aus `Milled\Milled::id($prefix, $attributes, $explicit)` (ARCHITECTURE-CONTRACT 5): ausdrückliche ID bzw. Prop `id`, dann id-Attribut, dann `wire:key`, sonst ein Zähler pro Request bzw. pro Livewire-Komponente. Nie `uniqid()`, `random_int()` oder `Str::random()` (erzeugen bei jedem Livewire-Render neue IDs, Audit A-11) und nie globale IDs aus Namen allein (Audit C4-06). In Alpine-Listen `x-id`/`$id()` mit der Instanz-ID als Präfix.
 - **MUSS:** Eine Fokusfalle für alle Overlays (`lib/focus.js` → `trapFocus`), eine Scroll-Sperre (`lib/scroll-lock.js`), ein Schließen-Mechanismus (`x-milled-dismiss`).
 
 ---
@@ -343,11 +347,11 @@ innerRadius = max(0, outerRadius − inset)
 | Prop | Bedeutung | Werte |
 |---|---|---|
 | `size` | Höhe/Dichte | `xs sm md lg xl` (Standard `md`) |
-| `variant` | Form/Gewicht der Darstellung | Komponentenspezifisch, z. B. Button `primary secondary outline ghost danger …`, Feld `filled outline`, Tabs `line pill` |
+| `variant` | Form/Gewicht der Darstellung | Komponentenspezifisch, z. B. Feld `filled outline`, Tabs `line pill`, Alert `box bar card`. Ausnahme mit Farbnamen: Button `primary secondary accent outline outline-danger ghost danger link` und Announcement-Bar `ink primary subtle` (ARCHITECTURE-CONTRACT 4.2) |
 | `tone` | semantische Farbe | `neutral primary accent info success warning danger` |
-| `status` | Prozesszustand (Daten vom Server) | `idle pending running done error …` je Komponente, nie `state` |
-| `appearance` | entfällt → `variant` | – |
-| `color` | entfällt → `tone` (Map-Farben: `color` bleibt als freie CSS-Farbe für Geodaten) | – |
+| `status` | Prozesszustand (Daten vom Server) | je Komponentenfamilie nach ARCHITECTURE-CONTRACT 4.3, z. B. Prozess `pending running done error skipped stopped awaiting-input`, Dateien `ready uploading done error`; nie `state` |
+| `appearance` | veraltet → `variant` (Alias bis zur nächsten Minor-Version) | – |
+| `color` | veraltet → `tone` (Alias bis zur nächsten Minor-Version; Map-Farben: `color` bleibt als freie CSS-Farbe für Geodaten) | – |
 | `level` | Überschriften-Ebene | 1–6 |
 | `label` | zugänglicher Name, Pflicht bei Icon-Only | Text |
 
