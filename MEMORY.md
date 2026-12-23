@@ -157,10 +157,10 @@
       - Alle Booleans über Props::bool.
       - Host: 171 Stellen in 52 Views auf die neuen Namen umgestellt. Doku-Texte nennen die Deprecation. Badge-Anker jetzt `#tone`.
       - Toggle mit freier Farbe: Der Wert wird jetzt geprüft (vorher CSS-Injection möglich).
-    - **Offene Entscheidungen für den Nutzer:**
-      - (1) Status `stopped` (Agent, Reasoning) in Vertrag 4.3 aufnehmen?
-      - (2) chat-attachment: `ready` heißt jetzt „wartet auf Upload“, Standard ist `done`. Das bricht Aufrufe mit ausdrücklichem `status="ready"`.
-      - (3) Alert kennt keinen Ton `neutral`; card/widget `tone="default"` liegt außerhalb der Tonliste; Milled::toast/alert nutzen weiter `variant`.
+    - **Entscheidungen des Nutzers (23.12.):**
+      - (1) Ja: Status `stopped` ist in Vertrag 4.3 aufgenommen.
+      - (2) Ja: chat-attachment `ready` = wartet auf Upload, Standard `done` (Bruch dokumentiert in Vertrag 4.3).
+      - (3) Ja, in Welle 7 aufnehmen: Alert-Ton `neutral`; card/widget `tone="default"` in die Tonliste bzw. als neutral abbilden; `Milled::toast()`/`Milled::alert()` mit `tone` (variant als Alias).
     - **Für Welle 7:**
       - Docs nutzen teils noch alte Props (hero eyebrow-variant, bento tone=sunken|plain, KI-Seiten state=/color=/status=complete).
       - Neue Config-Schlüssel dokumentieren: milled.seo.canonical_query, theme_color_dark, image_width, image_height.

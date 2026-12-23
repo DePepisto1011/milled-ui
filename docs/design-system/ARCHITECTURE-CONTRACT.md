@@ -147,8 +147,8 @@ Alpine.plugin(milled);
 
 | Familie | Werte |
 |---|---|
-| Prozess (agent-progress, agent-progress-task, chain-of-thought-step, trace-line, reasoning, chat-tool, timeline-item) | `pending running done error skipped` + `awaiting-input` |
-| Dateien (chat-attachment, file-upload) | `ready uploading done error` |
+| Prozess (agent-progress, agent-progress-task, chain-of-thought-step, trace-line, reasoning, chat-tool, timeline-item) | `pending running done error skipped stopped` + `awaiting-input` (`stopped` = vom Nutzer abgebrochen, entschieden 23.12.) |
+| Dateien (chat-attachment, file-upload) | `ready uploading done error` – `ready` = ausgewählt, wartet auf Upload; Standard ist `done` (Bedeutungswechsel gegenüber 0.4: früher hieß „fertig“ `ready`; entschieden 23.12., kein Alias möglich) |
 | Prompt (prompt-input) | `ready submitted streaming error` |
 | Präsenz (avatar) | `online away busy offline` |
 | Listen-Status (status-item) | `neutral info success warning danger` → wird `tone` |
