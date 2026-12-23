@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { matchStyle, presetFromInput, presetFromJson, presetStyles, presetToJson, primaryContrastReport, contrastRatio, customPrimaryValues, decodePreset, defaultPreset, encodePreset, normalizePreset, presetCss, presetFontUrl, presetVariables, readablePrimary } from '../src/lib/preset.js';
+import { presetBuilder } from '../src/components/preset.js';
 
 test('Standard-Preset hat einen festen Code und lässt sich zurücklesen', () => {
     assert.equal(encodePreset(defaultPreset()), 'm1583106');
@@ -252,4 +253,22 @@ test('Style Winter: Eisblau, Winterblau als Primaer- und Akzentfarbe, Roboto und
     assert.ok(css.includes("--font-milled-sans: 'Roboto'"));
     assert.equal(normalizePreset(winter.preset).icons, 'heroicons');
     assert.ok(primaryContrastReport('#3f5aa2').every((row) => row.ok));
+});
+
+test('presetBuilder: destroy meldet den Tastenkürzel-Handler wieder ab (Befund C2-85)', () => {
+    const added = [];
+    const removed = [];
+    const previous = globalThis.window;
+    globalThis.window = { addEventListener: (type, fn) => added.push([type, fn]), removeEventListener: (type, fn) => removed.push([type, fn]) };
+    try {
+        const builder = presetBuilder({ code: '' });
+        Object.assign(builder, { loadAllFonts() {}, apply() {}, code: () => 'm1583106', $watch() {} });
+        builder.init();
+        builder.destroy();
+        builder.destroy();
+        assert.equal(added.length, 1);
+        assert.deepEqual(removed, added);
+    } finally {
+        globalThis.window = previous;
+    }
 });

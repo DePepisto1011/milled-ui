@@ -4,6 +4,34 @@
 > Vollständiges Dateiverzeichnis: `INVENTORY.md` · Abgeleitete Regeln: `DESIGN-GUIDELINES.md`, `ARCHITECTURE-CONTRACT.md`, `tokens.v4.css`
 > Pfade in den Tabellen sind relativ zu `milled/packages/`.
 
+## Umsetzungsstand (23.12.2026, nach Welle 7)
+
+Branch `refactoring/design-system` in beiden Repos, eine Welle je Commit. Ausgangsstand: `main` (Monorepo `f8d18de`, Host `8df48b4`).
+
+| Welle | Inhalt | Monorepo / Host |
+|---|---|---|
+| 0 | Token-Lint mit Ausgangslage, Kontrast-Test aller Presets, Test Release-Abbild, Vertragstest wire:model | `e386ed6` / `232d9a2` |
+| 1 | Token-Fundament, CSS-Layer (A-01), Akzent-Vererbung (A-04), line-control (A-16), Dark-Variante (A-19) | `b52c5d9` / `3117011` |
+| 2 | Kritische Befunde ohne gemeinsame Kerne | `cf2e18c` / `71fefe4` |
+| 3 | Kerne `Milled::id`, `onMorphed`, `bindHidden`, `lib/overlay.js`, `FieldMarkup`; Livewire-Vertrag (A-08 bis A-11) | `adb0691` / `e145d2b` |
+| 4 | Raster, Matrix xs–xl, Tokens: Cluster 1 und 2; Dichte als Pixelschritt | `2b67c41` / `2678f67` |
+| 5 | Raster, Matrix, Tokens: Cluster 3 bis 5; `.milled-panel`, `.milled-row` | `f78956f` / `e4855bd` |
+| 6 | Cluster 6 und 7, Prop-Taxonomie mit Aliassen (`Milled\Props`) | `4e6c02a` / `87ba918` |
+| 7 | Restpunkte, Entscheidungen 23.12., Doku (Seite Design-System, Theme-Tokens, Umbenennungen) | siehe Commit „Welle 7“ |
+
+**Lint (alle Dateien):** Abstände außerhalb des Rasters, feste Schriftgrößen, z-index, Dauern, feste Farben, `outline: none` ohne Ersatz, Tailwind-Utilities und Inline-Stile in Paket-Blades, `uniqid`, ARIA per `x-init`: jeweils **0**. `color-mix` 22, alle als `/* Ausnahme: … */` begründet (frei wählbare Farben, currentColor-Tönungen).
+
+**Alle 45 kritischen Befunde sind behoben.** Von den Mittel- und Feinschliff-Befunden sind alle bearbeitet; teilweise oder bewusst offen sind nur:
+
+| ID | Stand |
+|---|---|
+| A-16 (Teil) | Graphite: `sunken` ist weiter heller als `surface`. Das Token `field` ist eingeführt, aber sunken nicht abgedunkelt (sichtbare Änderung an vielen Flächen, eigene Entscheidung nötig). |
+| A-18 | Release-Abbild `packages/laravel/ui` veraltet: Release-Schritt `node tools/sync-ui-image.mjs` (Test `image.test.js` als todo). |
+| C2-57 | Editor: `aria-invalid` an der Textfläche folgt `validate()` nicht automatisch (Fläche hat `wire:ignore`); roter Rand über den Prop funktioniert. |
+| C2-62 | Upload: Flackern bei `dragleave` sowie `disabled`/`invalid` nicht angefasst. |
+| C5-17 | Chart-Palette aus oklch-Ableitungen: Kontrast rechnerisch nicht prüfbar, im Browser prüfen. |
+| C5-45 | Map: Routen, Bögen und Cluster werden nach einem Livewire-Update nicht nachgezogen (dokumentiert). |
+
 ## Methode und Grenzen
 
 - **Statische Prüfung.** Gelesen wurden Blade, CSS, JS und PHP. Gerendert wurde nichts. Kontraste sind **rechnerisch** (relative Luminanz nach WCAG 2.2) aus den echten Token-Werten in `ui/src/theme.css` bestimmt. Wo eine Farbe per `color-mix()` oder relativer Farbsyntax entsteht, ist der Wert entweder für Frost und Graphite nachgerechnet oder als „rechnerisch nicht prüfbar“ markiert. Livewire-Befunde sind aus dem Code und dem dokumentierten Morph-Verhalten abgeleitet. Wo eine Bestätigung im Browser nötig ist, steht das im Befund (C2-55, C2-63, C3-58, Listen aus `<template x-for>` in Cluster 2).

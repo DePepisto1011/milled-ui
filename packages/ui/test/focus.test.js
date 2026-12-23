@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canFocus, cycleFocus, focusAfterHide, nextFocusIndex, stepIndex, trapFocus } from '../src/lib/focus.js';
+import { canFocus, cycleFocus, focusAfterHide, nextFocusIndex, ROVING_ATTRIBUTE, rovingItems, rovingTabindex, stepIndex, trapFocus } from '../src/lib/focus.js';
 
 /** Minimaler Container mit fokussierbaren Elementen; merkt sich, welches den Fokus bekommt. */
 function fakeRoot(count) {
@@ -179,4 +179,40 @@ test('focusAfterHide: lag der Fokus woanders oder wurde er schon neu gesetzt, pa
     stay.focus();
     assert.equal(focusAfterHide(stay, field, { doc })(), null);
     assert.equal(doc.activeElement, stay);
+});
+
+/** Knopf-Attrappe mit tabIndex und setAttribute */
+function rovingButton(extra = {}) {
+    return { tabIndex: 0, attributes: {}, offsetParent: {}, setAttribute(name, value) { this.attributes[name] = value; }, ...extra };
+}
+
+test('rovingTabindex: genau ein Element ist Tab-Stopp, alle werden als verwaltet markiert', () => {
+    const items = [rovingButton(), rovingButton(), rovingButton()];
+    assert.equal(rovingTabindex(items, 1), 1);
+    assert.deepEqual(items.map((item) => item.tabIndex), [-1, 0, -1]);
+    assert.ok(items.every((item) => ROVING_ATTRIBUTE in item.attributes));
+});
+
+test('rovingTabindex: Index außerhalb wird in den Bereich gezogen, leere Liste ergibt -1', () => {
+    const items = [rovingButton(), rovingButton()];
+    assert.equal(rovingTabindex(items, 9), 1);
+    assert.equal(rovingTabindex(items, -1), 0);
+    assert.equal(rovingTabindex(items, undefined), 0);
+    assert.equal(rovingTabindex([], 0), -1);
+});
+
+test('rovingItems: findet auch verwaltete Elemente mit tabindex -1, aber keine gesperrten oder versteckten', () => {
+    const visible = rovingButton();
+    const disabled = rovingButton({ disabled: true });
+    const hidden = rovingButton({ offsetParent: null });
+    let selector = '';
+    const root = {
+        querySelectorAll: (query) => {
+            selector = query;
+            return [visible, disabled, hidden];
+        },
+    };
+    assert.deepEqual(rovingItems(root), [visible]);
+    assert.ok(selector.includes('[' + ROVING_ATTRIBUTE + ']'));
+    assert.deepEqual(rovingItems(null), []);
 });

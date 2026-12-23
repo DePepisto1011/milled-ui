@@ -290,13 +290,12 @@
 
 /* ---------- Text über dem Bild (image-position="cover") ----------
    Der Kontrast hängt vom Bild ab und ist nicht berechenbar (im Browser prüfen). Der Verlauf hält bis 60 % der Höhe
-   mindestens 55 % Abdunklung (Befund C4-49), der Text steht in voller Deckkraft.
-   Schrift über Fotos: --color-milled-on-scrim (in beiden Themes hell auf dunkel), Abdunklung: --color-milled-scrim-strong.
-   Ausnahme Rohfarbe: die halbe Abdunklung in der Mitte des Verlaufs (kein eigenes Token). */
+   mindestens 55 % Abdunklung (Befund C4-49), der Text steht in voller Deckkraft. Ohne eigene Mittelfarbe: ein Farbhinweis bei 80 %
+   lässt die Abdunklung (scrim-strong, 72 % bzw. 80 %) langsam auslaufen, bei 60 % der Höhe bleiben rechnerisch 57 % (hell) übrig.
+   Schrift über Fotos: --color-milled-on-scrim (in beiden Themes hell auf dunkel), Abdunklung: --color-milled-scrim-strong. */
 .milled-card--media-cover {
     --milled-card-cover-text: var(--color-milled-on-scrim);
     --milled-card-cover-scrim: var(--color-milled-scrim-strong);
-    --milled-card-cover-scrim-mid: rgb(0 0 0 / 0.55);
     overflow: hidden;
     color: var(--milled-card-cover-text);
     background: var(--color-milled-ink);
@@ -321,7 +320,7 @@
     position: absolute;
     inset: 0;
     content: '';
-    background: linear-gradient(to top, var(--milled-card-cover-scrim) 0, var(--milled-card-cover-scrim-mid) 60%, transparent 100%);
+    background: linear-gradient(to top, var(--milled-card-cover-scrim) 0, 80%, transparent 100%);
 }
 
 .milled-card--media-cover .milled-card__main { position: relative; z-index: var(--milled-z-raised); flex: none; }

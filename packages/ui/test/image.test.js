@@ -39,7 +39,7 @@ test('Vergleich findet fehlende, überzählige und geänderte Dateien', () => {
 
 test(
     'Release-Abbild packages/laravel/ui entspricht src und icons von packages/ui (A-18)',
-    { skip: !existsSync(image) && 'kein Abbild vorhanden', todo: 'Beim Release: node tools/sync-ui-image.mjs (Stand 22.12.: 113 Abweichungen)' },
+    { skip: !existsSync(image) && 'kein Abbild vorhanden', todo: 'Bewusst offen bis zum Release-Schritt nach Welle 7: dann node tools/sync-ui-image.mjs (Stand 23.12. nach Welle 7: 170 Abweichungen, 161 in src, 9 in icons; während des Refactorings wird das Abbild nicht nachgezogen)' },
     () => {
         for (const folder of ['src', 'icons']) {
             assert.deepEqual(differences(hashes(ui, folder), hashes(image, folder)), [], `${folder} weicht ab`);

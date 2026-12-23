@@ -2,12 +2,12 @@
   "generated": "2026-12-23",
   "totals": {
     "offgrid-spacing": 0,
-    "raw-color": 2,
+    "raw-color": 0,
     "font-size-literal": 0,
     "z-index-literal": 0,
     "duration-literal": 0,
-    "outline-none": 1,
-    "color-mix": 25,
+    "outline-none": 0,
+    "color-mix": 22,
     "no-reduced-motion": 0,
     "blade-utility": 0,
     "blade-uniqid": 0,
@@ -15,15 +15,8 @@
     "blade-x-init-aria": 0
   },
   "files": {
-    "ui/src/base.css": {
-      "outline-none": 1,
-      "color-mix": 3
-    },
     "ui/src/components/ai/ai.css": {
       "color-mix": 3
-    },
-    "ui/src/components/scroll-area/scroll-area.css": {
-      "raw-color": 1
     },
     "ui/src/components/table/table.css": {
       "color-mix": 1
@@ -47,8 +40,7 @@
       "color-mix": 1
     },
     "ui/src/layout/card.css": {
-      "color-mix": 5,
-      "raw-color": 1
+      "color-mix": 5
     },
     "ui/src/layout/glow-card.css": {
       "color-mix": 1

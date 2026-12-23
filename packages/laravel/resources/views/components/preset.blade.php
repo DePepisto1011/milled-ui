@@ -27,7 +27,8 @@
             }
             $ordner = dirname($ordner);
         }
-        $data = json_decode(file_get_contents($presetFile), true);
+        // Einmal je Datei gelesen und dekodiert (Befund C2-84)
+        $data = \Milled\Ui::presets($presetFile);
 
         $keys = ['base', 'primary', 'radius', 'density', 'font', 'heading'];
         $preset = $data['defaults'];

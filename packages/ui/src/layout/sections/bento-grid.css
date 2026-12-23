@@ -80,7 +80,7 @@
 
 .milled-bento__title {
     margin: 0;
-    font-family: var(--font-milled-heading, var(--font-milled-sans));
+    /* Schrift aus der Titel-Liste in base.css */
     font-size: var(--text-milled-md);
     line-height: var(--text-milled-md--line-height);
     font-weight: var(--font-weight-milled-semibold);

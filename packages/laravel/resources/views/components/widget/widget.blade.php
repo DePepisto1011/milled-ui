@@ -11,7 +11,8 @@
       description  Beschreibung neben oder unter dem Titel
       flush        true = Inhaltsfläche ohne Innenabstand, z. B. für eine Tabelle (Standard: false)
       heading      h2 | h3 | h4: Ebene der Überschrift (Standard: h3)
-      tone         default | primary | accent: Rahmen in der Primär- oder Akzentfarbe, die Inhaltsfläche bleibt hell (Standard: default)
+      tone         neutral | primary | accent: Rahmen in der Primär- oder Akzentfarbe, die Inhaltsfläche bleibt hell (Standard: neutral).
+                   Veraltet: default ist der alte Name für neutral (gilt noch eine Minor-Version)
       glow         false | primary | accent: zarter Farbschimmer oben rechts in der Inhaltsfläche, wie bei den Kacheln der Startseite
                    (true = primary). Passt zu einem hellen Rahmen und zu tone (Standard: false)
       span         Breite in einem 12-Spalten-Raster (1–12), gilt in einem <milled:widget-grid> (Standard: 12 = ganze Breite);
@@ -30,7 +31,7 @@
 
     Livewire: Mit name bekommt das Widget einen festen wire:key (milled-widget-{name}), außer es ist schon ein eigener gesetzt.
 --}}
-@props(['title' => null, 'description' => null, 'flush' => false, 'heading' => 'h3', 'tone' => 'default', 'glow' => false, 'span' => 12, 'resizable' => false, 'name' => null, 'spans' => [3, 4, 6, 8, 9, 12], 'key' => null])
+@props(['title' => null, 'description' => null, 'flush' => false, 'heading' => 'h3', 'tone' => null, 'glow' => false, 'span' => 12, 'resizable' => false, 'name' => null, 'spans' => [3, 4, 6, 8, 9, 12], 'key' => null])
 
 @php
     $heading = in_array($heading, ['h2', 'h3', 'h4'], true) ? $heading : 'h3';

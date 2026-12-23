@@ -180,7 +180,7 @@
 }
 
 .milled-nav-feature__title {
-    font-family: var(--font-milled-heading);
+    /* Schrift aus der Titel-Liste in base.css */
     font-size: var(--text-milled-lg);
     line-height: var(--text-milled-lg--line-height);
     font-weight: var(--font-weight-milled-semibold);
@@ -746,7 +746,7 @@ button.milled-mobile-nav__toggle:focus-visible {
     margin: 0;
     padding: 0 var(--spacing-milled-3) 0 0;
     overflow: hidden;
-    font-family: var(--font-milled-heading, inherit);
+    /* Schrift aus der Titel-Liste in base.css */
     font-size: var(--text-milled-md);
     line-height: var(--text-milled-md--line-height);
     font-weight: var(--font-weight-milled-semibold);

@@ -5,7 +5,7 @@
 /**
  * Fügt eine Meldung zur Toast-Liste hinzu. Ist die Liste voll, fliegt die älteste raus.
  * @param {object[]} items  Aktuelle Meldungen
- * @param {object} toast    Neue Meldung (title, message, variant, timeout …)
+ * @param {object} toast    Neue Meldung (title, message, tone, timeout …)
  * @param {number} max      Höchstzahl gleichzeitig sichtbarer Meldungen
  * @returns {object[]} Neue Liste (Original bleibt unverändert)
  */
@@ -25,17 +25,31 @@ export const TOAST_TIMEOUT = 5000;
 /** Nach einer Pause bleibt eine Meldung mindestens so lange (ms) stehen, damit sie nicht sofort verschwindet. */
 export const TOAST_RESUME_MIN = 2000;
 
+/** Töne einer Meldung (ARCHITECTURE-CONTRACT 4.1), wie Milled::TOAST_TONES in PHP. */
+export const TOAST_TONES = ['neutral', 'info', 'accent', 'success', 'warning', 'danger'];
+
+/**
+ * Ton einer Meldung lesen: tone gewinnt, variant ist der alte Name (gilt noch eine Minor-Version, Vertrag 4.4).
+ * Unbekannte oder fehlende Werte ergeben info.
+ * @param {{tone?: unknown, variant?: unknown}} [input]
+ * @returns {string}
+ */
+export function toastTone({ tone, variant } = {}) {
+    const given = typeof tone === 'string' && tone !== '' ? tone : variant;
+    return TOAST_TONES.includes(given) ? given : 'info';
+}
+
 /**
  * Anzeigedauer einer Meldung: eine angegebene Zahl gilt (0 = bleibt stehen), sonst danger 0 und alle anderen 5 s.
- * @param {string} variant
+ * @param {string} tone
  * @param {unknown} timeout
  * @returns {number}
  */
-export function toastTimeout(variant, timeout) {
+export function toastTimeout(tone, timeout) {
     if (typeof timeout === 'number' && Number.isFinite(timeout)) {
         return Math.max(0, timeout);
     }
-    return variant === 'danger' ? 0 : TOAST_TIMEOUT;
+    return tone === 'danger' ? 0 : TOAST_TIMEOUT;
 }
 
 /**

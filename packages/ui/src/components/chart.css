@@ -352,7 +352,7 @@ rect.milled-chart__cursor {
 }
 
 .milled-chart__center {
-    font-family: var(--font-milled-heading, var(--font-milled-sans));
+    /* Schrift aus der Titel-Liste in base.css */
     font-weight: var(--font-weight-milled-semibold);
     font-variant-numeric: tabular-nums;
     letter-spacing: var(--tracking-milled-heading);

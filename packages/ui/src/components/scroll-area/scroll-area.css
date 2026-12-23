@@ -7,11 +7,6 @@
 @property --milled-fade-right { syntax: '<length>'; inherits: false; initial-value: 0px; }
 
 .milled-scroll-area {
-    /* Deckkraft-Stufen der weichen Ränder. Ausnahme Rohfarbe: Masken werten nur den Alphakanal aus, das sind keine Farben */
-    --milled-mask-10: var(--milled-mask-10);
-    --milled-mask-40: var(--milled-mask-40);
-    --milled-mask-80: var(--milled-mask-80);
-    --milled-mask-full: rgb(0 0 0 / 1);
     --milled-scroll-size: 8px;
     --milled-scroll-thumb: transparent;
     --milled-scroll-fade: 2rem;
@@ -86,34 +81,29 @@
 .milled-scroll-area--hidden .milled-scroll-area__viewport { scrollbar-width: none; }
 .milled-scroll-area--hidden .milled-scroll-area__viewport::-webkit-scrollbar { display: none; }
 
-/* Weich auslaufende Ränder: statt eines geraden Verlaufs mehrere Stufen (sanfter Übergang, kein sichtbarer Strich).
-   Die Verläufe stehen am selben Element wie die Randbreiten (--milled-fade-*), damit var() dort aufgelöst wird. */
+/* Weich auslaufende Ränder: von durchsichtig zu deckend, mit einem Farbhinweis bei 55 % der Randbreite (Hälfte der Deckkraft dort),
+   so verläuft der Rand wie die frühere Stufenfolge 10/40/80 % ohne sichtbaren Strich. Die Verläufe stehen am selben Element wie die
+   Randbreiten (--milled-fade-*), damit var() dort aufgelöst wird. Masken werten nur den Alphakanal aus: ink steht hier nur als
+   deckende Farbe (in allen Themes deckend), die Farbe selbst ist unsichtbar.
+   Fehler behoben: die Stufen-Variablen verwiesen auf sich selbst (Zyklus), die Maske war dadurch ungültig und die Ränder hart. */
 .milled-scroll-area__viewport,
 .milled-scroll-fade {
     --milled-scroll-mask-y: linear-gradient(
         to bottom,
         transparent 0,
-        var(--milled-mask-10) calc(var(--milled-fade-top) * 0.25),
-        var(--milled-mask-40) calc(var(--milled-fade-top) * 0.5),
-        var(--milled-mask-80) calc(var(--milled-fade-top) * 0.75),
-        var(--milled-mask-full) var(--milled-fade-top),
-        var(--milled-mask-full) calc(100% - var(--milled-fade-bottom)),
-        var(--milled-mask-80) calc(100% - var(--milled-fade-bottom) * 0.75),
-        var(--milled-mask-40) calc(100% - var(--milled-fade-bottom) * 0.5),
-        var(--milled-mask-10) calc(100% - var(--milled-fade-bottom) * 0.25),
+        calc(var(--milled-fade-top) * 0.55),
+        var(--color-milled-ink) var(--milled-fade-top),
+        var(--color-milled-ink) calc(100% - var(--milled-fade-bottom)),
+        calc(100% - var(--milled-fade-bottom) * 0.55),
         transparent 100%
     );
     --milled-scroll-mask-x: linear-gradient(
         to right,
         transparent 0,
-        var(--milled-mask-10) calc(var(--milled-fade-left) * 0.25),
-        var(--milled-mask-40) calc(var(--milled-fade-left) * 0.5),
-        var(--milled-mask-80) calc(var(--milled-fade-left) * 0.75),
-        var(--milled-mask-full) var(--milled-fade-left),
-        var(--milled-mask-full) calc(100% - var(--milled-fade-right)),
-        var(--milled-mask-80) calc(100% - var(--milled-fade-right) * 0.75),
-        var(--milled-mask-40) calc(100% - var(--milled-fade-right) * 0.5),
-        var(--milled-mask-10) calc(100% - var(--milled-fade-right) * 0.25),
+        calc(var(--milled-fade-left) * 0.55),
+        var(--color-milled-ink) var(--milled-fade-left),
+        var(--color-milled-ink) calc(100% - var(--milled-fade-right)),
+        calc(100% - var(--milled-fade-right) * 0.55),
         transparent 100%
     );
 }

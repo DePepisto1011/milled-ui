@@ -15,6 +15,8 @@
     z-index: var(--milled-z-tooltip);
     left: 50%;
     bottom: calc(100% + var(--milled-space-2));
+    /* Waagerechte Lage: mittig über dem Auslöser, am Fensterrand von milledTooltip nach innen verschoben (Befund C1-40) */
+    --milled-tooltip-x: calc(-50% + var(--milled-tooltip-shift, 0%));
     /* Einzeilig 24 px hoch (4 + 16 + 4); lange Texte brechen um, statt am Bildschirmrand aus dem Bild zu laufen (Befund C1-40) */
     width: max-content;
     max-width: min(20rem, calc(100vw - var(--milled-space-8)));
@@ -31,7 +33,7 @@
     opacity: 0;
     /* Die Blase lässt sich mit dem Zeiger erreichen, ohne zu verschwinden (WCAG 1.4.13 „hoverable“, Befund C1-38) */
     pointer-events: auto;
-    transform: translate(-50%, var(--milled-space-1));
+    transform: translate(var(--milled-tooltip-x), var(--milled-space-1));
     transition:
         opacity var(--milled-duration-fast) var(--ease-milled-standard),
         transform var(--milled-duration-fast) var(--ease-milled-standard);
@@ -50,7 +52,7 @@
 .milled-tooltip--bottom .milled-tooltip__bubble {
     top: calc(100% + var(--milled-space-2));
     bottom: auto;
-    transform: translate(-50%, calc(-1 * var(--milled-space-1)));
+    transform: translate(var(--milled-tooltip-x), calc(-1 * var(--milled-space-1)));
 }
 
 .milled-tooltip--bottom .milled-tooltip__bubble::before {
@@ -60,13 +62,13 @@
 
 .milled-tooltip:focus-within .milled-tooltip__bubble {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: translate(var(--milled-tooltip-x), 0);
 }
 
 @media (hover: hover) {
     .milled-tooltip:hover .milled-tooltip__bubble {
         opacity: 1;
-        transform: translate(-50%, 0);
+        transform: translate(var(--milled-tooltip-x), 0);
     }
 }
 
@@ -80,12 +82,12 @@
 @starting-style {
     .milled-tooltip:focus-within .milled-tooltip__bubble {
         opacity: 0;
-        transform: translate(-50%, var(--milled-space-1));
+        transform: translate(var(--milled-tooltip-x), var(--milled-space-1));
     }
     @media (hover: hover) {
         .milled-tooltip:hover .milled-tooltip__bubble {
             opacity: 0;
-            transform: translate(-50%, var(--milled-space-1));
+            transform: translate(var(--milled-tooltip-x), var(--milled-space-1));
         }
     }
 }

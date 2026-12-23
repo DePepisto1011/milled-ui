@@ -13,6 +13,7 @@ import { slider } from './elements/slider.js';
 import { toggle, toggleGroup } from './elements/toggle/toggle.js';
 import { checkAll } from './elements/choice/check-all.js';
 import { marquee } from './elements/marquee/marquee.js';
+import { tooltip } from './elements/tooltip.js';
 // components/ – zusammengesetzte Teile
 import { onDismiss } from './lib/dismiss.js';
 import { dropdown, contextMenu } from './components/dropdown/dropdown.js';
@@ -86,6 +87,7 @@ export default function milled(Alpine) {
     // M3: Formulare
     Alpine.data('milledSlider', slider);
     Alpine.data('milledMarquee', marquee);
+    Alpine.data('milledTooltip', tooltip);
     Alpine.data('milledOtp', otp);
     Alpine.data('milledAutocomplete', autocomplete);
     Alpine.data('milledSelectMenu', selectMenu);

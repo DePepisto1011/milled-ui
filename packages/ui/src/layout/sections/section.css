@@ -52,10 +52,9 @@
     color: var(--color-milled-primary-text);
 }
 
-/* Schriftfamilie hier statt in der Titel-Liste von base.css (gleicher Wert) */
+/* Schriftfamilie aus der Titel-Liste in base.css */
 .milled-section__title {
     margin: 0;
-    font-family: var(--font-milled-heading, var(--font-milled-sans));
     font-size: var(--text-milled-3xl);
     line-height: var(--text-milled-3xl--line-height);
     font-weight: var(--font-weight-milled-semibold);

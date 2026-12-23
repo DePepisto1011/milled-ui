@@ -5,7 +5,8 @@
     dieser Komponente (variant), kein eigenes Bauteil mehr. Der Toast (kurze Meldung) hat dieselbe Optik.
 
     Props:
-      tone         info | accent | success | warning | danger (Standard: info; accent = Akzentfarbe, z. B. für "Neu" oder eine Aktion).
+      tone         neutral | info | accent | success | warning | danger (Standard: info; accent = Akzentfarbe, z. B. für "Neu" oder eine Aktion;
+                   neutral = ohne Statusfarbe, für sachliche Hinweise).
                    Aliase: note = info, tip = success (mit Funken-Symbol im Balken)
       title        Überschrift
       variant      box | bar | card (Standard: box)
@@ -14,7 +15,8 @@
                    card = Karte mit Schatten und rundem Symbol (Hinweis mit Aktionen, z. B. im Dashboard)
                    Veraltet: ein Ton in variant (variant="warning") gilt noch eine Minor-Version als tone
       appearance   veraltet, alter Name für variant (gilt noch eine Minor-Version)
-      dismissible  true = mit Schließen-Knopf (nicht bei bar); nach dem Schließen springt der Fokus zum nächsten Bedienelement
+      dismissible  true = mit Schließen-Knopf (nicht bei bar); nach dem Schließen springt der Fokus zum nächsten Bedienelement,
+                   und der Hinweis löst das Ereignis milled-alert-dismissed aus (bubbelt; z. B. um das Schließen zu merken)
       icon         Name eines anderen Symbols; false = ohne Symbol
       live         off | polite | assertive | auto: Live-Region für Meldungen, die nachträglich erscheinen (Standard: off).
                    polite = role="status", assertive = role="alert", auto = alert bei warning/danger, sonst status.
@@ -48,12 +50,12 @@
         $legacyTone !== null ? ($toneAliases[$legacyTone] ?? $legacyTone) : null,
         'variant',
         'info',
-        ['info', 'accent', 'success', 'warning', 'danger'],
+        ['neutral', 'info', 'accent', 'success', 'warning', 'danger'],
     );
     $icons = [
-        'box' => ['info' => 'information-circle', 'accent' => 'sparkles', 'success' => 'check-circle', 'warning' => 'exclamation-triangle', 'danger' => 'x-circle'],
-        'bar' => ['info' => 'information-circle', 'accent' => 'megaphone', 'success' => 'check-circle', 'warning' => 'exclamation-triangle', 'danger' => 'exclamation-circle'],
-        'card' => ['info' => 'information-circle', 'accent' => 'sparkles', 'success' => 'check', 'warning' => 'exclamation-triangle', 'danger' => 'x-mark'],
+        'box' => ['neutral' => 'information-circle', 'info' => 'information-circle', 'accent' => 'sparkles', 'success' => 'check-circle', 'warning' => 'exclamation-triangle', 'danger' => 'x-circle'],
+        'bar' => ['neutral' => 'information-circle', 'info' => 'information-circle', 'accent' => 'megaphone', 'success' => 'check-circle', 'warning' => 'exclamation-triangle', 'danger' => 'exclamation-circle'],
+        'card' => ['neutral' => 'information-circle', 'info' => 'information-circle', 'accent' => 'sparkles', 'success' => 'check', 'warning' => 'exclamation-triangle', 'danger' => 'x-mark'],
     ];
     $iconName = $icon === false || $icon === 'false' ? null : ($icon ?: ($given === 'tip' ? 'sparkles' : $icons[$form][$tone]));
     $urgent = in_array($tone, ['warning', 'danger'], true);
@@ -81,7 +83,8 @@
 
 <{{ $tag }}
     @if ($dismissible)
-        {{-- Vor dem Ausblenden geht der Fokus zum nächsten Bedienelement nach dem Hinweis (sonst zum vorherigen), nicht auf body (Befund C1-14) --}}
+        {{-- Vor dem Ausblenden geht der Fokus zum nächsten Bedienelement nach dem Hinweis (sonst zum vorherigen), nicht auf body;
+             danach meldet der Hinweis milled-alert-dismissed (bubbelt, Befund C1-14) --}}
         x-data="{
             shown: true,
             dismiss() {
@@ -91,6 +94,7 @@
                     ?? items.findLast((item) => this.$root.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_PRECEDING);
                 this.shown = false;
                 next?.focus();
+                this.$root.dispatchEvent(new CustomEvent('milled-alert-dismissed', { bubbles: true, detail: { id: this.$root.id || null } }));
             },
         }"
         x-show="shown"

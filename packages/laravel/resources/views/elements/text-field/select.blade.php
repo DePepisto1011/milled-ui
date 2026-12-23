@@ -5,7 +5,7 @@
     gibt es das Select Menu, für freie Eingabe mit Vorschlägen das Autocomplete. Ein Label, Hilfetext und Fehler liefert das Field drumherum.
 
     Props:
-      size         xs | sm | md | lg (Standard: md) – Höhe 24/32/40/48/56 px, gleich wie Buttons derselben Größe
+      size         xs | sm | md | lg | xl (Standard: md) – Höhe 24/32/40/48/56 px, gleich wie Buttons derselben Größe
       variant      filled | outline (Standard: filled = getönte Fläche; outline = weiße Fläche mit Rahmen)
       placeholder  Hinweis, solange nichts gewählt ist (erste, nicht wählbare Option; Wert leer)
       invalid      true = roter Rahmen und aria-invalid

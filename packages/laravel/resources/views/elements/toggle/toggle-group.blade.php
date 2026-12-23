@@ -46,7 +46,9 @@
     {{ $slot }}
     @if ($name)
         @if ($type === 'multiple')
-            <template x-for="entry in value" x-bind:key="entry"><input type="hidden" name="{{ $name }}[]" x-bind:value="entry" /></template>
+            {{-- Die Felder erzeugt Alpine (x-for); im Server-HTML stehen sie nicht. wire:ignore hält Livewire beim Morph aus dem
+                 Behälter heraus, sonst entfernt es die Felder als "nicht im Server-HTML". hidden: kein leeres Flex-Element in der Gruppe --}}
+            <div hidden wire:ignore data-milled-toggle-fields><template x-for="entry in value" x-bind:key="entry"><input type="hidden" name="{{ $name }}[]" x-bind:value="entry" /></template></div>
         @else
             {{-- x-model statt x-bind: nach einem Livewire-Morph liest bindHidden die Bindung und zieht den zurückgesetzten Wert nach --}}
             <input type="hidden" name="{{ $name }}" data-milled-toggle-hidden x-model="value" value="{{ $start }}" />

@@ -7,7 +7,8 @@
            <milled:table selectable id="…"> (Ereignis milled-table-selection); Esc in der Leiste hebt die Auswahl auf (abschaltbar mit
            escape-clears). Verschwindet die Leiste, während der Fokus in ihr liegt, springt er zurück zur Tabelle. Ohne table steuerst
            du sie mit open oder dem Ereignis milled-action-bar { name, open }; ihren Zustand meldet sie mit milled-action-bar-state { name, open }.
-           Pfeil links/rechts, Pos1 und Ende wechseln zwischen den Knöpfen. Unter 640 px werden Beschriftungen (Klasse milled-action-bar__label)
+           Die Leiste ist eine Werkzeugleiste (role="toolbar") mit einem Tab-Stopp: Pfeil links/rechts, Pos1 und Ende wechseln zwischen
+           den Knöpfen, Tab verlässt die Leiste (Roving-Tabindex, Befund C3-53). Unter 640 px werden Beschriftungen (Klasse milled-action-bar__label)
            nur noch für Screenreader gezeigt: Knöpfe schrumpfen zu Icons. Die Anzahl wird in einer festen Live-Region angesagt.
 
     Props:
@@ -51,7 +52,7 @@
     @endif
     <div
         class="milled-action-bar__wrapper"
-        role="group"
+        role="toolbar"
         aria-label="{{ $label ?? __('milled::milled.action_bar.label') }}"
         wire:ignore.self
         x-show="open"
@@ -65,6 +66,7 @@
         x-transition:leave-start="milled-action-bar--in"
         x-transition:leave-end="milled-action-bar--out"
         @if ($table && $escapeClears) x-on:keydown.escape="clear()" @endif
+        x-on:focusin="onFocus($event)"
         x-on:keydown.arrow-right.prevent="step($event, 1)"
         x-on:keydown.arrow-left.prevent="step($event, -1)"
         x-on:keydown.home.prevent="step($event, 'first')"

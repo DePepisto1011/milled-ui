@@ -15,13 +15,17 @@ export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]
         customInput: decodePreset(code).customPrimary ?? '#b45309',
         // Dasselbe für die Akzentfarbe
         customAccentInput: decodePreset(code).customAccent ?? '#f5c400',
+        // keydown-Handler der Tastenkürzel (für destroy)
+        shortcutHandler: null,
         init() {
             // Schriften der Auswahllisten laden, damit jede Option in ihrer eigenen Schrift erscheint
             this.loadAllFonts('font');
             this.loadAllFonts('heading');
             this.apply();
             this.history = [this.code()];
-            window.addEventListener('keydown', (event) => this.onShortcut(event));
+            // Handler merken: destroy() meldet ihn ab, sonst feuern die Kürzel nach wire:navigate oder erneutem Mounten mehrfach (Befund C2-85)
+            this.shortcutHandler = (event) => this.onShortcut(event);
+            window.addEventListener('keydown', this.shortcutHandler);
             this.iconSet = this.preset.icons;
             this.$watch('preset', () => {
                 this.apply();
@@ -32,6 +36,13 @@ export function presetBuilder({ code = '', scope = '[data-milled-preset-preview]
                     window.location.assign(this.shareUrl());
                 }
             }, { deep: true });
+        },
+
+        destroy() {
+            if (this.shortcutHandler) {
+                window.removeEventListener('keydown', this.shortcutHandler);
+                this.shortcutHandler = null;
+            }
         },
 
         // ----- Tastenkürzel (wie bei shadcn/create), nicht während einer Eingabe -----

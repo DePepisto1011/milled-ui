@@ -236,12 +236,14 @@ export function bindHidden(component, input, { read, write }) {
 | Richtung | Name | Detail | Quelle |
 |---|---|---|---|
 | Server → Overlay | `milled-open`, `milled-close` | `{ name, type }` | `Concerns\ControlsOverlays`. **Alle** Overlays hören auf beide (C3-02) |
-| Server → Toast | `milled-toast` | `{ title, message, variant→tone, timeout }` | `Milled::toast()` |
+| Server → Toast | `milled-toast` | `{ title, message, tone, timeout }` (alter Schlüssel `variant` wird weiter gelesen) | `Milled::toast()` (Parameter `tone`, `variant` als Alias, Welle 7), `window.milledToast({ tone })` |
 | Komponente → App | `milled-{komponente}-{aktion}` | Objekt, kebab-case | z. B. `milled-kanban-move`, `milled-kanban-card-add`, `milled-otp-complete`, `milled-approval`, `milled-chat-action`, `milled-prompt` |
 | Overlay → App | `milled-overlay-state` | `{ name, type, open }` | Overlay-Kern (`lib/overlay.js`, Welle 3). Auslöser setzen damit `aria-expanded` |
 | Kind → Overlay | `milled-overlay-close` | – | `<milled:modal-close>` / `<milled:drawer-close>` ohne `name`: schließt das umgebende Overlay (bubbelt bis dorthin, Welle 5) |
 | Action-Bar → App | `milled-action-bar-state` | `{ name, open }` | `<milled:action-bar>` am window (Welle 5); `<milled:action-bar-trigger>` setzt damit `aria-expanded` |
 | Tabs → App | `milled-tabs-change` | `{ name }` | `<milled:tabs>` beim Reiterwechsel, bubbelt (Welle 5) |
+| Alert → App | `milled-alert-dismissed` | `{ id }` (id des Hinweises oder `null`) | `<milled:alert dismissible>` nach dem Schließen, bubbelt (C1-14, Welle 7) |
+| Kanban → App | `milled-kanban-card-delete` | `{ id, column, undo }` | `undo()` setzt die Karte einmal an ihre alte Stelle zurück und gibt `true` zurück; danach folgt `milled-kanban-card-add` mit `restored: true` (C5-33, Welle 7) |
 | intern | `milled-dismiss` | `{ reason, returnFocus }` | Directive `x-milled-dismiss` |
 
 - **MUSS:** Ereignisse bubbeln (`bubbles: true`) und werden am Wurzelelement der Komponente ausgelöst. Livewire hört mit `x-on:milled-kanban-move="$wire.move($event.detail)"` oder `#[On]` über `$dispatch`.
@@ -268,6 +270,7 @@ export function bindHidden(component, input, { read, write }) {
 | Fokusfalle | `lib/focus.js` → `trapFocus` | über `lib/overlay.js` |
 | Listbox (Pfeile, Home/End, Typeahead, `aria-activedescendant`) | `lib/select-menu.js` → `listbox()` | select-menu, autocomplete, setting-picker, phone, time-picker, model-selector, command, search |
 | Menü (roving tabindex) | `lib/menu.js` | dropdown, context-menu |
+| Werkzeugleiste (roving tabindex) | `lib/focus.js` → `rovingItems`, `rovingTabindex` (Welle 7) | action-bar (C3-53) |
 | Fokus nach Ausblenden | `lib/focus.js` → `focusAfterHide(el, fallback)` (neu) | approval-card, prompt-input, chat-conversation, chat-attachment (C6-30 ff.) |
 | Morph-Nachlauf | `lib/livewire.js` → `onMorphed` (neu) | table, kanban, widget-grid, map, chart, alle zusammengesetzten Felder |
 

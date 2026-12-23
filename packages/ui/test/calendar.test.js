@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
     toISODate, parseISODate, buildMonth, isOutOfRange, addDays, shiftMonth,
-    weekdayLabels, formatDate, minuteOptions, timeSlots, formatTime, parseTime, formatFileSize, validateFiles,
+    weekdayLabels, formatDate, minuteOptions, timeSlots, formatTime, parseTime,
     clampToRange, focusInMonth,
 } from '../src/lib/calendar.js';
 import { calendar } from '../src/components/calendar/calendar.js';
@@ -84,34 +84,6 @@ test('timeSlots: über Mitternacht und Rückfall bei ungültigen Werten', () => 
     assert.deepEqual(timeSlots('22:00', '01:00', 60), ['22:00', '23:00', '00:00', '01:00']);
     assert.equal(timeSlots('kaputt', 'auch', 60).length, 24);
     assert.ok(timeSlots('00:00', '23:59', 0).length > 1);
-});
-
-test('formatFileSize: Einheiten', () => {
-    assert.equal(formatFileSize(0), '0 B');
-    assert.equal(formatFileSize(1536, 'de-DE'), '1,5 KB');
-    assert.equal(formatFileSize(5 * 1024 * 1024, 'de-DE'), '5 MB');
-    assert.equal(formatFileSize(-1), '');
-});
-
-test('validateFiles: Typ, Größe und Anzahl', () => {
-    const files = [
-        { name: 'a.png', size: 100, type: 'image/png' },
-        { name: 'b.pdf', size: 100, type: 'application/pdf' },
-        { name: 'c.png', size: 9999, type: 'image/png' },
-        { name: 'd.png', size: 100, type: 'image/png' },
-    ];
-    const r = validateFiles(files, { accept: 'image/*', maxSize: 1000, max: 1 });
-    assert.deepEqual(r.ok.map((f) => f.name), ['a.png']);
-    assert.equal(r.errors.length, 3);
-    assert.match(r.errors[0], /Dateityp/);
-    assert.match(r.errors[1], /zu groß/);
-    assert.match(r.errors[2], /höchstens 1/);
-});
-
-test('validateFiles: Endung als Regel (.pdf) und ohne Regeln', () => {
-    const f = [{ name: 'X.PDF', size: 1, type: '' }];
-    assert.equal(validateFiles(f, { accept: '.pdf' }).ok.length, 1);
-    assert.equal(validateFiles(f, {}).ok.length, 1);
 });
 
 test('clampToRange / focusInMonth: gleicher Tag im Zielmonat, auf Monatslänge und min/max begrenzt', () => {

@@ -14,7 +14,8 @@
       description     Untertitel oder Auszug
       level           Ebene der Überschrift 2–6 (Standard: 3); passend zur Gliederung der Seite wählen
       flush           true = kein Innenabstand im Inhalt (z. B. für Tabellen, Diagramme, Bilder)
-      tone            default | primary | accent: getönte Karte in der Primär- oder Akzentfarbe, Text passend dazu (Standard: default).
+      tone            neutral | primary | accent: getönte Karte in der Primär- oder Akzentfarbe, Text passend dazu (Standard: neutral).
+                      Veraltet: default ist der alte Name für neutral (gilt noch eine Minor-Version)
                       Buttons darauf am besten als secondary oder ghost, weil ein primary-Button dieselbe Farbe hätte
       frame           true = getönter Rahmen um eine helle Fläche, wie die Kacheln der Startseite (Standard: false)
       glow            false | primary | accent: zusätzlich ein zarter Farbschimmer oben rechts; gilt mit Rahmen (true = primary).
@@ -44,12 +45,17 @@
       controls  Bedienelemente fest in der Ecke oben rechts (z. B. Schließen, Verschieben), unabhängig vom Kopf
       footer    Fußzeile, z. B. mit Aktionen
 --}}
-@props(['title' => null, 'description' => null, 'level' => 3, 'flush' => false, 'tone' => 'default', 'frame' => false, 'glow' => false, 'inset' => false, 'href' => null, 'label' => null, 'image' => null, 'imageAlt' => '', 'imagePosition' => 'top', 'imageRatio' => '16/9', 'category' => null, 'categoryTone' => null, 'categoryVariant' => null, 'date' => null, 'author' => null, 'tag' => 'div'])
+@props(['title' => null, 'description' => null, 'level' => 3, 'flush' => false, 'tone' => null, 'frame' => false, 'glow' => false, 'inset' => false, 'href' => null, 'label' => null, 'image' => null, 'imageAlt' => '', 'imagePosition' => 'top', 'imageRatio' => '16/9', 'category' => null, 'categoryTone' => null, 'categoryVariant' => null, 'date' => null, 'author' => null, 'tag' => 'div'])
 
 @php
     // Überschrift h2–h6; ungültige Werte werden auf diesen Bereich begrenzt
     $heading = min(6, max(2, (int) $level));
-    $tone = in_array($tone, ['primary', 'accent'], true) ? $tone : 'default';
+    // tone: neutral | primary | accent; default ist der alte Name für neutral (Vertrag 4.4)
+    if ($tone === 'default') {
+        \Milled\Props::deprecated('tone="default"', 'tone="neutral"');
+        $tone = 'neutral';
+    }
+    $tone = \Milled\Props::tone($tone, 'neutral', ['neutral', 'primary', 'accent']);
     $inset = \Milled\Props::bool($inset);
     $flush = \Milled\Props::bool($flush);
     $frame = \Milled\Props::bool($frame);
@@ -57,7 +63,7 @@
     $categoryTone = \Milled\Props::toneOr($categoryTone, $categoryVariant, 'category-variant', 'primary');
     // Rahmen mit Schimmer: glow="accent" nimmt die Akzentfarbe, true oder primary die Hauptfarbe
     $glowTone = $glow === 'accent' ? 'accent' : ($glow && $glow !== 'false' ? 'primary' : null);
-    $framed = ! $inset && ($frame || $glowTone) && $tone === 'default';
+    $framed = ! $inset && ($frame || $glowTone) && $tone === 'neutral';
     $tag = in_array($tag, ['div', 'section', 'article', 'li'], true) ? $tag : 'div';
     $position = in_array($imagePosition, ['top', 'bottom', 'start', 'end', 'cover'], true) ? $imagePosition : 'top';
     $ratio = $imageRatio === 'auto' ? 'auto' : (preg_match('/^\s*(\d+(?:\.\d+)?)\s*[\/:]\s*(\d+(?:\.\d+)?)\s*$/', (string) $imageRatio, $m) ? $m[1].' / '.$m[2] : (is_numeric($imageRatio) ? (string) $imageRatio : '16 / 9'));
@@ -71,7 +77,7 @@
         'milled-card',
         'milled-card--inset' => $inset,
         'milled-card--flush' => $flush,
-        "milled-card--{$tone}" => $tone !== 'default',
+        "milled-card--{$tone}" => $tone !== 'neutral',
         'milled-card--framed milled-glow-card' => $framed,
         'milled-glow-card--plain' => $framed && ! $glowTone,
         "milled-card--glow-{$glowTone}" => $inset && $glowTone,

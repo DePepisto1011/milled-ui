@@ -1,7 +1,8 @@
 /**
  * Milled - action-bar (Alpine-Komponente)
  */
-import { focusables, stepIndex } from '../../lib/focus.js';
+import { rovingItems, rovingTabindex, stepIndex } from '../../lib/focus.js';
+import { onMorphed } from '../../lib/livewire.js';
 
 /**
  * Schwebende Leiste für Aktionen, die zu einer Auswahl gehören (z. B. "Exportieren", "Löschen" bei gewählten Tabellenzeilen).
@@ -16,18 +17,51 @@ import { focusables, stepIndex } from '../../lib/focus.js';
  */
 export function actionBar({ table = null, name = null, open = false } = {}) {
     let opener = null;
+    let stopMorph = () => {};
 
     return {
         open,
         count: 0,
+        /** Index des Knopfes, der der Tab-Stopp der Leiste ist (Roving-Tabindex, C3-53) */
+        active: 0,
 
         init() {
             this.$watch('open', (isOpen) => {
                 if (!isOpen) {
                     this.returnFocus();
+                } else {
+                    // Erst sichtbar lassen sich die Knöpfe zählen (x-show)
+                    this.$nextTick(() => this.rove());
                 }
                 window.dispatchEvent(new CustomEvent('milled-action-bar-state', { detail: { name, open: isOpen } }));
             });
+            this.$nextTick(() => this.rove());
+            // Livewire kann Knöpfe ersetzen oder hinzufügen: danach wieder genau einen Tab-Stopp setzen
+            stopMorph = onMorphed(this.$el, () => this.rove());
+        },
+
+        destroy() {
+            stopMorph();
+        },
+
+        items() {
+            return rovingItems(this.$el.querySelector('.milled-action-bar__wrapper') ?? this.$el);
+        },
+
+        /** Genau ein Knopf ist per Tab erreichbar: der zuletzt benutzte (bzw. der erste). */
+        rove() {
+            const items = this.items();
+            const current = items.indexOf(globalThis.document?.activeElement);
+            this.active = rovingTabindex(items, current >= 0 ? current : this.active);
+        },
+
+        /** Klick oder Fokus auf einen Knopf macht ihn zum Tab-Stopp. */
+        onFocus(event) {
+            const items = this.items();
+            const index = items.indexOf(event.target);
+            if (index >= 0 && items[index].tabIndex !== 0) {
+                this.active = rovingTabindex(items, index);
+            }
         },
 
         onSelection(detail) {
@@ -73,11 +107,12 @@ export function actionBar({ table = null, name = null, open = false } = {}) {
             }
         },
 
-        /** Pfeil links/rechts, Pos1, Ende: zwischen den Knöpfen der Leiste wechseln. */
+        /** Pfeil links/rechts, Pos1, Ende: zwischen den Knöpfen der Leiste wechseln; der neue Knopf wird der Tab-Stopp. */
         step(event, direction) {
-            const items = focusables(this.$el.querySelector('.milled-action-bar__wrapper') ?? this.$el);
+            const items = this.items();
             const index = stepIndex(items.indexOf(globalThis.document?.activeElement), direction, items.length);
             if (index >= 0) {
+                this.active = rovingTabindex(items, index);
                 items[index].focus();
             }
         },

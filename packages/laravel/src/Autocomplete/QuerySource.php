@@ -11,7 +11,11 @@ use Illuminate\Database\Query\Builder;
  * Sucht in einer Spalte (LIKE; die Zeichen % und _ im Suchtext sind harmlos) und liefert die ersten Treffer sortiert.
  *
  *     QuerySource::make(City::query(), 'name', description: 'state')
- *     QuerySource::make(DB::table('customers')->where('active', true), 'company', value: 'id')
+ *     QuerySource::make(DB::table('customers')->where('active', true), 'company', description: 'city')
+ *
+ * value ist der Text, der beim Auswählen ins sichtbare Feld geschrieben (und mit dem Formular gesendet) wird; Standard: der
+ * Wert der Suchspalte. Eine Spalte wie id gehört nicht hierher, sonst steht im Feld "42" statt des Namens (Befund C2-33).
+ * Wer die ID braucht, sucht sie beim Speichern über den Text oder hört auf milled-picked und setzt ein eigenes verstecktes Feld.
  *
  * Mit starts() sucht sie nur am Anfang des Textes ("Ber" findet "Berlin", aber nicht "Marienberg"), das nutzt einen Index.
  */

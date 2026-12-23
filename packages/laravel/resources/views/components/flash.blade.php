@@ -7,7 +7,7 @@
            schon im HTML (ohne JavaScript lesbar), erscheinen genau einmal und lassen sich schließen. In einer Livewire-Komponente
            gehört <milled:flash /> in deren Ansicht: Dann erscheint ein in der Aktion vorgemerkter Hinweis beim nächsten Rendern.
 
-        Milled::alert('Das Passwort wurde geändert.', title: 'Gespeichert', variant: 'success');
+        Milled::alert('Das Passwort wurde geändert.', title: 'Gespeichert', tone: 'success');   (variant: gilt als alter Name weiter)
 
     Props:
       errors        true = Validierungsfehler der Seite als Hinweis zusammenfassen (Standard: true)
@@ -37,7 +37,8 @@
             </milled:alert>
         @endif
         @foreach ($alerts as $alert)
-            <milled:alert live="auto" :tone="$alert['variant'] ?? 'info'" :title="$alert['title'] ?? null" :dismissible="$alert['dismissible'] ?? true">{{ $alert['message'] ?? '' }}</milled:alert>
+            {{-- tone; alte Session-Einträge mit variant (frühere Version) gelten weiter --}}
+            <milled:alert live="auto" :tone="\Milled\Milled::messageTone(payload: $alert)" :title="$alert['title'] ?? null" :dismissible="$alert['dismissible'] ?? true">{{ $alert['message'] ?? '' }}</milled:alert>
         @endforeach
     </div>
 @endif

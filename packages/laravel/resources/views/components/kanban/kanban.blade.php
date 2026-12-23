@@ -24,9 +24,10 @@
 
     Ereignisse (alle mit Livewire verwendbar, z. B. x-on:milled-kanban-move="$wire.verschieben($event.detail)"):
       milled-kanban-move           { id, from, to, index }              Karte verschoben
-      milled-kanban-card-add       { id, column, title, index }         Karte angelegt
+      milled-kanban-card-add       { id, column, title, index, restored? }  Karte angelegt (restored: true = per Rückgängig zurück)
       milled-kanban-card-edit      { id, title }                        Karte umbenannt
-      milled-kanban-card-delete    { id, column }                       Karte gelöscht
+      milled-kanban-card-delete    { id, column, undo }                 Karte gelöscht; undo() setzt sie einmal an die alte Stelle
+                                                                        zurück, z. B. als Knopf in einer eigenen Meldung (Befund C5-33)
       milled-kanban-column-add     { id, title, index }                 Spalte angelegt
       milled-kanban-column-rename  { id, title }                        Spalte umbenannt
       milled-kanban-column-move    { id, index }                        Spalte verschoben

@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { t } from '../src/lib/i18n.js';
-import { checkAllState, fillDigits, filterOptions, matchesSearch, normalizeSearch, sliderPercent, normalizeSuggestions, suggestionUrl } from '../src/lib/forms.js';
+import { checkAllState, fillDigits, filterOptions, matchesSearch, normalizeSearch, sliderPercent, normalizeSuggestions, suggestionUrl, formatFileSize, validateFiles } from '../src/lib/forms.js';
 import { autocomplete } from '../src/components/autocomplete.js';
+import * as calendarLib from '../src/lib/calendar.js';
 
 test('fillDigits: einzelne Ziffer wird gesetzt und Fokus rückt vor', () => {
     const r = fillDigits(['', '', '', ''], 0, '7');
@@ -120,3 +121,35 @@ test('autocomplete remote: wartet die Pause ab, holt die Vorschläge und verwirf
     delete globalThis.fetch;
 });
 
+test('formatFileSize: Einheiten', () => {
+    assert.equal(formatFileSize(0), '0 B');
+    assert.equal(formatFileSize(1536, 'de-DE'), '1,5 KB');
+    assert.equal(formatFileSize(5 * 1024 * 1024, 'de-DE'), '5 MB');
+    assert.equal(formatFileSize(-1), '');
+});
+
+test('validateFiles: Typ, Größe und Anzahl', () => {
+    const files = [
+        { name: 'a.png', size: 100, type: 'image/png' },
+        { name: 'b.pdf', size: 100, type: 'application/pdf' },
+        { name: 'c.png', size: 9999, type: 'image/png' },
+        { name: 'd.png', size: 100, type: 'image/png' },
+    ];
+    const r = validateFiles(files, { accept: 'image/*', maxSize: 1000, max: 1 });
+    assert.deepEqual(r.ok.map((f) => f.name), ['a.png']);
+    assert.equal(r.errors.length, 3);
+    assert.match(r.errors[0], /Dateityp/);
+    assert.match(r.errors[1], /zu groß/);
+    assert.match(r.errors[2], /höchstens 1/);
+});
+
+test('validateFiles: Endung als Regel (.pdf) und ohne Regeln', () => {
+    const f = [{ name: 'X.PDF', size: 1, type: '' }];
+    assert.equal(validateFiles(f, { accept: '.pdf' }).ok.length, 1);
+    assert.equal(validateFiles(f, {}).ok.length, 1);
+});
+
+test('formatFileSize und validateFiles: alter Import aus lib/calendar.js zeigt auf dieselben Funktionen (Befund C2-62)', () => {
+    assert.equal(calendarLib.formatFileSize, formatFileSize);
+    assert.equal(calendarLib.validateFiles, validateFiles);
+});

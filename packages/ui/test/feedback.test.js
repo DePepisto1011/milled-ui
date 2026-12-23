@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pushToast, removeToast, compareValues, sortRows, matchesQuery, toastTimeout, toastTimer, TOAST_TIMEOUT, TOAST_RESUME_MIN } from '../src/lib/feedback.js';
+import { pushToast, removeToast, compareValues, sortRows, matchesQuery, toastTimeout, toastTimer, toastTone, TOAST_TIMEOUT, TOAST_RESUME_MIN } from '../src/lib/feedback.js';
 
 test('pushToast: hängt an und begrenzt die Anzahl (älteste fliegt raus)', () => {
     let items = [];
@@ -55,6 +55,15 @@ test('toastTimeout: eigene Zahl gilt, sonst danger bleibt stehen und alle andere
     assert.equal(toastTimeout('danger', 8000), 8000);
     assert.equal(toastTimeout('success', 0), 0);
     assert.equal(toastTimeout('info', -5), 0);
+});
+
+test('toastTone: tone gewinnt, variant gilt als alter Name, Unbekanntes wird info', () => {
+    assert.equal(toastTone({ tone: 'success' }), 'success');
+    assert.equal(toastTone({ variant: 'danger' }), 'danger');
+    assert.equal(toastTone({ tone: 'neutral', variant: 'danger' }), 'neutral');
+    assert.equal(toastTone({ tone: 'gibt-es-nicht' }), 'info');
+    assert.equal(toastTone({}), 'info');
+    assert.equal(toastTone(), 'info');
 });
 
 /** Uhr zum Mitschreiben: set/clear/now ohne echte Zeit */

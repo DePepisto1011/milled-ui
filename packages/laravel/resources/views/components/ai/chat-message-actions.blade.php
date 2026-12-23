@@ -33,7 +33,8 @@
     @foreach ($actions as $action)
         @continue(! isset($buttons[$action]))
         @php $button = $buttons[$action]; @endphp
-        <milled:tooltip :text="$button['text']" placement="bottom">
+        {{-- Der Knopf trägt denselben Text schon als aria-label: die Blase ist nur sichtbar, keine zweite Ansage (Befund C6-22) --}}
+        <milled:tooltip :text="$button['text']" placement="bottom" :describe="false">
             @if ($action === 'copy')
                 <button
                     type="button"

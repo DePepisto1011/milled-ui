@@ -1,4 +1,3 @@
-import { t } from './i18n.js';
 /**
  * Milled – reine Hilfsfunktionen für Kalender, Datum und Uhrzeit (ohne Alpine, daher testbar)
  *
@@ -179,54 +178,5 @@ export function timeSlots(min = '00:00', max = '23:59', step = 30) {
     return slots;
 }
 
-/** Dateigröße lesbar machen: 1536 => "1,5 KB". */
-export function formatFileSize(bytes, locale = 'de-DE') {
-    if (!Number.isFinite(bytes) || bytes < 0) {
-        return '';
-    }
-    const units = ['B', 'KB', 'MB', 'GB'];
-    let value = bytes;
-    let unit = 0;
-    while (value >= 1024 && unit < units.length - 1) {
-        value /= 1024;
-        unit += 1;
-    }
-    const text = new Intl.NumberFormat(locale, { maximumFractionDigits: unit === 0 ? 0 : 1 }).format(value);
-    return `${text} ${units[unit]}`;
-}
-
-/**
- * Prüft Dateien gegen Regeln und liefert Fehlertexte.
- * @param {{name: string, size: number, type: string}[]} files
- * @param {{accept?: string, maxSize?: number, max?: number}} rules accept z. B. "image/*,.pdf"; maxSize in Bytes
- * @returns {{ok: {name: string, size: number, type: string}[], errors: string[]}}
- */
-export function validateFiles(files, { accept = '', maxSize = 0, max = 0 } = {}) {
-    const patterns = accept.split(',').map((p) => p.trim().toLowerCase()).filter(Boolean);
-    const matches = (file) =>
-        patterns.length === 0 ||
-        patterns.some((pattern) => {
-            if (pattern.startsWith('.')) {
-                return file.name.toLowerCase().endsWith(pattern);
-            }
-            if (pattern.endsWith('/*')) {
-                return (file.type || '').toLowerCase().startsWith(pattern.slice(0, -1));
-            }
-            return (file.type || '').toLowerCase() === pattern;
-        });
-
-    const ok = [];
-    const errors = [];
-    for (const file of files) {
-        if (!matches(file)) {
-            errors.push(t('upload.type', { file: file.name }));
-        } else if (maxSize > 0 && file.size > maxSize) {
-            errors.push(t('upload.size', { file: file.name, max: formatFileSize(maxSize) }));
-        } else if (max > 0 && ok.length >= max) {
-            errors.push(t('upload.count', { file: file.name, max }));
-        } else {
-            ok.push(file);
-        }
-    }
-    return { ok, errors };
-}
+/** Umgezogen nach lib/forms.js (Befund C2-62); der Re-Export hält alte Importe eine Minor-Version am Leben. */
+export { formatFileSize, validateFiles } from './forms.js';

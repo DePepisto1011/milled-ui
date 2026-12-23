@@ -144,3 +144,38 @@ export function stepIndex(current, direction, length) {
     }
     return nextFocusIndex(current, length, Number(direction) < 0);
 }
+
+/** Markiert Elemente, deren tabindex ein Roving-Tabindex verwaltet (auch die mit tabindex="-1"). */
+export const ROVING_ATTRIBUTE = 'data-milled-roving';
+
+/**
+ * Elemente einer Werkzeugleiste mit Roving-Tabindex: alles Fokussierbare plus die schon verwalteten Elemente (die stehen auf
+ * tabindex -1 und fallen sonst aus FOCUSABLE_SELECTOR heraus). Gesperrte und versteckte Elemente zählen nicht.
+ * @param {HTMLElement|null} root
+ * @returns {HTMLElement[]}
+ */
+export function rovingItems(root) {
+    if (!root) {
+        return [];
+    }
+    return Array.from(root.querySelectorAll(`${FOCUSABLE_SELECTOR},[${ROVING_ATTRIBUTE}]`)).filter((el) => !el.disabled && el.offsetParent !== null);
+}
+
+/**
+ * Roving-Tabindex (APG Toolbar, Befund C3-53): genau ein Element ist per Tab erreichbar (tabindex 0), alle anderen stehen auf -1
+ * und werden mit den Pfeiltasten erreicht.
+ * @param {Array<{tabIndex: number, setAttribute: Function}>} items
+ * @param {number} active  Index des Elements, das der Tab-Stopp wird (wird in den gültigen Bereich gezogen)
+ * @returns {number} der tatsächlich gesetzte Index (-1 bei leerer Liste)
+ */
+export function rovingTabindex(items, active) {
+    if (items.length === 0) {
+        return -1;
+    }
+    const index = Math.min(Math.max(0, Number.isInteger(active) ? active : 0), items.length - 1);
+    items.forEach((item, i) => {
+        item.setAttribute(ROVING_ATTRIBUTE, '');
+        item.tabIndex = i === index ? 0 : -1;
+    });
+    return index;
+}

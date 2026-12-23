@@ -1,7 +1,7 @@
 /**
  * Milled - file upload (Alpine-Komponente)
  */
-import { formatFileSize, validateFiles } from '../lib/calendar.js';
+import { formatFileSize, validateFiles } from '../lib/forms.js';
 
 /** Datei-Upload mit Drag & Drop, Prüfung von Typ/Größe/Anzahl und Entfernen einzelner Dateien. */
 export function fileUpload({ accept = '', maxSize = 0, max = 0, multiple = false, disabled = false } = {}) {

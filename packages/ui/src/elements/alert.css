@@ -34,6 +34,16 @@
     --milled-alert-contrast: var(--color-milled-info-contrast);
 }
 
+/* Neutral: ohne Statusfarbe (z. B. ein sachlicher Hinweis); Fläche sunken, Symbol und Balken in muted (≥ 4,5 : 1 wie beim Badge) */
+.milled-alert--tone-neutral,
+.milled-alert--neutral {
+    --milled-alert-color: var(--color-milled-muted);
+    --milled-alert-subtle: var(--color-milled-sunken);
+    --milled-alert-line: var(--color-milled-line);
+    --milled-alert-icon: var(--color-milled-muted);
+    --milled-alert-contrast: var(--color-milled-surface);
+}
+
 .milled-alert--tone-accent,
 .milled-alert--accent {
     --milled-alert-color: var(--color-milled-accent);

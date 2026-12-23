@@ -8,6 +8,7 @@
 import { t } from '../../lib/i18n.js';
 import { insertionIndex } from '../../lib/sort.js';
 import { onMorphed } from '../../lib/livewire.js';
+import { once, reinsert } from '../../lib/undo.js';
 
 export function kanban() {
     return {
@@ -495,10 +496,25 @@ export function kanban() {
             const next = card.nextElementSibling?.matches('[data-milled-card]') ? card.nextElementSibling : card.previousElementSibling;
             const title = this.cardTitle(card);
             const id = card.dataset.id ?? null;
+            const list = card.parentElement;
+            const reference = card.nextElementSibling;
             card.remove();
             this.refreshCounts();
             this.status = t('kanban.card_deleted', { title: title.slice(0, 40) });
-            this.$dispatch('milled-kanban-card-delete', { id, column: column?.dataset.id ?? null });
+            // Rückgängig (Befund C5-33): detail.undo() setzt die Karte an ihre alte Stelle zurück (einmal) und meldet sie
+            // mit milled-kanban-card-add { restored: true } neu an, damit Livewire oder der Server sie wieder aufnehmen
+            const undo = once(() => {
+                if (!list?.isConnected) {
+                    return false;
+                }
+                reinsert(list, card, reference);
+                this.refreshCounts();
+                this.status = t('kanban.card_restored', { title: title.slice(0, 40) });
+                this.$dispatch('milled-kanban-card-add', { id, column: column?.dataset.id ?? null, title, index: this.cards(list).indexOf(card), restored: true });
+                card.focus?.();
+                return true;
+            });
+            this.$dispatch('milled-kanban-card-delete', { id, column: column?.dataset.id ?? null, undo });
             (next ?? column?.querySelector('.milled-column__add'))?.focus?.();
         },
 

@@ -161,6 +161,28 @@
       - (1) Ja: Status `stopped` ist in Vertrag 4.3 aufgenommen.
       - (2) Ja: chat-attachment `ready` = wartet auf Upload, Standard `done` (Bruch dokumentiert in Vertrag 4.3).
       - (3) Ja, in Welle 7 aufnehmen: Alert-Ton `neutral`; card/widget `tone="default"` in die Tonliste bzw. als neutral abbilden; `Milled::toast()`/`Milled::alert()` mit `tone` (variant als Alias).
+  - **Welle 7 (Abschluss) erledigt:**
+    - **Paket (Agent):**
+      - Entscheidungen umgesetzt: Alert `neutral`; card/widget tone neutral|primary|accent mit `default` als Alias; `Milled::toast/alert(tone:)`, `Milled::TOAST_TONES`, `messageTone()`; `milledToast({ tone })`.
+      - Restbefunde: C1-14 (`milled-alert-dismissed`), C1-40 (Tooltip klappt am Rand um, `milledTooltip`), C6-22 (Tooltip `describe`), C6-08, C5-33 (`undo()` im Kanban-Löschereignis), C3-18/21 (aria-controls automatisch), C3-53 (Action-Bar als toolbar mit Roving-Tabindex), C2-33, C2-84 (`Ui::presets()` mit Cache), C2-85.
+      - Toggle-Group multiple: versteckte Felder hinter wire:ignore.
+      - Fehler aus Welle 5 behoben: scroll-area-Masken verwiesen auf sich selbst, die weichen Ränder fehlten.
+      - Titel-Liste in base.css ergänzt; Lint raw-color und outline-none auf 0.
+    - **Doku (Agent):**
+      - Alle Seiten, Vorschauen und die Galerie auf die neuen Props umgestellt; `size-4` an Button-Icons entfernt; `close-button` in Overlays.
+      - Neue Erklärblöcke für die Props der Wellen 3–6; Theme-Seite mit 8 neuen Token-Blöcken (Werte aus theme.css gelesen).
+      - Neue Seite `docs/design-system` mit Raster, Matrix xs–xl, Radien, Elevation, Bewegung, Taxonomie und „Änderungen in 0.5“.
+      - lang/en.json: 88 neue Einträge.
+    - **Haupt-Agent:**
+      - Doku für Toast/Flash/Kanban auf `tone:`; Alert neutral, Tooltip (Esc, Rand, `describe`) und Action-Bar-Tastatur beschrieben.
+      - Umbenennungsliste ergänzt (card/widget default, toast).
+      - Alter Fehler behoben: Die Image-Doku brach an `src="` ab (nicht maskierte Anführungszeichen).
+      - input/select-Kopf auf xs–xl; Umsetzungsstand in UI-UX-AUDIT.md.
+    - **Offen (siehe Umsetzungsstand im Audit):**
+      - A-16 Teil (Graphite sunken abdunkeln: eigene Entscheidung).
+      - A-18 (Release-Sync), C2-57, C2-62 (Teil), C5-17 (Browser), C5-45 (Teil).
+      - Host-Views lesen presets.json noch direkt; könnten auf `Ui::presets()` umsteigen.
+    - **Tests:** JS 363 bestanden, 1 todo. Pest 847 bestanden, 2 übersprungen.
     - **Für Welle 7:**
       - Docs nutzen teils noch alte Props (hero eyebrow-variant, bento tone=sunken|plain, KI-Seiten state=/color=/status=complete).
       - Neue Config-Schlüssel dokumentieren: milled.seo.canonical_query, theme_color_dark, image_width, image_height.

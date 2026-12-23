@@ -30,8 +30,8 @@
 }
 
 /* Elemente im Dialog-/Menü-Inneren, die den Fokus per Skript bekommen, brauchen keinen sichtbaren Rahmen am Container */
-.milled-dialog:focus,
-.milled-dialog:focus-visible {
+.milled-dialog:focus:not(:focus-visible) {
+    /* Ersatz: nur der Mausfokus bzw. der Fokus per Skript bleibt ohne Rahmen; bei Tastaturfokus (:focus-visible) gilt der Ring aus base.css */
     outline: none;
 }
 
@@ -73,7 +73,8 @@
 .milled-search__body,
 .milled-main--inset {
     scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--color-milled-muted) 35%, transparent) transparent;
+    /* Griff in line-strong (je Theme definiert) statt einer eigenen Mischung aus muted */
+    scrollbar-color: var(--color-milled-line-strong) transparent;
 }
 
 .milled-scrollbar::-webkit-scrollbar,
@@ -113,7 +114,7 @@
 .milled-command__list::-webkit-scrollbar-thumb,
 .milled-search__body::-webkit-scrollbar-thumb,
 .milled-main--inset::-webkit-scrollbar-thumb {
-    background: color-mix(in srgb, var(--color-milled-muted) 35%, transparent);
+    background: var(--color-milled-line-strong);
     border: 2px solid transparent;
     border-radius: 999px;
     background-clip: padding-box;
@@ -122,7 +123,8 @@
 @media (hover: hover) {
     .milled-scrollbar::-webkit-scrollbar-thumb:hover,
 .milled-sidebar::-webkit-scrollbar-thumb:hover {
-        background-color: color-mix(in srgb, var(--color-milled-muted) 60%, transparent);
+        /* Hover: kräftiger, im Ton der Bedienelement-Rahmen */
+        background-color: var(--color-milled-line-control);
     }
 }
 
@@ -137,7 +139,8 @@
     .milled-heading, .milled-hero__title, .milled-cta__title, .milled-page-header__title, .milled-card__title,
     .milled-dialog__title, .milled-alert__title, .milled-empty__title, .milled-auth__title,
     .milled-settings__title, .milled-feature__title, .milled-plan__name,
-    .milled-stats__value, .milled-stat-card__value, .milled-item__heading, .milled-timeline__title, .milled-logos__title
+    .milled-stats__value, .milled-stat-card__value, .milled-item__heading, .milled-timeline__title, .milled-logos__title,
+    .milled-section__title, .milled-bento__title, .milled-nav-feature__title, .milled-mobile-nav__heading, .milled-chart__center
 ) {
     font-family: var(--font-milled-heading, var(--font-milled-sans));
 }

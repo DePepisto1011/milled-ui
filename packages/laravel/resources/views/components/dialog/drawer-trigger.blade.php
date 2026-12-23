@@ -13,7 +13,8 @@
 
     Props:
       name      Name des Drawers, der geöffnet wird (wie name="…" an <milled:drawer>)
-      controls  id des Dialogs (aria-controls am Knopf, optional)
+      controls  id des Dialogs für aria-controls am Knopf (Standard: milled-drawer-{name}, die feste ID des Drawers aus dem Namen;
+                nur nötig, wenn er ein eigenes id-Attribut hat; false = ohne aria-controls, Befund C3-21)
     Slots: Standard = der Knopf (oder Link).
 
     Slots:
@@ -23,7 +24,14 @@
 
 @php
     // ARIA steht im Server-HTML (Vertrag 3.3): der erste Knopf oder Link im Slot bekommt aria-haspopup, aria-expanded
-    // (per x-bind aus dem Ereignis milled-overlay-state) und, falls bekannt, aria-controls
+    // (per x-bind aus dem Ereignis milled-overlay-state) und aria-controls. Ohne controls gilt die feste ID, die der Dialog aus seinem
+    // Namen bildet (milled-drawer-{slug}, gleiche Regel wie dort)
+    $slug = \Illuminate\Support\Str::slug((string) $name);
+    $controls = match (true) {
+        $controls === false || $controls === 'false' => null,
+        filled($controls) => (string) $controls,
+        default => $slug !== '' ? 'milled-drawer-'.$slug : null,
+    };
     $aria = ' aria-haspopup="dialog" aria-expanded="false" x-bind:aria-expanded="milledExpanded ? \'true\' : \'false\'"'.($controls ? ' aria-controls="'.e($controls).'"' : '');
     // Nur der erste Knopf oder Link; bringt er schon aria-haspopup mit, bleibt er unverändert
     $trigger = preg_replace_callback('/<(button|a)(?=[\s>])((?:\s+[^\s=>\/"\']+(?:\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s"\'>]+))?)*)/i', fn (array $tag): string => preg_match('/\saria-haspopup\s*=/i', $tag[2]) ? $tag[0] : '<'.$tag[1].$aria.$tag[2], (string) $slot, 1);

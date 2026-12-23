@@ -1,14 +1,14 @@
 {{--
     Milled - Toast-Container (einmal im Layout einbauen, z. B. vor </body>)
 
-    Meldung auslösen (JavaScript):  window.milledToast({ title: 'Gespeichert', message: '…', variant: 'success' })
+    Meldung auslösen (JavaScript):  window.milledToast({ title: 'Gespeichert', message: '…', tone: 'success' })
     oder in Alpine:                 $dispatch('milled-toast', { title: 'Hallo' })
-    Varianten: info | success | warning | danger. Standard: 5 s sichtbar, danger bleibt stehen; mit timeout: 0 bleibt jede Meldung stehen.
+    Töne (tone): neutral | info | accent | success | warning | danger (variant gilt als alter Name weiter). Standard: 5 s sichtbar, danger bleibt stehen; mit timeout: 0 bleibt jede Meldung stehen.
     Maus darüber oder Fokus darin hält die Zeit an (WCAG 2.2.1). Angesagt wird jede Meldung genau einmal über zwei feste
     Live-Regionen des Containers (danger und warning sofort, alle anderen höflich).
-    Aus Livewire:                   $this->dispatch('milled-toast', title: 'Gespeichert', variant: 'success');
+    Aus Livewire:                   $this->dispatch('milled-toast', title: 'Gespeichert', tone: 'success');
     Aus PHP (Livewire-Aktion, Controller, vor einer Weiterleitung):
-                                    \Milled\Milled::toast('Deine Änderungen wurden übernommen.', title: 'Gespeichert', variant: 'success');
+                                    \Milled\Milled::toast('Deine Änderungen wurden übernommen.', title: 'Gespeichert', tone: 'success');
                                     In einer Livewire-Aktion erscheint sie sofort, sonst beim nächsten Rendern dieses Containers (einmal).
 
     Props:
@@ -19,7 +19,8 @@
 @php
     $position = in_array($position, ['bottom-right', 'bottom-left', 'top-right', 'top-left'], true) ? $position : 'bottom-right';
     // Vom Server vorgemerkte Meldungen (Milled::toast() außerhalb von Livewire), werden hier einmal abgeholt
-    $queued = \Milled\Milled::pullToasts();
+    // tone; alte Einträge mit variant (frühere Version) werden umgeschrieben
+    $queued = array_map(fn (array $toast) => ['tone' => \Milled\Milled::messageTone(payload: $toast)] + array_diff_key($toast, ['variant' => true]), \Milled\Milled::pullToasts());
 @endphp
 
 {{-- data-milled-keep-active: ein offenes Modal setzt die Seite inert, die Meldungen und ihre Ansagen bleiben trotzdem erreichbar --}}
@@ -36,7 +37,7 @@
     <template x-for="toast in $store.milledToast.items" x-bind:key="toast.id">
         <div
             class="milled-alert milled-alert--floating milled-toast"
-            x-bind:class="'milled-alert--tone-' + (['accent', 'success', 'warning', 'danger'].includes(toast.variant) ? toast.variant : 'info')"
+            x-bind:class="'milled-alert--tone-' + toast.tone"
             x-on:mouseenter="$store.milledToast.pause(toast.id, 'hover')"
             x-on:mouseleave="$store.milledToast.resume(toast.id, 'hover')"
             x-on:focusin="$store.milledToast.pause(toast.id, 'focus')"
@@ -49,10 +50,10 @@
             x-transition:leave-end="milled-toast--gone"
         >
             <span class="milled-alert__icon" aria-hidden="true">
-                <milled:icon name="information-circle" x-show="! ['success', 'warning', 'danger'].includes(toast.variant)" />
-                <milled:icon name="check-circle" x-show="toast.variant === 'success'" x-cloak />
-                <milled:icon name="exclamation-triangle" x-show="toast.variant === 'warning'" x-cloak />
-                <milled:icon name="x-circle" x-show="toast.variant === 'danger'" x-cloak />
+                <milled:icon name="information-circle" x-show="! ['success', 'warning', 'danger'].includes(toast.tone)" />
+                <milled:icon name="check-circle" x-show="toast.tone === 'success'" x-cloak />
+                <milled:icon name="exclamation-triangle" x-show="toast.tone === 'warning'" x-cloak />
+                <milled:icon name="x-circle" x-show="toast.tone === 'danger'" x-cloak />
             </span>
             <div class="milled-alert__body">
                 <p class="milled-alert__title" x-show="toast.title" x-text="toast.title"></p>
