@@ -11,7 +11,7 @@
       countries     Liste der wählbaren Länder (ISO-Codes); schränkt eingegebene Nummern nicht ein
       country-order  Länder, die oben in der Auswahl stehen (ISO-Codes)
       placeholder   Hinweis im leeren Feld
-      size          xs | sm | md | lg | xl (Standard: md; base = md) - Höhe 24/32/40/48/56 px wie Buttons und Eingabefelder
+      size          xs | sm | md | lg | xl (Standard: md; base ist veraltet und gilt als md) - Höhe 24/32/40/48/56 px wie Buttons und Eingabefelder
       variant       filled | outline (Standard: filled, wie Input und Select)
       disabled      true = Länderwahl und Feld gesperrt
       readonly      true = Wert bleibt, ist aber nicht änderbar
@@ -22,7 +22,7 @@
 
 @php
     // md ist der Standard; base bleibt als älterer Name dafür erlaubt
-    $size = in_array($size, ['xs', 'sm', 'md', 'lg', 'xl'], true) ? $size : 'md';
+    $size = \Milled\Props::size($size, 'md');
     // Standard filled wie Input, Select und Picker (Audit C2-45)
     $variant = $variant === 'outline' ? 'outline' : 'filled';
     $listId = \Milled\Milled::id('phone', $attributes, $id ? $id.'-countries' : null);

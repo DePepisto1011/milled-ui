@@ -28,7 +28,7 @@
         'data-hidden' => $hidden ? 'true' : null,
     ], fn ($value) => $value !== null);
     $serverSorted = $sortable && $sorted !== null;
-    $isSorted = $serverSorted && filter_var($sorted, FILTER_VALIDATE_BOOLEAN);
+    $isSorted = $serverSorted && \Milled\Props::bool($sorted);
     $desc = $direction === 'desc';
 @endphp
 @if ($serverSorted)

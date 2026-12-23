@@ -11,7 +11,7 @@
       format       hex | hexa | rgb | rgba | hsl | hsla (Standard: hex); Formate mit a bekommen einen Transparenz-Regler
       type         input | button: Eingabefeld zum Tippen oder Button, der den Wert zeigt (Standard: input)
       placeholder  Platzhalter des Eingabefelds (Standard: passend zum Format)
-      size         xs | sm | md | lg | xl (Standard: md; base = md) - Höhe 24/32/40/48/56 px wie Buttons und Eingabefelder
+      size         xs | sm | md | lg | xl (Standard: md; base ist veraltet und gilt als md) - Höhe 24/32/40/48/56 px wie Buttons und Eingabefelder
       variant      filled | outline (Standard: filled) - wie beim Input
       swatches     Eigene Farbfelder als Liste ['#ef4444', ['#22c55e', 'Grün']]; false = keine Felder
       dropper      true = Pipette zum Aufnehmen einer Farbe vom Bildschirm (nur wo der Browser es kann)
@@ -25,7 +25,7 @@
 
 @php
     // md ist der Standard; base bleibt als älterer Name dafür erlaubt
-    $size = in_array($size, ['xs', 'sm', 'md', 'lg', 'xl'], true) ? $size : 'md';
+    $size = \Milled\Props::size($size, 'md');
     $variant = $variant === 'outline' ? 'outline' : 'filled';
     $type = $type === 'button' ? 'button' : 'input';
     $format = in_array($format, ['hex', 'hexa', 'rgb', 'rgba', 'hsl', 'hsla'], true) ? $format : 'hex';

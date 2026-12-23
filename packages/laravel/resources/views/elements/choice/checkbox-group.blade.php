@@ -22,7 +22,7 @@
 
 @php
     $variant = in_array($variant, ['default', 'cards', 'pills', 'buttons', 'tiles'], true) ? $variant : 'default';
-    $size = in_array($size, ['xs', 'sm', 'md', 'lg', 'xl'], true) ? $size : null;
+    $size = filled($size) ? \Milled\Props::size($size, 'md') : null;
     $descriptionId = $description ? \Milled\Milled::id('choices', $attributes).'-description' : null;
     // wire:model / x-model gehören an die Eingabeelemente: Livewire liest den Wert dort, nicht am fieldset
     $items = \Milled\FieldMarkup::bindGroup($slot->toHtml(), 'checkbox', $attributes);

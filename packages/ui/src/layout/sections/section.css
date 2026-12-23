@@ -1,0 +1,83 @@
+/* Milled - Sektion (gemeinsamer Rhythmus der Seitenbausteine, DESIGN-GUIDELINES 8.6)
+ *
+ * Was: .milled-section gibt einer Seitensektion den Außenabstand (oben/unten 64 mobil, 96 ab 48rem; Hero 144 ab 64rem) und den
+ *      Seitenrand (16 / 24 ab 40rem / 32 ab 64rem). Der Inhalt wird auf --milled-site-max begrenzt, ohne Hülle: das seitliche
+ *      Padding wächst, sobald die Sektion breiter ist als die Inhaltsbreite. So funktioniert es für Block, Flex und Grid gleich.
+ *      .milled-section__header ist der Sektionskopf: Overline (2xs, Großbuchstaben, primary-text), Titel (3xl, ab 48rem 4xl),
+ *      Beschreibung (md, muted, höchstens 60ch); Abstände 8 / 16, Kopf zum Inhalt 48.
+ * Warum: Vorher erfand jede Seite ihren eigenen Abstand, nur das Hero hatte einen (Befund C7-16). Die Blade-Bausteine
+ *        (feature-grid, pricing, faq, stats-bar, comparison-table, bento-grid) setzen die Klassen, sobald sie einen Titel haben;
+ *        eigene Sektionen nutzen dieselben Klassen direkt. Zentrierter Kopf: Klasse milled-section--center an der Sektion.
+ */
+.milled-section {
+    --milled-section-space: var(--milled-space-16);
+    --milled-section-gutter: var(--milled-space-4);
+    padding-block: var(--milled-section-space);
+    padding-inline: max(var(--milled-section-gutter), (100% - var(--milled-site-max, 72rem)) / 2);
+}
+
+@media (min-width: 40rem) {
+    .milled-section { --milled-section-gutter: var(--milled-space-6); }
+}
+
+@media (min-width: 48rem) {
+    .milled-section { --milled-section-space: var(--milled-space-24); }
+}
+
+@media (min-width: 64rem) {
+    .milled-section { --milled-section-gutter: var(--milled-space-8); }
+    .milled-section--hero { --milled-section-space: var(--milled-space-36); }
+}
+
+/* ---------- Sektionskopf ---------- */
+.milled-section__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: var(--milled-space-12);
+}
+
+.milled-section--center .milled-section__header {
+    align-items: center;
+    text-align: center;
+}
+
+.milled-section__overline {
+    margin: 0 0 var(--milled-space-2);
+    font-size: var(--text-milled-2xs);
+    line-height: var(--text-milled-2xs--line-height);
+    font-weight: var(--font-weight-milled-semibold);
+    letter-spacing: var(--tracking-milled-caps);
+    text-transform: uppercase;
+    color: var(--color-milled-primary-text);
+}
+
+/* Schriftfamilie hier statt in der Titel-Liste von base.css (gleicher Wert) */
+.milled-section__title {
+    margin: 0;
+    font-family: var(--font-milled-heading, var(--font-milled-sans));
+    font-size: var(--text-milled-3xl);
+    line-height: var(--text-milled-3xl--line-height);
+    font-weight: var(--font-weight-milled-semibold);
+    letter-spacing: var(--tracking-milled-heading);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+@media (min-width: 48rem) {
+    .milled-section__title {
+        font-size: var(--text-milled-4xl);
+        line-height: var(--text-milled-4xl--line-height);
+        letter-spacing: var(--tracking-milled-display);
+    }
+}
+
+.milled-section__description {
+    max-width: 60ch;
+    margin: var(--milled-space-4) 0 0;
+    font-size: var(--text-milled-md);
+    line-height: var(--text-milled-md--line-height);
+    color: var(--color-milled-muted);
+    text-wrap: pretty;
+}

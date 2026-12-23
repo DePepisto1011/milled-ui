@@ -32,6 +32,12 @@
 
 @php
     $palette = \Milled\ChartPalette::style($colors);
+    $animate = \Milled\Props::bool($animate);
+    $tooltip = \Milled\Props::bool($tooltip);
+    $legend = \Milled\Props::bool($legend);
+    $dots = \Milled\Props::bool($dots);
+    $stacked = \Milled\Props::bool($stacked);
+    $horizontal = \Milled\Props::bool($horizontal);
 @endphp
 
 @if ($type === 'radar')
@@ -144,7 +150,7 @@
     @endphp
     {{-- Mit Tooltip ist das Diagramm fokussierbar: Pfeile, Home und End wählen den Wert, Esc schließt die Karte. Den Namen liefert die
          Beschriftung der Datentabelle; das SVG selbst ist dann für Screenreader ausgeblendet (sonst doppelt gelesen). --}}
-    <figure @if ($animate || $tipOn) x-data="milledChart(@js(['animate' => (bool) $animate]))" @endif @if ($tipOn) data-milled-chart-tip="{{ json_encode($tip) }}" x-bind:data-hover="active !== null" tabindex="0" x-on:keydown="key($event)" x-on:blur="leave()" @endif @unless ($compact) aria-labelledby="{{ $uid }}-caption" @endunless style="--milled-chart-stroke: {{ (float) $stroke }}; @if ($compact) --milled-chart-height: {{ $height }}px; @endif {{ $palette }}" {{ $attributes->class(['milled-chart', "milled-chart--{$type}", 'milled-chart--dots' => $dots, 'milled-chart--horizontal' => $horizontal, 'milled-chart--stacked' => $stacked]) }}>
+    <figure @if ($animate || $tipOn) x-data="milledChart(@js(['animate' => $animate]))" @endif @if ($tipOn) data-milled-chart-tip="{{ json_encode($tip) }}" x-bind:data-hover="active !== null" tabindex="0" x-on:keydown="key($event)" x-on:blur="leave()" @endif @unless ($compact) aria-labelledby="{{ $uid }}-caption" @endunless style="--milled-chart-stroke: {{ (float) $stroke }}; @if ($compact) --milled-chart-height: {{ $height }}px; @endif {{ $palette }}" {{ $attributes->class(['milled-chart', "milled-chart--{$type}", 'milled-chart--dots' => $dots, 'milled-chart--horizontal' => $horizontal, 'milled-chart--stacked' => $stacked]) }}>
         <svg @if ($tipOn) x-ref="svg" x-on:pointermove="move($event)" x-on:pointerdown="move($event)" x-on:pointerleave="leave()" @endif viewBox="0 0 {{ $width }} {{ $height }}" @if ($compact) role="img" aria-label="{{ $sparkSummary }}" @else aria-hidden="true" @endif preserveAspectRatio="{{ $compact ? 'none' : 'xMidYMid meet' }}">
             @if ($type === 'area' || $type === 'composed')
                 <defs>

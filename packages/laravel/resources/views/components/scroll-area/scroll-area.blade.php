@@ -33,7 +33,7 @@
 @php
     $orientation = in_array($orientation, ['vertical', 'horizontal', 'both'], true) ? $orientation : 'vertical';
     $variant = in_array($variant, ['hover', 'always', 'hidden'], true) ? $variant : 'always';
-    $size = in_array($size, ['xs', 'sm', 'md', 'lg'], true) ? $size : 'md';
+    $size = \Milled\Props::size($size, 'md', ['xs', 'sm', 'md', 'lg']);
     $scroll = $scroll === 'instant' ? 'instant' : 'smooth';
     $vertical = $orientation !== 'horizontal';
     $horizontal = $orientation !== 'vertical';
@@ -43,7 +43,7 @@
 
 <div
     {{ $attributes->class(['milled-scroll-area', "milled-scroll-area--{$variant}", "milled-scroll-area--{$size}", "milled-scroll-area--{$orientation}", 'milled-scroll-area--shadow' => $shadow, 'milled-scroll-area--buttons' => $buttons]) }}
-    x-data="milledScrollArea({ name: @js((string) $name), stick: @js((bool) $stick), scroll: @js($scroll) })"
+    x-data="milledScrollArea({ name: @js((string) $name), stick: @js(\Milled\Props::bool($stick)), scroll: @js($scroll) })"
     x-bind:data-up="up ? '' : null"
     x-bind:data-down="down ? '' : null"
     x-bind:data-left="left ? '' : null"

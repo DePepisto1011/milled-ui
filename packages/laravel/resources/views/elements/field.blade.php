@@ -22,7 +22,7 @@
     $content = $slot->toHtml();
 
     if ($for) {
-        $content = \Milled\FieldMarkup::describe($content, (string) $for, array_values(array_filter([$descriptionId, $errorId])), $errorId, (bool) $required);
+        $content = \Milled\FieldMarkup::describe($content, (string) $for, array_values(array_filter([$descriptionId, $errorId])), $errorId, \Milled\Props::bool($required));
     }
 @endphp
 

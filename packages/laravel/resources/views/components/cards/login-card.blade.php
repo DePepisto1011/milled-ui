@@ -38,7 +38,7 @@
         @csrf
         @if (count($messages) > 0)
             {{-- Nach dem Absenden landet der Fokus auf der Meldung (Befund C5-73) --}}
-            <milled:alert variant="danger" live="auto" tabindex="-1" x-data x-init="$el.focus()">
+            <milled:alert tone="danger" live="auto" tabindex="-1" x-data x-init="$el.focus()">
                 @foreach ($messages as $message)<div>{{ $message }}</div>@endforeach
             </milled:alert>
         @endif

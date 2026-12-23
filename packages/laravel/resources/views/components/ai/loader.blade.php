@@ -5,33 +5,39 @@
     Warum: Vierzehn Stile für verschiedene Zwecke: spinner/ring und classic für Allgemeines, dots und pulse für "tippt", sparkle für
            Denken, grid, shuffle und scan für Ordnen, Sortieren und Durchsuchen, wave für Zuhören (Spracheingabe), atom, morph, helix und
            twist als Zierde, infinity für lange Vorgänge. Der Indikator ist für Screenreader stumm; sie hören die Beschriftung (sonst
-           "Wird geladen"). Soll ein neuer Zustand angesagt werden, lässt man den Loader stehen und ändert nur label.
+           "Wird geladen" als versteckter Text). Soll ein neuer Zustand angesagt werden, lässt man den Loader stehen und ändert nur label.
+           Bei "Bewegung reduzieren" laufen nur noch ruhige Stile langsam weiter; bewegte Stile blenden nur noch sanft (Befund C6-10).
 
     Props:
       variant  spinner (auch ring) | classic | dots | pulse | scan | grid | shuffle | wave | sparkle | atom | morph | helix | twist | infinity
                (Standard: spinner)
-      size     sm (16 px) | md (20 px) | lg (24 px); infinity ist 1,5-mal so breit (Standard: md)
-      color    primary | accent | current | success | warning | danger (Standard: primary; current übernimmt die Textfarbe)
+      size     xs (12 px) | sm (16 px) | md (20 px) | lg (24 px) | xl (32 px); infinity ist 1,5-mal so breit (Standard: md)
+      tone     primary | accent | info | success | warning | danger | neutral (Standard: primary; neutral übernimmt die Textfarbe)
+      color    veraltet (gilt noch eine Minor-Version): alter Name von tone; current entspricht neutral
       label    Text neben dem Indikator, z. B. "Denkt nach …"
+      live     false = keine eigene Statusregion, z. B. in einer schon angesagten Fläche, einem Protokoll (role="log") oder einer
+               aria-hidden-Marke (Standard: true)
     Slots:
       default  eigener Inhalt statt label, z. B. <milled:text-shimmer>
 --}}
-@props(['variant' => 'spinner', 'size' => 'md', 'color' => 'primary', 'label' => null])
+@props(['variant' => 'spinner', 'size' => 'md', 'tone' => null, 'color' => null, 'label' => null, 'live' => true])
 
 @php
     $variant = $variant === 'ring' ? 'spinner' : $variant;
     $variant = in_array($variant, ['spinner', 'classic', 'dots', 'pulse', 'scan', 'grid', 'shuffle', 'wave', 'sparkle', 'atom', 'morph', 'helix', 'twist', 'infinity'], true) ? $variant : 'spinner';
     // Wie viele kleine Teile eine Variante zeichnet (die übrigen brauchen keine)
     $parts = ['classic' => 8, 'scan' => 1, 'grid' => 9, 'shuffle' => 3, 'wave' => 5, 'morph' => 1, 'helix' => 5, 'twist' => 3][$variant] ?? 0;
-    $size = in_array($size, ['sm', 'md', 'lg'], true) ? $size : 'md';
-    $color = in_array($color, ['primary', 'accent', 'current', 'info', 'success', 'warning', 'danger'], true) ? $color : 'primary';
+    $size = \Milled\Props::size($size);
+    // color="current" hieß früher: Textfarbe übernehmen, das ist heute tone="neutral"
+    $tone = \Milled\Props::toneOr($tone, $color === 'current' ? 'neutral' : $color, 'color', 'primary');
+    $live = \Milled\Props::bool($live);
     $hasContent = $label !== null || trim((string) $slot) !== '';
 @endphp
 
-<span {{ $attributes->class(['milled-loader', "milled-loader--{$variant}", "milled-loader--{$size}" => $size !== 'md', "milled-loader--{$color}" => $color !== 'primary']) }} role="status" @unless ($hasContent) aria-label="{{ __('milled::milled.common.loading') }}" @endunless>
+<span {{ $attributes->class(['milled-loader', "milled-loader--{$variant}", "milled-loader--{$size}" => $size !== 'md', "milled-loader--tone-{$tone}" => $tone !== 'primary']) }} @if ($live) role="status" @endif>
     <span class="milled-loader__indicator" aria-hidden="true">
         @if ($parts > 0)
-            @for ($n = 0; $n < $parts; $n++)<span style="--i: {{ $n }}; --d: {{ $n % 3 + intdiv($n, 3) }}"></span>@endfor
+            @for ($n = 0; $n < $parts; $n++)<span style="--milled-i: {{ $n }}; --milled-d: {{ $n % 3 + intdiv($n, 3) }}"></span>@endfor
         @elseif ($variant === 'dots')
             <span></span><span></span><span></span>
         @elseif ($variant === 'sparkle')
@@ -44,5 +50,7 @@
     </span>
     @if ($hasContent)
         <span class="milled-loader__label">{{ trim((string) $slot) !== '' ? $slot : $label }}</span>
+    @elseif ($live)
+        <span class="milled-sr-only">{{ __('milled::milled.common.loading') }}</span>
     @endif
 </span>

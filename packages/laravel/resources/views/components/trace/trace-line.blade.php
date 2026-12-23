@@ -25,7 +25,7 @@
     $statusText = in_array($status, ['running', 'error', 'pending'], true) ? __('milled::milled.trace.'.$status) : null;
 @endphp
 
-<li {{ $attributes->class(['milled-trace__item', "milled-trace__item--{$status}"]) }} @if ($hasDetail) x-data="{ open: @js((bool) $open) }" @endif>
+<li {{ $attributes->class(['milled-trace__item', "milled-trace__item--{$status}"]) }} @if ($hasDetail) x-data="{ open: @js(\Milled\Props::bool($open)) }" @endif>
     @php
         $tag = $hasDetail ? 'button' : ($href ? 'a' : 'div');
     @endphp

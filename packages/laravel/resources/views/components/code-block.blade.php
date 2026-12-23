@@ -22,7 +22,7 @@
       highlight    Hervorgehobene Zeilen, z. B. "2" oder "2,4-6"
       diff         true = Zeilen, die mit + oder - beginnen, als hinzugefügt/entfernt markieren
       max-height   Höchste Höhe als CSS-Wert, z. B. 18rem; darüber scrollt der Inhalt
-      size         default | sm (kleinere Schrift und Abstände, z. B. für Werkzeug-Ausgaben)
+      size         md | sm (Standard: md; default ist veraltet und gilt als md); sm = kleinere Schrift und Abstände (z. B. für Werkzeug-Ausgaben)
       variant      default | destructive (rote Tönung, z. B. für Fehlermeldungen)
     Slots:
       actions  Eigene Knöpfe in der Kopfzeile (vor dem Kopieren-Knopf)
@@ -32,12 +32,18 @@
     Eigenschaften blau/bernstein, Zahlen orange, Funktionen blau, Variablen cyan; alles andere in der Textfarbe.
     Sie entsteht auf dem Server (Milled\Highlighter), im Browser wird nichts nachgeladen.
 --}}
-@props(['code' => null, 'language' => 'text', 'title' => null, 'icon' => null, 'copyable' => true, 'lineNumbers' => false, 'startLine' => 1, 'wrap' => false, 'wrapToggle' => false, 'highlight' => '', 'diff' => false, 'maxHeight' => null, 'size' => 'default', 'variant' => 'default'])
+@props(['code' => null, 'language' => 'text', 'title' => null, 'icon' => null, 'copyable' => true, 'lineNumbers' => false, 'startLine' => 1, 'wrap' => false, 'wrapToggle' => false, 'highlight' => '', 'diff' => false, 'maxHeight' => null, 'size' => 'md', 'variant' => 'default'])
 
 @php
     $source = rtrim((string) ($code ?? html_entity_decode((string) $slot)), "\r\n");
     $source = str_replace("\r\n", "\n", $source);
-    $size = $size === 'sm' ? 'sm' : 'default';
+    // default gilt noch als alter Name für md (Vertrag 4.4)
+    $size = \Milled\Props::size($size, 'md', ['sm', 'md']);
+    $copyable = \Milled\Props::bool($copyable);
+    $lineNumbers = \Milled\Props::bool($lineNumbers);
+    $wrap = \Milled\Props::bool($wrap);
+    $wrapToggle = \Milled\Props::bool($wrapToggle);
+    $diff = \Milled\Props::bool($diff);
     $variant = $variant === 'destructive' ? 'destructive' : 'default';
 
     // Diff: das erste Zeichen jeder Zeile (+, - oder Leerzeichen) ist die Markierung und gehört nicht zum Code
@@ -86,8 +92,8 @@
 @endphp
 
 <div
-    x-data="milledCopy({ wrap: @js((bool) $wrap) })"
-    {{ $attributes->class(['milled-code', "milled-code--{$size}" => $size !== 'default', 'milled-code--destructive' => $variant === 'destructive', 'milled-code--has-header' => $hasHeader]) }}
+    x-data="milledCopy({ wrap: @js($wrap) })"
+    {{ $attributes->class(['milled-code', "milled-code--{$size}" => $size !== 'md', 'milled-code--destructive' => $variant === 'destructive', 'milled-code--has-header' => $hasHeader]) }}
 >
     <template x-ref="source">{{ $source }}</template>
 

@@ -6,6 +6,7 @@ use Closure;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
+use Milled\Props;
 
 /**
  * Milled - Spalte einer <milled:data-table>
@@ -185,8 +186,8 @@ class Column
     }
 
     /**
-     * Wert als Badge zeigen. Entweder eine Zuordnung Wert => Variante (success, warning, danger, info, neutral)
-     * oder fn ($value, $row) => Variante. Gefiltert wird nach dem Wert.
+     * Wert als Badge zeigen. Entweder eine Zuordnung Wert => Ton (success, warning, danger, info, neutral)
+     * oder fn ($value, $row) => Ton. Gefiltert wird nach dem Wert.
      *
      * @param  array<string, string>|Closure  $variants
      */
@@ -244,12 +245,23 @@ class Column
         return $this->badge !== null;
     }
 
-    public function badgeVariant(mixed $row): string
+    /** Ton des Badges für diese Zeile (neutral, info, success, warning, danger); Unbekanntes ergibt neutral. */
+    public function badgeTone(mixed $row): string
     {
         $value = $this->value($row);
-        $variant = $this->badge instanceof Closure ? ($this->badge)($value, $row) : ($this->badge[(string) $value] ?? null);
+        $tone = $this->badge instanceof Closure ? ($this->badge)($value, $row) : ($this->badge[(string) $value] ?? null);
 
-        return in_array($variant, ['neutral', 'info', 'success', 'warning', 'danger'], true) ? $variant : 'neutral';
+        return Props::tone($tone, 'neutral', ['neutral', 'info', 'success', 'warning', 'danger']);
+    }
+
+    /**
+     * Alter Name für badgeTone() (gilt noch eine Minor-Version, Vertrag 4.4).
+     *
+     * @deprecated Use badgeTone() instead.
+     */
+    public function badgeVariant(mixed $row): string
+    {
+        return $this->badgeTone($row);
     }
 
     public function hasCell(): bool

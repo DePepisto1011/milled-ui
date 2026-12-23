@@ -5,7 +5,7 @@
     Warum: Ein Agent ruft oft viele Werkzeuge nacheinander auf; so dominiert die Liste die Antwort nicht.
 
     Props:
-      count  Anzahl der Aufrufe für die Standard-Überschrift „3 Werkzeuge verwendet“
+      count  Anzahl der Aufrufe für die Standard-Überschrift „3 Werkzeuge verwendet“ (Einzahl bei 1)
       title  eigene Überschrift statt des Standards
       open   true = aufgeklappt (Standard: zugeklappt)
     Slots:
@@ -14,17 +14,18 @@
 @props(['count' => null, 'title' => null, 'open' => false])
 
 @php
+    $open = \Milled\Props::bool($open);
     $id = \Milled\Milled::id('toolgroup', $attributes).'-content';
-    $text = $title ?? ($count !== null ? __('milled::milled.ai.tools_used', ['count' => $count]) : __('milled::milled.ai.tools_used', ['count' => '']));
+    $text = $title ?? ($count !== null ? trans_choice('milled::milled.ai.tools_used_count', (int) $count, ['count' => (int) $count]) : __('milled::milled.ai.tools_used_plain'));
 @endphp
 
-<div {{ $attributes->class('milled-tool-group') }} x-data="{ open: @js((bool) $open) }">
-    <button type="button" class="milled-reasoning__trigger" aria-controls="{{ $id }}" aria-expanded="{{ $open ? 'true' : 'false' }}" x-bind:aria-expanded="open ? 'true' : 'false'" x-on:click="open = !open">
-        <milled:icon name="wrench-screwdriver" class="size-4" />
-        <span>{{ trim($text) }}</span>
-        <milled:icon name="chevron-down" class="size-4 milled-collapse-chevron" />
+<div {{ $attributes->class('milled-tool-group') }} x-data="{ open: @js($open) }">
+    <button type="button" class="milled-tool-group__trigger" aria-controls="{{ $id }}" aria-expanded="{{ $open ? 'true' : 'false' }}" x-bind:aria-expanded="open ? 'true' : 'false'" x-on:click="open = !open">
+        <milled:icon name="wrench-screwdriver" />
+        <span>{{ $text }}</span>
+        <milled:icon name="chevron-down" class="milled-collapse-chevron" />
     </button>
-    <div id="{{ $id }}" class="milled-tool-group__content" x-show="open" @unless ($open) style="display: none" @endunless>
+    <div id="{{ $id }}" class="milled-tool-group__content" x-bind:hidden="!open" @unless ($open) hidden @endunless>
         {{ $slot }}
     </div>
 </div>

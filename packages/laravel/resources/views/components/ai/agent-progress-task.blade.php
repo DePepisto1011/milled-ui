@@ -4,7 +4,8 @@
     Was: Statusmarke mit Verbindungslinie, Titel, optional Beschreibung und eine Zeitangabe rechts. Darunter können Auswahlmöglichkeiten
          (actions) und weiterer Inhalt (detail) stehen.
     Warum: Läuft der Plan nicht mehr (stopped oder error), erscheint eine laufende Aufgabe als "nicht beendet" statt als laufend.
-           Jede Aufgabe beginnt für Screenreader mit ihrem Zustand; der Plan sagt Änderungen einmal an.
+           Jede Aufgabe beginnt für Screenreader mit ihrem Zustand; der Plan sagt Änderungen einmal an. Die aktuelle Aufgabe trägt
+           aria-current="step" (gebunden an den Plan, übersteht ein Livewire-Update).
 
     Props:
       title         Titel der Aufgabe (Pflicht)
@@ -12,7 +13,8 @@
       loader        Ladeanimation, solange die Aufgabe läuft: eine der Varianten von <milled:loader>, z. B. scan beim Lesen, grid beim
                     Analysieren, shuffle beim Ordnen, wave beim Zuhören (Standard: der einfache Ladekreis)
       description   Zusatztext unter dem Titel oder der Grund eines Fehlers
-      status        pending | active | complete | error | skipped | requires-action (Standard: pending; running gilt wie active)
+      status        pending | running | done | error | skipped | awaiting-input (Standard: pending). Veraltet, gelten noch eine
+                    Minor-Version: active (= running), complete (= done), requires-action (= awaiting-input)
       elapsed       Dauer rechts, z. B. "12 s"
       meta          Angabe rechts statt der Dauer, z. B. "12 s · 3 Dateien"
     Slots:
@@ -22,28 +24,27 @@
 @props(['title', 'activeLabel' => null, 'loader' => null, 'description' => null, 'status' => 'pending', 'elapsed' => null, 'meta' => null])
 
 @php
-    $status = $status === 'running' ? 'active' : $status;
-    $status = in_array($status, ['pending', 'active', 'complete', 'error', 'skipped', 'requires-action'], true) ? $status : 'pending';
-    $shownTitle = ($status === 'active' && $activeLabel) ? $activeLabel : $title;
+    $aliases = ['active' => 'running', 'complete' => 'done', 'requires-action' => 'awaiting-input'];
+    if (is_string($status) && isset($aliases[$status])) {
+        \Milled\Props::deprecated('status="'.$status.'"', 'status="'.$aliases[$status].'"');
+    }
+    $status = \Milled\Props::status($status, ['pending', 'running', 'done', 'error', 'skipped', 'awaiting-input'], 'pending', $aliases);
+    $shownTitle = ($status === 'running' && $activeLabel) ? $activeLabel : $title;
     $meta = $meta ?? $elapsed;
-    $label = __('milled::milled.ai.task_'.str_replace('-', '_', $status));
+    $words = ['pending' => 'task_pending', 'running' => 'task_active', 'done' => 'task_complete', 'error' => 'task_error', 'skipped' => 'task_skipped', 'awaiting-input' => 'task_requires_action'];
+    $label = __('milled::milled.ai.'.$words[$status]);
+    $marks = ['done' => 'check-circle', 'error' => 'x-circle', 'skipped' => 'minus-circle', 'awaiting-input' => 'hand-raised'];
 @endphp
 
-<li {{ $attributes->class(['milled-agent__task', "milled-agent__task--{$status}"]) }} data-status="{{ $status }}" data-title="{{ $shownTitle }}" data-label="{{ $label }}">
+<li {{ $attributes->class(['milled-agent__task', "milled-agent__task--{$status}"]) }} data-status="{{ $status }}" data-title="{{ $shownTitle }}" data-label="{{ $label }}" x-bind:aria-current="typeof isCurrent === 'function' && isCurrent($el) ? 'step' : null">
     <span class="milled-agent__mark" aria-hidden="true">
-        @if ($status === 'active')
+        @if ($status === 'running')
             <span class="milled-agent__mark-live">
-                @if ($loader)<milled:loader :variant="$loader" size="sm" />@else<span class="milled-cot__spinner"></span>@endif
+                @if ($loader)<milled:loader :variant="$loader" size="sm" :live="false" />@else<span class="milled-cot__spinner"></span>@endif
             </span>
-            <span class="milled-agent__mark-paused"><milled:icon name="pause-circle" variant="mini" class="size-5" /></span>
-        @elseif ($status === 'complete')
-            <milled:icon name="check-circle" variant="mini" class="size-5" />
-        @elseif ($status === 'error')
-            <milled:icon name="x-circle" variant="mini" class="size-5" />
-        @elseif ($status === 'skipped')
-            <milled:icon name="minus-circle" variant="mini" class="size-5" />
-        @elseif ($status === 'requires-action')
-            <milled:icon name="hand-raised" variant="mini" class="size-5" />
+            <span class="milled-agent__mark-paused"><milled:icon name="pause-circle" variant="mini" /></span>
+        @elseif (isset($marks[$status]))
+            <milled:icon :name="$marks[$status]" variant="mini" />
         @else
             <span class="milled-cot__ring"></span>
         @endif
@@ -51,7 +52,7 @@
     <span class="milled-agent__task-body">
         <span class="milled-agent__task-title">
             <span class="milled-sr-only milled-agent__st-live">{{ $label }}: </span>
-            @if ($status === 'active')<span class="milled-sr-only milled-agent__st-paused">{{ __('milled::milled.ai.task_interrupted') }}: </span>@endif
+            @if ($status === 'running')<span class="milled-sr-only milled-agent__st-paused">{{ __('milled::milled.ai.task_interrupted') }}: </span>@endif
             {{ $shownTitle }}
         </span>
         @if ($description)<span class="milled-agent__task-description">{{ $description }}</span>@endif

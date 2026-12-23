@@ -92,6 +92,13 @@ const STATUS_CHECKS = ['danger', 'success', 'info', 'warning'].flatMap((status) 
     [`${status}-contrast`, [status], 4.5],
 ]);
 
+const CODE_CHECKS = ['text', 'string', 'comment', 'keyword', 'tag', 'attr', 'number', 'function', 'variable'].map((part) => [`code-${part}`, ['code-bg'], 4.5]);
+
+test('theme.css: Code-Farben (Sprach-Einfärbung) erreichen 4,5 : 1 auf dem Code-Hintergrund in Frost und Graphite', () => {
+    assert.deepEqual(violations(resolve(frost), CODE_CHECKS), []);
+    assert.deepEqual(violations(resolve(graphite), CODE_CHECKS), []);
+});
+
 test('theme.css Frost: Text-, Status- und Fokus-Kontraste', () => {
     assert.deepEqual(violations(resolve(frost), [...TEXT_CHECKS, ...STATUS_CHECKS, ...UI_CHECKS]), []);
 });

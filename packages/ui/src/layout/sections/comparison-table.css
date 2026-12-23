@@ -1,9 +1,11 @@
-/* Milled – comparison table */
+/* Milled - comparison table */
 
-/* ===== Vergleichstabelle ===== */
+/* ===== Vergleichstabelle =====
+   Kartenfläche wie die übrigen Sektionskarten (C7-11): surface, line, Radius card, Elevation 1. */
 .milled-compare {
-    /* Nie breiter als der Platz; die Tabelle scrollt dann in sich. position: relative hält auch unsichtbare,
-       absolut positionierte Texte (milled-sr-only) im Scrollbereich, sonst verbreitern sie die ganze Seite */
+    /* Nie breiter als der Platz; die Tabelle scrollt dann in sich (per Tastatur über tabindex="0", Fokus-Ring aus base.css).
+       position: relative hält auch unsichtbare, absolut positionierte Texte (milled-sr-only) im Scrollbereich, sonst verbreitern
+       sie die ganze Seite */
     position: relative;
     min-width: 0;
     max-width: 100%;
@@ -11,17 +13,20 @@
     background: var(--color-milled-surface);
     border: 1px solid var(--color-milled-line);
     border-radius: var(--radius-milled-card);
+    box-shadow: var(--shadow-milled-1);
 }
 
 .milled-compare table {
     width: 100%;
-    font-size: 0.875rem;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     border-collapse: collapse;
 }
 
+/* Zellen 12 / 20 im Raster (C7-06): Zeilenhöhe 44 bei einzeiligem Text */
 .milled-compare th,
 .milled-compare td {
-    padding: 0.875rem 1.25rem;
+    padding: var(--milled-space-3) var(--milled-space-5);
     text-align: center;
     border-bottom: 1px solid var(--color-milled-line);
 }
@@ -32,28 +37,42 @@
 }
 
 .milled-compare thead th {
-    font-weight: 600;
+    font-weight: var(--font-weight-milled-semibold);
 }
 
-.milled-compare tbody tr:last-child td {
+/* Zeilenkopf in normaler Schrift (C7-05, statt Utility im Blade) */
+.milled-compare tbody th {
+    font-weight: var(--font-weight-milled-regular);
+}
+
+.milled-compare tbody tr:last-child :is(th, td) {
     border-bottom: 0;
 }
 
-/* inline-block: Tailwinds Grundstil macht SVGs zu Blöcken, dann würde text-align: center nicht mehr zentrieren */
+/* Hervorgehobene Spalte (Prop featured, C7-07): Fläche primary-subtle; Kopf in primary-text (Frost 4,95 : 1, Graphite 5,85 : 1) */
+.milled-compare__col--featured {
+    background: var(--color-milled-primary-subtle);
+}
+
+.milled-compare thead .milled-compare__col--featured {
+    color: var(--color-milled-primary-text);
+}
+
+/* inline-block: Tailwinds Grundstil macht SVGs zu Blöcken, dann würde text-align: center nicht mehr zentrieren.
+   Symbole 20 auf neutraler Fläche in *-text bzw. muted (Guidelines 5.1) */
 .milled-compare__yes,
 .milled-compare__no {
+    --milled-icon-size: var(--milled-icon-lg);
     display: inline-block;
     vertical-align: middle;
 }
 
 .milled-compare__yes {
-    width: 1.125rem;
-    height: 1.125rem;
-    color: var(--color-milled-success);
+    color: var(--color-milled-success-text);
 }
 
+/* Strich = einzige Information "nicht enthalten": muted statt line-strong (C7-03); Frost #65645d auf #fff 5,94 : 1,
+   Graphite #a3a199 auf #19191d 6,77 : 1 (vorher 1,98 / 1,63 : 1) */
 .milled-compare__no {
-    width: 1.125rem;
-    height: 1.125rem;
-    color: var(--color-milled-line-strong);
+    color: var(--color-milled-muted);
 }

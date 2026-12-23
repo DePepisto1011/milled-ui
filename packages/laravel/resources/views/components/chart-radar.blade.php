@@ -24,6 +24,11 @@
 @props(['data' => [], 'labels' => [], 'height' => 300, 'label' => __('milled::milled.chart.label'), 'legend' => true, 'unit' => '', 'animate' => true, 'tooltip' => true, 'dots' => false, 'stroke' => 2, 'max' => null, 'levels' => 4, 'fill' => true, 'palette' => ''])
 
 @php
+    $animate = \Milled\Props::bool($animate);
+    $tooltip = \Milled\Props::bool($tooltip);
+    $legend = \Milled\Props::bool($legend);
+    $dots = \Milled\Props::bool($dots);
+    $fill = \Milled\Props::bool($fill);
     $isFlat = is_array($data) && count($data) > 0 && ! is_array(reset($data));
     $series = $isFlat ? [$label => array_values($data)] : collect((array) $data)->map(fn ($values) => array_values((array) $values))->all();
     $count = collect($series)->map(fn ($values) => count($values))->max() ?? 0;
@@ -70,7 +75,7 @@
     @endphp
 
     {{-- Mit Tooltip fokussierbar: Pfeile drehen die aktive Achse (Befund C5-22); den Namen liefert die Beschriftung der Datentabelle --}}
-    <figure @if ($animate || $tipOn) x-data="milledChart(@js(['animate' => (bool) $animate]))" @endif @if ($tipOn) data-milled-chart-tip="{{ json_encode($tip) }}" x-bind:data-hover="active !== null" tabindex="0" x-on:keydown="key($event)" x-on:blur="leave()" @endif aria-labelledby="{{ $uid }}-caption" style="--milled-chart-stroke: {{ (float) $stroke }}; {{ $palette }}" {{ $attributes->class(['milled-chart', 'milled-chart--radar', 'milled-chart--dots' => $dots]) }}>
+    <figure @if ($animate || $tipOn) x-data="milledChart(@js(['animate' => $animate]))" @endif @if ($tipOn) data-milled-chart-tip="{{ json_encode($tip) }}" x-bind:data-hover="active !== null" tabindex="0" x-on:keydown="key($event)" x-on:blur="leave()" @endif aria-labelledby="{{ $uid }}-caption" style="--milled-chart-stroke: {{ (float) $stroke }}; {{ $palette }}" {{ $attributes->class(['milled-chart', 'milled-chart--radar', 'milled-chart--dots' => $dots]) }}>
         <svg @if ($tipOn) x-ref="svg" x-on:pointermove="moveRadar($event)" x-on:pointerdown="moveRadar($event)" x-on:pointerleave="leave()" @endif viewBox="0 0 {{ $width }} {{ $viewHeight }}" aria-hidden="true" class="milled-chart__svg--fixed" style="--milled-chart-max: {{ $width }}px; --milled-chart-origin: {{ $cx }}px {{ $cy }}px">
             {{-- Netz: Ringe, Speichen, Werte an der senkrechten Achse --}}
             @for ($l = 1; $l <= $levels; $l++)

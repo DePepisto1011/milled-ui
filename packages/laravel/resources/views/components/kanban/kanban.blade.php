@@ -41,7 +41,7 @@
 @props(['editable' => false])
 
 @php
-    $editable = filter_var($editable, FILTER_VALIDATE_BOOLEAN);
+    $editable = \Milled\Props::bool($editable);
 
     // Ziehen und Tastatur-Verschieben: fuer beide Varianten gleich
     $drag = new \Illuminate\View\ComponentAttributeBag([

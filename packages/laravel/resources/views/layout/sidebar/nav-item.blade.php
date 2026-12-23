@@ -12,17 +12,19 @@
       current        true = aktuelle Seite (weiße Pille, aria-current); weglassen = automatisch erkennen
       active         Alte Schreibweise von current (gleiche Wirkung)
       badge          kleine Zahl oder Text rechts (optional)
-      badge-color    primary | accent | neutral | success | warning | danger (Standard: primary)
+      badge-tone     primary | accent | neutral | info | success | warning | danger (Standard: primary)
+      badge-color    veraltet, alter Name für badge-tone (gilt noch eine Minor-Version)
       badge-variant  solid (getönte Fläche) | outline (nur Rahmen) (Standard: solid)
       badge-label    Text für Screenreader, wenn badge=true nur einen Punkt zeigt (Standard: Neu)
       disabled       true = nicht bedienbar
     Slots:
       default  Beschriftung
 --}}
-@props(['href' => null, 'icon' => null, 'iconTrailing' => null, 'current' => null, 'active' => null, 'badge' => null, 'badgeColor' => 'primary', 'badgeVariant' => 'solid', 'badgeLabel' => null, 'disabled' => false])
+@props(['href' => null, 'icon' => null, 'iconTrailing' => null, 'current' => null, 'active' => null, 'badge' => null, 'badgeTone' => null, 'badgeColor' => null, 'badgeVariant' => 'solid', 'badgeLabel' => null, 'disabled' => false])
 
 @php
-    $badgeColor = in_array($badgeColor, ['primary', 'accent', 'neutral', 'info', 'success', 'warning', 'danger'], true) ? $badgeColor : 'primary';
+    // badge-tone ist die Farbe, badge-variant die Form (solid, outline); badge-color ist der alte Name für badge-tone (Befund C4-33)
+    $badgeTone = \Milled\Props::toneOr($badgeTone, $badgeColor, 'badge-color', 'primary');
     $badgeVariant = $badgeVariant === 'outline' ? 'outline' : 'solid';
 
     // Aktuell: ausdrücklich gesetzt (current/active) oder die Adresse des Eintrags entspricht der aufgerufenen Seite
@@ -30,7 +32,8 @@
     if ($isCurrent === null && $href && ! str_starts_with($href, '#') && ! str_starts_with($href, 'javascript:')) {
         $isCurrent = rtrim(request()->url(), '/') === rtrim(url($href), '/');
     }
-    $isCurrent = (bool) $isCurrent;
+    $isCurrent = \Milled\Props::bool($isCurrent);
+    $disabled = \Milled\Props::bool($disabled);
 
     $classes = \Illuminate\Support\Arr::toCssClasses(['milled-nav-item', 'milled-nav-item--disabled' => $disabled]);
 
@@ -52,9 +55,9 @@
     @if ($badge !== null && $badge !== false)
         @if ($badge === true)
             {{-- Punkt ohne Text: die Bedeutung steht für Screenreader in badge-label (Befund C4-31) --}}
-            <span class="milled-nav-item__badge milled-nav-item__badge--dot milled-nav-item__badge--{{ $badgeColor }} milled-nav-item__badge--{{ $badgeVariant }}"><span class="milled-sr-only">{{ $badgeLabel ?? __('milled::milled.common.new') }}</span></span>
+            <span class="milled-nav-item__badge milled-nav-item__badge--dot milled-nav-item__badge--tone-{{ $badgeTone }} milled-nav-item__badge--{{ $badgeVariant }}"><span class="milled-sr-only">{{ $badgeLabel ?? __('milled::milled.common.new') }}</span></span>
         @else
-            <span class="milled-nav-item__badge milled-nav-item__badge--{{ $badgeColor }} milled-nav-item__badge--{{ $badgeVariant }}">{{ $badge }}</span>
+            <span class="milled-nav-item__badge milled-nav-item__badge--tone-{{ $badgeTone }} milled-nav-item__badge--{{ $badgeVariant }}">{{ $badge }}</span>
         @endif
     @endif
     @if ($iconTrailing)<milled:icon :name="$iconTrailing" class="milled-nav-item__icon milled-nav-item__icon--trailing" />@endif

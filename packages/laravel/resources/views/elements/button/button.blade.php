@@ -30,7 +30,7 @@
 
 @php
     $variant = in_array($variant, ['primary', 'accent', 'secondary', 'outline', 'outline-danger', 'ghost', 'danger'], true) ? $variant : 'primary';
-    $size = in_array($size, ['xs', 'sm', 'md', 'lg', 'xl'], true) ? $size : 'md';
+    $size = \Milled\Props::size($size, 'md');
     $hover = in_array($hover, ['default', 'fill'], true) ? $hover : 'default';
     $icon = \Milled\Props::bool($icon);
     $loading = \Milled\Props::bool($loading);

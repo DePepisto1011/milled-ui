@@ -38,7 +38,7 @@
      zwischen Menü-Knopf und Menü, die Seite dahinter scrollt nicht, Esc schließt und der Fokus geht zurück auf den Knopf.
      Oberkante des Overlays = Unterkante der Leiste (beim Öffnen, Scrollen und Ändern der Fenstergröße nachgeführt). --}}
 <header
-    x-data="milledSiteHeader({ floating: @js((bool) $floating), overlay: @js((bool) $teleportTarget), menu: @js($menuId) })"
+    x-data="milledSiteHeader({ floating: @js(\Milled\Props::bool($floating)), overlay: @js((bool) $teleportTarget), menu: @js($menuId) })"
     @if ($floating) x-bind:data-scrolled="scrolled ? 'true' : 'false'" @endif
     @if ($teleportTarget) x-on:resize.window.passive="onResize()" @endif
     @if ($floating || $teleportTarget) x-on:scroll.window.passive="onScroll()" @endif

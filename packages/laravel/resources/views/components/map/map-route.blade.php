@@ -20,4 +20,4 @@
     $safe = preg_match('/^[#a-zA-Z0-9(),.%\s\-\/_]+$/', (string) $color) ? $color : null;
 @endphp
 
-<div hidden data-milled-map-item="route" @if (filled($label)) data-label="{{ $label }}" @endif data-coordinates="{{ json_encode($points) }}" data-width="{{ (float) $width }}" data-opacity="{{ (float) $opacity }}" data-dashed="{{ filter_var($dashed, FILTER_VALIDATE_BOOLEAN) ? 'true' : 'false' }}" @if ($safe) data-color="{{ $safe }}" @endif></div>
+<div hidden data-milled-map-item="route" @if (filled($label)) data-label="{{ $label }}" @endif data-coordinates="{{ json_encode($points) }}" data-width="{{ (float) $width }}" data-opacity="{{ (float) $opacity }}" data-dashed="{{ \Milled\Props::bool($dashed) ? 'true' : 'false' }}" @if ($safe) data-color="{{ $safe }}" @endif></div>

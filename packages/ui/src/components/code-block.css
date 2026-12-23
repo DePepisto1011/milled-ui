@@ -199,18 +199,15 @@
 }
 
 /*
- * Palette der Sprach-Einfärbung (Code-Theme = eigene Primitive, Guidelines 5.1): Kontrast mindestens 4,5:1 auf dem hellen
- * (#faf9f6) und dem dunklen Code-Hintergrund (#151518). light-dark() wählt nach dem color-scheme der Theme-Wurzel
- * (theme.css setzt es für Frost und Graphite und für alle Dunkel-Schalter); so braucht es keine eigenen Theme-Selektoren mehr.
- * Ziel (Befund C5-70): dieselben Werte als --color-milled-code-* in theme.css je Theme.
+ * Palette der Sprach-Einfärbung: --color-milled-code-* aus theme.css (je Theme, mindestens 4,5 : 1 auf code-bg, Befund C5-70).
  */
 .milled-code {
-    --milled-code-keyword: light-dark(#6d28d9, #c4b5fd);
-    --milled-code-tag: light-dark(#be123c, #fda4af);
-    --milled-code-attr: light-dark(#b45309, #fcd34d);
-    --milled-code-number: light-dark(#9a3412, #fdba74);
-    --milled-code-function: light-dark(#1d4ed8, #93c5fd);
-    --milled-code-variable: light-dark(#0e7490, #67e8f9);
+    --milled-code-keyword: var(--color-milled-code-keyword);
+    --milled-code-tag: var(--color-milled-code-tag);
+    --milled-code-attr: var(--color-milled-code-attr);
+    --milled-code-number: var(--color-milled-code-number);
+    --milled-code-function: var(--color-milled-code-function);
+    --milled-code-variable: var(--color-milled-code-variable);
 }
 
 .milled-code__string {

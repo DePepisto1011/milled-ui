@@ -198,13 +198,13 @@ button.milled-nav-item {
 }
 
 /* Badge-Farben: solid = getönte Fläche, outline = nur Rahmen */
-.milled-nav-item__badge--primary { color: var(--color-milled-primary-text); --milled-nav-badge-bg: var(--color-milled-primary-subtle); }
-.milled-nav-item__badge--neutral { color: var(--color-milled-muted); --milled-nav-badge-bg: var(--color-milled-active); }
-.milled-nav-item__badge--accent { color: var(--color-milled-accent-text); --milled-nav-badge-bg: var(--color-milled-accent-subtle); }
-.milled-nav-item__badge--info { color: var(--color-milled-info-text); --milled-nav-badge-bg: var(--color-milled-info-subtle); }
-.milled-nav-item__badge--success { color: var(--color-milled-success-text); --milled-nav-badge-bg: var(--color-milled-success-subtle); }
-.milled-nav-item__badge--warning { color: var(--color-milled-warning-text); --milled-nav-badge-bg: var(--color-milled-warning-subtle); }
-.milled-nav-item__badge--danger { color: var(--color-milled-danger-text); --milled-nav-badge-bg: var(--color-milled-danger-subtle); }
+.milled-nav-item__badge--tone-primary { color: var(--color-milled-primary-text); --milled-nav-badge-bg: var(--color-milled-primary-subtle); }
+.milled-nav-item__badge--tone-neutral { color: var(--color-milled-muted); --milled-nav-badge-bg: var(--color-milled-active); }
+.milled-nav-item__badge--tone-accent { color: var(--color-milled-accent-text); --milled-nav-badge-bg: var(--color-milled-accent-subtle); }
+.milled-nav-item__badge--tone-info { color: var(--color-milled-info-text); --milled-nav-badge-bg: var(--color-milled-info-subtle); }
+.milled-nav-item__badge--tone-success { color: var(--color-milled-success-text); --milled-nav-badge-bg: var(--color-milled-success-subtle); }
+.milled-nav-item__badge--tone-warning { color: var(--color-milled-warning-text); --milled-nav-badge-bg: var(--color-milled-warning-subtle); }
+.milled-nav-item__badge--tone-danger { color: var(--color-milled-danger-text); --milled-nav-badge-bg: var(--color-milled-danger-subtle); }
 
 .milled-nav-item__badge--outline {
     --milled-nav-badge-bg: transparent;

@@ -105,7 +105,7 @@
                         @if ($column->hasCell())
                             {{ $column->cellHtml($row) }}
                         @elseif ($column->hasBadge())
-                            <milled:badge :variant="$column->badgeVariant($row)" :dot="true">{{ $column->text($row) }}</milled:badge>
+                            <milled:badge :tone="$column->badgeTone($row)" :dot="true">{{ $column->text($row) }}</milled:badge>
                         @else
                             {{ $column->text($row) }}
                         @endif

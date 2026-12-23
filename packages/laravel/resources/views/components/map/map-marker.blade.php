@@ -26,7 +26,7 @@
 @php
     $safe = fn ($value) => preg_match('/^[#a-zA-Z0-9(),.%\s\-\/_]+$/', (string) $value) ? $value : null;
     $accessibleName = $name ?? $label ?? $tooltip ?? __('milled::milled.map.place');
-    $flag = fn ($value) => filter_var($value, FILTER_VALIDATE_BOOLEAN) ? 'true' : 'false';
+    $flag = fn ($value) => \Milled\Props::bool($value) ? 'true' : 'false';
 @endphp
 
 <div hidden data-milled-map-item="marker" data-lat="{{ (float) $latitude }}" data-lng="{{ (float) $longitude }}" data-name="{{ $accessibleName }}" data-label-position="{{ $labelPosition === 'top' ? 'top' : 'bottom' }}" data-pulse="{{ $flag($pulse) }}" data-open="{{ $flag($open) }}" data-close-button="{{ $flag($closeButton) }}" data-draggable="{{ $flag($draggable) }}" @if ($safe($color)) data-color="{{ $safe($color) }}" @endif @if ($safe($ringColor)) data-ring="{{ $safe($ringColor) }}" @endif>

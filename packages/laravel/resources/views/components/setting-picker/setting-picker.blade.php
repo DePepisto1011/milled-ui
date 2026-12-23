@@ -30,7 +30,7 @@
     $inner = $attributes->filter(fn ($v, $k) => ! preg_match('/^(wire:|x-|@|:)/', $k) && $k !== 'class');
     // Werte landen in einer CSS-Variablen: Zeichen, die die Deklaration beenden könnten, werden entfernt
     $cssValue = fn ($value) => trim(str_replace([';', '{', '}'], '', (string) $value));
-    $clientItems = collect($items)->map(fn ($o) => ['value' => (string) $o['value'], 'label' => $o['label'], 'disabled' => (bool) ($o['disabled'] ?? false)])->all();
+    $clientItems = collect($items)->map(fn ($o) => ['value' => (string) $o['value'], 'label' => $o['label'], 'disabled' => \Milled\Props::bool($o['disabled'] ?? false)])->all();
 @endphp
 
 <div
@@ -98,7 +98,7 @@
                 >
                     <milled:setting-swatch :option="$option" />
                     <span class="milled-setting__option-text">
-                        <span class="milled-setting__option-label" @if (! empty($option['font'])) style="--milled-swatch-font: {{ $cssValue($option['font']) }}" @endif>{{ $option['label'] }}@if (! empty($option['badge'])) <milled:badge variant="accent" size="sm">{{ $option['badge'] }}</milled:badge>@endif</span>
+                        <span class="milled-setting__option-label" @if (! empty($option['font'])) style="--milled-swatch-font: {{ $cssValue($option['font']) }}" @endif>{{ $option['label'] }}@if (! empty($option['badge'])) <milled:badge tone="accent" size="sm">{{ $option['badge'] }}</milled:badge>@endif</span>
                         @if (! empty($option['description']))<span class="milled-setting__option-description">{{ $option['description'] }}</span>@endif
                     </span>
                     {{-- @js statt eines HTML-maskierten JS-Strings: Werte mit Apostroph (O'Neil) bleiben gültig (Audit C2-73) --}}

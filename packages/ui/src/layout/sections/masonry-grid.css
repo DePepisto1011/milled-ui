@@ -1,15 +1,16 @@
-/* Milled – masonry grid */
+/* Milled - masonry grid */
 
-/* CSS-Spalten: column-width ist die kleinste Spaltenbreite, column-count die höchste Anzahl; der Browser wählt nach der Breite des Rasters */
+/* CSS-Spalten: column-width ist die kleinste Spaltenbreite, column-count die höchste Anzahl; der Browser wählt nach der Breite des Rasters.
+   Abstand ohne Angabe 16 (--milled-space-4, C7-34); min und gap prüft das Blade, bevor sie im style-Attribut landen */
 .milled-masonry {
     column-width: var(--milled-masonry-min, 16rem);
     column-count: var(--milled-masonry-columns, 3);
-    column-gap: var(--milled-masonry-gap, 1rem);
+    column-gap: var(--milled-masonry-gap, var(--milled-space-4));
 }
 
 /* Jede Kachel bleibt ganz in einer Spalte und hat unten den Abstand zur nächsten */
 .milled-masonry > * {
-    margin: 0 0 var(--milled-masonry-gap, 1rem);
+    margin: 0 0 var(--milled-masonry-gap, var(--milled-space-4));
     break-inside: avoid;
 }
 

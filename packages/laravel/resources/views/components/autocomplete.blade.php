@@ -52,7 +52,7 @@
     // ohne Adresse gibt es nichts zu holen
     $filter = $filter === 'remote' && ! $url ? 'client' : $filter;
     // Größe und Variante wie beim Input (Audit C2-31); base ist der ältere Name für md
-    $size = in_array($size, ['xs', 'sm', 'md', 'lg', 'xl'], true) ? $size : 'md';
+    $size = \Milled\Props::size($size, 'md');
     $variant = $variant === 'outline' ? 'outline' : 'filled';
     // Ansage der Trefferzahl (Audit C2-29)
     $messages = ['empty' => $empty, 'one' => __('milled::milled.autocomplete.one'), 'many' => __('milled::milled.autocomplete.many')];

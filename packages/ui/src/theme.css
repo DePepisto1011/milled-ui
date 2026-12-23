@@ -21,6 +21,12 @@
     --color-milled-code-text: #276b61; /* normaler Code */
     --color-milled-code-string: #0f766e; /* Strings und @-Regeln */
     --color-milled-code-comment: #65645d; /* Kommentare */
+    --color-milled-code-keyword: #6d28d9;
+    --color-milled-code-tag: #be123c;
+    --color-milled-code-attr: #b45309;
+    --color-milled-code-number: #9a3412;
+    --color-milled-code-function: #1d4ed8;
+    --color-milled-code-variable: #0e7490;
     --color-milled-ink: #111114; /* Haupttext */
     --color-milled-muted: #65645d; /* Nebentext, Beschriftungen */
 
@@ -297,6 +303,12 @@
     --color-milled-code-text: #276b61;
     --color-milled-code-string: #0f766e;
     --color-milled-code-comment: #65645d;
+    --color-milled-code-keyword: #6d28d9;
+    --color-milled-code-tag: #be123c;
+    --color-milled-code-attr: #b45309;
+    --color-milled-code-number: #9a3412;
+    --color-milled-code-function: #1d4ed8;
+    --color-milled-code-variable: #0e7490;
     --color-milled-ink: #111114;
     --color-milled-muted: #65645d;
     --color-milled-primary: #2f7f73;
@@ -376,6 +388,12 @@
     --color-milled-code-text: #7cc4b8;
     --color-milled-code-string: #2dd4bf;
     --color-milled-code-comment: #9a988f;
+    --color-milled-code-keyword: #c4b5fd;
+    --color-milled-code-tag: #fda4af;
+    --color-milled-code-attr: #fcd34d;
+    --color-milled-code-number: #fdba74;
+    --color-milled-code-function: #93c5fd;
+    --color-milled-code-variable: #67e8f9;
     --color-milled-ink: #f4f3ef;
     --color-milled-muted: #a3a199;
     --color-milled-primary: #5fb3a5;

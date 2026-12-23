@@ -133,6 +133,40 @@
       - Neue Props dokumentieren (Welle 7).
     - **Pixelvergleich:** Header 56px verschiebt alle Seiten. Geprüft: Docs Table, Analytics, Shop-Navigation, Modal, Dropdown, Card, Tabs; keine Fehler gefunden.
     - **Tests:** JS 330 bestanden, 1 todo. Pest 747 bestanden, 2 übersprungen.
+  - **WICHTIG zur Sichtprüfung (23.12.):** Die Seite lädt die gebaute CSS aus `public/build`, nicht den Vite-Dev-Server, obwohl `public/hot` existiert. Vor jedem Pixelvergleich und nach jeder Welle muss `npm run build` laufen.
+    - Welle 5 wurde ohne Build verglichen. Der Vergleich Welle 5 → 6 lief danach mit Build auf beiden Seiten: Tabelle, Modal und Dropdown sind gleich geblieben, also hat Welle 5 dort nichts kaputt gemacht.
+    - Beim stash -u stört `storage/framework/vite.down` (Laufzeitdatei des Dev-Servers): pop bricht ab und behält den Stash. Inhalt danach immer per `git hash-object` prüfen.
+  - **Welle 6 (KI, Seitenbausteine, Prop-Taxonomie) erledigt:**
+    - **Zentral (Haupt-Agent):**
+      - `Milled\Props::size/tone/toneOr/status/deprecated`: alte Namen gelten als Alias, Hinweis nur im Debug-Log.
+      - Tokens `--color-milled-code-keyword/-tag/-attr/-number/-function/-variable` je Theme, mit Kontrasttest ≥ 4,5 : 1 auf code-bg.
+      - Galerie Preise und Docs Pricing mit `discount="-20 %"`; der Rabatt war nach der Umstellung verschwunden.
+    - **KI (Agent):** alle C6-Befunde.
+      - Teilweise: C6-08 (chat-loader live muss in chat-conversation selbst gesetzt werden) und C6-22 (Tooltip-Prop describe=false fehlt).
+      - Status nach Vertrag 4.3: chat-tool `state` → `status`; output-denied wird skipped.
+      - loader `color` → `tone`.
+      - Neuer Helfer `focusAfterHide` in lib/focus.js; lib/attachment.js; milledAttachment und milledAttachmentGroup registriert.
+      - Fehler behoben: Die chat-tool-Freigabeknöpfe gaben `@js` wörtlich aus.
+    - **Seitenbausteine (Agent):** alle C7-Befunde außer C7-35 (Doku).
+      - Neue `section.css` mit `.milled-section` (64/96/144) und Sektionskopf über die Props overline/title/description/level.
+      - `level` überall, tone über Props, Kartenflächen einheitlich, Hero mit Display-Typo.
+      - SEO: Canonical, hreflang, OG/Twitter.
+      - Preis-Währung nach Sprache („19 €“ in de), Rabatt nur noch über Prop `discount`.
+    - **Prop-Taxonomie (Agent):**
+      - alert tone/variant, badge, progress und progress-card tone, toggle tone und md, size base/default → md (Props::size überall), timeline-item status (active → running), status-item tone, badge-tone an nav-link/mobile-nav-item/nav-item/nav-group, card category-tone, Column::badgeTone.
+      - Alle Booleans über Props::bool.
+      - Host: 171 Stellen in 52 Views auf die neuen Namen umgestellt. Doku-Texte nennen die Deprecation. Badge-Anker jetzt `#tone`.
+      - Toggle mit freier Farbe: Der Wert wird jetzt geprüft (vorher CSS-Injection möglich).
+    - **Offene Entscheidungen für den Nutzer:**
+      - (1) Status `stopped` (Agent, Reasoning) in Vertrag 4.3 aufnehmen?
+      - (2) chat-attachment: `ready` heißt jetzt „wartet auf Upload“, Standard ist `done`. Das bricht Aufrufe mit ausdrücklichem `status="ready"`.
+      - (3) Alert kennt keinen Ton `neutral`; card/widget `tone="default"` liegt außerhalb der Tonliste; Milled::toast/alert nutzen weiter `variant`.
+    - **Für Welle 7:**
+      - Docs nutzen teils noch alte Props (hero eyebrow-variant, bento tone=sunken|plain, KI-Seiten state=/color=/status=complete).
+      - Neue Config-Schlüssel dokumentieren: milled.seo.canonical_query, theme_color_dark, image_width, image_height.
+      - base.css-Titelliste um `.milled-section__title` und `.milled-bento__title` ergänzen.
+    - **Pixelvergleich (mit Build):** Alert und Badge gleich. Hero mit mehr Luft. Preise mit Währung nach Sprache. KI-Chat mit Text 16px.
+    - **Tests:** JS 347 bestanden, 1 todo. Pest 830 bestanden, 2 übersprungen.
 
 - **Stand 16.12. abends (Aufräumlauf, Map, Card, Hinweise):** Erledigt und committet: Anpassen-Schalter = <milled:switch>; x-milled-dismiss (Esc/Klick aussen) in 10 Komponenten; .milled-panel (Optik schwebender Flaechen); close-button; lib/storage.js; menu-item/command-item ein Element; setting-picker ueberspringt gesperrte Optionen, Modell-Auswahl nutzt lib/select-menu.js (Pille statt Haken); Prompt-Input voice (halten zum Sprechen, Wellenanzeige mit Mikrofonpegel in der Werkzeugzeile); Docs-Gruppe Navigation, Seite heisst Mega-Menü; Map = MapLibre GL + OpenFreeMap (lazy, Hell/Dunkel, Marker/Popup/Route/Arc/Cluster, Handy geprueft); Card zusammengelegt (image, href, inset, container queries; article-card/media-card entfernt; Widget = Huelle um card inset); Badges auf getoenten Karten lesbar; Alert = box/bar/card (callout, alert-card entfernt), Toast = schwebendes Alert; Statusfarben als feste Tokens (info blau, success gruen, warning gelb, danger rot) mit info-Variante bei Badge/Progress/Loader/Sidebar-Badge, Abschnitt auf der Theme-Seite. Installationsanleitung fuer eine andere Herd-Instanz: INSTALLATION.md im Projektstamm.
 - **Noch offen (aus dem Audit):** Icon-Kaestchen in >=10 Varianten vereinheitlichen; Overlay-Basis (Fokusfalle in dialog.js/search.js/command, modal/drawer nahezu gleich); Esc/Klick-aussen in Modal, Drawer, Search, Command, Autocomplete, Sidebar-Flyout, Widget, Navbar, Menu-Toggle, Action-Bar, Map noch mit eigener Logik; Hover-/Aktiv-Toene uneinheitlich; Auswahl-Komponenten abgrenzen (Entscheidungsblock in den Docs); Markierung gewaehlter Eintrag bei Select-Menue/Setting-Picker wie bei der Modell-Auswahl.

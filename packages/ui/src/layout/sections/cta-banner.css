@@ -1,33 +1,47 @@
-/* Milled – cta banner */
+/* Milled - cta banner */
 
-/* ===== CTA-Banner ===== */
+/* ===== CTA-Banner =====
+   Innenabstand 24 auf schmalen Bildschirmen, 40 ab 40rem (C7-15): Bei 320 px bleibt so genug Platz für Titel und Buttons. */
 .milled-cta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
-    padding: 2.5rem;
+    gap: var(--milled-space-6);
+    padding: var(--milled-space-6);
     color: var(--color-milled-primary-contrast);
     background: linear-gradient(135deg, var(--color-milled-primary), var(--color-milled-primary-hover));
     border-radius: var(--radius-milled-card);
 }
 
+@media (min-width: 40rem) {
+    .milled-cta { padding: var(--milled-space-10); }
+}
+
+/* milled-cta--accent: alter Klassenname (vor tone-Modifikatoren), bleibt als Selektor für direkte Nutzung */
+.milled-cta--tone-accent,
 .milled-cta--accent {
     color: var(--color-milled-accent-contrast);
     background: linear-gradient(135deg, var(--color-milled-accent), var(--color-milled-accent-hover));
 }
 
+.milled-cta__body { min-width: 0; }
+
 .milled-cta__title {
     margin: 0;
-    font-size: 1.5rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-size: var(--text-milled-2xl);
+    line-height: var(--text-milled-2xl--line-height);
+    font-weight: var(--font-weight-milled-semibold);
+    letter-spacing: var(--tracking-milled-tight);
+    text-wrap: balance;
+    overflow-wrap: break-word;
 }
 
 .milled-cta__description {
-    margin: 0.375rem 0 0;
-    max-width: 32rem;
+    max-width: 60ch;
+    margin: var(--milled-space-2) 0 0;
+    font-size: var(--text-milled-md);
+    line-height: var(--text-milled-md--line-height);
     /* Ohne opacity (C7-02): *-contrast in voller Deckkraft, am hellen Verlaufsanfang Frost #fff auf #2f7f73 4,8 : 1,
        Graphite #0b1513 auf #5fb3a5 7,5 : 1; zum Verlaufsende (primary-hover) steigt der Kontrast. */
 }
@@ -35,5 +49,5 @@
 .milled-cta__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: var(--milled-space-3);
 }

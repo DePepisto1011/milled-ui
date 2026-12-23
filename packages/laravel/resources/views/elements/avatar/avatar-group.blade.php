@@ -10,7 +10,7 @@
 @props(['extra' => 0, 'size' => null, 'label' => null])
 
 @php
-    $size = in_array($size, ['xs', 'sm', 'md', 'lg', 'xl'], true) ? $size : null;
+    $size = filled($size) ? \Milled\Props::size($size, 'md') : null;
     $extra = max(0, (int) $extra);
 @endphp
 

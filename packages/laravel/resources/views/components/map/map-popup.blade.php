@@ -15,6 +15,6 @@
 --}}
 @props(['latitude', 'longitude', 'name' => null, 'closeButton' => true])
 
-<div hidden data-milled-map-item="popup" data-lat="{{ (float) $latitude }}" data-lng="{{ (float) $longitude }}" data-name="{{ $name }}" data-close-button="{{ filter_var($closeButton, FILTER_VALIDATE_BOOLEAN) ? 'true' : 'false' }}">
+<div hidden data-milled-map-item="popup" data-lat="{{ (float) $latitude }}" data-lng="{{ (float) $longitude }}" data-name="{{ $name }}" data-close-button="{{ \Milled\Props::bool($closeButton) ? 'true' : 'false' }}">
     <div data-part="popup">{{ $slot }}</div>
 </div>

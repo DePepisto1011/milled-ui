@@ -6,7 +6,7 @@
     oder sind absolute Adressen.
 
     Props:
-      ico               Favicon als .ico (Standard: /favicon.ico, wenn vorhanden)
+      ico               Favicon als .ico, 32 × 32 Pixel (Standard: /favicon.ico, wenn vorhanden)
       svg               Favicon als SVG, wird von aktuellen Browsern bevorzugt (Standard: /favicon.svg, wenn vorhanden)
       apple-touch-icon  Symbol für den Home-Bildschirm auf iPhone und iPad, 180 × 180 Pixel (Standard: /apple-touch-icon.png, wenn vorhanden)
       manifest          Web-App-Manifest (Standard: /site.webmanifest, wenn vorhanden)
@@ -20,7 +20,8 @@
     $manifestUrl = \Milled\Seo::icon($manifest, '/site.webmanifest');
 @endphp
 
-@if ($icoUrl)<link rel="icon" href="{{ $icoUrl }}" sizes="any">
+{{-- sizes="32x32" statt "any": sonst bevorzugt Chromium das ICO vor dem SVG (Befund C7-54) --}}
+@if ($icoUrl)<link rel="icon" href="{{ $icoUrl }}" sizes="32x32">
 @endif
 @if ($svgUrl)<link rel="icon" href="{{ $svgUrl }}" type="image/svg+xml">
 @endif

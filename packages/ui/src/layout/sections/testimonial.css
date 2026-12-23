@@ -1,36 +1,48 @@
-/* Milled – testimonial */
+/* Milled - testimonial */
 
-/* ===== Testimonial ===== */
+/* ===== Testimonial =====
+   Kartenfläche wie die übrigen Sektionskarten (C7-11, C7-33): surface, line, Radius card, inset lg, Elevation 1. */
 .milled-testimonial {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: var(--milled-space-5);
+    min-width: 0;
     margin: 0;
-    padding: 1.75rem;
+    padding: var(--milled-inset-lg);
     background: var(--color-milled-surface);
     border: 1px solid var(--color-milled-line);
     border-radius: var(--radius-milled-card);
-    box-shadow: var(--shadow-milled-surface);
+    box-shadow: var(--shadow-milled-1);
 }
 
+/* Anführungszeichen nach Sprache des Dokuments (C7-44): de „…“, en “…” */
 .milled-testimonial__quote {
     margin: 0;
-    font-size: 1.0625rem;
-    line-height: 1.6;
+    font-size: var(--text-milled-md);
+    line-height: var(--text-milled-md--line-height);
+    text-wrap: pretty;
+    quotes: auto;
 }
+
+.milled-testimonial__quote::before { content: open-quote; }
+.milled-testimonial__quote::after { content: close-quote; }
 
 .milled-testimonial__author {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: var(--milled-space-3);
 }
 
+.milled-testimonial__person { min-width: 0; }
+
 .milled-testimonial__name {
-    font-size: 0.9375rem;
-    font-weight: 600;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
+    font-weight: var(--font-weight-milled-semibold);
 }
 
 .milled-testimonial__role {
-    font-size: 0.8125rem;
+    font-size: var(--text-milled-sm);
+    line-height: var(--text-milled-sm--line-height);
     color: var(--color-milled-muted);
 }

@@ -13,7 +13,7 @@
 @props(['label' => null, 'description' => null, 'size' => 'md'])
 
 @php
-    $size = in_array($size, ['xs', 'sm', 'md', 'lg', 'xl'], true) ? $size : 'md';
+    $size = \Milled\Props::size($size, 'md');
 @endphp
 
 <label @class(['milled-check', "milled-check--{$size}" => $size !== 'md'])>

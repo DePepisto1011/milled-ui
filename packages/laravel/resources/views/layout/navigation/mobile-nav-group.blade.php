@@ -23,7 +23,7 @@
 @endphp
 
 @if ($accordion)
-    <div class="milled-mobile-nav__group milled-mobile-nav__group--accordion" x-data="{ open: @js((bool) $open) }">
+    <div class="milled-mobile-nav__group milled-mobile-nav__group--accordion" x-data="{ open: @js(\Milled\Props::bool($open)) }">
         <div class="milled-mobile-nav__split" x-bind:data-open="open ? 'true' : 'false'" data-open="{{ $open ? 'true' : 'false' }}">
             @if ($href)
                 <a href="{{ $href }}" class="milled-mobile-nav__row">

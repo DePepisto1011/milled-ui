@@ -14,7 +14,7 @@
 @props(['size' => 'md', 'variant' => 'filled', 'invalid' => false])
 
 @php
-    $size = in_array($size, ['xs', 'sm', 'md', 'lg', 'xl'], true) ? $size : 'md';
+    $size = \Milled\Props::size($size, 'md');
     $variant = $variant === 'outline' ? 'outline' : 'filled';
 @endphp
 

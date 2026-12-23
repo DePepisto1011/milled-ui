@@ -7,10 +7,12 @@
 
     Props:
       languages  Liste Sprachcode => Adresse, z. B. ['de' => 'https://example.com/de/preise', 'en' => 'https://example.com/en/pricing']
-      default    Adresse für "x-default" (Sprachauswahl oder Hauptsprache); false = keine
-      self       true = die aktuelle Sprache mit der aktuellen Adresse ergänzen, wenn sie in languages fehlt (Standard: true)
+      default    Adresse für "x-default" (Sprachauswahl oder Hauptsprache); false = keine. Ohne Angabe: bei einer Sprache deren
+                 Adresse, bei mehreren die der Ersatzsprache der App (config app.fallback_locale), wenn sie in languages steht
+      self       true = die aktuelle Sprache mit der aktuellen Adresse ergänzen, wenn sie in languages fehlt (Standard: true); "de" gilt
+                 auch für eine App in "de_DE" als vorhanden. Die Schreibweise der Codes wird vereinheitlicht ("en-gb" wird "en-GB")
 --}}
 @props(['languages' => [], 'default' => null, 'self' => true])
 
-@foreach (\Milled\Seo::alternates((array) $languages, $default, (bool) $self) as [$code, $address])<link rel="alternate" hreflang="{{ $code }}" href="{{ $address }}">
+@foreach (\Milled\Seo::alternates((array) $languages, $default, \Milled\Props::bool($self)) as [$code, $address])<link rel="alternate" hreflang="{{ $code }}" href="{{ $address }}">
 @endforeach

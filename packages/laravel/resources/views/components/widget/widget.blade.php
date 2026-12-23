@@ -35,7 +35,7 @@
 @php
     $heading = in_array($heading, ['h2', 'h3', 'h4'], true) ? $heading : 'h3';
     $id = \Milled\Milled::id('widget', $attributes);
-    $resizable = filter_var($resizable, FILTER_VALIDATE_BOOLEAN);
+    $resizable = \Milled\Props::bool($resizable);
     $spans = collect((array) $spans)->map(fn ($s) => (int) $s)->filter(fn (int $s) => $s >= 1 && $s <= 12)->unique()->sort()->values()->all() ?: [12];
     $span = min(12, max(1, (int) $span));
     $hasControls = $resizable || $name;

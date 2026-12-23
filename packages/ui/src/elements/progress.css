@@ -11,11 +11,17 @@
     border-radius: var(--radius-milled-pill);
 }
 
+/* Töne nach dem Prop tone (--tone-*); die alten Klassen (.milled-progress--accent …) bleiben als zweiter Selektor, weil Seiten sie direkt nutzen (Vertrag 4.4) */
+.milled-progress--tone-accent,
 .milled-progress--accent { --milled-progress-color: var(--color-milled-accent); }
+.milled-progress--tone-info,
 .milled-progress--info { --milled-progress-color: var(--color-milled-info); }
+.milled-progress--tone-success,
 .milled-progress--success { --milled-progress-color: var(--color-milled-success); }
 /* Warn-Grundfarbe hat auf sunken nur 2,4 : 1: der Balken nutzt warning-text (Befund C1-32) */
+.milled-progress--tone-warning,
 .milled-progress--warning { --milled-progress-color: var(--color-milled-warning-text); }
+.milled-progress--tone-danger,
 .milled-progress--danger { --milled-progress-color: var(--color-milled-danger); }
 
 .milled-progress--xs,

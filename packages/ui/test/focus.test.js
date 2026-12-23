@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cycleFocus, nextFocusIndex, stepIndex, trapFocus } from '../src/lib/focus.js';
+import { canFocus, cycleFocus, focusAfterHide, nextFocusIndex, stepIndex, trapFocus } from '../src/lib/focus.js';
 
 /** Minimaler Container mit fokussierbaren Elementen; merkt sich, welches den Fokus bekommt. */
 function fakeRoot(count) {
@@ -97,4 +97,86 @@ test('stepIndex: Pfeile gehen mit Umbruch weiter, Pos1 und Ende springen an die 
     assert.equal(stepIndex(1, 'first', 3), 0);
     assert.equal(stepIndex(1, 'last', 3), 2);
     assert.equal(stepIndex(0, 1, 0), -1);
+});
+/** Dokument mit body und Elementen, die man verstecken kann (versteckt = kein offsetParent). */
+function fakeDocument() {
+    const doc = { body: { name: 'body' }, activeElement: null };
+    doc.activeElement = doc.body;
+    const make = (name, children = []) => {
+        const node = {
+            name,
+            children,
+            offsetParent: {},
+            focus(options) { doc.activeElement = this; this.options = options; },
+            contains(other) { return other === this || this.children.some((child) => child.contains(other)); },
+            hide() { this.offsetParent = null; this.children.forEach((child) => child.hide()); },
+        };
+        return node;
+    };
+    return { doc, make };
+}
+
+test('canFocus: nur sichtbare, nicht gesperrte, verbundene Elemente', () => {
+    assert.equal(canFocus(null), false);
+    assert.equal(canFocus({ focus() {}, offsetParent: {} }), true);
+    assert.equal(canFocus({ focus() {}, offsetParent: null }), false);
+    assert.equal(canFocus({ focus() {}, offsetParent: null, getClientRects: () => [1] }), true, 'position: fixed hat kein offsetParent, aber Rechtecke');
+    assert.equal(canFocus({ focus() {}, offsetParent: {}, disabled: true }), false);
+    assert.equal(canFocus({ focus() {}, offsetParent: {}, isConnected: false }), false);
+});
+
+test('focusAfterHide: Fokus im ausgeblendeten Bereich geht auf das erste erreichbare Ersatzziel', () => {
+    const { doc, make } = fakeDocument();
+    const button = make('weiter');
+    const box = make('fragen', [button]);
+    const hiddenTarget = make('versteckt');
+    hiddenTarget.hide();
+    const done = make('fertig');
+    button.focus();
+
+    const restore = focusAfterHide(box, [hiddenTarget, () => done], { doc, preventScroll: true });
+    box.hide();
+    doc.activeElement = doc.body;
+    assert.equal(restore(), done);
+    assert.equal(doc.activeElement, done);
+    assert.deepEqual(done.options, { preventScroll: true });
+});
+
+test('focusAfterHide: Fokus auf einem gesperrten oder versteckten Knopf gilt als verloren', () => {
+    const { doc, make } = fakeDocument();
+    const send = make('senden');
+    const field = make('feld');
+    send.focus();
+    const restore = focusAfterHide(send, field, { doc });
+    send.disabled = true;
+    assert.equal(restore(), field);
+    assert.equal(doc.activeElement, field);
+});
+
+test('focusAfterHide: lag der Fokus woanders oder wurde er schon neu gesetzt, passiert nichts', () => {
+    const { doc, make } = fakeDocument();
+    const box = make('box', [make('knopf')]);
+    const elsewhere = make('anderswo');
+    const field = make('feld');
+
+    elsewhere.focus();
+    const untouched = focusAfterHide(box, field, { doc });
+    box.hide();
+    assert.equal(untouched(), null);
+    assert.equal(doc.activeElement, elsewhere);
+
+    box.children[0].offsetParent = {};
+    box.offsetParent = {};
+    box.children[0].focus();
+    const restore = focusAfterHide(box, field, { doc });
+    box.hide();
+    elsewhere.focus();
+    assert.equal(restore(), null, 'jemand anderes hat den Fokus schon gesetzt');
+    assert.equal(doc.activeElement, elsewhere);
+
+    // Bleibt der Knopf sichtbar und fokussiert, wird nichts verschoben
+    const stay = make('bleibt');
+    stay.focus();
+    assert.equal(focusAfterHide(stay, field, { doc })(), null);
+    assert.equal(doc.activeElement, stay);
 });

@@ -43,7 +43,7 @@
 ])
 
 @php
-    $size = in_array($size, ['xs', 'sm', 'md', 'lg', 'xl'], true) ? $size : 'md';
+    $size = \Milled\Props::size($size, 'md');
     $variant = $variant === 'outline' ? 'outline' : 'filled';
     // Stabile IDs (Audit C2-34): gleiche IDs nach jedem Livewire-Update, damit aria-activedescendant trifft
     $listId = \Milled\Milled::id('select-menu', $attributes, $id ? $id.'-list' : null);
@@ -67,7 +67,7 @@
     $clientItems = array_map(fn ($item) => [
         'value' => $item['value'],
         'label' => (string) $item['label'],
-        'disabled' => (bool) ($item['disabled'] ?? false),
+        'disabled' => \Milled\Props::bool($item['disabled'] ?? false),
         'group' => $item['group'],
         'href' => $item['href'] ?? null,
     ], $items);

@@ -58,7 +58,7 @@
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l2.5 2.5 5-5.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.milled-timeline__item--active .milled-timeline__dot {
+.milled-timeline__item--running .milled-timeline__dot {
     border-color: var(--color-milled-primary);
     box-shadow: 0 0 0 var(--spacing-milled-1) var(--color-milled-primary-subtle);
 }
@@ -67,7 +67,7 @@
 .milled-timeline__item--accent.milled-timeline__item--done:not(:last-child)::before { background: var(--color-milled-accent); }
 .milled-timeline__item--accent.milled-timeline__item--done .milled-timeline__dot { background: var(--color-milled-accent); border-color: var(--color-milled-accent); }
 .milled-timeline__item--accent.milled-timeline__item--done .milled-timeline__dot::after { background: var(--color-milled-accent-contrast); }
-.milled-timeline__item--accent.milled-timeline__item--active .milled-timeline__dot {
+.milled-timeline__item--accent.milled-timeline__item--running .milled-timeline__dot {
     border-color: var(--color-milled-accent);
     box-shadow: 0 0 0 var(--spacing-milled-1) var(--color-milled-accent-subtle);
 }

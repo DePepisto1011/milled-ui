@@ -46,7 +46,12 @@ class Markdown
 
         $html = trim(self::converter($newTab, $images)->convert($text)->getContent());
         $html = self::codeBlocks($html);
-        $html = preg_replace('~<table>.*?</table>~s', '<div class="milled-markdown__table">$0</div>', $html) ?? $html;
+        // Breite Tabellen scrollen waagerecht: der Bereich ist per Tastatur erreichbar und benannt (Befund C6-55)
+        $html = preg_replace('~<table>.*?</table>~s', '<div class="milled-markdown__table" tabindex="0" role="region" aria-label="'.e(__('milled::milled.markdown.table')).'">$0</div>', $html) ?? $html;
+        if ($newTab) {
+            // Externe Links öffnen in einem neuen Tab: das hört man auch (Befund C6-54); das Zeichen ↗ setzt ai.css
+            $html = preg_replace('~(<a\b[^>]*class="milled-markdown__external"[^>]*>)(.*?)</a>~s', '$1$2<span class="milled-sr-only"> '.e(__('milled::milled.common.new_tab')).'</span></a>', $html) ?? $html;
+        }
 
         return $streaming ? self::withCaret($html) : $html;
     }

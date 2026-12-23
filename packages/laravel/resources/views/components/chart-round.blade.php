@@ -25,6 +25,9 @@
 @props(['type' => 'donut', 'data' => [], 'labels' => [], 'height' => 220, 'label' => __('milled::milled.chart.label'), 'legend' => true, 'unit' => '', 'animate' => true, 'tooltip' => true, 'center' => null, 'caption' => null, 'max' => 100, 'thickness' => null, 'palette' => ''])
 
 @php
+    $animate = \Milled\Props::bool($animate);
+    $tooltip = \Milled\Props::bool($tooltip);
+    $legend = \Milled\Props::bool($legend);
     $type = in_array($type, ['donut', 'pie', 'radial', 'gauge'], true) ? $type : 'donut';
     $isList = is_array($data) && array_is_list($data);
     $items = collect((array) $data)->map(fn ($value, $key) => [
@@ -101,7 +104,7 @@
     @endphp
 
     {{-- Mit Tooltip fokussierbar: Pfeile wählen das Segment (Befund C5-20); den Namen liefert die Beschriftung der Datentabelle --}}
-    <figure @if ($animate || $tipOn) x-data="milledChart(@js(['animate' => (bool) $animate]))" @endif @if ($tipOn) data-milled-chart-tip="{{ json_encode($tip) }}" x-bind:data-hover="active !== null" tabindex="0" x-on:keydown="key($event)" x-on:blur="leave()" @endif aria-labelledby="{{ $uid }}-caption" @if ($palette !== '') style="{{ $palette }}" @endif {{ $attributes->class(['milled-chart', 'milled-chart--round', "milled-chart--{$type}"]) }}>
+    <figure @if ($animate || $tipOn) x-data="milledChart(@js(['animate' => $animate]))" @endif @if ($tipOn) data-milled-chart-tip="{{ json_encode($tip) }}" x-bind:data-hover="active !== null" tabindex="0" x-on:keydown="key($event)" x-on:blur="leave()" @endif aria-labelledby="{{ $uid }}-caption" @if ($palette !== '') style="{{ $palette }}" @endif {{ $attributes->class(['milled-chart', 'milled-chart--round', "milled-chart--{$type}"]) }}>
         <svg @if ($tipOn) x-ref="svg" @endif viewBox="0 0 {{ $size }} {{ round($viewHeight, 2) }}" aria-hidden="true" class="milled-chart__svg--fixed" style="--milled-chart-max: {{ $size }}px">
             <g class="milled-chart__plot">
                 @foreach ($slices as $i => $slice)

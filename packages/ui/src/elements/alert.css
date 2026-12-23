@@ -24,6 +24,8 @@
     border-radius: var(--radius-milled-input);
 }
 
+/* Töne nach dem Prop tone (--tone-*); die alten Klassen (.milled-alert--info …) bleiben als zweiter Selektor, weil Seiten sie direkt nutzen (Vertrag 4.4) */
+.milled-alert--tone-info,
 .milled-alert--info {
     --milled-alert-color: var(--color-milled-info);
     --milled-alert-subtle: var(--color-milled-info-subtle);
@@ -32,6 +34,7 @@
     --milled-alert-contrast: var(--color-milled-info-contrast);
 }
 
+.milled-alert--tone-accent,
 .milled-alert--accent {
     --milled-alert-color: var(--color-milled-accent);
     --milled-alert-subtle: var(--color-milled-accent-subtle);
@@ -40,6 +43,7 @@
     --milled-alert-contrast: var(--color-milled-accent-contrast);
 }
 
+.milled-alert--tone-success,
 .milled-alert--success {
     --milled-alert-color: var(--color-milled-success);
     --milled-alert-subtle: var(--color-milled-success-subtle);
@@ -49,6 +53,7 @@
 }
 
 /* Warn-Grundfarbe erreicht als Symbol auf hellen Flächen keine 3 : 1 (Befund A-07): das Icon nutzt warning-text */
+.milled-alert--tone-warning,
 .milled-alert--warning {
     --milled-alert-color: var(--color-milled-warning);
     --milled-alert-subtle: var(--color-milled-warning-subtle);
@@ -57,6 +62,7 @@
     --milled-alert-contrast: var(--color-milled-warning-contrast);
 }
 
+.milled-alert--tone-danger,
 .milled-alert--danger {
     --milled-alert-color: var(--color-milled-danger);
     --milled-alert-subtle: var(--color-milled-danger-subtle);

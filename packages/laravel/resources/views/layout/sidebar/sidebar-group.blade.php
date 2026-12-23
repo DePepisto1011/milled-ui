@@ -16,7 +16,7 @@
     @php
         $bodyId = $attributes->get('id') ? $attributes->get('id').'-body' : \Milled\Milled::id('group', $attributes);
     @endphp
-    <div class="milled-sidebar__group" x-data="{ open: @js((bool) $expanded) }" {{ $attributes }}>
+    <div class="milled-sidebar__group" x-data="{ open: @js(\Milled\Props::bool($expanded)) }" {{ $attributes }}>
         <button type="button" class="milled-sidebar__group-toggle" aria-controls="{{ $bodyId }}" aria-expanded="{{ $expanded ? 'true' : 'false' }}" x-bind:aria-expanded="open ? 'true' : 'false'" x-on:click="open = !open">
             {{-- Eingeklappte Sidebar: Text nur für Screenreader, sichtbar bleibt der Pfeil (Befund C4-23) --}}
             <span class="milled-collapse-hide">{{ $label }}</span>

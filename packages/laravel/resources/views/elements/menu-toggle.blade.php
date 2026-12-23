@@ -31,7 +31,7 @@
 @php
     $icon = in_array($icon, ['three-lines', 'two-lines', 'dots'], true) ? $icon : 'three-lines';
     $variant = in_array($variant, ['ghost', 'primary', 'accent', 'secondary', 'outline'], true) ? $variant : 'ghost';
-    $size = in_array($size, ['xs', 'sm', 'md', 'lg', 'xl'], true) ? $size : 'md';
+    $size = \Milled\Props::size($size, 'md');
     $label ??= __('milled::milled.common.open_menu');
     $labelOpen ??= __('milled::milled.common.close_menu');
     $open = \Milled\Props::bool($open);

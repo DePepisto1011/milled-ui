@@ -14,7 +14,7 @@
 @props(['title', 'preview' => null, 'meta' => null, 'icon' => null, 'href' => null, 'current' => false])
 
 <li>
-    <{{ $href ? 'a' : 'button' }} {{ $attributes->class('milled-chat-list__item') }} @if ($href) href="{{ $href }}" @else type="button" @endif @if ($current) aria-current="page" @endif>
+    <{{ $href ? 'a' : 'button' }} {{ $attributes->class('milled-chat-list__item') }} @if ($href) href="{{ $href }}" @else type="button" @endif @if (\Milled\Props::bool($current)) aria-current="page" @endif>
         @if ($icon)<milled:icon :name="$icon" class="milled-chat-list__icon" />@endif
         <span class="milled-chat-list__text">
             <span class="milled-chat-list__title">{{ $title }}</span>

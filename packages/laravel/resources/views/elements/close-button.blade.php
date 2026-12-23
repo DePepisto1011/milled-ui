@@ -11,7 +11,7 @@
 @props(['label' => null, 'size' => 'sm'])
 
 @php
-    $size = in_array($size, ['xs', 'sm', 'md', 'lg', 'xl'], true) ? $size : 'sm';
+    $size = \Milled\Props::size($size, 'sm');
 @endphp
 
 <button type="button" aria-label="{{ $label ?? __('milled::milled.common.close') }}" {{ $attributes->class(['milled-btn', 'milled-btn--ghost', 'milled-btn--icon', "milled-btn--{$size}"]) }}>

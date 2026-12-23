@@ -44,7 +44,7 @@
 @php
     $center = is_array($center) && count($center) === 2 ? [(float) $center[0], (float) $center[1]] : [0.0, 20.0];
     $controls = in_array($controls, ['bottom-right', 'bottom-left', 'top-right', 'top-left', 'none'], true) ? $controls : 'bottom-right';
-    $interactive = filter_var($interactive, FILTER_VALIDATE_BOOLEAN);
+    $interactive = \Milled\Props::bool($interactive);
     $tools = array_values(array_intersect(['zoom', 'compass', 'locate', 'fullscreen'], (array) $tools));
     $theme = in_array($theme, ['light', 'dark'], true) ? $theme : null;
     $ratio = str_contains((string) $ratio, '/') ? array_map('floatval', explode('/', (string) $ratio)) : [(float) $ratio, 1.0];
@@ -62,7 +62,7 @@
         'styles' => $styles,
         'theme' => $theme,
         'interactive' => $interactive,
-        'cooperative' => filter_var($cooperative, FILTER_VALIDATE_BOOLEAN),
+        'cooperative' => \Milled\Props::bool($cooperative),
         'attribution' => $attribution,
         'texts' => [
             'CooperativeGesturesHandler.WindowsHelpText' => __('milled::milled.map.gesture_windows'),

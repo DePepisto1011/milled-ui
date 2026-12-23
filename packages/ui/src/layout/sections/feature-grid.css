@@ -1,61 +1,90 @@
-/* Milled – feature grid */
+/* Milled - feature grid */
 
-/* ===== Features ===== */
+/* ===== Features =====
+   Abstand 16 mobil, 24 ab 40rem (DESIGN-GUIDELINES 8.6). min(., 100%): auf schmalen Bildschirmen nie breiter als der Platz */
 .milled-features {
     display: grid;
-    gap: 1.5rem;
+    gap: var(--milled-space-4);
     grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
 }
 
-/* min(…, 100%): auf schmalen Bildschirmen nie breiter als der Platz */
+@media (min-width: 40rem) {
+    .milled-features { gap: var(--milled-space-6); }
+}
+
 .milled-features--2 { grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); }
 .milled-features--4 { grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); }
+
+/* Ton der Icon-Kachel: Raster (milled-features--tone-*) setzt ihn für alle, ein Eintrag (milled-feature--tone-*) überschreibt ihn.
+   Fläche {tone}-subtle mit Schrift {tone}-text (C7-29: ein Token-Paar statt zweier color-mix-Prozentwerte); Frost primary-text auf
+   primary-subtle 4,95 : 1, Graphite 5,85 : 1. Die alten Klassen milled-features--accent / milled-feature--accent / --primary bleiben als Selektor. */
+.milled-features--tone-neutral,
+.milled-feature--tone-neutral { --milled-feature-tone-text: var(--color-milled-ink); --milled-feature-tone-subtle: var(--color-milled-sunken); }
+.milled-features--tone-primary,
+.milled-feature--tone-primary,
+.milled-feature--primary { --milled-feature-tone-text: var(--color-milled-primary-text); --milled-feature-tone-subtle: var(--color-milled-primary-subtle); }
+.milled-features--tone-accent,
+.milled-features--accent,
+.milled-feature--tone-accent,
+.milled-feature--accent { --milled-feature-tone-text: var(--color-milled-accent-text); --milled-feature-tone-subtle: var(--color-milled-accent-subtle); }
+.milled-features--tone-info,
+.milled-feature--tone-info { --milled-feature-tone-text: var(--color-milled-info-text); --milled-feature-tone-subtle: var(--color-milled-info-subtle); }
+.milled-features--tone-success,
+.milled-feature--tone-success { --milled-feature-tone-text: var(--color-milled-success-text); --milled-feature-tone-subtle: var(--color-milled-success-subtle); }
+.milled-features--tone-warning,
+.milled-feature--tone-warning { --milled-feature-tone-text: var(--color-milled-warning-text); --milled-feature-tone-subtle: var(--color-milled-warning-subtle); }
+.milled-features--tone-danger,
+.milled-feature--tone-danger { --milled-feature-tone-text: var(--color-milled-danger-text); --milled-feature-tone-subtle: var(--color-milled-danger-subtle); }
 
 .milled-feature {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: var(--milled-space-3);
+    min-width: 0;
 }
 
+/* Icon in Fläche md: Kasten 40, Symbol 20 (DESIGN-GUIDELINES 3.3); Größe über --milled-icon-size statt Utility (C7-28) */
 .milled-feature__icon {
+    --milled-icon-size: var(--milled-icon-lg);
     display: grid;
+    flex: none;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    margin-bottom: 0.25rem;
-    color: var(--color-milled-primary-hover);
-    background: color-mix(in srgb, var(--color-milled-primary) 12%, transparent);
+    width: var(--milled-control-md);
+    height: var(--milled-control-md);
+    color: var(--milled-feature-tone-text, var(--color-milled-primary-text));
+    background: var(--milled-feature-tone-subtle, var(--color-milled-primary-subtle));
     border-radius: var(--radius-milled-input);
 }
 
-/* Akzent: auf dem Raster (tone="accent") oder an einem Eintrag; ein Eintrag mit tone="primary" bleibt auch im Akzent-Raster primär */
-.milled-features--accent .milled-feature:not(.milled-feature--primary) .milled-feature__icon,
-.milled-feature--accent .milled-feature__icon {
-    color: var(--color-milled-accent-text);
-    background: color-mix(in srgb, var(--color-milled-accent) 14%, transparent);
+.milled-feature__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--milled-space-2);
+    min-width: 0;
 }
 
 .milled-feature__title {
     margin: 0;
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: var(--text-milled-md);
+    line-height: var(--text-milled-md--line-height);
+    font-weight: var(--font-weight-milled-semibold);
+    text-wrap: balance;
 }
 
+/* div statt p (C7-27): Absätze, Listen und Knöpfe im Slot sind gültiges HTML */
 .milled-feature__text {
-    margin: 0;
-    font-size: 0.9375rem;
-    line-height: 1.6;
+    font-size: var(--text-milled-base);
+    line-height: var(--text-milled-base--line-height);
     color: var(--color-milled-muted);
+    text-wrap: pretty;
 }
+
+.milled-feature__text > :first-child { margin-top: 0; }
+.milled-feature__text > :last-child { margin-bottom: 0; }
 
 /* Liste: Icon links neben dem Text */
 .milled-features--list .milled-feature {
     flex-direction: row;
     align-items: flex-start;
-    gap: 1rem;
-}
-
-.milled-features--list .milled-feature__icon {
-    flex: none;
-    margin: 0;
+    gap: var(--milled-space-4);
 }

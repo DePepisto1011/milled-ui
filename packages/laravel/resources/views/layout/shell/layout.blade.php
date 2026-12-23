@@ -42,7 +42,7 @@
 
 <div
     {{ $attributes->class(['milled-shell', 'milled-shell--inset' => $inset, 'milled-shell--has-sidebar' => $hasSidebar]) }}
-    x-data="milledShell({ collapsible: @js((bool) $collapsible), name: @js($name), sidebar: @js($hasSidebar ? $sidebarId : null) })"
+    x-data="milledShell({ collapsible: @js(\Milled\Props::bool($collapsible)), name: @js($name), sidebar: @js($hasSidebar ? $sidebarId : null) })"
     x-bind:data-collapsed="collapsed ? 'true' : 'false'"
     data-collapsed="false"
     x-on:milled-sidebar-collapse.window="toggle()"

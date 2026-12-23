@@ -6,8 +6,10 @@
     Warum: Der Text einer KI ist nicht vertrauenswürdig: HTML im Text wird entfernt, unsichere Links werden entschärft, externe Links
            öffnen in einem neuen Tab (noopener). Die Umwandlung passiert auf dem Server (Klasse Milled\Markdown, nur league/commonmark),
            es lädt kein zusätzliches JavaScript. Läuft die Antwort noch (streaming), werden offene Codeblöcke, Inline-Code und Fettdruck
-           geschlossen und ein Cursor angehängt, damit nichts flackert; mit Livewire wächst text einfach weiter, bereits gerenderte
-           Blöcke bleiben stehen und nur neue blenden ein.
+           geschlossen und ein Cursor angehängt, damit nichts flackert; mit Livewire wächst text einfach weiter (normales Re-Render mit
+           Morph), bereits gerenderte Blöcke bleiben stehen und nur der letzte Block blendet ein. wire:stream ersetzt dagegen den ganzen
+           Inhalt bei jedem Stück: dafür ist die Komponente nicht gedacht (Befund C6-20). Externe Links sagen „öffnet in neuem Tab“ an,
+           breite Tabellen sind ein per Tastatur scrollbarer Bereich.
 
     Props:
       text       der Markdown-Text (alternativ als Slot)
@@ -23,8 +25,9 @@
 
 @php
     $source = $text ?? \Milled\Markdown::dedent((string) $slot);
-    $images = is_array($images) ? array_values($images) : filter_var($images, FILTER_VALIDATE_BOOLEAN);
-    $html = \Milled\Markdown::toHtml((string) $source, filter_var($streaming, FILTER_VALIDATE_BOOLEAN), filter_var($newTab, FILTER_VALIDATE_BOOLEAN), $images);
+    $images = is_array($images) ? array_values($images) : \Milled\Props::bool($images);
+    $streaming = \Milled\Props::bool($streaming);
+    $html = \Milled\Markdown::toHtml((string) $source, $streaming, \Milled\Props::bool($newTab), $images);
 @endphp
 
-<div {{ $attributes->class('milled-markdown') }} @if (filter_var($streaming, FILTER_VALIDATE_BOOLEAN)) aria-busy="true" @endif>{!! $html !!}</div>
+<div {{ $attributes->class('milled-markdown') }} @if ($streaming) aria-busy="true" @endif>{!! $html !!}</div>

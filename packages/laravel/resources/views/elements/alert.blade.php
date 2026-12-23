@@ -2,16 +2,18 @@
     Milled – Alert (Hinweisbox: Box, Balken oder Karte)
 
     Eine Komponente für alle Hinweise im Text und in der Oberfläche. Callout (Balken) und Alert-Card (Karte) sind Darstellungen
-    dieser Komponente (appearance), kein eigenes Bauteil mehr. Der Toast (kurze Meldung) hat dieselbe Optik.
+    dieser Komponente (variant), kein eigenes Bauteil mehr. Der Toast (kurze Meldung) hat dieselbe Optik.
 
     Props:
-      variant      info | accent | success | warning | danger (Standard: info; accent = Akzentfarbe, z. B. für "Neu" oder eine Aktion).
+      tone         info | accent | success | warning | danger (Standard: info; accent = Akzentfarbe, z. B. für "Neu" oder eine Aktion).
                    Aliase: note = info, tip = success (mit Funken-Symbol im Balken)
       title        Überschrift
-      appearance   box | bar | card (Standard: box)
+      variant      box | bar | card (Standard: box)
                    box = getönte Box mit Rand (Meldungen in der Oberfläche)
                    bar = Balken links, ohne Kasten (Hinweise in Texten und Dokumentation, ohne Live-Region)
                    card = Karte mit Schatten und rundem Symbol (Hinweis mit Aktionen, z. B. im Dashboard)
+                   Veraltet: ein Ton in variant (variant="warning") gilt noch eine Minor-Version als tone
+      appearance   veraltet, alter Name für variant (gilt noch eine Minor-Version)
       dismissible  true = mit Schließen-Knopf (nicht bei bar); nach dem Schließen springt der Fokus zum nächsten Bedienelement
       icon         Name eines anderen Symbols; false = ohne Symbol
       live         off | polite | assertive | auto: Live-Region für Meldungen, die nachträglich erscheinen (Standard: off).
@@ -20,26 +22,46 @@
     Slots:
       default  Der Text; darin <milled:alert-actions> für Knöpfe unter dem Text
 --}}
-@props(['variant' => 'info', 'title' => null, 'appearance' => 'box', 'dismissible' => false, 'icon' => null, 'live' => 'off'])
+@props(['tone' => null, 'variant' => null, 'title' => null, 'appearance' => null, 'dismissible' => false, 'icon' => null, 'live' => 'off'])
 
 @php
-    $given = (string) $variant;
+    // variant ist die Form (box, bar, card). Ein Ton in variant ist der alte Name für tone, appearance der alte für variant (Vertrag 4.4).
+    $forms = ['box', 'bar', 'card'];
+    $variantGiven = is_string($variant) ? strtolower(trim($variant)) : '';
+    if (in_array($variantGiven, $forms, true)) {
+        $form = $variantGiven;
+        $legacyTone = null;
+    } else {
+        $legacyTone = $variantGiven !== '' ? $variantGiven : null;
+        if (filled($appearance)) {
+            \Milled\Props::deprecated('appearance="'.$appearance.'"', 'variant="'.$appearance.'"');
+        }
+        $form = in_array($appearance, $forms, true) ? $appearance : 'box';
+    }
+
     // Aliase aus dem alten Callout: note = info, tip = success
-    $variant = ['note' => 'info', 'tip' => 'success'][$given] ?? $given;
-    $variant = in_array($variant, ['info', 'accent', 'success', 'warning', 'danger'], true) ? $variant : 'info';
-    $appearance = in_array($appearance, ['box', 'bar', 'card'], true) ? $appearance : 'box';
+    $toneAliases = ['note' => 'info', 'tip' => 'success'];
+    $toneGiven = is_string($tone) ? strtolower(trim($tone)) : '';
+    $given = $toneGiven !== '' ? $toneGiven : (string) $legacyTone;
+    $tone = \Milled\Props::toneOr(
+        $toneGiven !== '' ? ($toneAliases[$toneGiven] ?? $toneGiven) : null,
+        $legacyTone !== null ? ($toneAliases[$legacyTone] ?? $legacyTone) : null,
+        'variant',
+        'info',
+        ['info', 'accent', 'success', 'warning', 'danger'],
+    );
     $icons = [
         'box' => ['info' => 'information-circle', 'accent' => 'sparkles', 'success' => 'check-circle', 'warning' => 'exclamation-triangle', 'danger' => 'x-circle'],
         'bar' => ['info' => 'information-circle', 'accent' => 'megaphone', 'success' => 'check-circle', 'warning' => 'exclamation-triangle', 'danger' => 'exclamation-circle'],
         'card' => ['info' => 'information-circle', 'accent' => 'sparkles', 'success' => 'check', 'warning' => 'exclamation-triangle', 'danger' => 'x-mark'],
     ];
-    $iconName = $icon === false || $icon === 'false' ? null : ($icon ?: ($given === 'tip' ? 'sparkles' : $icons[$appearance][$variant]));
-    $urgent = in_array($variant, ['warning', 'danger'], true);
-    $dismissible = \Milled\Props::bool($dismissible) && $appearance !== 'bar';
-    $tag = $appearance === 'bar' ? 'aside' : 'div';
+    $iconName = $icon === false || $icon === 'false' ? null : ($icon ?: ($given === 'tip' ? 'sparkles' : $icons[$form][$tone]));
+    $urgent = in_array($tone, ['warning', 'danger'], true);
+    $dismissible = \Milled\Props::bool($dismissible) && $form !== 'bar';
+    $tag = $form === 'bar' ? 'aside' : 'div';
     $live = in_array($live, ['off', 'polite', 'assertive', 'auto'], true) ? $live : 'off';
     $role = match (true) {
-        $appearance === 'bar', $live === 'off' => null,
+        $form === 'bar', $live === 'off' => null,
         $live === 'assertive', $live === 'auto' && $urgent => 'alert',
         default => 'status',
     };
@@ -49,7 +71,7 @@
     $body = (string) $slot;
     $footer = '';
     $marker = '/<!--milled-alert-actions-->(.*?)<!--\/milled-alert-actions-->/s';
-    if ($appearance === 'card' && preg_match_all($marker, $body, $found)) {
+    if ($form === 'card' && preg_match_all($marker, $body, $found)) {
         $footer = implode('', $found[1]);
         $body = preg_replace($marker, '', $body);
     } else {
@@ -74,10 +96,10 @@
         x-show="shown"
     @endif
     @if ($role) role="{{ $role }}" @endif
-    {{ $attributes->class(['milled-alert', "milled-alert--{$variant}", "milled-alert--{$appearance}" => $appearance !== 'box']) }}
+    {{ $attributes->class(['milled-alert', "milled-alert--tone-{$tone}", "milled-alert--{$form}" => $form !== 'box']) }}
 >
     @if ($iconName)
-        @if ($appearance === 'card')
+        @if ($form === 'card')
             <span class="milled-alert__icon"><milled:icon :name="$iconName" /></span>
         @else
             <milled:icon :name="$iconName" class="milled-alert__icon" />

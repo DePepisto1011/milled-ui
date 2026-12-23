@@ -17,7 +17,7 @@
 @props(['value' => '', 'min' => '', 'max' => '', 'size' => 'md', 'variant' => 'filled', 'locale' => str_replace('_', '-', app()->getLocale()), 'weekStart' => 1, 'placeholder' => __('milled::milled.date.choose'), 'invalid' => false, 'id' => null, 'clearable' => true, 'today' => true])
 
 @php
-    $size = in_array($size, ['xs', 'sm', 'md', 'lg', 'xl'], true) ? $size : 'md';
+    $size = \Milled\Props::size($size, 'md');
     $variant = $variant === 'outline' ? 'outline' : 'filled';
     $clearable = \Milled\Props::bool($clearable);
     $today = \Milled\Props::bool($today);

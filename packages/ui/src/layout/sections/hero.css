@@ -1,11 +1,11 @@
-/* Milled – hero */
+/* Milled - hero */
 
-/* ===== Hero ===== */
+/* ===== Hero =====
+   Außenabstand und Seitenrand kommen aus .milled-section / .milled-section--hero (section.css): 64 mobil, 96 ab 48rem, 144 ab 64rem. */
 .milled-hero {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
-    padding: 4rem 1.5rem;
+    gap: var(--milled-space-5);
     text-align: center;
     align-items: center;
 }
@@ -15,55 +15,60 @@
     align-items: flex-start;
 }
 
+/* Display-Schrift fluid aus rem + vw (Guidelines 2.2); lange Wörter (deutsche Komposita) brechen um, statt aus dem Bild zu laufen (C7-17) */
 .milled-hero__title {
     max-width: 18ch;
     margin: 0;
-    font-size: clamp(2.25rem, 5vw, 3.75rem);
-    font-weight: 600;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
+    font-size: var(--text-milled-display);
+    line-height: var(--text-milled-display--line-height);
+    font-weight: var(--font-weight-milled-semibold);
+    letter-spacing: var(--tracking-milled-display);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    hyphens: auto;
 }
 
 .milled-hero__description {
-    max-width: 40rem;
+    max-width: 60ch;
     margin: 0;
-    font-size: 1.125rem;
-    line-height: 1.6;
+    font-size: var(--text-milled-lg);
+    line-height: var(--text-milled-lg--line-height);
     color: var(--color-milled-muted);
+    text-wrap: pretty;
 }
 
 .milled-hero__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 0.5rem;
+    gap: var(--milled-space-3);
+    margin-top: var(--milled-space-2);
 }
 
-/* Geteiltes Hero: Text links, Bild/Medium rechts */
+/* Geteiltes Hero: Text links, Bild/Medium rechts. Die Spalten entstehen aus der eigenen Breite (flex-wrap mit Grundbreiten),
+   nicht aus der Bildschirmbreite: In einer schmalen Inhaltsspalte stehen Text und Medium untereinander (C7-20).
+   Umbruch bei rund 56rem Breite (28rem + 26rem + Abstand). */
 .milled-hero--split {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--milled-space-10);
     align-items: center;
     text-align: left;
 }
 
-@media (min-width: 900px) {
-    .milled-hero--split {
-        grid-template-columns: 1.1fr 1fr;
-    }
-}
-
 .milled-hero__body {
     display: flex;
+    flex: 1.1 1 28rem;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: var(--milled-space-5);
     align-items: flex-start;
+    min-width: 0;
 }
 
 /* Kein overflow: hidden, sonst schneidet der Rand aufklappende Menüs und Datepicker im Medium ab;
    abgerundet werden nur Bilder und Videos direkt im Medienbereich */
 .milled-hero__media {
+    flex: 1 1 26rem;
+    min-width: 0;
     border-radius: var(--radius-milled-card);
 }
 

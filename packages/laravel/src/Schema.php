@@ -159,9 +159,10 @@ class Schema
     }
 
     /**
-     * Häufige Fragen. Jeder Eintrag braucht Frage und Antwort (als reiner Text).
+     * Häufige Fragen. Jeder Eintrag braucht Frage und Antwort (als reiner Text; HTML wird entfernt). Die Kurzform q/a von
+     * <milled:faq> gilt ebenso, damit dieselbe Liste für sichtbaren Inhalt und Schema reicht (Befund C7-23).
      *
-     * @param  list<array{question?: string, answer?: string}>  $items
+     * @param  list<array{question?: string, answer?: string, q?: string, a?: string}>  $items
      * @return array<string, mixed>|null
      */
     public static function faq(array $items): ?array
@@ -169,8 +170,8 @@ class Schema
         $entities = [];
 
         foreach ($items as $item) {
-            $question = is_array($item) ? self::plain($item['question'] ?? null) : '';
-            $answer = is_array($item) ? self::plain($item['answer'] ?? null) : '';
+            $question = is_array($item) ? self::plain($item['question'] ?? $item['q'] ?? null) : '';
+            $answer = is_array($item) ? self::plain($item['answer'] ?? $item['a'] ?? null) : '';
 
             if ($question === '' || $answer === '') {
                 continue;
@@ -199,6 +200,8 @@ class Schema
 
     /**
      * JSON für <script type="application/ld+json">, maskiert gegen "</script>" und "<!--".
+     * Ungültiges UTF-8 wird durch U+FFFD ersetzt statt den ganzen Wert stillschweigend auf null zu setzen (Befund C7-55):
+     * so bleibt ein Pflichtfeld wie headline erhalten.
      *
      * @param  array<string, mixed>|null  $schema
      */
@@ -208,7 +211,7 @@ class Schema
             return null;
         }
 
-        $json = json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_PARTIAL_OUTPUT_ON_ERROR);
+        $json = json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE);
 
         return $json === false ? null : $json;
     }

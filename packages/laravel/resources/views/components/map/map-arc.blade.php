@@ -21,4 +21,4 @@
     $safe = preg_match('/^[#a-zA-Z0-9(),.%\s\-\/_]+$/', (string) $color) ? $color : null;
 @endphp
 
-<div hidden data-milled-map-item="arc" @if (filled($label)) data-label="{{ $label }}" @endif data-from="{{ json_encode($pair($from)) }}" data-to="{{ json_encode($pair($to)) }}" data-curve="{{ (float) $curve }}" data-width="{{ (float) $width }}" data-opacity="{{ (float) $opacity }}" data-dashed="{{ filter_var($dashed, FILTER_VALIDATE_BOOLEAN) ? 'true' : 'false' }}" @if ($safe) data-color="{{ $safe }}" @endif></div>
+<div hidden data-milled-map-item="arc" @if (filled($label)) data-label="{{ $label }}" @endif data-from="{{ json_encode($pair($from)) }}" data-to="{{ json_encode($pair($to)) }}" data-curve="{{ (float) $curve }}" data-width="{{ (float) $width }}" data-opacity="{{ (float) $opacity }}" data-dashed="{{ \Milled\Props::bool($dashed) ? 'true' : 'false' }}" @if ($safe) data-color="{{ $safe }}" @endif></div>

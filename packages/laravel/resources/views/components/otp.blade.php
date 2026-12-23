@@ -17,7 +17,7 @@
 
 @php
     $length = max(1, (int) $length);
-    $size = in_array($size, ['xs', 'sm', 'md', 'lg', 'xl'], true) ? $size : 'md';
+    $size = \Milled\Props::size($size, 'md');
     $invalid = \Milled\Props::bool($invalid);
 @endphp
 
@@ -25,7 +25,7 @@
     @class(['milled-otp', "milled-otp--{$size}" => $size !== 'md'])
     role="group"
     aria-label="{{ $label }}"
-    x-data="milledOtp({ length: {{ $length }}, numeric: @js((bool) $numeric), value: @js((string) $value) })"
+    x-data="milledOtp({ length: {{ $length }}, numeric: @js(\Milled\Props::bool($numeric)), value: @js((string) $value) })"
 >
     @for ($i = 0; $i < $length; $i++)
         <input

@@ -17,7 +17,7 @@
 @props(['country' => null, 'src' => null, 'alt' => '', 'size' => 'sm', 'circle' => false])
 
 @php
-    $size = in_array($size, ['xs', 'sm', 'md', 'lg', 'xl'], true) ? $size : 'sm';
+    $size = \Milled\Props::size($size, 'sm');
     $code = is_string($country) && preg_match('/^[A-Za-z]{2}$/', trim($country)) ? strtolower(trim($country)) : null;
     $classes = \Illuminate\Support\Arr::toCssClasses(['milled-flag', "milled-flag--{$size}", 'milled-flag--circle' => \Milled\Props::bool($circle), "milled-flag--{$code}" => $code && ! $src]);
 @endphp

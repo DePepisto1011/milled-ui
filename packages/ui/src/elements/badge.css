@@ -28,6 +28,8 @@
     border-radius: var(--radius-milled-pill);
 }
 
+/* Töne nach dem Prop tone (--tone-*); die alten Klassen (.milled-badge--neutral …) bleiben als zweiter Selektor, weil Seiten sie direkt nutzen (Vertrag 4.4) */
+.milled-badge--tone-neutral,
 .milled-badge--neutral {
     --milled-badge-color: var(--color-milled-muted);
     --milled-badge-subtle: var(--color-milled-sunken);
@@ -36,6 +38,7 @@
 }
 
 /* primary: Schrift in primary-text statt primary-hover, damit ein Theme mit eigener Hover-Farbe die Badge nicht verändert (Befund C1-24) */
+.milled-badge--tone-primary,
 .milled-badge--primary {
     --milled-badge-color: var(--color-milled-primary);
     --milled-badge-subtle: var(--color-milled-primary-subtle);
@@ -43,6 +46,7 @@
     --milled-badge-contrast: var(--color-milled-primary-contrast);
 }
 
+.milled-badge--tone-accent,
 .milled-badge--accent {
     --milled-badge-color: var(--color-milled-accent);
     --milled-badge-subtle: var(--color-milled-accent-subtle);
@@ -50,6 +54,7 @@
     --milled-badge-contrast: var(--color-milled-accent-contrast);
 }
 
+.milled-badge--tone-info,
 .milled-badge--info {
     --milled-badge-color: var(--color-milled-info);
     --milled-badge-subtle: var(--color-milled-info-subtle);
@@ -57,6 +62,7 @@
     --milled-badge-contrast: var(--color-milled-info-contrast);
 }
 
+.milled-badge--tone-success,
 .milled-badge--success {
     --milled-badge-color: var(--color-milled-success);
     --milled-badge-subtle: var(--color-milled-success-subtle);
@@ -64,6 +70,7 @@
     --milled-badge-contrast: var(--color-milled-success-contrast);
 }
 
+.milled-badge--tone-warning,
 .milled-badge--warning {
     --milled-badge-color: var(--color-milled-warning);
     --milled-badge-subtle: var(--color-milled-warning-subtle);
@@ -71,6 +78,7 @@
     --milled-badge-contrast: var(--color-milled-warning-contrast);
 }
 
+.milled-badge--tone-danger,
 .milled-badge--danger {
     --milled-badge-color: var(--color-milled-danger);
     --milled-badge-subtle: var(--color-milled-danger-subtle);

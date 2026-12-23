@@ -29,7 +29,8 @@
                       genug ist, sonst oben; cover legt den Text über das Bild
       image-ratio     Seitenverhältnis des Bildes bei oben und unten, z. B. 16/9, 4/3, 1 oder auto (Standard: 16/9)
       category        Kategorie, wird als Badge über dem Titel gezeigt
-      category-variant  Farbe des Badges: neutral | primary | accent | success | warning | danger (Standard: primary)
+      category-tone   Farbe des Badges: neutral | primary | accent | info | success | warning | danger (Standard: primary)
+      category-variant  veraltet, alter Name für category-tone (gilt noch eine Minor-Version)
       date            Datum als Text, neben der Kategorie
       author          Name des Autors (zeigt einen kleinen Avatar unter dem Text)
       tag             div | section | article | li: Element der Karte (Standard: div)
@@ -43,14 +44,17 @@
       controls  Bedienelemente fest in der Ecke oben rechts (z. B. Schließen, Verschieben), unabhängig vom Kopf
       footer    Fußzeile, z. B. mit Aktionen
 --}}
-@props(['title' => null, 'description' => null, 'level' => 3, 'flush' => false, 'tone' => 'default', 'frame' => false, 'glow' => false, 'inset' => false, 'href' => null, 'label' => null, 'image' => null, 'imageAlt' => '', 'imagePosition' => 'top', 'imageRatio' => '16/9', 'category' => null, 'categoryVariant' => 'primary', 'date' => null, 'author' => null, 'tag' => 'div'])
+@props(['title' => null, 'description' => null, 'level' => 3, 'flush' => false, 'tone' => 'default', 'frame' => false, 'glow' => false, 'inset' => false, 'href' => null, 'label' => null, 'image' => null, 'imageAlt' => '', 'imagePosition' => 'top', 'imageRatio' => '16/9', 'category' => null, 'categoryTone' => null, 'categoryVariant' => null, 'date' => null, 'author' => null, 'tag' => 'div'])
 
 @php
     // Überschrift h2–h6; ungültige Werte werden auf diesen Bereich begrenzt
     $heading = min(6, max(2, (int) $level));
     $tone = in_array($tone, ['primary', 'accent'], true) ? $tone : 'default';
-    $inset = filter_var($inset, FILTER_VALIDATE_BOOLEAN);
-    $flush = filter_var($flush, FILTER_VALIDATE_BOOLEAN);
+    $inset = \Milled\Props::bool($inset);
+    $flush = \Milled\Props::bool($flush);
+    $frame = \Milled\Props::bool($frame);
+    // category-tone ist die Farbe des Kategorie-Badges; category-variant ist der alte Name dafür (Vertrag 4.4)
+    $categoryTone = \Milled\Props::toneOr($categoryTone, $categoryVariant, 'category-variant', 'primary');
     // Rahmen mit Schimmer: glow="accent" nimmt die Akzentfarbe, true oder primary die Hauptfarbe
     $glowTone = $glow === 'accent' ? 'accent' : ($glow && $glow !== 'false' ? 'primary' : null);
     $framed = ! $inset && ($frame || $glowTone) && $tone === 'default';
@@ -105,7 +109,7 @@
                     <div class="milled-card__heading">
                         @if ($hasMeta)
                             <div class="milled-card__meta">
-                                @if ($category)<milled:badge :variant="$categoryVariant" size="sm">{{ $category }}</milled:badge>@endif
+                                @if ($category)<milled:badge :tone="$categoryTone" size="sm">{{ $category }}</milled:badge>@endif
                                 @if ($date)<span>{{ $date }}</span>@endif
                                 @isset($meta){{ $meta }}@endisset
                             </div>

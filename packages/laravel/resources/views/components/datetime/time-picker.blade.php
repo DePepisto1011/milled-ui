@@ -23,7 +23,7 @@
 
 @php
     $mode = $mode === 'columns' ? 'columns' : 'list';
-    $size = in_array($size, ['xs', 'sm', 'md', 'lg', 'xl'], true) ? $size : 'md';
+    $size = \Milled\Props::size($size, 'md');
     $variant = $variant === 'outline' ? 'outline' : 'filled';
     $clearable = \Milled\Props::bool($clearable);
     $panelId = \Milled\Milled::id('time-picker', $attributes, $id ? $id.'-panel' : null);

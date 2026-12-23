@@ -12,7 +12,7 @@
 @props(['src' => null, 'name' => '', 'size' => 'md', 'square' => false, 'status' => null])
 
 @php
-    $size = in_array($size, ['xs', 'sm', 'md', 'lg', 'xl'], true) ? $size : 'md';
+    $size = \Milled\Props::size($size, 'md');
     $status = in_array($status, ['online', 'busy', 'away', 'offline'], true) ? $status : null;
 
     // Initialen: erster Buchstabe der ersten zwei Wörter; ein einzelnes Kürzel in Großbuchstaben mit höchstens drei Zeichen (z. B. "KI") bleibt ganz erhalten.

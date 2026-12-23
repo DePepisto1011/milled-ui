@@ -24,7 +24,7 @@
     $current = (int) ($paginator?->currentPage() ?? $current);
     $last = max(1, (int) ($paginator?->lastPage() ?? $last));
     $link = fn (int $page): string => $paginator ? $paginator->url($page) : $url.$page;
-    $size = in_array($size, ['xs', 'sm', 'md', 'lg', 'xl'], true) ? $size : 'md';
+    $size = \Milled\Props::size($size, 'md');
     $livewire = \Milled\Props::bool($livewire);
     $pageName = $paginator && method_exists($paginator, 'getPageName') ? $paginator->getPageName() : 'page';
     // Livewire: Klick wechselt die Seite in der Komponente, href bleibt als Rückfall

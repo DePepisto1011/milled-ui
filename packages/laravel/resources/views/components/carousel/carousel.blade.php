@@ -38,7 +38,7 @@
     $advance = $advance === 'page' ? 'page' : 'slide';
     $wrap = $wrap === 'rewind' ? 'rewind' : 'none';
     $scroll = $scroll === 'instant' ? 'instant' : 'smooth';
-    $autoplay = filter_var($autoplay, FILTER_VALIDATE_BOOLEAN);
+    $autoplay = \Milled\Props::bool($autoplay);
 
     // Folien benennen: „Folie 3 von 8“ (APG-Muster; Befund C5-64). Die Folien kennen ihre Position nicht, deshalb setzt das
     // Carousel die Zahlen für den Platzhalter ein (Server-HTML, übersteht jeden Livewire-Morph).
@@ -57,7 +57,7 @@
     role="region"
     aria-roledescription="{{ __('milled::milled.carousel.label') }}"
     aria-label="{{ $label }}"
-    x-data="milledCarousel({ name: @js((string) $name), advance: @js($advance), scroll: @js($scroll), wrap: @js($wrap), drag: @js((bool) $drag), autoplay: @js((bool) $autoplay), interval: {{ (int) $autoplayInterval }}, slideOf: @js(__('milled::milled.carousel.slide_of')) })"
+    x-data="milledCarousel({ name: @js((string) $name), advance: @js($advance), scroll: @js($scroll), wrap: @js($wrap), drag: @js(\Milled\Props::bool($drag)), autoplay: @js(\Milled\Props::bool($autoplay)), interval: {{ (int) $autoplayInterval }}, slideOf: @js(__('milled::milled.carousel.slide_of')) })"
     x-on:mouseenter="hovered = true"
     x-on:mouseleave="hovered = false"
     x-on:focusin="focused = true"

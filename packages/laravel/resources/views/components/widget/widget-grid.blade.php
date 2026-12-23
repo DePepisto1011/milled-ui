@@ -28,7 +28,7 @@
 @props(['editable' => false, 'name' => null, 'label' => null])
 
 @php
-    $editable = filter_var($editable, FILTER_VALIDATE_BOOLEAN);
+    $editable = \Milled\Props::bool($editable);
     $catalogId = ($attributes->get('id') ?: \Milled\Milled::id('widget-grid', $attributes)).'-catalog';
 @endphp
 

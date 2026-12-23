@@ -1,17 +1,17 @@
 {
-  "generated": "2026-12-22",
+  "generated": "2026-12-23",
   "totals": {
-    "offgrid-spacing": 87,
-    "raw-color": 16,
-    "font-size-literal": 74,
-    "z-index-literal": 8,
-    "duration-literal": 36,
-    "outline-none": 2,
-    "color-mix": 42,
-    "no-reduced-motion": 1,
-    "blade-utility": 52,
+    "offgrid-spacing": 0,
+    "raw-color": 2,
+    "font-size-literal": 0,
+    "z-index-literal": 0,
+    "duration-literal": 0,
+    "outline-none": 1,
+    "color-mix": 25,
+    "no-reduced-motion": 0,
+    "blade-utility": 0,
     "blade-uniqid": 0,
-    "blade-inline-style": 22,
+    "blade-inline-style": 0,
     "blade-x-init-aria": 0
   },
   "files": {
@@ -20,16 +20,7 @@
       "color-mix": 3
     },
     "ui/src/components/ai/ai.css": {
-      "duration-literal": 35,
-      "font-size-literal": 54,
-      "color-mix": 16,
-      "offgrid-spacing": 81,
-      "z-index-literal": 8,
-      "raw-color": 2,
-      "outline-none": 1
-    },
-    "ui/src/components/code-block.css": {
-      "raw-color": 12
+      "color-mix": 3
     },
     "ui/src/components/scroll-area/scroll-area.css": {
       "raw-color": 1
@@ -65,115 +56,8 @@
     "ui/src/layout/navigation/navigation.css": {
       "color-mix": 2
     },
-    "ui/src/layout/sections/bento-grid.css": {
-      "offgrid-spacing": 1,
-      "color-mix": 2,
-      "font-size-literal": 2,
-      "duration-literal": 1,
-      "no-reduced-motion": 1
-    },
-    "ui/src/layout/sections/comparison-table.css": {
-      "font-size-literal": 1,
-      "offgrid-spacing": 1
-    },
-    "ui/src/layout/sections/cta-banner.css": {
-      "font-size-literal": 1,
-      "offgrid-spacing": 1
-    },
-    "ui/src/layout/sections/feature-grid.css": {
-      "color-mix": 2,
-      "font-size-literal": 2
-    },
-    "ui/src/layout/sections/hero.css": {
-      "font-size-literal": 2
-    },
-    "ui/src/layout/sections/logo-bar.css": {
-      "font-size-literal": 2
-    },
-    "ui/src/layout/sections/pricing.css": {
-      "font-size-literal": 5,
-      "offgrid-spacing": 3
-    },
-    "ui/src/layout/sections/stats-bar.css": {
-      "font-size-literal": 2
-    },
-    "ui/src/layout/sections/testimonial.css": {
-      "font-size-literal": 3
-    },
     "ui/src/layout/site-header.css": {
       "color-mix": 2
-    },
-    "laravel/resources/views/components/ai/agent-progress-task.blade.php": {
-      "blade-utility": 5
-    },
-    "laravel/resources/views/components/ai/agent-progress.blade.php": {
-      "blade-utility": 2,
-      "blade-inline-style": 2
-    },
-    "laravel/resources/views/components/ai/approval-card.blade.php": {
-      "blade-utility": 6,
-      "blade-inline-style": 3
-    },
-    "laravel/resources/views/components/ai/chain-of-thought-step.blade.php": {
-      "blade-utility": 2
-    },
-    "laravel/resources/views/components/ai/chat-attachment-group.blade.php": {
-      "blade-inline-style": 1
-    },
-    "laravel/resources/views/components/ai/chat-attachment.blade.php": {
-      "blade-utility": 4,
-      "blade-inline-style": 1
-    },
-    "laravel/resources/views/components/ai/chat-conversation.blade.php": {
-      "blade-inline-style": 1,
-      "blade-utility": 1
-    },
-    "laravel/resources/views/components/ai/chat-loader.blade.php": {
-      "blade-utility": 1
-    },
-    "laravel/resources/views/components/ai/chat-message-actions.blade.php": {
-      "blade-utility": 4
-    },
-    "laravel/resources/views/components/ai/chat-message.blade.php": {
-      "blade-utility": 1
-    },
-    "laravel/resources/views/components/ai/chat-source.blade.php": {
-      "blade-utility": 1
-    },
-    "laravel/resources/views/components/ai/chat-sources.blade.php": {
-      "blade-inline-style": 1
-    },
-    "laravel/resources/views/components/ai/chat-tool-group.blade.php": {
-      "blade-utility": 2,
-      "blade-inline-style": 1
-    },
-    "laravel/resources/views/components/ai/chat-tool.blade.php": {
-      "blade-utility": 2,
-      "blade-inline-style": 1
-    },
-    "laravel/resources/views/components/ai/model-selector.blade.php": {
-      "blade-utility": 4,
-      "blade-inline-style": 3
-    },
-    "laravel/resources/views/components/ai/prompt-input.blade.php": {
-      "blade-inline-style": 7,
-      "blade-utility": 9
-    },
-    "laravel/resources/views/components/ai/reasoning.blade.php": {
-      "blade-utility": 2,
-      "blade-inline-style": 1
-    },
-    "laravel/resources/views/layout/sections/bento-item.blade.php": {
-      "blade-utility": 1
-    },
-    "laravel/resources/views/layout/sections/comparison-table.blade.php": {
-      "blade-utility": 1
-    },
-    "laravel/resources/views/layout/sections/feature.blade.php": {
-      "blade-utility": 1
-    },
-    "laravel/resources/views/layout/sections/pricing.blade.php": {
-      "blade-utility": 3
     }
   }
 }

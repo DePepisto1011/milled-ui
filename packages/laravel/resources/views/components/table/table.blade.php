@@ -61,7 +61,8 @@
 ])
 
 @php
-    $size = match ($size) {
+    // Zeilenhöhen gibt es in sm, md und lg; xs und xl der Matrix fallen auf die nächste Stufe
+    $size = match (\Milled\Props::size($size)) {
         'xs', 'sm' => 'sm',
         'lg', 'xl' => 'lg',
         default => 'md',
@@ -72,8 +73,8 @@
     $hasActions = isset($actions) && trim((string) $actions) !== '';
     $showToolbar = $searchable || $columns || $hasFilters || $hasActions;
     $selectable = in_array($selectable, ['multiple', 'single'], true) ? $selectable : ($selectable === true ? 'multiple' : '');
-    $striped = filter_var($striped, FILTER_VALIDATE_BOOLEAN);
-    $stickyHeader = filter_var($stickyHeader, FILTER_VALIDATE_BOOLEAN);
+    $striped = \Milled\Props::bool($striped);
+    $stickyHeader = \Milled\Props::bool($stickyHeader);
 
     // Auswahl: Kopfzelle mit "Alle sichtbaren auswählen" (nur bei multiple) vorn in die Kopfzeile setzen
     $content = (string) $slot;

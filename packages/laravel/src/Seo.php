@@ -40,7 +40,12 @@ class Seo
             return $suffix;
         }
 
-        return $suffix === '' ? $title : $title.$separator.$suffix;
+        // Startseite: Titel gleich Zusatz ergäbe "Milled - Milled" (Befund C7-51)
+        if ($suffix === '' || strcasecmp($title, trim($suffix)) === 0) {
+            return $title;
+        }
+
+        return $title.$separator.$suffix;
     }
 
     /**
@@ -69,7 +74,7 @@ class Seo
     }
 
     /**
-     * Kanonische Adresse. null = die aktuelle Adresse ohne Suchparameter, false = keine Angabe.
+     * Kanonische Adresse. null = die aktuelle Adresse (siehe currentUrl()), false = keine Angabe.
      */
     public static function canonical(string|false|null $value): ?string
     {
@@ -77,7 +82,29 @@ class Seo
             return null;
         }
 
-        return self::absoluteUrl($value) ?? ($value === null || $value === '' ? url()->current() : null);
+        return self::absoluteUrl($value) ?? ($value === null || $value === '' ? self::currentUrl() : null);
+    }
+
+    /**
+     * Aktuelle Adresse für Canonical, og:url und hreflang: ohne Suchparameter, außer denen aus config('milled.seo.canonical_query')
+     * (Standard: ['page']). So zeigt Seite 2 einer Liste auf sich selbst statt auf Seite 1 (Befund C7-45); page=1 fällt weg,
+     * weil Seite 1 dieselbe Adresse wie die Liste ohne Parameter hat.
+     */
+    public static function currentUrl(): string
+    {
+        $query = [];
+
+        foreach ((array) config('milled.seo.canonical_query', ['page']) as $key) {
+            $value = request()->query((string) $key);
+
+            if (! is_scalar($value) || trim((string) $value) === '' || ($key === 'page' && (string) $value === '1')) {
+                continue;
+            }
+
+            $query[(string) $key] = (string) $value;
+        }
+
+        return url()->current().($query === [] ? '' : '?'.http_build_query($query, '', '&', PHP_QUERY_RFC3986));
     }
 
     /**
@@ -133,9 +160,12 @@ class Seo
 
     /**
      * Sprachvarianten der Seite für <link rel="alternate" hreflang="…">: Liste aus [hreflang, Adresse].
-     * Ungültige Sprachcodes und Adressen fallen weg. Mit $self steht die aktuelle Sprache mit der aktuellen Adresse dabei, wenn
-     * sie nicht schon in $languages vorkommt; $default ist die Adresse für "x-default" (false = keine, null = bei nur einer Sprache
-     * die aktuelle Adresse).
+     * Ungültige Sprachcodes und Adressen fallen weg, die Schreibweise wird vereinheitlicht ("en-gb" und "en_GB" werden "en-GB");
+     * kommt ein Code doppelt vor, gilt der erste (Befund C7-46).
+     * Mit $self steht die aktuelle Sprache mit der aktuellen Adresse dabei, wenn sie noch fehlt. Als vorhanden gilt sie auch, wenn
+     * nur die Sprache ohne Region dasteht (App "de_DE", Liste "de") oder umgekehrt, oder wenn die aktuelle Adresse schon in der
+     * Liste steht. $default ist die Adresse für "x-default" (false = keine). Ohne Angabe: bei einer Sprache deren Adresse, bei
+     * mehreren die Adresse der Ersatzsprache der App (config app.fallback_locale), falls sie in der Liste steht (Befund C7-47).
      *
      * @param  array<string, string>  $languages  Sprachcode => Adresse, z. B. ['de' => 'https://example.com/de', 'en' => 'https://example.com/en']
      * @return list<array{0: string, 1: string}>
@@ -148,18 +178,31 @@ class Seo
             $code = self::hreflang((string) $code);
             $address = self::absoluteUrl(is_string($address) ? $address : null);
 
-            if ($code !== null && $address !== null) {
+            if ($code !== null && $code !== 'x-default' && $address !== null && ! isset($entries[$code])) {
                 $entries[$code] = $address;
             }
         }
 
         $current = self::hreflang(app()->getLocale());
+        $currentUrl = self::currentUrl();
 
-        if ($self && $current !== null && ! isset($entries[$current])) {
-            $entries[$current] = url()->current();
+        if ($self && $current !== null && $current !== 'x-default' && self::findLanguage($entries, $current) === null && ! in_array($currentUrl, $entries, true)) {
+            $entries[$current] = $currentUrl;
         }
 
-        $defaultUrl = $default === false ? null : (self::absoluteUrl($default) ?? (count($entries) === 1 ? reset($entries) : null));
+        $defaultUrl = null;
+
+        if ($default !== false) {
+            $defaultUrl = self::absoluteUrl($default);
+
+            if ($defaultUrl === null && count($entries) === 1) {
+                $defaultUrl = reset($entries);
+            } elseif ($defaultUrl === null && count($entries) > 1) {
+                $fallback = self::hreflang((string) config('app.fallback_locale', ''));
+                $match = $fallback === null ? null : self::findLanguage($entries, $fallback);
+                $defaultUrl = $match === null ? null : $entries[$match];
+            }
+        }
 
         if ($defaultUrl !== null) {
             $entries['x-default'] = $defaultUrl;
@@ -169,13 +212,56 @@ class Seo
     }
 
     /**
-     * Sprachcode für hreflang ("de", "en-GB", "x-default") oder null; "de_DE" wird "de-DE".
+     * Schlüssel eines Eintrags für dieselbe Sprache: zuerst genau ("de-DE"), sonst über den Sprachanteil: "de" passt zu jeder
+     * Variante ("de-DE", "de-AT"), "de-DE" nur zum reinen Sprachcode "de". null, wenn die Sprache fehlt.
+     *
+     * @param  array<string, string>  $entries
+     */
+    private static function findLanguage(array $entries, string $code): ?string
+    {
+        if (isset($entries[$code])) {
+            return $code;
+        }
+
+        $language = explode('-', $code)[0];
+
+        foreach (array_keys($entries) as $key) {
+            if ($key === $language || (! str_contains($code, '-') && str_starts_with($key, $language.'-'))) {
+                return $key;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Sprachcode für hreflang ("de", "en-GB", "zh-Hant-TW", "x-default") oder null. "de_DE" wird "de-DE"; die Schreibweise wird
+     * vereinheitlicht: Sprache klein, Schrift mit großem Anfangsbuchstaben, Region groß.
      */
     public static function hreflang(string $code): ?string
     {
         $code = str_replace('_', '-', trim($code));
 
-        return preg_match('/^(x-default|[a-zA-Z]{2,3}(-[A-Za-z0-9]{2,8})*)$/', $code) === 1 ? $code : null;
+        if (strcasecmp($code, 'x-default') === 0) {
+            return 'x-default';
+        }
+
+        if (preg_match('/^[a-zA-Z]{2,3}(-[A-Za-z0-9]{2,8})*$/', $code) !== 1) {
+            return null;
+        }
+
+        $parts = explode('-', $code);
+
+        foreach ($parts as $index => $part) {
+            $parts[$index] = match (true) {
+                $index === 0 => strtolower($part),
+                strlen($part) === 4 && ctype_alpha($part) => ucfirst(strtolower($part)),
+                (strlen($part) === 2 && ctype_alpha($part)) || (strlen($part) === 3 && ctype_digit($part)) => strtoupper($part),
+                default => strtolower($part),
+            };
+        }
+
+        return implode('-', $parts);
     }
 
     /**

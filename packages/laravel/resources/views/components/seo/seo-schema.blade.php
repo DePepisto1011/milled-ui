@@ -8,7 +8,7 @@
 
     Props:
       type         website | organization | article | breadcrumbs | faq | custom
-      items        breadcrumbs: Liste aus ['name' => …, 'url' => …] (beim letzten darf url fehlen); faq: Liste aus ['question' => …, 'answer' => …]
+      items        breadcrumbs: Liste aus ['name' => …, 'url' => …] (beim letzten darf url fehlen); faq: Liste aus ['question' => …, 'answer' => …] (wie bei <milled:faq>, Kurzform q/a geht auch)
       name         website und organization: Name
       url          website und organization: Adresse; article: Adresse der Seite
       logo         organization: Adresse des Logos

@@ -16,7 +16,7 @@
 @props(['mod' => false, 'size' => 'md'])
 
 @php
-    $size = in_array($size, ['xs', 'sm', 'md'], true) ? $size : 'md';
+    $size = \Milled\Props::size($size, 'md', ['xs', 'sm', 'md']);
     $classes = ['milled-kbd', "milled-kbd--{$size}" => $size !== 'md'];
 @endphp
 

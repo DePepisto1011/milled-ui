@@ -36,7 +36,7 @@
     <template x-for="toast in $store.milledToast.items" x-bind:key="toast.id">
         <div
             class="milled-alert milled-alert--floating milled-toast"
-            x-bind:class="'milled-alert--' + (toast.variant === 'info' || ! toast.variant ? 'info' : toast.variant)"
+            x-bind:class="'milled-alert--tone-' + (['accent', 'success', 'warning', 'danger'].includes(toast.variant) ? toast.variant : 'info')"
             x-on:mouseenter="$store.milledToast.pause(toast.id, 'hover')"
             x-on:mouseleave="$store.milledToast.resume(toast.id, 'hover')"
             x-on:focusin="$store.milledToast.pause(toast.id, 'focus')"

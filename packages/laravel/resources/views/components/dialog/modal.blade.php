@@ -26,7 +26,7 @@
 @props(['name', 'title' => null, 'description' => null, 'label' => null, 'size' => 'md', 'closeable' => true, 'teleport' => 'body'])
 
 @php
-    $size = in_array($size, ['sm', 'md', 'lg', 'xl', 'full'], true) ? $size : 'md';
+    $size = \Milled\Props::size($size, 'md', ['sm', 'md', 'lg', 'xl', 'full']);
     $closeable = \Milled\Props::bool($closeable);
     // Wohin der Overlay verschoben wird (Alpine x-teleport): nur body, #id oder .klasse; false = an Ort und Stelle
     $teleportTarget = in_array($teleport, [false, 'false', '0', 0, null, ''], true) ? null : (preg_match('/^(body|[#.][A-Za-z][\w-]*)$/', (string) $teleport) ? (string) $teleport : 'body');

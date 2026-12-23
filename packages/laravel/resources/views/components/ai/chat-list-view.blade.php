@@ -12,6 +12,6 @@
 --}}
 @props(['label' => null, 'compact' => false])
 
-<ul {{ $attributes->class(['milled-chat-list', 'milled-chat-list--compact' => $compact]) }} aria-label="{{ $label ?? __('milled::milled.ai.threads') }}">
+<ul {{ $attributes->class(['milled-chat-list', 'milled-chat-list--compact' => \Milled\Props::bool($compact)]) }} aria-label="{{ $label ?? __('milled::milled.ai.threads') }}">
     {{ $slot }}
 </ul>

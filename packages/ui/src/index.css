@@ -61,6 +61,7 @@
 @import "./elements/progress.css" layer(components);
 @import "./components/chart.css" layer(components);
 @import "./components/kanban/kanban.css" layer(components);
+@import "./layout/sections/section.css" layer(components);
 @import "./layout/sections/hero.css" layer(components);
 @import "./layout/sections/feature-grid.css" layer(components);
 @import "./layout/sections/bento-grid.css" layer(components);

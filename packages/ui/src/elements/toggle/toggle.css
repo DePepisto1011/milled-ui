@@ -86,6 +86,15 @@
 .milled-toggle--ghost { color: var(--color-milled-ink); }
 .milled-toggle--subtle { color: var(--color-milled-muted); }
 
+/* Ton des aktiven Zustands (Prop tone, Standard primary). Warn-Grundfarbe erreicht als Symbol auf heller Fläche keine 3 : 1,
+   deshalb warning-text (wie progress, Befund A-07); neutral nimmt die Schriftfarbe. */
+.milled-toggle--tone-neutral { --milled-toggle-color: var(--color-milled-ink); }
+.milled-toggle--tone-accent { --milled-toggle-color: var(--color-milled-accent); }
+.milled-toggle--tone-info { --milled-toggle-color: var(--color-milled-info); }
+.milled-toggle--tone-success { --milled-toggle-color: var(--color-milled-success); }
+.milled-toggle--tone-warning { --milled-toggle-color: var(--color-milled-warning-text); }
+.milled-toggle--tone-danger { --milled-toggle-color: var(--color-milled-danger); }
+
 /* Hover: Interaktions-Ton als Schicht über der jeweiligen Fläche (auch über "an") */
 @media (hover: hover) {
     .milled-toggle:hover:not(:disabled) {
@@ -100,13 +109,13 @@
 
 /* An: Fläche zart getönt, das Icon (und bei Text die Schrift) nimmt die Farbe an */
 .milled-toggle[aria-pressed='true'] {
-    /* Ausnahme: die Farbe ist per Prop "color" frei wählbar, deshalb kein festes Auswahl-Token */
+    /* Ausnahme: die Farbe ist per Prop "tone" (oder alte freie Farbe "color") wählbar, deshalb kein festes Auswahl-Token */
     background-color: color-mix(in srgb, var(--milled-toggle-color) 12%, var(--color-milled-surface));
     color: var(--color-milled-ink);
 }
 .milled-toggle[aria-pressed='true'] .milled-toggle__icon { color: var(--milled-toggle-color); }
 .milled-toggle--outline[aria-pressed='true'] {
-    /* Ausnahme: Rand aus der frei wählbaren Farbe (Prop "color") */
+    /* Ausnahme: Rand aus der frei wählbaren Farbe (Prop "tone" bzw. alte freie Farbe "color") */
     border-color: color-mix(in srgb, var(--milled-toggle-color) 55%, var(--color-milled-line-strong));
 }
 

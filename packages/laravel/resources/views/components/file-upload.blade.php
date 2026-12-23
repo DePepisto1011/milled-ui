@@ -23,7 +23,7 @@
 @endphp
 
 <div
-    x-data="milledFileUpload({ accept: @js($accept), maxSize: {{ (int) $maxSize }}, max: {{ (int) $max }}, multiple: @js((bool) $multiple), disabled: @js($disabled) })"
+    x-data="milledFileUpload({ accept: @js($accept), maxSize: {{ (int) $maxSize }}, max: {{ (int) $max }}, multiple: @js(\Milled\Props::bool($multiple)), disabled: @js($disabled) })"
 >
     <div
         class="milled-dropzone"

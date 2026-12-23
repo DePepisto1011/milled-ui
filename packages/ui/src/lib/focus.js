@@ -80,6 +80,52 @@ export function cycleFocus(items, event, fallback = null, doc = globalThis.docum
 }
 
 /**
+ * Ist ein Element ein erreichbares Fokusziel? Verbunden, nicht gesperrt und sichtbar (ein per display: none verstecktes Element hat
+ * kein offsetParent und keine Rechtecke).
+ * @param {HTMLElement|null|undefined} el
+ * @returns {boolean}
+ */
+export function canFocus(el) {
+    if (!el || typeof el.focus !== 'function' || el.disabled || el.isConnected === false) {
+        return false;
+    }
+    return el.offsetParent !== null || (el.getClientRects?.().length ?? 0) > 0;
+}
+
+/**
+ * Fokus retten, wenn ein Element ausgeblendet oder entfernt wird (x-show, x-if, Livewire), damit er nicht auf <body> fällt.
+ *
+ * Aufruf VOR dem Ausblenden: merkt sich, ob der Fokus in el liegt, und gibt eine Funktion zurück, die man NACH dem Ausblenden
+ * (z. B. in $nextTick) aufruft. Sie setzt den Fokus auf das erste erreichbare Ziel aus fallback, aber nur, wenn er vorher in el lag
+ * und jetzt verloren ist (auf body, auf nichts oder auf einem nun versteckten oder gesperrten Element). Hat inzwischen jemand
+ * anderes den Fokus gesetzt, bleibt er dort.
+ *
+ * @param {HTMLElement|null} el  der Bereich, der verschwindet (oder der Knopf selbst)
+ * @param {HTMLElement|(() => HTMLElement|null)|Array<HTMLElement|(() => HTMLElement|null)|null>|null} fallback  Ziele in Reihenfolge;
+ *        Funktionen werden erst beim Wiederherstellen ausgewertet (das Ziel kann dann neu gerendert sein)
+ * @param {{doc?: Document, preventScroll?: boolean}} [options]
+ * @returns {() => HTMLElement|null} setzt den Fokus und gibt das Ziel zurück (oder null)
+ */
+export function focusAfterHide(el, fallback, { doc = globalThis.document, preventScroll = false } = {}) {
+    const before = doc?.activeElement ?? null;
+    const hadFocus = !!el && !!before && (before === el || !!el.contains?.(before));
+    return () => {
+        if (!hadFocus) {
+            return null;
+        }
+        const now = doc.activeElement;
+        // Der Fokus steht noch (oder schon wieder) auf einem sichtbaren, bedienbaren Element: nichts tun
+        if (now && now !== doc.body && canFocus(now)) {
+            return null;
+        }
+        const candidates = (Array.isArray(fallback) ? fallback : [fallback]).map((item) => (typeof item === 'function' ? item() : item));
+        const target = candidates.find((candidate) => canFocus(candidate)) ?? null;
+        target?.focus(preventScroll ? { preventScroll: true } : undefined);
+        return target;
+    };
+}
+
+/**
  * Ziel für Pfeiltasten in einer Gruppe von Knöpfen (z. B. Action Bar): Schritt vor/zurück mit Umbruch, 'first'/'last' für Pos1/Ende.
  * @param {number} current  Index des aktuell fokussierten Elements (-1 = keines davon)
  * @param {number|'first'|'last'} direction

@@ -33,7 +33,7 @@
 
 @php
     $side = $side === 'left' ? 'left' : 'right';
-    $size = in_array($size, ['sm', 'md', 'lg'], true) ? $size : 'md';
+    $size = \Milled\Props::size($size, 'md', ['sm', 'md', 'lg']);
     $floating = \Milled\Props::bool($floating);
     $closeable = \Milled\Props::bool($closeable);
     $hideTitle = \Milled\Props::bool($hideTitle);

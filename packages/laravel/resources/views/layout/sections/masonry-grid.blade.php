@@ -11,14 +11,19 @@
     Props:
       columns  2 | 3 | 4 | 5 | 6: höchste Anzahl der Spalten (Standard: 3)
       min      Kleinste Spaltenbreite als CSS-Länge (Standard: 16rem); ist das Raster schmaler, gibt es weniger Spalten
-      gap      Abstand zwischen den Kacheln als CSS-Länge (Standard: 1rem)
+      gap      Abstand zwischen den Kacheln als CSS-Länge oder var(--milled-space-*) (Standard: 16 px, var(--milled-space-4)).
+               Ungültige Werte für min und gap ergeben den Standard.
     Slots:
       default  Die Kacheln (beliebige Elemente)
 --}}
-@props(['columns' => 3, 'min' => '16rem', 'gap' => '1rem'])
+@props(['columns' => 3, 'min' => '16rem', 'gap' => null])
 
 @php
     $columns = max(2, min(6, (int) $columns));
+    // Nur eine CSS-Länge oder eine var(--…)-Angabe landet im style-Attribut (C7-34), sonst der Standard
+    $length = '/^(0|\d*\.?\d+(px|rem|em|ch|vh|vw|svh|dvh|%))$|^var\(--[a-z0-9-]+\)$/i';
+    $min = is_string($min) && preg_match($length, trim($min)) ? trim($min) : '16rem';
+    $gap = is_string($gap) && preg_match($length, trim($gap)) ? trim($gap) : null;
 @endphp
 
-<div {{ $attributes->class(['milled-masonry']) }} style="--milled-masonry-columns: {{ $columns }}; --milled-masonry-min: {{ $min }}; --milled-masonry-gap: {{ $gap }}">{{ $slot }}</div>
+<div {{ $attributes->class(['milled-masonry']) }} style="--milled-masonry-columns: {{ $columns }}; --milled-masonry-min: {{ $min }}@if ($gap); --milled-masonry-gap: {{ $gap }}@endif">{{ $slot }}</div>

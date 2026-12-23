@@ -21,7 +21,7 @@
 @props(['content' => null, 'format' => 'markdown', 'newTab' => true])
 
 @php
-    $newTab = filter_var($newTab, FILTER_VALIDATE_BOOLEAN);
+    $newTab = \Milled\Props::bool($newTab);
     $source = (string) ($content ?? \Milled\Markdown::dedent((string) $slot));
     $html = $format === 'html'
         ? \Milled\Html::sanitize($source, $newTab)

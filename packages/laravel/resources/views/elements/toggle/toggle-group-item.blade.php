@@ -12,12 +12,12 @@
       default  Beschriftung
 --}}
 @props(['value', 'icon' => null, 'label' => null, 'disabled' => false])
-@aware(['size' => 'base', 'variant' => 'default'])
+@aware(['size' => 'md', 'variant' => 'default'])
 
 @php
     // Größe und Variante kommen von der Toggle-Gruppe
-    // lg und xl gehören zur Matrix (Audit C2-25); md heißt intern weiter base
-    $size = in_array($size, ['xs', 'sm', 'lg', 'xl'], true) ? $size : 'base';
+    // Matrix xs–xl (Audit C2-25); base gilt noch als alter Name für md
+    $size = \Milled\Props::size($size);
     $look = $variant === 'outline' ? 'outline' : 'ghost';
 @endphp
 
@@ -28,7 +28,7 @@
     x-bind:aria-pressed="isOn(@js((string) $value)) ? 'true' : 'false'"
     aria-pressed="false"
     x-bind:tabindex="isFocusTarget(@js((string) $value)) ? '0' : '-1'"
-    x-bind:disabled="disabled || @js((bool) $disabled)"
+    x-bind:disabled="disabled || @js(\Milled\Props::bool($disabled))"
     @if ($label) aria-label="{{ $label }}" title="{{ $label }}" @endif
     x-on:click="press(@js((string) $value))"
     {{ $attributes->class(['milled-toggle', 'milled-toggle-group__item', "milled-toggle--{$size}", "milled-toggle--{$look}", 'milled-toggle--icon-only' => $slot->isEmpty()]) }}
