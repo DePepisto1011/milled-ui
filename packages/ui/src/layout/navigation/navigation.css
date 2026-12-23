@@ -342,24 +342,27 @@
     overflow: hidden;
 }
 
+/* Die Ebene selbst hat keine Fläche: Kopfleiste und Liste tragen sie. So bleibt beim Wechsel die Kopfleiste stehen (blendet über), und nur
+   die Liste darunter gleitet herein (siehe "Wechsel der Ebene" unten). */
 .milled-mobile-nav__level {
     position: absolute;
     inset: 0;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    background: var(--milled-mobile-nav-bg);
     transition: visibility 0s;
 }
 
 /* Nur die Liste scrollt, die Leiste mit "Zurück" ist fest und steht auch bei kurzen Listen ganz unten.
-   overscroll-behavior: Am Listenende wird nicht die Seite dahinter mitgezogen. */
+   overscroll-behavior: Am Listenende wird nicht die Seite dahinter mitgezogen.
+   Die Fläche liegt auf der Liste, damit sie beim Hereingleiten die Liste der Elternebene verdeckt. */
 .milled-mobile-nav__level > .milled-mobile-nav__list {
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
     align-content: start;
+    background: var(--milled-mobile-nav-bg);
 }
 
 /* Verdeckte Ebenen: erst nach dem Hereingleiten der neuen ausblenden, dann sind sie für Tastatur und Screenreader weg */
@@ -771,14 +774,27 @@ button.milled-mobile-nav__toggle:focus-visible {
     border-top: 1px solid var(--color-milled-line);
 }
 
-/* Hereingleiten von rechts */
+/* ===== Wechsel der Ebene =====
+   Die Kopfleiste bleibt an ihrem Platz: die neue blendet über der alten ein (beim Zurück aus), so wechseln nur Zurück-Knopf und Name.
+   Ausgetauscht wird allein der Teil darunter: die Liste gleitet von rechts herein (beim Zurück nach rechts hinaus) und verdeckt die Liste
+   der Elternebene. x-transition setzt die Klassen auf die Ebene; deren eigene Übergangsdauer (transform, ohne Änderung) sagt Alpine,
+   wie lange der Wechsel dauert. */
 .milled-mobile-nav__slide {
-    transition:
-        transform var(--milled-duration-slow) var(--ease-milled-enter),
-        opacity var(--milled-duration-slow) var(--ease-milled-enter);
+    transition: transform var(--milled-duration-slow) var(--ease-milled-enter);
 }
 
-.milled-mobile-nav__slide-out {
-    opacity: 0.6;
+.milled-mobile-nav__slide > .milled-mobile-nav__list {
+    transition: transform var(--milled-duration-slow) var(--ease-milled-enter);
+}
+
+.milled-mobile-nav__slide > .milled-mobile-nav__head {
+    transition: opacity var(--milled-duration-slow) var(--ease-milled-standard);
+}
+
+.milled-mobile-nav__slide-out > .milled-mobile-nav__list {
     transform: translateX(100%);
+}
+
+.milled-mobile-nav__slide-out > .milled-mobile-nav__head {
+    opacity: 0;
 }
