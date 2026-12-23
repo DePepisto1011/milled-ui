@@ -363,6 +363,14 @@
 }
 
 /* Verdeckte Ebenen: erst nach dem Hereingleiten der neuen ausblenden, dann sind sie für Tastatur und Screenreader weg */
+/* Unterebenen stehen im DOM in der Liste ihrer Elternebene. Deren Scroll-Ausblendung (.milled-scroll-fade, eine CSS-Maske) gilt für alle
+   Nachfahren und schnitte die Kopfleiste der Unterebene (Zurück-Knopf und Name) ab, denn sie liegt über dem Rahmen der Liste.
+   Solange eine Unterebene sichtbar ist (x-show setzt dann kein display: none), entfällt die Maske der Elternlisten; die sind dann ohnehin verdeckt. */
+.milled-mobile-nav__list:has(.milled-mobile-nav__level:not([style*='display: none'])) {
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
 .milled-mobile-nav__level.is-covered {
     visibility: hidden;
     transition-delay: var(--milled-duration-slow);

@@ -183,6 +183,10 @@
       - A-18 (Release-Sync), C2-57, C2-62 (Teil), C5-17 (Browser), C5-45 (Teil).
       - Host-Views lesen presets.json noch direkt; könnten auf `Ui::presets()` umsteigen.
     - **Tests:** JS 363 bestanden, 1 todo. Pest 847 bestanden, 2 übersprungen.
+  - **Fix nach Welle 7 (23.12., vom Nutzer gemeldet):** Im Drilldown-Handy-Menü fehlten auf Unterebenen der Zurück-Knopf und der Name.
+    - Ursache: Unterebenen stehen im DOM in der Liste der Elternebene, und diese trägt `milled-scroll-fade`. Die CSS-Maske gilt für alle Nachfahren und schnitt die Kopfleiste ab, die über dem Rahmen der Liste liegt; seit der Reparatur der scroll-area-Masken in Welle 7 wieder wirksam.
+    - Fix in navigation.css: `.milled-mobile-nav__list:has(.milled-mobile-nav__level:not([style*='display: none'])) { mask-image: none }`.
+    - Prüfung: per CDP (Edge headless) zwei Ebenen tief geprüft, Regressionstest in test/mobile-nav-css.test.js.
     - **Für Welle 7:**
       - Docs nutzen teils noch alte Props (hero eyebrow-variant, bento tone=sunken|plain, KI-Seiten state=/color=/status=complete).
       - Neue Config-Schlüssel dokumentieren: milled.seo.canonical_query, theme_color_dark, image_width, image_height.
