@@ -365,6 +365,54 @@
     background: var(--milled-mobile-nav-bg);
 }
 
+/* Scrollleiste im Handy-Menü ausgeblendet: Weiteren Inhalt zeigt das weiche Ausblenden (milled-scroll-fade) an, gescrollt wird per Wischen.
+   Auf Touch-Geräten gibt es keine Leiste. Mit Maus erscheint sie dünn erst beim Überfahren oder bei Tastaturfokus in der Liste,
+   damit man sie zum Ziehen noch findet (entspricht <milled:scroll-area variant="hover">). Gilt für beide Varianten (Drilldown, Akkordeon). */
+.milled-mobile-nav__list,
+.milled-mobile-nav--accordion {
+    scrollbar-width: none;
+}
+
+.milled-mobile-nav__list::-webkit-scrollbar,
+.milled-mobile-nav--accordion::-webkit-scrollbar {
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .milled-mobile-nav__list,
+    .milled-mobile-nav--accordion {
+        scrollbar-width: thin;
+        scrollbar-color: transparent transparent;
+    }
+
+    .milled-mobile-nav__list:hover,
+    .milled-mobile-nav__list:focus-within,
+    .milled-mobile-nav--accordion:hover,
+    .milled-mobile-nav--accordion:focus-within {
+        scrollbar-color: var(--color-milled-line-strong) transparent;
+    }
+
+    /* Browser ohne scrollbar-color (ältere Safari): dieselbe Leiste über ::-webkit-scrollbar */
+    .milled-mobile-nav__list::-webkit-scrollbar,
+    .milled-mobile-nav--accordion::-webkit-scrollbar {
+        display: block;
+        width: var(--spacing-milled-2);
+    }
+
+    .milled-mobile-nav__list::-webkit-scrollbar-thumb,
+    .milled-mobile-nav--accordion::-webkit-scrollbar-thumb {
+        background-color: transparent;
+        border: 2px solid transparent; /* optisch: Abstand der Leiste zum Rand */
+        border-radius: var(--radius-milled-pill);
+        background-clip: padding-box;
+    }
+
+    .milled-mobile-nav__list:is(:hover, :focus-within)::-webkit-scrollbar-thumb,
+    .milled-mobile-nav--accordion:is(:hover, :focus-within)::-webkit-scrollbar-thumb {
+        background-color: var(--color-milled-line-strong);
+    }
+}
+
 /* Verdeckte Ebenen: erst nach dem Hereingleiten der neuen ausblenden, dann sind sie für Tastatur und Screenreader weg */
 /* Unterebenen stehen im DOM in der Liste ihrer Elternebene. Deren Scroll-Ausblendung (.milled-scroll-fade, eine CSS-Maske) gilt für alle
    Nachfahren und schnitte die Kopfleiste der Unterebene (Zurück-Knopf und Name) ab, denn sie liegt über dem Rahmen der Liste.

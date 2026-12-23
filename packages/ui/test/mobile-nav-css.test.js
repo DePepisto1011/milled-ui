@@ -17,6 +17,14 @@ test('Drilldown: beim Wechsel gleitet nur die Liste, die Kopfleiste blendet übe
     assert.match(block('.milled-mobile-nav__level > .milled-mobile-nav__list'), /background:/);
 });
 
+// Scrollleiste im Handy-Menü ausgeblendet (Wunsch 23.12.): Touch ohne Leiste, Maus nur beim Überfahren
+test('Handy-Menü: Scrollleiste ist ausgeblendet und erscheint mit Maus nur beim Überfahren oder Fokus', () => {
+    assert.match(css, /\.milled-mobile-nav__list,\s*\.milled-mobile-nav--accordion\s*\{\s*scrollbar-width:\s*none;/);
+    const mouse = css.match(/@media \(hover: hover\) and \(pointer: fine\) \{([\s\S]*?)\n\}/)?.[1] ?? '';
+    assert.match(mouse, /scrollbar-color:\s*transparent transparent/);
+    assert.match(mouse, /\.milled-mobile-nav__list:hover,\s*\.milled-mobile-nav__list:focus-within/);
+});
+
 test('Drilldown: Elternlisten verzichten auf die Scroll-Maske, solange eine Unterebene sichtbar ist', () => {
     const rule = css.match(/\.milled-mobile-nav__list:has\(\.milled-mobile-nav__level:not\(\[style\*='display: none'\]\)\)\s*\{([^}]*)\}/);
 
