@@ -15,6 +15,8 @@ test('Drilldown: beim Wechsel gleitet nur die Liste, die Kopfleiste blendet übe
     assert.doesNotMatch(block('.milled-mobile-nav__slide-out'), /transform/);
     assert.doesNotMatch(block('.milled-mobile-nav__level'), /background/);
     assert.match(block('.milled-mobile-nav__level > .milled-mobile-nav__list'), /background:/);
+    // Die Bühne trägt die Menüfläche, sonst liefe die Scroll-Ausblendung der Listen in die Seite dahinter aus (gemeldet 23.12.)
+    assert.match(block('.milled-mobile-nav__stage'), /background:\s*var\(--milled-mobile-nav-bg\)/);
 });
 
 // Scrollleiste im Handy-Menü ausgeblendet (Wunsch 23.12.): Touch ohne Leiste, Maus nur beim Überfahren

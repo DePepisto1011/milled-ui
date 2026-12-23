@@ -336,10 +336,13 @@
     font-family: var(--font-milled-sans);
 }
 
+/* Die Bühne trägt die Fläche des Menüs: Die Ebenen selbst sind durchsichtig (siehe unten), und die weiche Scroll-Ausblendung der Listen
+   (eine Maske) muss in die Menüfläche auslaufen, nicht in die Seite dahinter. */
 .milled-mobile-nav__stage {
     position: relative;
     flex: 1;
     overflow: hidden;
+    background: var(--milled-mobile-nav-bg);
 }
 
 /* Die Ebene selbst hat keine Fläche: Kopfleiste und Liste tragen sie. So bleibt beim Wechsel die Kopfleiste stehen (blendet über), und nur
